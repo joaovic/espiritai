@@ -118,3 +118,11 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
   - Adicionado `Cache-Control: no-store` aos arquivos estáticos no MVP.
   - Adicionados card de onboarding de 3 passos (dispensável), botão `?` com **Guia rápido do Crivarium**, botão **Buscar nos livros** nos resultados do Crivo, botão **Centralizar** no grafo e quebra de camadas grandes do grafo em sub-linhas de até 5 nós.
 - Criada suíte `web/test_llm.py` (`4/4` passando; **`28/28` testes no total**). Validado visualmente nas 3 abas, guia rápido e mobile (390×844) sem erros de console.
+
+## 2026-12-22 (Fase 4b — Onda 3: anjos, demônios, ética social, família, sono, destino e superstições)
+
+- Criados **13 novos Conceitos** em `conhecimento/conceitos/` (`C-ANJO`, `C-DEMONIO`, `C-ANJO-GUARDA`, `C-PENA-DE-MORTE`, `C-GUERRA`, `C-CASAMENTO`, `C-DIVORCIO`, `C-FAMILIA`, `C-SONO-SONHOS`, `C-FATALIDADE`, `C-TRABALHO`, `C-SUPERSTICAO`, `C-ADIVINHACAO`), com `termos_populares`, alertas de uso e relações tipadas.
+- Criadas **60 novas Proposições literais** validadas contra `fontes/*/*.jsonl` (`LE`, `LM`, `ESE`, `CI` e `AG`).
+- Criados **11 novos Princípios consolidados** em `conhecimento/principios/` (`PR-ANJOS-E-DEMONIOS`, `PR-ESPIRITOS-PROTETORES`, `PR-PENA-DE-MORTE`, `PR-GUERRA-E-LEGITIMA-DEFESA`, `PR-CASAMENTO-E-IGUALDADE`, `PR-FAMILIA-E-EDUCACAO`, `PR-EMANCIPACAO-DA-ALMA`, `PR-FATALIDADE-E-ESCOLHA`, `PR-LEI-DO-TRABALHO`, `PR-SEM-SUPERSTICOES`, `PR-INCOGNOSCIBILIDADE-DO-FUTURO`), com `suporte` e teses `incompativel_com`.
+- Base validada e recompilada: `345` nós, `335` arestas de conhecimento (`1.297` arestas compiladas em `build/crivarium.db`, `19,25 MB`; `build/grafo.json`, `246,1 KB`), **0 erros e 0 avisos** em `verificar.py --estrito`.
+- Atualizados `README.md`, `docs/decisoes.md`, `conhecimento/index.md`, `ferramentas/test_compilar.py` (novo teste `test_busca_onda3_temas_doutrinarios_e_sociais`) e `web/test_api.py` (**`29/29` testes passando**).

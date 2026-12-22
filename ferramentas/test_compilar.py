@@ -39,7 +39,7 @@ class TestCompiladorEBuscador(unittest.TestCase):
             self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
             self.assertEqual(self.info["totais"]["blocos"], 11675)
-            self.assertEqual(self.info["totais"]["nos"], 261)
+            self.assertEqual(self.info["totais"]["nos"], 345)
             self.assertEqual(self.info["totais"]["verificacoes"], 8)
             obras = {r[0] for r in con.execute("SELECT codigo FROM obras").fetchall()}
             self.assertEqual(obras, {"LE", "LM", "ESE", "CI", "AG"})
@@ -231,6 +231,31 @@ class TestCompiladorEBuscador(unittest.TestCase):
             }
             self.assertIn("C-PROPRIEDADE", ids_prop)
             self.assertIn("PR-PROPRIEDADE-E-JUSTICA-SOCIAL", ids_prop)
+        finally:
+            con.close()
+
+    def test_busca_onda3_temas_doutrinarios_e_sociais(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            casos = [
+                ("demônio satanás", {"C-DEMONIO", "PR-ANJOS-E-DEMONIOS", "P-LE-0131-A"}),
+                ("anjo da guarda", {"C-ANJO-GUARDA", "PR-ESPIRITOS-PROTETORES", "P-LE-0490-A"}),
+                ("pena de morte", {"C-PENA-DE-MORTE", "PR-PENA-DE-MORTE", "P-LE-0760-A"}),
+                ("divórcio casamento", {"C-DIVORCIO", "PR-CASAMENTO-E-IGUALDADE", "P-ESE-C22-0005-A"}),
+                ("legítima defesa guerra", {"C-GUERRA", "PR-GUERRA-E-LEGITIMA-DEFESA", "P-LE-0748-A"}),
+                ("sonhos emancipação", {"C-SONO-SONHOS", "PR-EMANCIPACAO-DA-ALMA"}),
+                ("fatalidade destino", {"C-FATALIDADE", "PR-FATALIDADE-E-ESCOLHA"}),
+                ("talismã feitiço superstição", {"C-SUPERSTICAO", "PR-SEM-SUPERSTICOES"}),
+                ("adivinhação futuro", {"C-ADIVINHACAO", "PR-INCOGNOSCIBILIDADE-DO-FUTURO"}),
+                ("trabalho repouso", {"C-TRABALHO", "PR-LEI-DO-TRABALHO"}),
+            ]
+            for consulta, esperados in casos:
+                res = b.buscar_texto(con, consulta)
+                encontrados = {n["id"] for n in res["nos"]} | {
+                    n["id"] for n in res["nos_expandidos_por_conceito"]
+                }
+                for eid in esperados:
+                    self.assertIn(eid, encontrados, f"Esperava {eid} ao buscar {consulta!r}")
         finally:
             con.close()
 

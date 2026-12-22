@@ -92,7 +92,7 @@ class TestCrivariumAPI(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertEqual(data["status"], "ok")
         self.assertEqual(int(data["meta"]["total_blocos"]), 11675)
-        self.assertEqual(int(data["meta"]["total_nos"]), 261)
+        self.assertEqual(int(data["meta"]["total_nos"]), 345)
         self.assertEqual(int(data["meta"]["total_verificacoes"]), 8)
 
         st_o, obras_data = self._get_json("/api/obras")
