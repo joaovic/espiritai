@@ -18,11 +18,22 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 
 | ID | Enunciado | Status |
 |----|-----------|--------|
+| [PR-CARIDADE-E-SALVACAO-UNIVERSAL](principios/PR-CARIDADE-E-SALVACAO-UNIVERSAL.md) | Benevolência, indulgência e perdão praticados com desinteresse resumem todos os deveres do homem: fora da caridade não há salvação | aceito |
+| [PR-CIENCIA-E-METODO-EXPERIMENTAL](principios/PR-CIENCIA-E-METODO-EXPERIMENTAL.md) | O Espiritismo parte da observação dos fatos antes da teoria e acolhe os dados comprovados da Ciência contra leituras literais insustentáveis | aceito |
+| [PR-COMUNICABILIDADE-ESPIRITOS](principios/PR-COMUNICABILIDADE-ESPIRITOS.md) | Os Espíritos influenciam continuamente os encarnados e comunicam-se por meio da mediunidade, faculdade humana natural distinta do sonambulismo | aceito |
 | [PR-CRIACAO-LEIS-NATURAIS](principios/PR-CRIACAO-LEIS-NATURAIS.md) | O Universo é obra da vontade de Deus regida por leis naturais; os mundos se formam e renovam no Espaço e a espécie humana surgiu em múltiplos pontos e épocas, não de um único casal literal | aceito |
 | [PR-DEUS-CAUSA-ATRIBUTOS](principios/PR-DEUS-CAUSA-ATRIBUTOS.md) | Deus é a inteligência suprema e causa primária de todas as coisas, distinto do Universo: eterno, imutável, imaterial, único, onipotente, soberanamente justo e bom, e infinito em suas perfeições | aceito |
+| [PR-ESPIRITO-NAO-RETROGRADA](principios/PR-ESPIRITO-NAO-RETROGRADA.md) | Criados simples e ignorantes, os Espíritos progridem continuamente; podem estacionar, mas nunca retrogradam, e o Espírito humano não reencarna em corpo de animal | aceito |
+| [PR-IMORTALIDADE-DA-ALMA](principios/PR-IMORTALIDADE-DA-ALMA.md) | Após a morte do corpo físico, a alma retorna ao mundo dos Espíritos conservando plenamente sua individualidade | aceito |
+| [PR-JUSTICA-DIVINA-PENAS-TEMPORARIAS](principios/PR-JUSTICA-DIVINA-PENAS-TEMPORARIAS.md) | O castigo é consequência natural da violação das leis divinas, sempre educativo, reabilitador e não eterno; não existe inferno físico circunscrito nem condenação perpétua | aceito |
 | [PR-LIMITES-CONHECIMENTO](principios/PR-LIMITES-CONHECIMENTO.md) | A natureza íntima de Deus, o princípio último das coisas, a eternidade temporal da matéria e a conexão íntima entre espírito e matéria permanecem fora do alcance atual do conhecimento humano | aceito |
-| [PR-PLURALIDADE-MUNDOS](principios/PR-PLURALIDADE-MUNDOS.md) | Os mundos que se movem no Espaço são habitados por seres inteligentes em diferentes graus de evolução; a Terra não detém o privilégio exclusivo de abrigar vida inteligente | aceito |
+| [PR-LIVRE-ARBITRIO-E-RESPONSABILIDADE](principios/PR-LIVRE-ARBITRIO-E-RESPONSABILIDADE.md) | O ser humano dispõe de liberdade de pensar e de agir sob a lei natural de Deus, sendo responsável pelas escolhas que determinam sua felicidade ou infelicidade | aceito |
+| [PR-MEDIUNIDADE-GRATUITA](principios/PR-MEDIUNIDADE-GRATUITA.md) | A mediunidade é dom gratuito destinado ao bem e não pode ser vendida nem exercida como profissão; o interesse material afasta os bons Espíritos | aceito |
+| [PR-PERISPIRITO-UNIAO-ALMA-CORPO](principios/PR-PERISPIRITO-UNIAO-ALMA-CORPO.md) | O Espírito possui um envoltório fluídico semimaterial inseparável (perispírito), extraído do fluido cósmico universal, que liga a alma ao corpo e possibilita sua ação sobre a matéria | aceito |
+| [PR-PLURALIDADE-MUNDOS](principios/PR-PLURALIDADE-MUNDOS.md) | Os mundos que se movem no Espaço são habitados por seres inteligentes em diferentes graus de evolução; os Espíritos vivem existências em diferentes mundos, sempre revestindo matéria própria de cada planeta | aceito |
 | [PR-PRINCIPIO-VITAL-E-INTELIGENCIA](principios/PR-PRINCIPIO-VITAL-E-INTELIGENCIA.md) | O princípio vital, derivado do fluido universal, dá vida orgânica a homens, animais e plantas e retorna à massa universal com a morte; porém, é distinto da inteligência, que não é atributo do princípio vital | aceito |
+| [PR-REENCARNACAO-E-FINALIDADE](principios/PR-REENCARNACAO-E-FINALIDADE.md) | A reencarnação é lei natural que possibilita aos Espíritos expiação, reparação, cumprimento de missões e melhoramento progressivo | aceito |
+| [PR-SUICIDIO-E-RESPEITO-A-VIDA](principios/PR-SUICIDIO-E-RESPEITO-A-VIDA.md) | O suicídio voluntário transgride a lei divina, não encerra o sofrimento e acarreta desapontamento e perturbação perispiritual aguda (ressalvados os casos inconscientes) | aceito |
 | [PR-TRINDADE-UNIVERSAL](principios/PR-TRINDADE-UNIVERSAL.md) | O Universo compõe-se de dois elementos gerais distintos — espírito e matéria (com o fluido universal como intermediário) — tendo Deus acima de tudo | aceito |
 
 ## Conceitos (glossário)
@@ -30,20 +41,49 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | ID | Enunciado | Status |
 |----|-----------|--------|
 | [C-ACASO](conceitos/C-ACASO.md) | Ausência de causa inteligente ou de desígnio; tratado na doutrina como 'nada', incapaz de originar efeitos inteligentes | aceito |
+| [C-CARIDADE](conceitos/C-CARIDADE.md) | Benevolência para com todos, indulgência para as imperfeições alheias e perdão das ofensas; síntese universal dos deveres do homem | aceito |
+| [C-CASTIGO-PENAS](conceitos/C-CASTIGO-PENAS.md) | Consequência natural e educativa da violação das leis divinas, sempre temporária e orientada à reabilitação e à reparação | aceito |
+| [C-COMUNICABILIDADE](conceitos/C-COMUNICABILIDADE.md) | Possibilidade natural de influência e comunicação entre Espíritos desencarnados e encarnados por leis da natureza | aceito |
 | [C-CRIACAO](conceitos/C-CRIACAO.md) | Obra contínua da vontade de Deus realizada segundo leis naturais eternas, pela condensação da matéria no espaço e pelo desenvolvimento dos seres vivos | aceito |
+| [C-DESINTERESSE](conceitos/C-DESINTERESSE.md) | Ausência de cobiça, ganho material ou ambição pessoal no exercício do bem e da mediunidade, condição para a assistência dos bons Espíritos | aceito |
 | [C-DEUS](conceitos/C-DEUS.md) | Inteligência suprema, causa primária de todas as coisas; ser eterno, imutável, imaterial, único, onipotente, soberanamente justo e bom | aceito |
 | [C-ESPIRITO](conceitos/C-ESPIRITO.md) | Princípio inteligente do Universo, elemento geral distinto da matéria (e, com inicial maiúscula, os seres inteligentes individualizados) | aceito |
+| [C-IMORTALIDADE](conceitos/C-IMORTALIDADE.md) | Sobrevivência contínua e individual do Espírito após a destruição do corpo físico | aceito |
 | [C-INTELIGENCIA](conceitos/C-INTELIGENCIA.md) | Faculdade especial própria dos seres animados pensantes que lhes confere pensamento, vontade, consciência de si e individualidade moral | aceito |
+| [C-LIVRE-ARBITRIO](conceitos/C-LIVRE-ARBITRIO.md) | Liberdade de pensar e de agir do Espírito, fundamento da sua responsabilidade moral e da escolha de provas | aceito |
 | [C-MATERIA](conceitos/C-MATERIA.md) | Elemento material do Universo, desde a matéria ponderável grosseira até o fluido cósmico universal etéreo que serve de intermediário ao espírito | aceito |
+| [C-MEDIUNIDADE](conceitos/C-MEDIUNIDADE.md) | Faculdade humana natural que permite sentir a influência dos Espíritos e servir de intérprete de uma inteligência estranha | aceito |
+| [C-METEMPSICOSE](conceitos/C-METEMPSICOSE.md) | Hipótese de que um Espírito humano possa reencarnar em corpo de animal; rejeitada pelo Espiritismo por implicar retrogradação | aceito |
 | [C-PANTEISMO](conceitos/C-PANTEISMO.md) | Doutrina que identifica Deus com o próprio Universo ou como resultante de todas as forças e inteligências reunidas | aceito |
+| [C-PERISPIRITO](conceitos/C-PERISPIRITO.md) | Envoltório semimaterial e fluídico inseparável do Espírito que serve de laço entre a alma e o corpo físico e de intermediário sobre a matéria | aceito |
 | [C-PLURALIDADE-MUNDOS](conceitos/C-PLURALIDADE-MUNDOS.md) | Princípio de que a vida inteligente habita múltiplos globos no Universo, em graus diversos de adiantamento físico e moral | aceito |
 | [C-PRINCIPIO-VITAL](conceitos/C-PRINCIPIO-VITAL.md) | Agente derivado do fluido universal que, unido à matéria, produz a vida nos seres orgânicos e serve de intermediário entre Espírito e matéria | aceito |
+| [C-PROGRESSO-ESPIRITUAL](conceitos/C-PROGRESSO-ESPIRITUAL.md) | Lei natural de aperfeiçoamento intelectual e moral contínuo dos Espíritos, criados simples e ignorantes e destinados à perfeição | aceito |
+| [C-REENCARNACAO](conceitos/C-REENCARNACAO.md) | Retorno sucessivo do mesmo Espírito a novas existências corporais humanas para depuração, expiação, reparação e progresso | aceito |
+| [C-SUICIDIO](conceitos/C-SUICIDIO.md) | Ato voluntário de pôr fim à própria existência corporal, tido como transgressão da lei divina com consequências morais e perispirituais graves | aceito |
 | [C-UNIVERSO](conceitos/C-UNIVERSO.md) | Infinidade dos mundos visíveis e invisíveis, de todos os seres animados e inanimados, dos astros e dos fluidos que enchem o espaço | aceito |
 
 ## Proposições
 
 | ID | Enunciado | Status |
 |----|-----------|--------|
+| [P-AG-C01-0014-A](proposicoes/P-AG-C01-0014-A.md) | O Espiritismo procede como ciência de observação: os fatos precedem a teoria, não sendo produto da imaginação | aceito |
+| [P-AG-C01-0039-A](proposicoes/P-AG-C01-0039-A.md) | O perispírito é invólucro fluídico inseparável da alma, veículo do pensamento e laço entre Espírito e matéria | aceito |
+| [P-AG-C04-0003-A](proposicoes/P-AG-C04-0003-A.md) | A Ciência é chamada a constituir a verdadeira Gênese segundo as leis da natureza | aceito |
+| [P-AG-C04-0007-A](proposicoes/P-AG-C04-0007-A.md) | A Ciência demonstrou a impossibilidade material da Gênese moisaica tomada ao pé da letra | aceito |
+| [P-AG-C11-0017-A](proposicoes/P-AG-C11-0017-A.md) | Extraído do fluido cósmico universal, o perispírito semimaterial torna o Espírito apto a atuar sobre a matéria tangível | aceito |
+| [P-CI-P1C03-0019-A](proposicoes/P-CI-P1C03-0019-A.md) | A Geologia e a Astronomia afastam a concepção material de inferno subterrâneo circunscrito e de céu acima das nuvens | aceito |
+| [P-CI-P1C05-0006-A](proposicoes/P-CI-P1C05-0006-A.md) | A nova existência corporal é facultada ao Espírito culpado como meio concreto de reparação das faltas anteriores | aceito |
+| [P-CI-P1C06-0006-A](proposicoes/P-CI-P1C06-0006-A.md) | O fogo eterno é figura de linguagem; atribuir penas eternas literais a Deus contradiria Sua clemência e misericórdia | aceito |
+| [P-CI-P1C11-0004-A](proposicoes/P-CI-P1C11-0004-A.md) | A proibição de Moisés dirigia-se às evocações feitas como negócio, adivinhação, superstição e charlatanismo | aceito |
+| [P-CI-P2C01-0012-A](proposicoes/P-CI-P2C01-0012-A.md) | Na morte violenta, sobretudo no suicídio, o perispírito preso ao corpo prolonga sensações penosas na alma | aceito |
+| [P-ESE-C04-0017-A](proposicoes/P-ESE-C04-0017-A.md) | A reencarnação é Lei da Natureza que explica a origem, o destino e as aparentes injustiças da vida | aceito |
+| [P-ESE-C05-0015-A](proposicoes/P-ESE-C05-0015-A.md) | Os suicídios ocorridos em estado de embriaguez ou loucura distinguem-se como inconscientes dos atos conscientes | aceito |
+| [P-ESE-C15-0005-A](proposicoes/P-ESE-C15-0005-A.md) | Não se pode amar a Deus sem praticar a caridade para com o próximo; todos os deveres do homem resumem-se em: fora da caridade não há salvação | aceito |
+| [P-ESE-C15-0008-A](proposicoes/P-ESE-C15-0008-A.md) | A máxima 'Fora da caridade não há salvação' consagra igualdade e liberdade de consciência, ao contrário do dogma exclusivo 'Fora da Igreja não há salvação' | aceito |
+| [P-ESE-C26-0007-A](proposicoes/P-ESE-C26-0007-A.md) | Os médiuns receberam de Deus um dom gratuito; cobrar pela mediunidade desvia-a de seu objetivo providencial | aceito |
+| [P-ESE-C26-0009-A](proposicoes/P-ESE-C26-0009-A.md) | Por depender do concurso livre dos Espíritos e não ser propriedade pessoal do médium, a mediunidade séria jamais pode constituir profissão | aceito |
+| [P-ESE-C26-0010-A](proposicoes/P-ESE-C26-0010-A.md) | O médium curador transmite fluido salutar dos bons Espíritos e não tem o direito de vendê-lo | aceito |
 | [P-LE-0001-A](proposicoes/P-LE-0001-A.md) | Deus é a inteligência suprema | aceito |
 | [P-LE-0001-B](proposicoes/P-LE-0001-B.md) | Deus é a causa primária de todas as coisas | aceito |
 | [P-LE-0003-A](proposicoes/P-LE-0003-A.md) | Deus é infinito em suas perfeições | aceito |
@@ -70,7 +110,36 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [P-LE-0065-A](proposicoes/P-LE-0065-A.md) | O princípio vital tem por fonte o fluido universal e atua como intermediário entre o Espírito e a matéria | aceito |
 | [P-LE-0068-A](proposicoes/P-LE-0068-A.md) | A morte resulta do esgotamento dos órgãos; a matéria inerte se decompõe e o princípio vital volta à massa donde saiu | aceito |
 | [P-LE-0071-A](proposicoes/P-LE-0071-A.md) | A inteligência não é atributo do princípio vital; inteligência e matéria são independentes, embora a inteligência necessite de órgãos materiais para manifestar-se | aceito |
+| [P-LE-0093-A](proposicoes/P-LE-0093-A.md) | O Espírito é envolvido por uma substância vaporosa e semimaterial que lhe permite transportar-se pelo espaço | aceito |
+| [P-LE-0115-A](proposicoes/P-LE-0115-A.md) | Deus criou todos os Espíritos simples e ignorantes, destinados a alcançar progressivamente a perfeição mediante provas | aceito |
+| [P-LE-0118-A](proposicoes/P-LE-0118-A.md) | O Espírito conserva o saber adquirido; pode permanecer estacionário, mas não retrograda | aceito |
+| [P-LE-0132-A](proposicoes/P-LE-0132-A.md) | Deus impõe a encarnação para conduzir os Espíritos à perfeição (expiação ou missão) e fazê-los cooperar na obra da criação | aceito |
+| [P-LE-0135-A](proposicoes/P-LE-0135-A.md) | Além do corpo e do Espírito, existe um laço intermediário que liga a alma ao corpo | aceito |
+| [P-LE-0149-A](proposicoes/P-LE-0149-A.md) | Após a morte do corpo, a alma volta a ser Espírito no mundo dos Espíritos | aceito |
+| [P-LE-0150-A](proposicoes/P-LE-0150-A.md) | A alma conserva sua individualidade após a morte e jamais a perde | aceito |
+| [P-LE-0166-A](proposicoes/P-LE-0166-A.md) | A alma que não atingiu a perfeição em uma vida depura-se sofrendo a prova de uma nova existência | aceito |
+| [P-LE-0167-A](proposicoes/P-LE-0167-A.md) | O fim da reencarnação é a expiação e o melhoramento progressivo da Humanidade, exigência da justiça divina | aceito |
+| [P-LE-0172-A](proposicoes/P-LE-0172-A.md) | As existências corporais não ocorrem todas na Terra; os Espíritos vivem-nas em diferentes mundos | aceito |
+| [P-LE-0176-A](proposicoes/P-LE-0176-A.md) | Espíritos que evoluíram em outros mundos podem vir à Terra, assim como os daqui vão a outros; todos os mundos são solidários | aceito |
+| [P-LE-0187-A](proposicoes/P-LE-0187-A.md) | Ao passar de um mundo para outro, o Espírito reveste-se sempre da matéria própria desse outro mundo | aceito |
+| [P-LE-0459-A](proposicoes/P-LE-0459-A.md) | Os Espíritos influenciam os pensamentos e atos humanos muito mais do que geralmente se imagina | aceito |
+| [P-LE-0612-A](proposicoes/P-LE-0612-A.md) | O Espírito que animou um corpo humano não pode reencarnar em corpo de animal, pois isso seria retrogradar | aceito |
+| [P-LE-0614-A](proposicoes/P-LE-0614-A.md) | A lei natural é a lei de Deus, e o homem só é infeliz quando dela se afasta | aceito |
+| [P-LE-0779-A](proposicoes/P-LE-0779-A.md) | O homem progride naturalmente por si mesmo, e os mais adiantados auxiliam os demais pelo contato social | aceito |
+| [P-LE-0843-A](proposicoes/P-LE-0843-A.md) | O homem possui liberdade de agir assim como liberdade de pensar; sem livre-arbítrio seria máquina | aceito |
+| [P-LE-0886-A](proposicoes/P-LE-0886-A.md) | A verdadeira caridade consiste em benevolência para com todos, indulgência para as imperfeições alheias e perdão das ofensas | aceito |
+| [P-LE-0897-A](proposicoes/P-LE-0897-A.md) | O bem deve ser feito caritativamente, isto é, com desinteresse | aceito |
+| [P-LE-0944-A](proposicoes/P-LE-0944-A.md) | O homem não tem o direito de dispor da própria vida; o suicídio voluntário transgride a lei de Deus | aceito |
+| [P-LE-0957-A](proposicoes/P-LE-0957-A.md) | As consequências do suicídio correspondem às causas e variam, mas o desapontamento é inevitável | aceito |
+| [P-LE-0964-A](proposicoes/P-LE-0964-A.md) | A punição divina não é julgamento arbitrário, mas consequência natural da violação das leis de Deus | aceito |
+| [P-LE-0998-A](proposicoes/P-LE-0998-A.md) | A expiação cumpre-se nas provas da existência corporal e nos sofrimentos morais inerentes à inferioridade na vida espiritual | aceito |
+| [P-LE-1009-A](proposicoes/P-LE-1009-A.md) | Uma condenação perpétua negaria a bondade divina; a duração das penas depende dos esforços do culpado | aceito |
+| [P-LE-1009-B](proposicoes/P-LE-1009-B.md) | O castigo tem por único fim a reabilitação e a redenção; querê-lo eterno nega-lhe a razão de ser | aceito |
 | [P-LE-P1C04-A](proposicoes/P-LE-P1C04-A.md) | Os seres orgânicos são os que têm em si uma fonte de atividade íntima que lhes dá vida; nessa classe estão compreendidos os homens, os animais e as plantas | aceito |
+| [P-LM-0159-A](proposicoes/P-LM-0159-A.md) | Todo aquele que sente a influência dos Espíritos é médium; a faculdade é inerente ao homem e não privilégio exclusivo | aceito |
+| [P-LM-0172-A](proposicoes/P-LM-0172-A.md) | O sonâmbulo exprime o pensamento do próprio Espírito emancipado, enquanto o médium serve de instrumento a uma inteligência estranha | aceito |
+| [P-LM-0305-A](proposicoes/P-LM-0305-A.md) | Os bons Espíritos têm aversão à cobiça e ao egoísmo e não ajudam quem trafica com a sua presença; médiuns pagos ficam expostos a Espíritos levianos | aceito |
+| [P-LM-0306-A](proposicoes/P-LM-0306-A.md) | A mediunidade é concedida para o bem; os bons Espíritos afastam-se de quem a usa para ganho material ou ambições pessoais | aceito |
 
 ## Teoremas
 

@@ -39,7 +39,7 @@ class TestCompiladorEBuscador(unittest.TestCase):
             self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
             self.assertEqual(self.info["totais"]["blocos"], 11675)
-            self.assertEqual(self.info["totais"]["nos"], 94)
+            self.assertEqual(self.info["totais"]["nos"], 163)
             self.assertEqual(self.info["totais"]["verificacoes"], 8)
             obras = {r[0] for r in con.execute("SELECT codigo FROM obras").fetchall()}
             self.assertEqual(obras, {"LE", "LM", "ESE", "CI", "AG"})
@@ -157,6 +157,25 @@ class TestCompiladorEBuscador(unittest.TestCase):
             res_prog = b.buscar_texto(con, "essencialmente progressiva ciência")
             blocos_prog = {bl["id"] for bl in res_prog["blocos_busca_direta"]}
             self.assertIn("AG-c01-i0055-1", blocos_prog)
+
+            res_cobrar = b.buscar_texto(con, "cobrar por consultas mediúnicas")
+            self.assertTrue(
+                any(ic["principio_id"] == "PR-MEDIUNIDADE-GRATUITA" for ic in res_cobrar["incompativeis_conhecidas"])
+            )
+            self.assertIn("ESE-c26-i0007-1", {bl["id"] for bl in res_cobrar["blocos_relacionados_grafo"]})
+            self.assertIn("LM-i0305-1", {bl["id"] for bl in res_cobrar["blocos_relacionados_grafo"]})
+            self.assertIn("V06", {v["id"] for v in res_cobrar["verificacoes"]})
+
+            res_animal = b.buscar_texto(con, "reencarnar em animal")
+            self.assertIn("C-METEMPSICOSE", {n["id"] for n in res_animal["nos"]})
+            self.assertIn("PR-ESPIRITO-NAO-RETROGRADA", {n["id"] for n in res_animal["nos"]})
+            self.assertIn("V01", {v["id"] for v in res_animal["verificacoes"]})
+
+            res_suic = b.buscar_texto(con, "suicídio")
+            nos_suic = {n["id"] for n in res_suic["nos"]}
+            self.assertIn("PR-SUICIDIO-E-RESPEITO-A-VIDA", nos_suic)
+            self.assertIn("P-ESE-C05-0015-A", nos_suic)
+            self.assertIn("P-CI-P2C01-0012-A", nos_suic)
         finally:
             con.close()
 

@@ -83,3 +83,11 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 - Enriquecidos os meta-princípios com citações literais verificadas: `M-CUEE` (`ESE-introducao-20`, `ESE-introducao-23`), `M-FE-RACIOCINADA` (`ESE-c19-i0007-3`) e `M-CIENCIA` (`AG-c01-i0055-1`, `AG-c01-i0055-2`).
 - Promovido `verificacoes/piloto/V06_medium_cobrar_consulta.md` de `INCOMPATIVEL_DERIVADO` (`cobertura_completa: false`) para `INCOMPATIVEL_DIRETO` (`confianca: alta`, `cobertura_completa: true`, `base_consultada: [LE, LM, ESE, CI]`) com citações literais de `ESE-c26-i0007-1`..`i0010-2`, `LM-i0305-1`..`i0307-1`, `LM-i0312-1` e `CI-p1c11-i0004-1`.
 - Atualizado `ferramentas/test_compilar.py` para os `11.675` blocos / 5 obras do Pentateuco e adicionados testes de busca entre obras.
+
+## 2026-12-22 (Fase 4b — Onda 1: núcleo estruturante transversal do Pentateuco)
+
+- Criados **12 novos Conceitos** com `termos_populares` em `conhecimento/conceitos/` (`C-REENCARNACAO`, `C-METEMPSICOSE`, `C-PERISPIRITO`, `C-PROGRESSO-ESPIRITUAL`, `C-MEDIUNIDADE`, `C-DESINTERESSE`, `C-LIVRE-ARBITRIO`, `C-CARIDADE`, `C-SUICIDIO`, `C-CASTIGO-PENAS`, `C-COMUNICABILIDADE`, `C-IMORTALIDADE`).
+- Criadas **46 novas Proposições literais** verificadas contra `fontes/*/*.jsonl` cobrindo as 5 obras (`LE` P2–P4: 25; `LM`: 4; `ESE`: 7; `CI`: 5; `AG`: 5), com arestas tipadas inter-obras (`confirma`, `refina`, `detalha`).
+- Criados **11 novos Princípios consolidados** em `conhecimento/principios/` (`PR-IMORTALIDADE-DA-ALMA`, `PR-PERISPIRITO-UNIAO-ALMA-CORPO`, `PR-REENCARNACAO-E-FINALIDADE`, `PR-ESPIRITO-NAO-RETROGRADA`, `PR-COMUNICABILIDADE-ESPIRITOS`, `PR-MEDIUNIDADE-GRATUITA`, `PR-LIVRE-ARBITRIO-E-RESPONSABILIDADE`, `PR-CARIDADE-E-SALVACAO-UNIVERSAL`, `PR-SUICIDIO-E-RESPEITO-A-VIDA`, `PR-JUSTICA-DIVINA-PENAS-TEMPORARIAS`, `PR-CIENCIA-E-METODO-EXPERIMENTAL`) e ampliado `PR-PLURALIDADE-MUNDOS` com `P-LE-0172-A`, `P-LE-0176-A` e `P-LE-0187-A`.
+- Base recompilada (`build/crivarium.db`: `18,98 MB`, `build/grafo.json`: `104,8 KB`) com `163` nós, `154` arestas de conhecimento (`524` no SQLite incluindo ligações a blocos/conceitos) e `0` erros / `0` avisos no `verificar.py --estrito`.
+- Atualizados testes de regressão em `ferramentas/test_compilar.py` validando expansão semântica entre obras (`cobrar por consultas mediúnicas`, `reencarnar em animal`, `suicídio`).
