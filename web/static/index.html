@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#264673">
+  <title>Crivarium — Crivo racional da Doutrina Espírita</title>
+  <meta name="description" content="Base estruturada e verificador lógico-racional do Pentateuco Espírita com citações literais auditáveis.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#crivo" class="brand" id="brand-link" aria-label="Crivarium — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 7h14"/>
+            <path d="M5 7l-2.5 6a3.5 3.5 0 0 0 5 0L5 7z"/>
+            <path d="M19 7l-2.5 6a3.5 3.5 0 0 0 5 0L19 7z"/>
+            <path d="M8 21h8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Crivarium</span>
+          <span class="brand-subtitle">Crivo racional e base estruturada da Doutrina Espírita</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-tab active" data-tab="crivo" id="tab-btn-crivo">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7z"/><path d="M8 21h8"/>
+          </svg>
+          <span>Passar pelo Crivo</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="explorar" id="tab-btn-explorar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>Explorar &amp; Buscar</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="grafo" id="tab-btn-grafo">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+            <path d="M10.4 7l-4 8.5"/><path d="M13.6 7l4 8.5"/><path d="M7.5 18h9"/>
+          </svg>
+          <span>Grafo de Princípios</span>
+        </button>
+      </nav>
+
+      <div class="base-pill-wrap">
+        <button type="button" class="base-pill" id="base-pill-btn" aria-expanded="false" aria-controls="base-popover">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="base-pill-label">Base atual:</span>
+          <strong id="base-pill-text">Nível 1 · Pentateuco</strong>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="base-popover" id="base-popover" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== ABA 1: PASSAR PELO CRIVO ==================== -->
+    <section id="view-crivo" class="view active" aria-labelledby="tab-btn-crivo">
+      <div class="workspace-grid">
+        <div class="workspace-main">
+          <div class="card card-input">
+            <div class="card-header-row">
+              <label for="crivo-input" class="card-label-title">Proposição, notícia ou trecho para avaliação</label>
+              <span class="meta-hint">Entrada livre · PT-BR</span>
+            </div>
+            <textarea
+              id="crivo-input"
+              rows="4"
+              placeholder="Cole aqui uma afirmação, pergunta ou trecho para checar sua coerência com a Codificação Espírita..."
+            ></textarea>
+            <div class="examples-strip" id="crivo-examples" aria-label="Exemplos rápidos"></div>
+            <div class="card-footer-row">
+              <span class="helper-note">O trecho é decomposto em afirmações verificáveis contra o Pentateuco compilado.</span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-ghost" id="crivo-clear-btn">Limpar</button>
+                <button type="button" class="btn btn-primary" id="crivo-submit-btn">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7z"/><path d="M8 21h8"/>
+                  </svg>
+                  <span>Analisar coerência</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="crivo-result" class="crivo-result"></div>
+        </div>
+
+        <aside class="workspace-aside" id="crivo-inspector-wrap" aria-label="Inspeção da fonte literal">
+          <div class="inspector-card" id="source-inspector">
+            <div class="inspector-empty">
+              <p class="serif-title">Inspeção da Fonte Literal</p>
+              <p class="muted-sm">Clique em qualquer código de referência (<span class="mono-inline">LE-q0176-2</span>, <span class="mono-inline">PR-PLURALIDADE-MUNDOS</span>) para ler o texto literal com pergunta e contexto completo.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: EXPLORAR & BUSCAR ==================== -->
+    <section id="view-explorar" class="view" aria-labelledby="tab-btn-explorar" hidden>
+      <div class="explore-shell">
+        <div class="card card-search">
+          <form id="search-form" class="search-row" role="search">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+              </svg>
+              <input id="search-input" type="search" placeholder="Busque um conceito, termo popular, questão ou afirmação (ex.: Deus deixará de existir, alienígena, obsessão)..." autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary" id="search-submit-btn">Buscar</button>
+          </form>
+
+          <div class="filter-grid">
+            <div class="filter-group">
+              <span class="filter-label">Obra</span>
+              <div class="filter-chips" id="filter-obra">
+                <button type="button" class="chip active" data-value="TODAS">Todas</button>
+                <button type="button" class="chip" data-value="LE">LE</button>
+                <button type="button" class="chip" data-value="LM">LM</button>
+                <button type="button" class="chip" data-value="ESE">ESE</button>
+                <button type="button" class="chip" data-value="CI">CI</button>
+                <button type="button" class="chip" data-value="AG">AG</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Voz</span>
+              <div class="filter-chips" id="filter-voz">
+                <button type="button" class="chip active" data-value="todas">Todas</button>
+                <button type="button" class="chip" data-value="resposta">Espíritos</button>
+                <button type="button" class="chip" data-value="comentario">Comentário</button>
+                <button type="button" class="chip" data-value="exposicao">Exposição</button>
+                <button type="button" class="chip" data-value="pergunta">Pergunta</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Camada</span>
+              <div class="filter-chips" id="filter-camada">
+                <button type="button" class="chip active" data-value="todas">Todas</button>
+                <button type="button" class="chip" data-value="principios">Princípios</button>
+                <button type="button" class="chip" data-value="conceitos">Conceitos</button>
+                <button type="button" class="chip" data-value="proposicoes">Proposições</button>
+                <button type="button" class="chip" data-value="teoremas">Teoremas</button>
+                <button type="button" class="chip" data-value="meta">Meta</button>
+                <button type="button" class="chip" data-value="texto">Texto literal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="explore-results" class="explore-results"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: GRAFO DE PRINCÍPIOS ==================== -->
+    <section id="view-grafo" class="view" aria-labelledby="tab-btn-grafo" hidden>
+      <div class="graph-layout">
+        <div class="graph-canvas-card">
+          <div class="graph-toolbar">
+            <div class="graph-search-wrap">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+              </svg>
+              <input id="graph-search" type="search" placeholder="Buscar nó..." autocomplete="off">
+              <div class="graph-search-dropdown" id="graph-search-dropdown" hidden></div>
+            </div>
+            <select id="graph-depth" class="graph-select" aria-label="Profundidade do subgrafo">
+              <option value="1" selected>Foco: 1 salto</option>
+              <option value="2">Foco: 2 saltos</option>
+              <option value="all">Visão geral (Princípios)</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="graph-impact-btn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/>
+                <path d="M9 6h6"/><path d="M18 9v6"/>
+              </svg>
+              <span>Analisar impacto</span>
+            </button>
+          </div>
+
+          <div class="graph-stage" id="graph-stage">
+            <svg id="graph-svg" class="graph-svg" role="img" aria-label="Grafo interativo de princípios e conceitos do Crivarium"></svg>
+
+            <div class="graph-legend">
+              <span class="legend-item"><i class="dot dot-principio"></i>Princípios</span>
+              <span class="legend-item"><i class="dot dot-proposicao"></i>Proposições</span>
+              <span class="legend-item"><i class="dot dot-conceito"></i>Conceitos</span>
+              <span class="legend-item"><i class="dot dot-meta"></i>Meta-princípios</span>
+              <span class="legend-item"><i class="dot dot-teorema"></i>Teoremas</span>
+            </div>
+
+            <div class="graph-zoom-controls">
+              <button type="button" id="zoom-out-btn" aria-label="Reduzir zoom">−</button>
+              <span id="zoom-readout">100%</span>
+              <button type="button" id="zoom-in-btn" aria-label="Ampliar zoom">+</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="graph-aside" aria-label="Detalhes do nó selecionado">
+          <div class="card graph-detail-card" id="graph-detail-panel"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegação inferior Mobile -->
+  <nav class="mobile-bottom-nav" aria-label="Navegação mobile">
+    <button type="button" class="mobile-nav-btn active" data-tab="crivo">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7z"/><path d="M8 21h8"/>
+      </svg>
+      <span>Crivo</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="explorar">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+      </svg>
+      <span>Explorar</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="grafo">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M10.4 7l-4 8.5"/><path d="M13.6 7l4 8.5"/><path d="M7.5 18h9"/>
+      </svg>
+      <span>Grafo</span>
+    </button>
+  </nav>
+
+  <!-- Drawer / Bottom-Sheet de Inspeção Literal (Explorar, Grafo e Mobile) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <div class="drawer-sheet" id="drawer-sheet" role="dialog" aria-modal="true" aria-label="Inspeção literal" hidden>
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <div class="drawer-header">
+      <span class="drawer-title" id="drawer-title">Fonte Literal</span>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1270 @@
+/* Crivarium MVP (Fase 5) — Interface Editorial em ES Modules sem dependências externas */
+
+const state = {
+  tab: "crivo",
+  resumo: null,
+  verificacoes: [],
+  todosNos: [],
+  activeCrivo: null,
+  activeInspectorRef: null,
+  exploreFilters: { obra: "TODAS", voz: "todas", camada: "todas" },
+  lastSearchQuery: "",
+  graph: {
+    foco: "PR-DEUS-CAUSA-ATRIBUTOS",
+    profundidade: "1",
+    detailTab: "detalhes",
+    selectedId: "PR-DEUS-CAUSA-ATRIBUTOS",
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    data: null,
+    selectedDetail: null,
+    selectedImpact: null,
+  },
+};
+
+const EXAMPLES = [
+  { label: "Alienígena (V03)", texto: "Eu posso ser um alienígena? (i.e. um espírito que fez parte de sua evolução em outros mundos e agora continua sua jornada neste planeta)" },
+  { label: "Cobrar consultas (V06)", texto: "Um médium pode cobrar dinheiro pelas consultas mediúnicas" },
+  { label: "Inferno eterno (V02)", texto: "Existe um inferno físico com penas eternas para os pecadores" },
+  { label: "Metempsicose (V01)", texto: "Espíritos humanos podem reencarnar em corpos de animais" },
+  { label: "Suicídio (V04)", texto: "O suicídio é uma forma eficaz de encerrar o sofrimento" },
+  { label: "Deus castiga (V05)", texto: "Deus castiga os pecadores" },
+  { label: "Obsessão", texto: "Um Espírito pode possuir e substituir a alma de uma pessoa viva contra a sua vontade?" },
+  { label: "Eutanásia", texto: "É lícito abreviar a vida de alguém para encurtar o sofrimento?" },
+];
+
+const VERDICT_META = {
+  COMPATIVEL: { label: "Compatível", cls: "badge-compatible", icon: "✓" },
+  INCOMPATIVEL_DIRETO: { label: "Incompatível direto", cls: "badge-incompatible", icon: "✕" },
+  INCOMPATIVEL_DERIVADO: { label: "Incompatível derivado", cls: "badge-incompatible", icon: "✕" },
+  TENSAO: { label: "Tensão / Ressalvas", cls: "badge-tension", icon: "⚠" },
+  NAO_ABORDADO: { label: "Não abordado", cls: "badge-unaddressed", icon: "○" },
+  FORA_DO_ESCOPO: { label: "Fora do escopo", cls: "badge-scope", icon: "◇" },
+  TRIAGEM_LOCAL: { label: "Triagem local", cls: "badge-primary-soft", icon: "◎" },
+};
+
+const ROLE_LABELS = {
+  pergunta: "Pergunta original",
+  subpergunta: "Pergunta · Subitem",
+  resposta: "Resposta dos Espíritos",
+  comentario: "Comentário de Kardec",
+  exposicao: "Exposição",
+  mensagem: "Mensagem mediúnica",
+  citacao: "Citação",
+  nota: "Nota",
+  assinatura: "Assinatura",
+  texto: "Texto literal",
+};
+
+const TYPE_STYLE = {
+  Meta: { fill: "#F4F2ED", stroke: "#9AA3B0", text: "#18222F", sub: "#5B6573", badge: "badge-soft" },
+  Principio: { fill: "#264673", stroke: "#264673", text: "#FFFFFF", sub: "#D9E4F7", badge: "badge-primary-soft" },
+  Teorema: { fill: "#F2F4EC", stroke: "#7D915E", text: "#3B4A26", sub: "#54653B", badge: "badge-theorem" },
+  Conceito: { fill: "#FBF4E8", stroke: "#B37D2C", text: "#633F00", sub: "#8A6220", badge: "badge-gold" },
+  Proposicao: { fill: "#FFFFFF", stroke: "#264673", text: "#18222F", sub: "#5B6573", badge: "badge-primary-soft" },
+  Axioma: { fill: "#F4F4F5", stroke: "#71717A", text: "#27272A", sub: "#52525B", badge: "badge-scope" },
+  Premissa: { fill: "#F1F5F9", stroke: "#64748B", text: "#1E293B", sub: "#475569", badge: "badge-unaddressed" },
+  Definicao: { fill: "#F4F2ED", stroke: "#9AA3B0", text: "#18222F", sub: "#5B6573", badge: "badge-soft" },
+};
+
+/* ==================== UTILIDADES ==================== */
+function esc(valor) {
+  return String(valor ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderSnippet(texto) {
+  return esc(texto)
+    .replace(/«/g, '<mark class="hl">')
+    .replace(/»/g, "</mark>");
+}
+
+function isBlockId(ref) {
+  return /^(LE|LM|ESE|CI|AG|OP|QEE)-/.test(ref);
+}
+
+function isMobile() {
+  return window.matchMedia("(max-width: 960px)").matches;
+}
+
+function badgeVeredito(code) {
+  const m = VERDICT_META[code] || { label: code || "—", cls: "badge-soft", icon: "•" };
+  return `<span class="badge ${m.cls}">${esc(m.icon)} ${esc(m.label)}</span>`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.hidden = true; }, 2400);
+}
+
+async function apiGet(url) {
+  const resp = await fetch(url);
+  const data = await resp.json();
+  if (!resp.ok) throw new Error(data.erro || `Erro HTTP ${resp.status}`);
+  return data;
+}
+
+async function apiPost(url, body) {
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await resp.json();
+  if (!resp.ok) throw new Error(data.erro || `Erro HTTP ${resp.status}`);
+  return data;
+}
+
+function formatLocation(unidade) {
+  const partes = [unidade.obra_titulo || unidade.obra];
+  if (unidade.parte) partes.push(`Parte ${unidade.parte}`);
+  if (unidade.capitulo) partes.push(`Cap. ${unidade.capitulo}`);
+  if (unidade.capitulo_titulo) partes.push(unidade.capitulo_titulo);
+  else if (unidade.secao) partes.push(unidade.secao);
+  return partes.filter(Boolean).join(" · ");
+}
+
+/* ==================== NAVEGAÇÃO ==================== */
+function switchTab(tab, opts = {}) {
+  state.tab = tab;
+  document.querySelectorAll(".view").forEach((el) => {
+    const active = el.id === `view-${tab}`;
+    el.hidden = !active;
+    el.classList.toggle("active", active);
+  });
+  document.querySelectorAll(".nav-tab, .mobile-nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  if (!opts.skipHash) {
+    window.history.replaceState(null, "", `#${tab}`);
+  }
+  if (tab === "explorar" && !document.getElementById("explore-results").innerHTML.trim()) {
+    renderExploreInitial();
+  }
+  if (tab === "grafo" && !state.graph.data) {
+    loadGraph(state.graph.foco, state.graph.profundidade);
+  }
+}
+
+/* ==================== BASE POPOVER ==================== */
+function renderBasePopover() {
+  const pop = document.getElementById("base-popover");
+  if (!state.resumo) return;
+  const m = state.resumo.meta;
+  const pillText = document.getElementById("base-pill-text");
+  pillText.textContent = `Nível 1 · ${state.resumo.obras.length} obras`;
+
+  pop.innerHTML = `
+    <h4>Base compilada (Somente leitura)</h4>
+    <p class="muted-sm">Commit <span class="mono-inline">${esc(m.git_commit || "—")}</span> · Esquema v${esc(m.versao_esquema || "2.0")}</p>
+    <div class="popover-stat-grid">
+      <div class="popover-stat"><strong>${esc(m.total_blocos || 0)}</strong><span>Blocos</span></div>
+      <div class="popover-stat"><strong>${esc(m.total_nos || 0)}</strong><span>Nós</span></div>
+      <div class="popover-stat"><strong>${esc(m.total_verificacoes || 0)}</strong><span>Casos V*</span></div>
+    </div>
+    <div class="popover-obras">
+      ${state.resumo.obras.map((o) => `
+        <div class="popover-obra-row">
+          <span><strong>${esc(o.codigo)}</strong> — ${esc(o.titulo)}</span>
+          <span>${esc(o.blocos)} bl.</span>
+        </div>
+      `).join("")}
+    </div>
+    <p class="muted-sm" style="margin-top:10px;font-size:11.5px;">
+      <strong>Princípios:</strong> ${esc(state.resumo.por_tipo.Principio || 0)} ·
+      <strong>Conceitos:</strong> ${esc(state.resumo.por_tipo.Conceito || 0)} ·
+      <strong>Proposições:</strong> ${esc(state.resumo.por_tipo.Proposicao || 0)}
+    </p>
+  `;
+}
+
+/* ==================== INSPEÇÃO LITERAL (PAINEL + DRAWER) ==================== */
+function openDrawer(title, html) {
+  document.getElementById("drawer-title").textContent = title;
+  document.getElementById("drawer-body").innerHTML = html;
+  document.getElementById("drawer-backdrop").hidden = false;
+  document.getElementById("drawer-sheet").hidden = false;
+}
+
+function closeDrawer() {
+  document.getElementById("drawer-backdrop").hidden = true;
+  document.getElementById("drawer-sheet").hidden = true;
+}
+
+function buildBlockInspectorHtml(data) {
+  const u = data.unidade;
+  const targetId = data.bloco.id;
+  const traducao = u.traducao ? `<span class="badge badge-soft">${esc(u.traducao)}</span>` : "";
+  const blocosHtml = (data.contexto || []).map((bl) => {
+    const isTarget = bl.id === targetId;
+    const isComment = bl.tipo === "comentario" || bl.tipo === "nota";
+    const cls = isTarget ? "literal-block is-target" : (isComment ? "literal-block is-comment" : "literal-block");
+    const role = ROLE_LABELS[bl.tipo] || bl.tipo;
+    const txtCls = isComment && !isTarget ? "literal-comment-text" : "literal-quote";
+    const prefix = isComment && !isTarget ? "" : "«";
+    const suffix = isComment && !isTarget ? "" : "»";
+    return `
+      <div class="${cls}" id="insp-bl-${esc(bl.id)}">
+        <div class="literal-block-head">
+          <span class="literal-role">${isTarget ? "● " : ""}${esc(role)}</span>
+          <span class="literal-block-id">${esc(bl.id)}</span>
+        </div>
+        <p class="${txtCls}">${prefix}${esc(bl.texto)}${suffix}</p>
+      </div>
+    `;
+  }).join("");
+
+  const nosCitam = (data.nos_que_citam || []).length
+    ? `<div class="inspector-links">
+         <h5>Nós que citam este bloco</h5>
+         <div class="chips-row">
+           ${data.nos_que_citam.map((n) => `<button type="button" class="ref-chip" data-inspect-ref="${esc(n.id)}">${esc(n.id)}</button>`).join("")}
+         </div>
+       </div>`
+    : "";
+
+  const verifsCitam = (data.verificacoes_que_citam || []).length
+    ? `<div class="inspector-links">
+         <h5>Casos de verificação</h5>
+         <div class="chips-row">
+           ${data.verificacoes_que_citam.map((v) => `<button type="button" class="ref-chip" data-open-verif="${esc(v.id)}">${esc(v.id)} · ${esc(v.veredito_geral)}</button>`).join("")}
+         </div>
+       </div>`
+    : "";
+
+  return `
+    <div class="inspector-header-top">
+      <h3 class="inspector-title">Inspeção da Fonte Literal</h3>
+      <span class="ref-chip ref-chip-gold">${esc(u.id)}</span>
+    </div>
+    <p class="inspector-breadcrumb">${esc(formatLocation(u))}</p>
+    <div class="chips-row">${traducao}<span class="badge badge-soft">Nível ${esc(u.nivel || 1)} · Codificação</span></div>
+    <div class="inspector-blocks">${blocosHtml}</div>
+    ${nosCitam}
+    ${verifsCitam}
+  `;
+}
+
+function buildNodeInspectorHtml(no) {
+  const st = TYPE_STYLE[no.tipo] || TYPE_STYLE.Proposicao;
+  const incomp = (no.incompativel_com || []).length
+    ? `<div class="inspector-links">
+         <h5>Teses incompatíveis registradas (${no.incompativel_com.length})</h5>
+         <div class="detail-list">
+           ${no.incompativel_com.map((ic) => `
+             <div class="detail-incomp-card">
+               <span class="ic-type">${esc(ic.tipo_incompatibilidade.replace(/_/g, " "))}</span>
+               <p>«${esc(ic.tese)}»</p>
+               ${ic.nota ? `<small>${esc(ic.nota)}</small>` : ""}
+             </div>
+           `).join("")}
+         </div>
+       </div>`
+    : "";
+
+  const blocos = (no.blocos_literais || []).length
+    ? `<div class="inspector-links">
+         <h5>Citações literais de suporte (${no.blocos_literais.length})</h5>
+         <div class="detail-list">
+           ${no.blocos_literais.slice(0, 8).map((bl) => `
+             <button type="button" class="detail-mini-card" data-inspect-ref="${esc(bl.id)}">
+               <span class="mono-inline">${esc(bl.id)} · ${esc(ROLE_LABELS[bl.tipo] || bl.tipo)}</span>
+               ${bl.pergunta_questao && bl.tipo !== "pergunta" ? `<p style="font-style:italic">Pergunta: «${esc(bl.pergunta_questao.slice(0, 120))}${bl.pergunta_questao.length > 120 ? "…" : ""}»</p>` : ""}
+               <p>«${esc(bl.texto.slice(0, 190))}${bl.texto.length > 190 ? "…" : ""}»</p>
+             </button>
+           `).join("")}
+         </div>
+       </div>`
+    : "";
+
+  const deps = (no.saidas || []).filter((a) => a.destino_camada === "no").slice(0, 12);
+  const depsHtml = deps.length
+    ? `<div class="inspector-links">
+         <h5>Relações de saída</h5>
+         <div class="chips-row">
+           ${deps.map((a) => `<button type="button" class="ref-chip" data-inspect-ref="${esc(a.destino)}" title="${esc(a.tipo)}">${esc(a.destino)}</button>`).join("")}
+         </div>
+       </div>`
+    : "";
+
+  return `
+    <div class="inspector-header-top">
+      <div class="chips-row">
+        <span class="badge ${st.badge}">${esc(no.tipo)}</span>
+        <span class="badge badge-soft">${esc(no.status)}</span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-goto-graph="${esc(no.id)}">Ver no grafo</button>
+    </div>
+    <p class="mono-inline" style="margin:6px 0 4px;font-weight:600">${esc(no.id)}</p>
+    <h3 class="serif-title" style="margin-bottom:10px">${esc(no.titulo)}</h3>
+    ${no.enunciado ? `<div class="detail-quote-box">«${esc(no.enunciado)}»</div>` : ""}
+    ${no.citacao ? `<p class="muted-sm" style="margin-top:10px;font-family:var(--font-serif);font-size:15px">Citação literal: “${esc(no.citacao)}”</p>` : ""}
+    ${incomp}
+    ${blocos}
+    ${depsHtml}
+  `;
+}
+
+async function inspectRef(ref, opts = {}) {
+  state.activeInspectorRef = ref;
+  const forceDrawer = opts.drawer || isMobile() || state.tab !== "crivo";
+  const target = forceDrawer ? document.getElementById("drawer-body") : document.getElementById("source-inspector");
+
+  document.querySelectorAll("[data-inspect-ref]").forEach((el) => {
+    el.classList.toggle("active", el.dataset.inspectRef === ref);
+  });
+
+  if (forceDrawer) {
+    openDrawer(isBlockId(ref) ? `Fonte Literal · ${ref}` : `Nó · ${ref}`, `<div class="loading-state">Carregando ${esc(ref)}…</div>`);
+  } else {
+    target.innerHTML = `<div class="loading-state">Carregando ${esc(ref)}…</div>`;
+  }
+
+  try {
+    if (isBlockId(ref)) {
+      const data = await apiGet(`/api/blocos/${encodeURIComponent(ref)}`);
+      target.innerHTML = buildBlockInspectorHtml(data);
+      const tgt = target.querySelector(`#insp-bl-${CSS.escape(ref)}`);
+      if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+      const no = await apiGet(`/api/nos/${encodeURIComponent(ref)}`);
+      target.innerHTML = buildNodeInspectorHtml(no);
+    }
+  } catch (err) {
+    target.innerHTML = `<div class="empty-state">Não foi possível carregar <span class="mono-inline">${esc(ref)}</span>: ${esc(err.message)}</div>`;
+  }
+}
+
+/* ==================== ABA 1: PASSAR PELO CRIVO ==================== */
+function renderCrivoExamples() {
+  const wrap = document.getElementById("crivo-examples");
+  wrap.innerHTML = `<span class="examples-label">Exemplos:</span>` +
+    EXAMPLES.map((ex, idx) => `<button type="button" class="example-chip" data-example-idx="${idx}">${esc(ex.label)}</button>`).join("");
+}
+
+function buildMarkdownReport(res) {
+  const lines = [
+    `# Crivarium — Análise de coerência`,
+    ``,
+    `- **Modo:** ${res.rotulo_modo}`,
+    `- **Veredito:** \`${res.veredito_geral}\` (confiança: ${res.confianca})`,
+    `- **Base consultada:** ${(res.base_consultada || []).join(", ")} (cobertura completa: ${res.cobertura_completa ? "sim" : "não"})`,
+    `- **Entrada:** ${res.afirmacao_original}`,
+    ``,
+    `## Síntese`,
+    res.titulo,
+    ``,
+    `## Afirmações analisadas`,
+  ];
+  for (const a of res.afirmacoes_atomicas || []) {
+    lines.push(`- **${a.id} [\`${a.veredito}\`]** — ${a.enunciado}`);
+    if (a.explicacao) lines.push(`  - ${a.explicacao}`);
+    const refs = [...(a.blocos_citados || []), ...(a.nos_citados || [])];
+    if (refs.length) lines.push(`  - Fontes: ${refs.map((r) => `\`${r}\``).join(", ")}`);
+  }
+  lines.push(``, `> ${res.nota_transparencia}`);
+  return lines.join("\n");
+}
+
+function renderCrivoResult(res) {
+  state.activeCrivo = res;
+  const wrap = document.getElementById("crivo-result");
+  const isTriage = res.modo_analise !== "verificacao_auditada";
+  const cobLabel = res.cobertura_completa ? "Cobertura completa" : "Cobertura parcial";
+  const baseStr = (res.base_consultada || []).join(", ") || "Pentateuco";
+
+  const atomsHtml = (res.afirmacoes_atomicas || []).map((a, idx) => {
+    const isOpen = idx === 0 || a.veredito === "INCOMPATIVEL_DIRETO";
+    const chips = [
+      ...(a.blocos_citados || []).slice(0, 6),
+      ...((a.nos_relacionados || []).map((n) => n.id)).slice(0, 3),
+    ];
+    const uniqueChips = [...new Set(chips)];
+    return `
+      <div class="atom-card ${isOpen ? "open" : ""}" data-atom-card="${esc(a.id)}">
+        <button type="button" class="atom-trigger" aria-expanded="${isOpen}">
+          <div class="atom-head">
+            <div class="atom-badges">
+              <span class="atom-id">${esc(a.id)}</span>
+              ${badgeVeredito(a.veredito)}
+            </div>
+            <div class="atom-statement">${esc(a.enunciado)}</div>
+          </div>
+          <svg class="atom-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="atom-body" ${isOpen ? "" : "hidden"}>
+          ${a.explicacao ? `<p class="atom-explanation">${esc(a.explicacao)}</p>` : ""}
+          ${uniqueChips.length ? `
+            <div class="chips-row">
+              <span class="chips-label">Fontes:</span>
+              ${uniqueChips.map((ref) => `<button type="button" class="ref-chip ${ref === res.bloco_destaque ? "active" : ""}" data-inspect-ref="${esc(ref)}">${esc(ref)}</button>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const f = res.fronteira_fontes || {};
+  const n1 = f.nivel_1 || {};
+  const n2 = f.nivel_2 || {};
+
+  const icSug = (res.verificacoes_sugeridas || []).length
+    ? `<div class="chips-row" style="margin-top:12px">
+         <span class="chips-label">Casos auditados relacionados:</span>
+         ${res.verificacoes_sugeridas.map((v) => `<button type="button" class="ref-chip" data-open-verif="${esc(v.id)}">${esc(v.id)} · ${esc(v.veredito_geral)}</button>`).join("")}
+       </div>`
+    : "";
+
+  wrap.innerHTML = `
+    <div class="card">
+      <div class="verdict-meta-row">
+        ${badgeVeredito(res.veredito_geral)}
+        <span class="badge badge-soft">Confiança: <strong>${esc(res.confianca)}</strong></span>
+        <span class="badge badge-soft">Base consultada: ${esc(baseStr)} · Nível 1 — ${esc(cobLabel)}</span>
+        <span class="badge ${isTriage ? "badge-tension" : "badge-primary-soft"}">${esc(res.rotulo_modo)}</span>
+      </div>
+
+      <h2 class="verdict-headline">${esc(res.titulo)}</h2>
+
+      <div class="transparency-box ${isTriage ? "is-triage" : ""}">
+        <span aria-hidden="true">${isTriage ? "⚠" : "ⓘ"}</span>
+        <span>${esc(res.nota_transparencia)}</span>
+      </div>
+
+      ${res.formulacao_caridosa ? `
+        <p class="muted-sm" style="margin:-6px 0 14px">
+          <strong>Formulação caridosa:</strong> ${esc(res.formulacao_caridosa)}
+        </p>
+      ` : ""}
+
+      <div class="section-header-row">
+        <h3>Afirmações atômicas identificadas</h3>
+        <span class="meta-hint">${esc((res.afirmacoes_atomicas || []).length)} proposição(ões)</span>
+      </div>
+
+      <div class="atoms-list">${atomsHtml}</div>
+      ${icSug}
+
+      <div class="section-header-row" style="margin-top:22px">
+        <h3>Ressalvas e fronteira entre fontes</h3>
+      </div>
+      <div class="boundary-grid">
+        <div class="boundary-card">
+          <div class="boundary-card-top">
+            <h4>${esc(n1.titulo || "Nível 1 · Allan Kardec")}</h4>
+            <span class="badge badge-primary-soft">${esc(n1.status || "Ativo")}</span>
+          </div>
+          <p>${esc(n1.descricao || "")}</p>
+        </div>
+        <div class="boundary-card inactive">
+          <div class="boundary-card-top">
+            <h4>${esc(n2.titulo || "Nível 2 · Obras complementares")}</h4>
+            <span class="badge badge-soft">${esc(n2.status || "Fora do crivo")}</span>
+          </div>
+          <p>${esc(n2.descricao || "")}</p>
+        </div>
+      </div>
+
+      <div class="result-actions-row">
+        ${res.bloco_destaque ? `<button type="button" class="btn btn-ghost btn-sm" data-inspect-ref="${esc(res.bloco_destaque)}">Abrir citação principal</button>` : ""}
+        <button type="button" class="btn btn-ghost btn-sm" id="copy-report-btn">Copiar parecer (Markdown)</button>
+      </div>
+    </div>
+  `;
+
+  if (res.bloco_destaque && !isMobile()) {
+    inspectRef(res.bloco_destaque, { drawer: false });
+  }
+}
+
+async function runCrivo(texto) {
+  const input = document.getElementById("crivo-input");
+  const limpo = (texto ?? input.value).trim();
+  if (!limpo) {
+    showToast("Digite ou selecione uma afirmação para analisar.");
+    input.focus();
+    return;
+  }
+  input.value = limpo;
+  const wrap = document.getElementById("crivo-result");
+  wrap.innerHTML = `<div class="card"><div class="loading-state">Analisando coerência na base compilada…</div></div>`;
+  try {
+    const res = await apiPost("/api/crivo", { texto: limpo });
+    renderCrivoResult(res);
+  } catch (err) {
+    wrap.innerHTML = `<div class="card"><div class="empty-state">Erro na análise: ${esc(err.message)}</div></div>`;
+  }
+}
+
+async function openVerificacaoInCrivo(vid) {
+  closeDrawer();
+  switchTab("crivo");
+  try {
+    const v = await apiGet(`/api/verificacoes/${encodeURIComponent(vid)}`);
+    document.getElementById("crivo-input").value = v.afirmacao_original;
+    await runCrivo(v.afirmacao_original);
+  } catch (err) {
+    showToast(`Erro ao carregar ${vid}: ${err.message}`);
+  }
+}
+
+/* ==================== ABA 2: EXPLORAR & BUSCAR ==================== */
+function renderExploreInitial() {
+  const wrap = document.getElementById("explore-results");
+  const obras = state.resumo?.obras || [];
+  const principios = state.todosNos.filter((n) => n.tipo === "Principio").slice(0, 12);
+
+  wrap.innerHTML = `
+    <div class="notice-bar">
+      <span>ⓘ <strong>Busca lexical e por grafo</strong> — para análise lógica com veredito, use a aba <strong>Passar pelo Crivo</strong>.</span>
+      <span>${esc(state.resumo?.meta?.total_blocos || 0)} blocos · ${esc(state.resumo?.meta?.total_nos || 0)} nós</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row" style="margin-bottom:4px">
+        <h3 class="serif-title">Pentateuco (Camada 0 · Fontes literais)</h3>
+        <span class="meta-hint">${esc(obras.length)} obras oficiais FEB</span>
+      </div>
+      <div class="catalog-grid">
+        ${obras.map((o) => `
+          <button type="button" class="obra-card" data-filter-obra-jump="${esc(o.codigo)}">
+            <div class="obra-card-code">${esc(o.codigo)} · Nível ${esc(o.nivel)}</div>
+            <div class="obra-card-title">${esc(o.titulo)}</div>
+            <div class="obra-card-meta">${esc(o.unidades)} un. · ${esc(o.blocos)} blocos · ${esc(o.nos_citantes)} nós</div>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row" style="margin-bottom:6px">
+        <h3 class="serif-title">Casos de verificação auditados (Camada 5)</h3>
+        <span class="meta-hint">${esc(state.verificacoes.length)} casos</span>
+      </div>
+      <div class="node-list">
+        ${state.verificacoes.map((v) => `
+          <div class="node-row" data-open-verif="${esc(v.id)}">
+            <div class="node-row-top">
+              <span class="ref-chip">${esc(v.id)}</span>
+              ${badgeVeredito(v.veredito_geral)}
+              <span class="badge badge-soft">${v.cobertura_completa ? "Cobertura completa" : "Parcial"}</span>
+            </div>
+            <p class="node-row-desc">${esc(v.titulo)}</p>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row" style="margin-bottom:6px">
+        <h3 class="serif-title">Princípios consolidados em destaque</h3>
+        <span class="meta-hint">Clique para inspecionar</span>
+      </div>
+      <div class="node-list">
+        ${principios.map((p) => `
+          <div class="node-row" data-inspect-ref="${esc(p.id)}">
+            <div class="node-row-top">
+              <span class="ref-chip">${esc(p.id)}</span>
+              <span class="badge badge-primary-soft">Princípio</span>
+            </div>
+            <p class="node-row-desc">${esc(p.enunciado || p.titulo)}</p>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderSearchResults(res) {
+  const wrap = document.getElementById("explore-results");
+  const allNos = [...(res.nos || []), ...(res.nos_expandidos_por_grafo || [])];
+  const allBlocos = [...(res.blocos_busca_direta || [])];
+  const total = (res.incompativeis_conhecidas || []).length + allNos.length + (res.verificacoes || []).length + allBlocos.length;
+
+  const icHtml = (res.incompativeis_conhecidas || []).length
+    ? `<div class="alert-incompatible-card">
+         <div class="alert-incompatible-head">
+           <span class="alert-incompatible-title">⚠ Tese incompatível conhecida encontrada</span>
+           <span class="badge badge-incompatible">Contradição direta</span>
+         </div>
+         ${res.incompativeis_conhecidas.map((ic) => `
+           <div class="incompatible-item">
+             <div class="chips-row">
+               <button type="button" class="ref-chip" data-inspect-ref="${esc(ic.principio_id)}">${esc(ic.principio_id)}</button>
+               <span class="badge badge-soft">${esc(ic.tipo_incompatibilidade.replace(/_/g, " "))}</span>
+             </div>
+             <p class="incompatible-item-thesis">«${esc(ic.tese)}»</p>
+             <div class="incompatible-item-foot">
+               <span class="muted-sm" style="margin:0">${esc(ic.nota || ic.principio_enunciado || "")}</span>
+               ${ic.bloco_suporte ? `<button type="button" class="btn btn-ghost btn-sm" data-inspect-ref="${esc(ic.bloco_suporte)}">Ver citação literal (${esc(ic.bloco_suporte)})</button>` : ""}
+             </div>
+           </div>
+         `).join("")}
+       </div>`
+    : "";
+
+  const nosHtml = allNos.length
+    ? `<div class="card">
+         <div class="card-header-row" style="margin-bottom:4px">
+           <h3 class="serif-title">Princípios, Conceitos e Proposições relacionados</h3>
+           <span class="meta-hint">${esc(allNos.length)} nós estruturados</span>
+         </div>
+         <div class="node-list">
+           ${allNos.slice(0, 18).map((n) => `
+             <div class="node-row" data-inspect-ref="${esc(n.id)}">
+               <div class="node-row-top">
+                 <span class="ref-chip">${esc(n.id)}</span>
+                 <span class="badge ${(TYPE_STYLE[n.tipo] || TYPE_STYLE.Proposicao).badge}">${esc(n.tipo)}</span>
+                 ${n.nivel_autoridade ? `<span class="badge badge-gold">N${esc(n.nivel_autoridade)}</span>` : ""}
+                 ${n.via_no ? `<span class="badge badge-soft">via ${esc(n.via_no)}</span>` : ""}
+               </div>
+               <p class="node-row-desc">${esc(n.enunciado || n.titulo)}</p>
+             </div>
+           `).join("")}
+         </div>
+       </div>`
+    : "";
+
+  const verifsHtml = (res.verificacoes || []).length
+    ? `<div class="card">
+         <div class="card-header-row" style="margin-bottom:4px">
+           <h3 class="serif-title">Casos de verificação relacionados</h3>
+           <span class="meta-hint">${esc(res.verificacoes.length)} caso(s)</span>
+         </div>
+         <div class="node-list">
+           ${res.verificacoes.map((v) => `
+             <div class="node-row" data-open-verif="${esc(v.id)}">
+               <div class="node-row-top">
+                 <span class="ref-chip">${esc(v.id)}</span>
+                 ${badgeVeredito(v.veredito_geral)}
+               </div>
+               <p class="node-row-desc">${esc(v.titulo)}</p>
+             </div>
+           `).join("")}
+         </div>
+       </div>`
+    : "";
+
+  const blocosLista = allBlocos.length ? allBlocos : (res.blocos_relacionados_grafo || []);
+  const blocosHtml = blocosLista.length
+    ? `<div class="card">
+         <div class="card-header-row" style="margin-bottom:2px">
+           <h3 class="serif-title">Ocorrências textuais nos livros</h3>
+           <span class="meta-hint">${esc(blocosLista.length)} trechos encontrados</span>
+         </div>
+         <p class="muted-sm" style="margin:0 0 6px">Regra de integridade contextual: toda resposta é exibida abaixo da pergunta original da questão.</p>
+         ${blocosLista.map((bl) => {
+           const loc = `${bl.obra_titulo || bl.obra}${bl.parte ? ` · Parte ${bl.parte}` : ""}${bl.capitulo ? ` · Cap. ${bl.capitulo}` : ""}${bl.secao ? ` · ${bl.secao}` : ""}`;
+           const showPergunta = bl.pergunta_questao && bl.tipo !== "pergunta";
+           return `
+             <div class="excerpt-card">
+               <div class="excerpt-head">
+                 <span class="excerpt-source-path">${esc(loc)}</span>
+                 <div class="chips-row">
+                   ${bl.traducao ? `<span class="badge badge-soft">${esc(bl.traducao)}</span>` : ""}
+                   <button type="button" class="ref-chip" data-inspect-ref="${esc(bl.id)}">${esc(bl.id)}</button>
+                 </div>
+               </div>
+               ${showPergunta ? `
+                 <div class="excerpt-question">
+                   <div class="excerpt-question-label">Pergunta original${bl.questao ? ` (q.${esc(bl.questao)})` : ""}</div>
+                   <p>«${esc(bl.pergunta_questao)}»</p>
+                 </div>
+               ` : ""}
+               <div class="excerpt-answer">
+                 <div class="excerpt-question-label" style="color:var(--on-gold-soft)">${esc(ROLE_LABELS[bl.tipo] || bl.tipo)} · ${esc(bl.id)}</div>
+                 <p>${bl.trecho ? `«${renderSnippet(bl.trecho)}»` : `«${esc(bl.texto.slice(0, 320))}${bl.texto.length > 320 ? "…" : ""}»`}</p>
+               </div>
+             </div>
+           `;
+         }).join("")}
+       </div>`
+    : "";
+
+  wrap.innerHTML = `
+    <div class="notice-bar">
+      <span>ⓘ <strong>Busca lexical e por grafo</strong> — para análise lógica com veredito, use a aba <strong>Passar pelo Crivo</strong>.</span>
+      <span>${esc(total)} registros</span>
+    </div>
+    ${icHtml}
+    ${nosHtml}
+    ${verifsHtml}
+    ${blocosHtml}
+    ${total === 0 ? `<div class="card"><div class="empty-state">Nenhum resultado encontrado para <strong>“${esc(res.consulta)}”</strong> com os filtros atuais.</div></div>` : ""}
+  `;
+}
+
+async function runSearch(query) {
+  const q = (query ?? document.getElementById("search-input").value).trim();
+  state.lastSearchQuery = q;
+  if (!q) {
+    renderExploreInitial();
+    return;
+  }
+  document.getElementById("search-input").value = q;
+  const wrap = document.getElementById("explore-results");
+  wrap.innerHTML = `<div class="card"><div class="loading-state">Buscando no Pentateuco e no grafo…</div></div>`;
+  const params = new URLSearchParams({
+    q,
+    obra: state.exploreFilters.obra,
+    voz: state.exploreFilters.voz,
+    camada: state.exploreFilters.camada,
+    limite: "12",
+  });
+  try {
+    const res = await apiGet(`/api/buscar?${params.toString()}`);
+    renderSearchResults(res);
+  } catch (err) {
+    wrap.innerHTML = `<div class="card"><div class="empty-state">Erro na busca: ${esc(err.message)}</div></div>`;
+  }
+}
+
+/* ==================== ABA 3: GRAFO DE PRINCÍPIOS ==================== */
+function truncateLabel(text, maxLen = 28) {
+  const s = String(text || "");
+  return s.length > maxLen ? s.slice(0, maxLen - 1) + "…" : s;
+}
+
+function layoutGraph(data) {
+  const layersOrder = ["Meta", "Principio", "Teorema", "Conceito", "Proposicao", "Axioma", "Premissa", "Definicao"];
+  const rowIndex = { Meta: 0, Principio: 1, Teorema: 2, Conceito: 2, Proposicao: 3, Axioma: 3, Premissa: 3, Definicao: 3 };
+  const buckets = { 0: [], 1: [], 2: [], 3: [] };
+  for (const n of data.nos) {
+    const r = rowIndex[n.tipo] ?? 3;
+    buckets[r].push(n);
+  }
+  for (const r of Object.keys(buckets)) {
+    buckets[r].sort((a, b) => {
+      if (a.id === data.foco) return -1;
+      if (b.id === data.foco) return 1;
+      return layersOrder.indexOf(a.tipo) - layersOrder.indexOf(b.tipo) || a.id.localeCompare(b.id);
+    });
+  }
+
+  const nodeW = 206;
+  const nodeH = 60;
+  const gapX = 28;
+  const gapY = 128;
+  const padX = 150;
+  const padY = 66;
+
+  const maxRowCount = Math.max(1, ...Object.values(buckets).map((arr) => arr.length));
+  const canvasW = Math.max(920, padX * 2 + maxRowCount * (nodeW + gapX));
+  const canvasH = padY * 2 + 4 * nodeH + 3 * gapY;
+
+  const pos = new Map();
+  for (const r of [0, 1, 2, 3]) {
+    const arr = buckets[r];
+    if (!arr.length) continue;
+    const rowW = arr.length * nodeW + (arr.length - 1) * gapX;
+    let startX = (canvasW - rowW) / 2;
+    const y = padY + r * (nodeH + gapY);
+    for (const n of arr) {
+      pos.set(n.id, { x: startX, y, cx: startX + nodeW / 2, cy: y + nodeH / 2, w: nodeW, h: nodeH });
+      startX += nodeW + gapX;
+    }
+  }
+
+  // Nó satélite de tese incompatível ao lado do nó focado (se for Princípio)
+  const satellites = [];
+  if (data.foco && (data.incompativeis_por_principio?.[data.foco] || []).length) {
+    const ic = data.incompativeis_por_principio[data.foco][0];
+    const pFocus = pos.get(data.foco);
+    if (pFocus) {
+      satellites.push({
+        id: "__INCOMP__",
+        origem: data.foco,
+        tese: ic.tese,
+        x: pFocus.x + nodeW + 52,
+        y: pFocus.y,
+        w: 196,
+        h: nodeH,
+      });
+    }
+  }
+
+  return { pos, satellites, canvasW, canvasH, nodeW, nodeH };
+}
+
+function renderGraphSvg() {
+  const data = state.graph.data;
+  const svg = document.getElementById("graph-svg");
+  if (!data || !svg) return;
+
+  const { pos, satellites, canvasW, canvasH } = layoutGraph(data);
+  const layerLabels = [
+    { y: 66 + 30, text: "META-PRINCÍPIO" },
+    { y: 66 + 188 + 30, text: "PRINCÍPIOS" },
+    { y: 66 + 376 + 30, text: "TEOREMA & CONCEITO" },
+    { y: 66 + 564 + 30, text: "PROPOSIÇÕES" },
+  ];
+
+  const edgesSvg = data.arestas.map((a) => {
+    const s = pos.get(a.origem);
+    const t = pos.get(a.destino);
+    if (!s || !t) return "";
+    const mx = (s.cx + t.cx) / 2;
+    const my = (s.cy + t.cy) / 2;
+    const isConcept = a.tipo === "usa_conceito";
+    const isDashed = a.tipo === "pressupoe" || a.tipo === "relacionado" || a.tipo === "distinto_de";
+    const stroke = isConcept ? "#B37D2C" : "#4A6287";
+    const labelW = Math.max(54, a.tipo.length * 6.4 + 12);
+    return `
+      <g class="g-edge">
+        <line x1="${s.cx}" y1="${s.cy}" x2="${t.cx}" y2="${t.cy}"
+              stroke="${stroke}" stroke-width="1.4" stroke-opacity="0.72"
+              ${isDashed ? 'stroke-dasharray="4 4"' : ""} marker-end="url(#arrow-${isConcept ? "gold" : "blue"})"/>
+        <rect x="${mx - labelW / 2}" y="${my - 9}" width="${labelW}" height="18" rx="4" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
+        <text x="${mx}" y="${my + 3.5}" text-anchor="middle" font-size="10.5" fill="${isConcept ? "#8A6220" : "#5B6573"}" font-family="Inter, sans-serif">${esc(a.tipo)}</text>
+      </g>
+    `;
+  }).join("");
+
+  const satSvg = satellites.map((sat) => {
+    const s = pos.get(sat.origem);
+    const x1 = s.x + s.w;
+    const y1 = s.cy;
+    const x2 = sat.x;
+    const y2 = sat.y + sat.h / 2;
+    return `
+      <g>
+        <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+        <rect x="${sat.x}" y="${sat.y}" width="${sat.w}" height="${sat.h}" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+        <text x="${sat.x + 12}" y="${sat.y + 22}" font-size="11" font-weight="600" fill="#991B1B" font-family="Inter, sans-serif">Tese Incompatível</text>
+        <text x="${sat.x + 12}" y="${sat.y + 41}" font-size="11.5" fill="#7F1D1D" font-family="Inter, sans-serif">${esc(truncateLabel(sat.tese, 26))}</text>
+      </g>
+    `;
+  }).join("");
+
+  const nodesSvg = data.nos.map((n) => {
+    const p = pos.get(n.id);
+    if (!p) return "";
+    const st = TYPE_STYLE[n.tipo] || TYPE_STYLE.Proposicao;
+    const isSel = n.id === state.graph.selectedId;
+    const strokeW = isSel ? 2.6 : 1.3;
+    const strokeCol = isSel && n.tipo === "Principio" ? "#B37D2C" : (isSel ? "#264673" : st.stroke);
+    return `
+      <g class="g-node" data-graph-node="${esc(n.id)}" style="cursor:pointer">
+        ${isSel ? `<rect x="${p.x - 4}" y="${p.y - 4}" width="${p.w + 8}" height="${p.h + 8}" rx="11" fill="none" stroke="#B37D2C" stroke-width="1.8" stroke-opacity="0.55"/>` : ""}
+        <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8" fill="${st.fill}" stroke="${strokeCol}" stroke-width="${strokeW}"/>
+        <text x="${p.x + 12}" y="${p.y + 22}" font-size="11" font-weight="600" fill="${st.sub}" font-family="JetBrains Mono, monospace">${esc(truncateLabel(n.id, 24))}</text>
+        <text x="${p.x + 12}" y="${p.y + 42}" font-size="12.5" font-weight="600" fill="${st.text}" font-family="Inter, sans-serif">${esc(truncateLabel(n.titulo, 25))}</text>
+      </g>
+    `;
+  }).join("");
+
+  const labelsSvg = layerLabels.map((l) => `
+    <text x="16" y="${l.y}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#7C8594" font-family="Inter, sans-serif">${esc(l.text)}</text>
+  `).join("");
+
+  svg.setAttribute("viewBox", `0 0 ${canvasW} ${canvasH}`);
+  svg.innerHTML = `
+    <defs>
+      <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A6287"/>
+      </marker>
+      <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B37D2C"/>
+      </marker>
+      <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+      </marker>
+    </defs>
+    <g id="graph-viewport" transform="translate(${state.graph.panX}, ${state.graph.panY}) scale(${state.graph.zoom})">
+      ${labelsSvg}
+      ${edgesSvg}
+      ${satSvg}
+      ${nodesSvg}
+    </g>
+  `;
+  document.getElementById("zoom-readout").textContent = `${Math.round(state.graph.zoom * 100)}%`;
+}
+
+function renderGraphDetailPanel() {
+  const panel = document.getElementById("graph-detail-panel");
+  const no = state.graph.selectedDetail;
+  if (!no) {
+    panel.innerHTML = `<div class="loading-state">Selecione um nó no grafo para ver detalhes.</div>`;
+    return;
+  }
+  const st = TYPE_STYLE[no.tipo] || TYPE_STYLE.Proposicao;
+  const tabDet = state.graph.detailTab === "detalhes";
+
+  let bodyHtml = "";
+  if (tabDet) {
+    const props = (no.saidas || []).filter((a) => a.tipo === "suporte" || a.tipo === "depends_on");
+    const refs = (no.saidas || []).filter((a) => a.destino_camada === "no" && a.tipo !== "suporte" && a.tipo !== "depends_on");
+    const inc = no.incompativel_com || [];
+    bodyHtml = `
+      ${no.enunciado ? `
+        <div class="detail-section-label"><span>Enunciado consolidado</span></div>
+        <div class="detail-quote-box">«${esc(no.enunciado)}»</div>
+      ` : ""}
+      ${props.length ? `
+        <div class="detail-section-label"><span>Proposições / suporte</span><span>${props.length}</span></div>
+        <div class="detail-list">
+          ${props.map((a) => `
+            <button type="button" class="detail-mini-card" data-focus-node="${esc(a.destino)}">
+              <span class="mono-inline">${esc(a.destino)}</span>
+              <p>${esc(a.destino_enunciado || a.destino_titulo || "")}</p>
+            </button>
+          `).join("")}
+        </div>
+      ` : ""}
+      ${(no.blocos_literais || []).length ? `
+        <div class="detail-section-label"><span>Blocos literais</span><span>${no.blocos_literais.length}</span></div>
+        <div class="chips-row">
+          ${no.blocos_literais.map((bl) => `<button type="button" class="ref-chip" data-inspect-ref="${esc(bl.id)}">${esc(bl.id)}</button>`).join("")}
+        </div>
+      ` : ""}
+      ${inc.length ? `
+        <div class="detail-section-label" style="color:var(--incompatible-ink)"><span>Teses incompatíveis registradas</span><span>${inc.length}</span></div>
+        <div class="detail-list">
+          ${inc.map((ic) => `
+            <div class="detail-incomp-card">
+              <span class="ic-type">${esc(ic.tipo_incompatibilidade.replace(/_/g, " "))}</span>
+              <p>«${esc(ic.tese)}»</p>
+              ${ic.nota ? `<small>${esc(ic.nota)}</small>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+      ${refs.length ? `
+        <div class="detail-section-label"><span>Outras relações</span><span>${refs.length}</span></div>
+        <div class="chips-row">
+          ${refs.slice(0, 14).map((a) => `<button type="button" class="ref-chip" data-focus-node="${esc(a.destino)}" title="${esc(a.tipo)}">${esc(a.destino)}</button>`).join("")}
+        </div>
+      ` : ""}
+    `;
+  } else {
+    const imp = state.graph.selectedImpact;
+    if (!imp) {
+      bodyHtml = `<div class="loading-state">Calculando impacto recursivo (CTE SQL)…</div>`;
+    } else if (!imp.impactados.length) {
+      bodyHtml = `<div class="empty-state">Nenhum nó depende diretamente de <span class="mono-inline">${esc(no.id)}</span>.</div>`;
+    } else {
+      bodyHtml = `
+        <p class="muted-sm" style="margin:0 0 10px">Nós que dependem de <span class="mono-inline">${esc(no.id)}</span> via <span class="mono-inline">depends_on</span> ou <span class="mono-inline">suporte</span> (CTE recursiva):</p>
+        <div class="detail-list">
+          ${imp.impactados.map((item) => `
+            <button type="button" class="detail-mini-card" data-focus-node="${esc(item.id)}">
+              <div class="chips-row" style="justify-content:space-between">
+                <span class="mono-inline">${esc(item.id)}</span>
+                <span class="badge badge-soft">nível ${esc(item.profundidade)}</span>
+              </div>
+              <p>${esc(item.titulo)} (${esc(item.tipo)})</p>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+  }
+
+  panel.innerHTML = `
+    <div class="chips-row" style="justify-content:space-between">
+      <span class="badge ${st.badge}">${esc(no.tipo)}</span>
+      <span class="badge badge-gold">N${esc(no.nivel_autoridade || 1)} · ${esc(no.status)}</span>
+    </div>
+    <p class="mono-inline" style="margin:10px 0 4px;font-weight:600">${esc(no.id)}</p>
+    <h3 class="serif-title" style="font-size:23px">${esc(no.titulo)}</h3>
+    <div class="detail-tabs">
+      <button type="button" class="detail-tab ${tabDet ? "active" : ""}" data-detail-tab="detalhes">Detalhes</button>
+      <button type="button" class="detail-tab ${!tabDet ? "active" : ""}" data-detail-tab="impacto">Análise de impacto</button>
+    </div>
+    ${bodyHtml}
+  `;
+}
+
+async function selectGraphNode(nodeId, opts = {}) {
+  state.graph.selectedId = nodeId;
+  try {
+    const [detail, impact] = await Promise.all([
+      apiGet(`/api/nos/${encodeURIComponent(nodeId)}`),
+      apiGet(`/api/nos/${encodeURIComponent(nodeId)}/impacto`),
+    ]);
+    state.graph.selectedDetail = detail;
+    state.graph.selectedImpact = impact;
+    if (opts.tab) state.graph.detailTab = opts.tab;
+    renderGraphDetailPanel();
+    renderGraphSvg();
+  } catch (err) {
+    showToast(`Erro ao carregar nó ${nodeId}: ${err.message}`);
+  }
+}
+
+async function loadGraph(foco, profundidade = "1") {
+  state.graph.profundidade = profundidade;
+  state.graph.zoom = 1;
+  state.graph.panX = 0;
+  state.graph.panY = 0;
+  let url;
+  if (profundidade === "all") {
+    url = "/api/grafo?tipos=Meta,Principio,Teorema";
+  } else {
+    state.graph.foco = foco;
+    url = `/api/grafo?foco=${encodeURIComponent(foco)}&profundidade=${encodeURIComponent(profundidade)}`;
+  }
+  try {
+    const data = await apiGet(url);
+    state.graph.data = data;
+    await selectGraphNode(profundidade === "all" ? (state.graph.selectedId || data.nos[0]?.id) : foco);
+  } catch (err) {
+    showToast(`Erro ao carregar grafo: ${err.message}`);
+  }
+}
+
+/* ==================== EVENTOS & PAN/ZOOM ==================== */
+function bindEvents() {
+  // Troca de abas (desktop + mobile)
+  document.addEventListener("click", (ev) => {
+    const tabBtn = ev.target.closest("[data-tab]");
+    if (tabBtn) {
+      switchTab(tabBtn.dataset.tab);
+      return;
+    }
+
+    const exBtn = ev.target.closest("[data-example-idx]");
+    if (exBtn) {
+      const ex = EXAMPLES[Number(exBtn.dataset.exampleIdx)];
+      if (ex) runCrivo(ex.texto);
+      return;
+    }
+
+    const refEl = ev.target.closest("[data-inspect-ref]");
+    if (refEl) {
+      inspectRef(refEl.dataset.inspectRef, { drawer: isMobile() || state.tab !== "crivo" });
+      return;
+    }
+
+    const verifEl = ev.target.closest("[data-open-verif]");
+    if (verifEl) {
+      openVerificacaoInCrivo(verifEl.dataset.openVerif);
+      return;
+    }
+
+    const jumpObra = ev.target.closest("[data-filter-obra-jump]");
+    if (jumpObra) {
+      state.exploreFilters.obra = jumpObra.dataset.filterObraJump;
+      document.querySelectorAll("#filter-obra .chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.value === state.exploreFilters.obra);
+      });
+      runSearch("princípio");
+      return;
+    }
+
+    const gotoGraph = ev.target.closest("[data-goto-graph]");
+    if (gotoGraph) {
+      const nid = gotoGraph.dataset.gotoGraph;
+      closeDrawer();
+      switchTab("grafo");
+      document.getElementById("graph-depth").value = "1";
+      loadGraph(nid, "1");
+      return;
+    }
+
+    const focusNode = ev.target.closest("[data-focus-node]");
+    if (focusNode) {
+      const nid = focusNode.dataset.focusNode;
+      loadGraph(nid, state.graph.profundidade === "all" ? "1" : state.graph.profundidade);
+      return;
+    }
+
+    const graphNode = ev.target.closest("[data-graph-node]");
+    if (graphNode) {
+      selectGraphNode(graphNode.dataset.graphNode);
+      return;
+    }
+
+    const detailTab = ev.target.closest("[data-detail-tab]");
+    if (detailTab) {
+      state.graph.detailTab = detailTab.dataset.detailTab;
+      renderGraphDetailPanel();
+      return;
+    }
+
+    const atomTrigger = ev.target.closest(".atom-trigger");
+    if (atomTrigger) {
+      const card = atomTrigger.closest(".atom-card");
+      const body = card.querySelector(".atom-body");
+      const opening = body.hidden;
+      body.hidden = !opening;
+      card.classList.toggle("open", opening);
+      atomTrigger.setAttribute("aria-expanded", String(opening));
+      return;
+    }
+
+    if (ev.target.id === "copy-report-btn" && state.activeCrivo) {
+      const md = buildMarkdownReport(state.activeCrivo);
+      navigator.clipboard?.writeText(md).then(
+        () => showToast("Parecer em Markdown copiado."),
+        () => showToast("Não foi possível copiar automaticamente.")
+      );
+      return;
+    }
+
+    // Fechar popover ao clicar fora
+    const pop = document.getElementById("base-popover");
+    if (!pop.hidden && !ev.target.closest(".base-pill-wrap")) {
+      pop.hidden = true;
+      document.getElementById("base-pill-btn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Base popover
+  document.getElementById("base-pill-btn").addEventListener("click", () => {
+    const pop = document.getElementById("base-popover");
+    const open = pop.hidden;
+    pop.hidden = !open;
+    document.getElementById("base-pill-btn").setAttribute("aria-expanded", String(open));
+  });
+
+  // Brand link
+  document.getElementById("brand-link").addEventListener("click", (ev) => {
+    ev.preventDefault();
+    switchTab("crivo");
+  });
+
+  // Crivo submit/clear
+  document.getElementById("crivo-submit-btn").addEventListener("click", () => runCrivo());
+  document.getElementById("crivo-clear-btn").addEventListener("click", () => {
+    document.getElementById("crivo-input").value = "";
+    document.getElementById("crivo-input").focus();
+  });
+  document.getElementById("crivo-input").addEventListener("keydown", (ev) => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+      ev.preventDefault();
+      runCrivo();
+    }
+  });
+
+  // Search form & filters
+  document.getElementById("search-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    runSearch();
+  });
+  for (const key of ["obra", "voz", "camada"]) {
+    document.getElementById(`filter-${key}`).addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".chip");
+      if (!btn) return;
+      state.exploreFilters[key] = btn.dataset.value;
+      btn.parentElement.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+      if (state.lastSearchQuery) runSearch(state.lastSearchQuery);
+    });
+  }
+
+  // Grafo toolbar
+  document.getElementById("graph-depth").addEventListener("change", (ev) => {
+    loadGraph(state.graph.selectedId || state.graph.foco, ev.target.value);
+  });
+  document.getElementById("graph-impact-btn").addEventListener("click", () => {
+    state.graph.detailTab = "impacto";
+    renderGraphDetailPanel();
+  });
+
+  const gSearch = document.getElementById("graph-search");
+  const gDrop = document.getElementById("graph-search-dropdown");
+  gSearch.addEventListener("input", () => {
+    const q = gSearch.value.trim().toLowerCase();
+    if (!q) {
+      gDrop.hidden = true;
+      return;
+    }
+    const hits = state.todosNos
+      .filter((n) => n.id.toLowerCase().includes(q) || n.titulo.toLowerCase().includes(q))
+      .slice(0, 10);
+    if (!hits.length) {
+      gDrop.hidden = true;
+      return;
+    }
+    gDrop.innerHTML = hits.map((n) => `
+      <button type="button" class="graph-search-item" data-pick-graph="${esc(n.id)}">
+        <span class="mono-inline">${esc(n.id)}</span>
+        <span>${esc(n.tipo)} · ${esc(truncateLabel(n.titulo, 36))}</span>
+      </button>
+    `).join("");
+    gDrop.hidden = false;
+  });
+  gDrop.addEventListener("click", (ev) => {
+    const item = ev.target.closest("[data-pick-graph]");
+    if (!item) return;
+    gDrop.hidden = true;
+    gSearch.value = "";
+    loadGraph(item.dataset.pickGraph, "1");
+  });
+
+  // Zoom & Pan SVG
+  document.getElementById("zoom-in-btn").addEventListener("click", () => {
+    state.graph.zoom = Math.min(2.2, +(state.graph.zoom + 0.15).toFixed(2));
+    renderGraphSvg();
+  });
+  document.getElementById("zoom-out-btn").addEventListener("click", () => {
+    state.graph.zoom = Math.max(0.45, +(state.graph.zoom - 0.15).toFixed(2));
+    renderGraphSvg();
+  });
+  const stage = document.getElementById("graph-stage");
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  stage.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest("[data-graph-node], .graph-legend, .graph-zoom-controls")) return;
+    dragging = true;
+    startX = ev.clientX - state.graph.panX;
+    startY = ev.clientY - state.graph.panY;
+  });
+  window.addEventListener("pointermove", (ev) => {
+    if (!dragging) return;
+    state.graph.panX = ev.clientX - startX;
+    state.graph.panY = ev.clientY - startY;
+    const vp = document.getElementById("graph-viewport");
+    if (vp) vp.setAttribute("transform", `translate(${state.graph.panX}, ${state.graph.panY}) scale(${state.graph.zoom})`);
+  });
+  window.addEventListener("pointerup", () => { dragging = false; });
+
+  // Drawer close + ESC
+  document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      closeDrawer();
+      document.getElementById("base-popover").hidden = true;
+      gDrop.hidden = true;
+    }
+  });
+}
+
+/* ==================== BOOT ==================== */
+async function init() {
+  renderCrivoExamples();
+  bindEvents();
+  try {
+    const [resumo, verifs, nos] = await Promise.all([
+      apiGet("/api/saude"),
+      apiGet("/api/verificacoes"),
+      apiGet("/api/nos?limite=400"),
+    ]);
+    state.resumo = resumo;
+    state.verificacoes = verifs.verificacoes || [];
+    state.todosNos = nos.nos || [];
+    renderBasePopover();
+  } catch (err) {
+    showToast(`Erro ao conectar à API: ${err.message}`);
+  }
+
+  const hashTab = window.location.hash.replace("#", "");
+  if (["crivo", "explorar", "grafo"].includes(hashTab)) {
+    switchTab(hashTab, { skipHash: true });
+  }
+  // Abre o caso V03 como demonstração inicial auditada (igual ao protótipo Stitch)
+  await runCrivo(EXAMPLES[0].texto);
+}
+
+init();

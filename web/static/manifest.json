@@ -1,0 +1,9 @@
+{
+  "name": "Crivarium — Crivo racional da Doutrina Espírita",
+  "short_name": "Crivarium",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#264673",
+  "lang": "pt-BR"
+}

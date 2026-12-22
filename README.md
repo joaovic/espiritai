@@ -84,6 +84,11 @@ ferramentas/
   test_verificar.py           # testes unitários do verificador
   test_compilar.py            # testes unitários do compilador e buscador
 build/                        # artefatos compilados (ignorados pelo git)
+web/
+  servidor.py                   # servidor HTTP + API REST local (zero dependências externas)
+  crivo.py                      # motor de triagem, consultas enriquecidas e subgrafo focado
+  test_api.py                   # testes de integração da API REST e estáticos
+  static/                       # interface editorial PWA (index.html, styles.css, app.js, manifest.json)
 conhecimento/
   index.md                    # gerado: python3 ferramentas/verificar.py --index
   log.md                      # histórico cronológico das revisões
@@ -194,7 +199,9 @@ python3 ferramentas/verificar.py --index            # regenera conhecimento/inde
 python3 ferramentas/compilar.py                     # gera build/crivarium.db (SQLite FTS5) + build/grafo.json
 python3 ferramentas/buscar.py "alienígena"          # busca com expansão pelo grafo de conceitos
 python3 ferramentas/buscar.py --impacto P-LE-0001-B # análise de impacto via CTE recursiva SQL
-python3 -m unittest discover ferramentas            # executa toda a suíte de testes
+python3 web/servidor.py --port 8080                 # sobe o aplicativo web MVP em http://127.0.0.1:8080
+python3 -m unittest discover ferramentas            # executa a suíte do verificador, compilador e buscador
+python3 -m unittest web/test_api.py                 # executa os testes de integração da API do MVP
 ```
 
 Fluxo para adicionar conhecimento:
