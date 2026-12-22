@@ -29,18 +29,19 @@ são **axiomas estruturais** (`E*`).
 
 ## 2. Fonte
 
-- PDF: `O Livro dos Espiritos.pdf` (338 páginas, tradução de Guillon Ribeiro, FEB).
+- PDF de origem: `fontes/pdf/O Livro dos Espiritos.pdf` (não versionado no git; 338 páginas, tradução clássica de Guillon Ribeiro, FEB).
+- Texto literal extraído (Camada 0): `fontes/LE/` — gerado deterministicamente por `python3 ferramentas/extrair_le.py`:
+  - `fontes/LE/questoes/q0001.md` … `q1019.md`: 1.018 itens numerados (999 questões + 19 exposições de Kardec; a nº 1011 não existe no original).
+  - `fontes/LE/textos/`: Introdução, Prolegômenos, notas introdutórias de capítulos, Conclusão, notas da editora e rodapés.
+  - `fontes/LE/le.jsonl`, `textos.jsonl`, `estrutura.json`, `fonte.json` e `relatorio.txt`.
 - Primeira Parte, "Das causas primárias": páginas **41–61** do PDF.
   - Cap. I — De Deus: p. 41–44
   - Cap. II — Dos elementos gerais do Universo: p. 45–49
   - Cap. III — Da Criação: p. 50–56
   - Cap. IV — Do princípio vital: p. 57–60
   - p. 61: abertura da Parte Segunda
-- As citações no bundle usam o formato `LE, P1, C1, q4` (Livro, Parte, Capítulo, questão).
-- **As páginas citadas são do PDF, não do livro impresso.**
-
-> Dica de ferramenta: ler muitas páginas de uma vez faz o resultado do leitor de PDF
-> ser truncado. Leia em blocos de 2–4 páginas e extraia os campos `page`/`text`.
+- As citações no bundle usam o formato `LE, P1, C1, q4` (ou ID estável `LE-q0004`).
+- **As páginas citadas são do PDF, não do livro impresso.** Prefira sempre a numeração canônica da questão como referência estável.
 
 ---
 
@@ -48,8 +49,13 @@ são **axiomas estruturais** (`E*`).
 
 ```
 README.md                     # este arquivo
-O Livro dos Espiritos.pdf
-ferramentas/verificar.py      # verificador do bundle (Python + PyYAML)
+docs/decisoes.md              # decisões de cânone, traduções, camadas e direção do app web/mobile
+fontes/
+  pdf/                        # PDFs originais (ignorados pelo git)
+  LE/                         # Camada 0: texto literal extraído de O Livro dos Espíritos
+ferramentas/
+  extrair_le.py               # extrator determinístico do PDF de O Livro dos Espíritos
+  verificar.py                # verificador do bundle (Python + PyYAML)
 conhecimento/
   index.md                    # gerado: python3 ferramentas/verificar.py --index
   log.md                      # histórico cronológico das revisões
@@ -204,6 +210,6 @@ Próximos passos sugeridos:
   ciclos, aridade das regras), não a validade semântica de cada inferência.
 - Alguns axiomas de ponte (`E5`, `E6`, `O*`) são assumidos e podem ser contestados
   independentemente da doutrina.
-- O bundle não é um repositório git; o versionamento é manual (via `log.md`).
-- A tradução do PDF pode conter erros de OCR/transcrição; os enunciados foram
-  parafraseados, não copiados literalmente, exceto quando indicado.
+- O repositório agora é versionado em git (`log.md` complementa com histórico semântico das revisões do bundle).
+- A tradução do PDF pode conter erros de OCR/transcrição; o extrator `ferramentas/extrair_le.py` preserva o texto literal e registra qualquer correção de artefato de PDF em `fontes/LE/relatorio.txt`.
+- O bundle atual em `conhecimento/` ainda usa o esquema inicial (Parte 1); a migração para a arquitetura em camadas voltada à checagem de coerência está planejada em `docs/decisoes.md`.

@@ -1,0 +1,23 @@
+PDF: O Livro dos Espiritos.pdf  sha256=406188d475159e787dc4ae007e74a0adcd07c3834fb4edbd90bc2aa99fcef0ca
+Itens numerados extraídos: 1018 (esperado: 1018; a nº 1011 não existe no original)
+  Questões (pergunta/resposta): 999
+  Exposições numeradas de Kardec: 19 -> [59, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 222, 257, 455, 872]
+Faltando: nenhuma
+Questões (não-exposições) sem bloco 'resposta': 0 -> []
+Blocos por tipo (itens numerados): {'pergunta': 999, 'resposta': 1257, 'comentario': 308, 'subpergunta': 198, 'exposicao': 124, 'assinatura': 14}
+Textos auxiliares: ['introducao', 'prolegomenos', 'P1C03', 'P1C04', 'conclusao', 'notas_editora'] + rodapes (8 notas)
+Correções de artefatos do PDF: 15
+  pr imár ia -> primária  x2
+  pr emièr e -> première  x2
+  a s preocupações -> as preocupações  x1
+  pr imeir a -> primeira  x1
+  pr emier -> premier  x1
+  ièr e -> ière  x1
+  espír ita -> espírita  x1
+  Espír itos -> Espíritos  x1
+  mor ais -> morais  x1
+  esper anças -> esperanças  x1
+  Int r odução -> Introdução  x1
+  Ter r a -> Terra  x1
+  J úpiter -> Júpiter  x1
+Anomalias: nenhuma

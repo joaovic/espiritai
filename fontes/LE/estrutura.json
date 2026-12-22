@@ -1,0 +1,874 @@
+{
+  "obra": "LE",
+  "partes": [
+    {
+      "numero": 1,
+      "titulo": "Das causas primárias",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "De Deus",
+          "pagina_pdf": 41,
+          "secoes": [
+            {
+              "titulo": "Deus e o Infinito",
+              "pagina_pdf": 41
+            },
+            {
+              "titulo": "Provas da existência de Deus",
+              "pagina_pdf": 41
+            },
+            {
+              "titulo": "Atributos da Divindade",
+              "pagina_pdf": 43
+            },
+            {
+              "titulo": "Panteísmo",
+              "pagina_pdf": 44
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo": "Dos elementos gerais do Universo",
+          "pagina_pdf": 45,
+          "secoes": [
+            {
+              "titulo": "Conhecimento do princípio das coisas",
+              "pagina_pdf": 45
+            },
+            {
+              "titulo": "Espírito e matéria",
+              "pagina_pdf": 46
+            },
+            {
+              "titulo": "Propriedades da matéria",
+              "pagina_pdf": 48
+            },
+            {
+              "titulo": "Espaço universal",
+              "pagina_pdf": 49
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "Da Criação",
+          "pagina_pdf": 50,
+          "secoes": [
+            {
+              "titulo": "Formação dos mundos",
+              "pagina_pdf": 50
+            },
+            {
+              "titulo": "Formação dos seres vivos",
+              "pagina_pdf": 51
+            },
+            {
+              "titulo": "Povoamento da Terra. Adão",
+              "pagina_pdf": 52
+            },
+            {
+              "titulo": "Diversidade das raças humanas",
+              "pagina_pdf": 53
+            },
+            {
+              "titulo": "Pluralidade dos mundos",
+              "pagina_pdf": 53
+            },
+            {
+              "titulo": "Considerações e concordâncias bíblicas concernentes à criação",
+              "pagina_pdf": 54
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo": "Do Princípio vital",
+          "pagina_pdf": 57,
+          "secoes": [
+            {
+              "titulo": "Seres orgânicos e inorgânicos",
+              "pagina_pdf": 57
+            },
+            {
+              "titulo": "A vida e a Morte",
+              "pagina_pdf": 58
+            },
+            {
+              "titulo": "Inteligência e instinto",
+              "pagina_pdf": 59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Do mundo espírita ou mundo dos Espíritos",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Dos Espíritos",
+          "pagina_pdf": 62,
+          "secoes": [
+            {
+              "titulo": "Origem e natureza dos Espíritos",
+              "pagina_pdf": 62
+            },
+            {
+              "titulo": "Mundo normal primitivo",
+              "pagina_pdf": 64
+            },
+            {
+              "titulo": "Forma e ubiqüidade dos Espíritos",
+              "pagina_pdf": 64
+            },
+            {
+              "titulo": "Perispírito",
+              "pagina_pdf": 65
+            },
+            {
+              "titulo": "Diferentes ordens de Espíritos",
+              "pagina_pdf": 66
+            },
+            {
+              "titulo": "Escala espírita",
+              "pagina_pdf": 66
+            },
+            {
+              "titulo": "Terceira ordem. - Espíritos imperfeitos",
+              "pagina_pdf": 68
+            },
+            {
+              "titulo": "Segunda ordem - Bons Espíritos",
+              "pagina_pdf": 70
+            },
+            {
+              "titulo": "Primeira ordem - Espíritos puros",
+              "pagina_pdf": 71
+            },
+            {
+              "titulo": "Progressão dos Espíritos",
+              "pagina_pdf": 72
+            },
+            {
+              "titulo": "Anjos e demônios",
+              "pagina_pdf": 74
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo": "Da encarnação dos Espíritos",
+          "pagina_pdf": 77,
+          "secoes": [
+            {
+              "titulo": "Objetivo da encarnação",
+              "pagina_pdf": 77
+            },
+            {
+              "titulo": "A alma",
+              "pagina_pdf": 78
+            },
+            {
+              "titulo": "Materialismo",
+              "pagina_pdf": 81
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "Da volta do Espírito, extinta a vida corpórea, à vida espiritual",
+          "pagina_pdf": 83,
+          "secoes": [
+            {
+              "titulo": "A alma após a morte",
+              "pagina_pdf": 83
+            },
+            {
+              "titulo": "Separação da alma e do corpo",
+              "pagina_pdf": 84
+            },
+            {
+              "titulo": "Perturbação espiritual",
+              "pagina_pdf": 86
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo": "Da pluralidade das existências",
+          "pagina_pdf": 88,
+          "secoes": [
+            {
+              "titulo": "A reencarnação",
+              "pagina_pdf": 88
+            },
+            {
+              "titulo": "Justiça da reencarnação",
+              "pagina_pdf": 89
+            },
+            {
+              "titulo": "Encarnação nos diferentes mundos",
+              "pagina_pdf": 90
+            },
+            {
+              "titulo": "Transmigrações progressivas",
+              "pagina_pdf": 94
+            },
+            {
+              "titulo": "Sorte das crianças depois da morte",
+              "pagina_pdf": 96
+            },
+            {
+              "titulo": "Sexo nos Espíritos",
+              "pagina_pdf": 97
+            },
+            {
+              "titulo": "Parentesco, filiação",
+              "pagina_pdf": 97
+            },
+            {
+              "titulo": "Parecenças físicas e morais",
+              "pagina_pdf": 98
+            },
+            {
+              "titulo": "Idéias inatas",
+              "pagina_pdf": 101
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "titulo": "Considerações sobre a pluralidade das existências",
+          "pagina_pdf": 103,
+          "secoes": []
+        },
+        {
+          "numero": 6,
+          "titulo": "Da vida espírita",
+          "pagina_pdf": 110,
+          "secoes": [
+            {
+              "titulo": "Espíritos errantes",
+              "pagina_pdf": 110
+            },
+            {
+              "titulo": "Mundos transitórios",
+              "pagina_pdf": 112
+            },
+            {
+              "titulo": "Percepções, sensações e sofrimentos dos Espíritos",
+              "pagina_pdf": 113
+            },
+            {
+              "titulo": "Ensaio teórico da sensação nos Espíritos",
+              "pagina_pdf": 117
+            },
+            {
+              "titulo": "Escolha das provas",
+              "pagina_pdf": 120
+            },
+            {
+              "titulo": "As relações no além-túmulo",
+              "pagina_pdf": 126
+            },
+            {
+              "titulo": "Relações de simpatia e de antipatia entre os Espíritos. Metades eternas",
+              "pagina_pdf": 128
+            },
+            {
+              "titulo": "Recordação da existência corpórea",
+              "pagina_pdf": 130
+            },
+            {
+              "titulo": "Comemoração dos mortos. Funerais",
+              "pagina_pdf": 133
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "titulo": "Da volta do Espírito à vida corporal",
+          "pagina_pdf": 136,
+          "secoes": [
+            {
+              "titulo": "Prelúdio da volta",
+              "pagina_pdf": 136
+            },
+            {
+              "titulo": "União da alma e do corpo",
+              "pagina_pdf": 138
+            },
+            {
+              "titulo": "Faculdades morais e intelectuais do homem",
+              "pagina_pdf": 141
+            },
+            {
+              "titulo": "Influência do organismo",
+              "pagina_pdf": 142
+            },
+            {
+              "titulo": "Idiotismo, loucura",
+              "pagina_pdf": 143
+            },
+            {
+              "titulo": "A infância",
+              "pagina_pdf": 145
+            },
+            {
+              "titulo": "Simpatia e antipatia terrenas",
+              "pagina_pdf": 137
+            },
+            {
+              "titulo": "Esquecimento do passado",
+              "pagina_pdf": 148
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "titulo": "Da emancipação da alma",
+          "pagina_pdf": 153,
+          "secoes": [
+            {
+              "titulo": "O sono e os sonhos",
+              "pagina_pdf": 153
+            },
+            {
+              "titulo": "Visitas espíritas entre pessoas vivas",
+              "pagina_pdf": 157
+            },
+            {
+              "titulo": "Transmissão oculta do pensamento",
+              "pagina_pdf": 158
+            },
+            {
+              "titulo": "Letargia. Catalepsia. Mortes aparentes",
+              "pagina_pdf": 159
+            },
+            {
+              "titulo": "Sonambulismo",
+              "pagina_pdf": 159
+            },
+            {
+              "titulo": "Êxtase",
+              "pagina_pdf": 162
+            },
+            {
+              "titulo": "Dupla vista",
+              "pagina_pdf": 163
+            },
+            {
+              "titulo": "Resumo teórico do sonambulismo, do êxtase e da dupla vista",
+              "pagina_pdf": 165
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "titulo": "Da intervenção dos Espíritos no mundo corporal",
+          "pagina_pdf": 169,
+          "secoes": [
+            {
+              "titulo": "Faculdade que têm os Espíritos de penetrar em nossos pensamentos",
+              "pagina_pdf": 169
+            },
+            {
+              "titulo": "Influência oculta dos Espíritos em nossos pensamentos e atos",
+              "pagina_pdf": 170
+            },
+            {
+              "titulo": "Possessos",
+              "pagina_pdf": 172
+            },
+            {
+              "titulo": "Convulsionários",
+              "pagina_pdf": 174
+            },
+            {
+              "titulo": "Afeição que os Espíritos votam a certas pessoas",
+              "pagina_pdf": 175
+            },
+            {
+              "titulo": "Anjos de guarda.Espíritos protetores, familiares ou simpáticos",
+              "pagina_pdf": 176
+            },
+            {
+              "titulo": "Pressentimentos",
+              "pagina_pdf": 183
+            },
+            {
+              "titulo": "Influência dos Espíritos nos acontecimentos da vida",
+              "pagina_pdf": 184
+            },
+            {
+              "titulo": "Ação dos Espíritos sobre os fenômenos da Natureza",
+              "pagina_pdf": 187
+            },
+            {
+              "titulo": "Os Espíritos durante os combates",
+              "pagina_pdf": 188
+            },
+            {
+              "titulo": "Pactos",
+              "pagina_pdf": 189
+            },
+            {
+              "titulo": "Poder oculto. Talismãs. Feiticeiros",
+              "pagina_pdf": 190
+            },
+            {
+              "titulo": "Bençãos e maldições",
+              "pagina_pdf": 192
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "titulo": "Das ocupações e missões dos Espíritos",
+          "pagina_pdf": 193,
+          "secoes": []
+        },
+        {
+          "numero": 11,
+          "titulo": "Dos três reinos",
+          "pagina_pdf": 200,
+          "secoes": [
+            {
+              "titulo": "Os minerais e as plantas",
+              "pagina_pdf": 200
+            },
+            {
+              "titulo": "Os animais e o homem",
+              "pagina_pdf": 201
+            },
+            {
+              "titulo": "Metempsicose",
+              "pagina_pdf": 206
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Das leis morais",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Da lei divina ou natural",
+          "pagina_pdf": 210,
+          "secoes": [
+            {
+              "titulo": "Caracteres da lei natural",
+              "pagina_pdf": 210
+            },
+            {
+              "titulo": "Conhecimento da lei natural",
+              "pagina_pdf": 211
+            },
+            {
+              "titulo": "O bem e o mal",
+              "pagina_pdf": 213
+            },
+            {
+              "titulo": "Divisão da lei natural",
+              "pagina_pdf": 216
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo": "Da lei de adoração",
+          "pagina_pdf": 217,
+          "secoes": [
+            {
+              "titulo": "Objetivo da adoração",
+              "pagina_pdf": 217
+            },
+            {
+              "titulo": "Adoração exterior",
+              "pagina_pdf": 217
+            },
+            {
+              "titulo": "Vida contemplativa",
+              "pagina_pdf": 218
+            },
+            {
+              "titulo": "A prece",
+              "pagina_pdf": 219
+            },
+            {
+              "titulo": "Politeísmo",
+              "pagina_pdf": 221
+            },
+            {
+              "titulo": "Sacrifícios",
+              "pagina_pdf": 222
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "Da lei do trabalho",
+          "pagina_pdf": 225,
+          "secoes": [
+            {
+              "titulo": "Necessidade do trabalho",
+              "pagina_pdf": 225
+            },
+            {
+              "titulo": "Limite do trabalho. Repouso",
+              "pagina_pdf": 226
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo": "Da lei de reprodução",
+          "pagina_pdf": 228,
+          "secoes": [
+            {
+              "titulo": "População do Globo",
+              "pagina_pdf": 228
+            },
+            {
+              "titulo": "Sucessão e aperfeiçoamento das raças",
+              "pagina_pdf": 228
+            },
+            {
+              "titulo": "Obstáculos à reprodução",
+              "pagina_pdf": 229
+            },
+            {
+              "titulo": "Casamento e celibato",
+              "pagina_pdf": 230
+            },
+            {
+              "titulo": "Poligamia",
+              "pagina_pdf": 231
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "titulo": "Da lei de conservação",
+          "pagina_pdf": 232,
+          "secoes": [
+            {
+              "titulo": "Instinto de conservação",
+              "pagina_pdf": 232
+            },
+            {
+              "titulo": "Meios de conservação",
+              "pagina_pdf": 232
+            },
+            {
+              "titulo": "Gozo dos bens terrenos",
+              "pagina_pdf": 234
+            },
+            {
+              "titulo": "Necessário e supérfluo",
+              "pagina_pdf": 235
+            },
+            {
+              "titulo": "Privações voluntárias. Mortificações",
+              "pagina_pdf": 235
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "titulo": "Da lei de destruição",
+          "pagina_pdf": 238,
+          "secoes": [
+            {
+              "titulo": "Destruição necessária e destruição abusiva",
+              "pagina_pdf": 238
+            },
+            {
+              "titulo": "Flagelos destruidores",
+              "pagina_pdf": 239
+            },
+            {
+              "titulo": "Guerras",
+              "pagina_pdf": 241
+            },
+            {
+              "titulo": "Assassínio",
+              "pagina_pdf": 242
+            },
+            {
+              "titulo": "Crueldade",
+              "pagina_pdf": 242
+            },
+            {
+              "titulo": "Duelo",
+              "pagina_pdf": 243
+            },
+            {
+              "titulo": "Pena de morte",
+              "pagina_pdf": 244
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "titulo": "Da lei de sociedade",
+          "pagina_pdf": 246,
+          "secoes": [
+            {
+              "titulo": "Necessidade da vida social",
+              "pagina_pdf": 246
+            },
+            {
+              "titulo": "Vida de insulamento. Voto de silêncio",
+              "pagina_pdf": 246
+            },
+            {
+              "titulo": "Laços de família",
+              "pagina_pdf": 247
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "titulo": "Da lei do progresso",
+          "pagina_pdf": 249,
+          "secoes": [
+            {
+              "titulo": "Estado de natureza",
+              "pagina_pdf": 249
+            },
+            {
+              "titulo": "Marcha do progresso",
+              "pagina_pdf": 250
+            },
+            {
+              "titulo": "Povos degenerados",
+              "pagina_pdf": 251
+            },
+            {
+              "titulo": "Civilização",
+              "pagina_pdf": 254
+            },
+            {
+              "titulo": "Progresso da legislação humana",
+              "pagina_pdf": 255
+            },
+            {
+              "titulo": "Influência do Espiritismo no progresso",
+              "pagina_pdf": 255
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "titulo": "Da lei de igualdade",
+          "pagina_pdf": 258,
+          "secoes": [
+            {
+              "titulo": "Igualdade natural",
+              "pagina_pdf": 258
+            },
+            {
+              "titulo": "Desigualdade das aptidões",
+              "pagina_pdf": 258
+            },
+            {
+              "titulo": "Desigualdades sociais",
+              "pagina_pdf": 259
+            },
+            {
+              "titulo": "Desigualdade das riquezas",
+              "pagina_pdf": 259
+            },
+            {
+              "titulo": "As provas de riqueza e de miséria",
+              "pagina_pdf": 261
+            },
+            {
+              "titulo": "Igualdade dos direitos do homem e da mulher",
+              "pagina_pdf": 261
+            },
+            {
+              "titulo": "Igualdade perante o túmulo",
+              "pagina_pdf": 262
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "titulo": "Da lei de liberdade",
+          "pagina_pdf": 264,
+          "secoes": [
+            {
+              "titulo": "Liberdade natural",
+              "pagina_pdf": 264
+            },
+            {
+              "titulo": "Escravidão",
+              "pagina_pdf": 265
+            },
+            {
+              "titulo": "Liberdade de pensar",
+              "pagina_pdf": 266
+            },
+            {
+              "titulo": "Liberdade de consciência",
+              "pagina_pdf": 266
+            },
+            {
+              "titulo": "Livre-arbítrio",
+              "pagina_pdf": 267
+            },
+            {
+              "titulo": "Fatalidade",
+              "pagina_pdf": 268
+            },
+            {
+              "titulo": "Conhecimento do futuro",
+              "pagina_pdf": 273
+            },
+            {
+              "titulo": "Resumo teórico do móvel das ações humanas",
+              "pagina_pdf": 274
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "titulo": "Da lei de justiça, de amor e de caridade",
+          "pagina_pdf": 277,
+          "secoes": [
+            {
+              "titulo": "Justiça e direitos naturais",
+              "pagina_pdf": 277
+            },
+            {
+              "titulo": "Direito de propriedade. Roubo",
+              "pagina_pdf": 279
+            },
+            {
+              "titulo": "Caridade e amor do próximo",
+              "pagina_pdf": 280
+            },
+            {
+              "titulo": "Amor materno e filial",
+              "pagina_pdf": 281
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "titulo": "Da perfeição moral",
+          "pagina_pdf": 283,
+          "secoes": [
+            {
+              "titulo": "As virtudes e os vícios",
+              "pagina_pdf": 283
+            },
+            {
+              "titulo": "Paixões",
+              "pagina_pdf": 287
+            },
+            {
+              "titulo": "O egoísmo",
+              "pagina_pdf": 288
+            },
+            {
+              "titulo": "Caracteres do homem de bem",
+              "pagina_pdf": 290
+            },
+            {
+              "titulo": "Conhecimento de si mesmo",
+              "pagina_pdf": 291
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Das esperanças e consolações",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Das penas e gozos terrenos",
+          "pagina_pdf": 294,
+          "secoes": [
+            {
+              "titulo": "Felicidade e infelicidade relativas",
+              "pagina_pdf": 294
+            },
+            {
+              "titulo": "Perda dos entes queridos",
+              "pagina_pdf": 298
+            },
+            {
+              "titulo": "Decepções. Ingratidão. Afeições destruídas",
+              "pagina_pdf": 299
+            },
+            {
+              "titulo": "Uniões antipáticas",
+              "pagina_pdf": 300
+            },
+            {
+              "titulo": "Temor da morte",
+              "pagina_pdf": 301
+            },
+            {
+              "titulo": "Desgosto da vida. Suicídio",
+              "pagina_pdf": 301
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo": "Das penas e gozos futuros",
+          "pagina_pdf": 306,
+          "secoes": [
+            {
+              "titulo": "O Nada. Vida futura",
+              "pagina_pdf": 306
+            },
+            {
+              "titulo": "Intuição das penas e gozos futuros",
+              "pagina_pdf": 307
+            },
+            {
+              "titulo": "Intervenção de Deus nas penas e recompensas",
+              "pagina_pdf": 307
+            },
+            {
+              "titulo": "Natureza das penas e gozos futuros",
+              "pagina_pdf": 308
+            },
+            {
+              "titulo": "Penas temporais",
+              "pagina_pdf": 313
+            },
+            {
+              "titulo": "Expiação e arrependimento",
+              "pagina_pdf": 315
+            },
+            {
+              "titulo": "Duração das penas futuras",
+              "pagina_pdf": 317
+            },
+            {
+              "titulo": "Ressurreição da carne",
+              "pagina_pdf": 322
+            },
+            {
+              "titulo": "Paraíso, inferno e purgatório",
+              "pagina_pdf": 323
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

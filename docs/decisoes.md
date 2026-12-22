@@ -1,0 +1,105 @@
+# Decisões arquiteturais e direção do projeto
+
+Registro das decisões tomadas em **2026-12-22** sobre escopo, fontes, traduções,
+modelagem em camadas e evolução futura para aplicativo web e mobile.
+
+---
+
+## 1. Cânone e hierarquia de fontes
+
+O objetivo do projeto é estruturar o conhecimento da Doutrina Espírita para
+permitir a **checagem lógica, racional e auditável de coerência** de textos,
+obras, notícias e afirmações externas.
+
+Para evitar conflitos implícitos ao acrescentar novas obras, a base adota
+níveis explícitos de autoridade:
+
+| Nível | Escopo | Papel na checagem |
+|---|---|---|
+| **Nível 1 — Núcleo normativo (Codificação)** | As 5 obras básicas de Allan Kardec: *O Livro dos Espíritos* (LE), *O Livro dos Médiuns* (LM), *O Evangelho segundo o Espiritismo* (ESE), *O Céu e o Inferno* (CI) e *A Gênese* (AG). (Apoio histórico do Codificador: *Revista Espírita* e *Obras Póstumas*, quando incorporadas.) | Referência principal para decidir coerência com os princípios consolidados da doutrina. |
+| **Nível 2 — Obras complementares** | Obras psicografadas por Francisco Cândido Xavier atribuídas a **Emmanuel** e **André Luiz** (a incorporar após o Pentateuco). | Enriquecem e detalham o núcleo, sempre ligadas às proposições de Kardec por arestas tipadas (`confirma`, `detalha`, `tensao`, `contradiz`). Nunca revogam silenciosamente um princípio do Nível 1. |
+| **Meta-princípios de arbitragem** | Critérios definidos pelo próprio Kardec: Controle Universal do Ensino dos Espíritos (ESE, Introd., II), fé raciocinada (ESE, cap. XIX) e progressividade diante da Ciência (AG, cap. I, item 55). | Regem conflitos entre fontes e impedem dogmatismo diante de questões empíricas. |
+
+---
+
+## 2. Traduções de referência (chancela FEB)
+
+A pesquisa sobre as traduções publicadas pela **Federação Espírita Brasileira (FEB)**
+mostra dois padrões oficiais:
+
+1. **Tradução clássica da FEB (histórica, mais difundida por décadas):**
+   - **Luiz Olímpio Guillon Ribeiro:** *O Livro dos Espíritos*, *O Livro dos Médiuns*, *O Evangelho segundo o Espiritismo*, *A Gênese* (e *Obras Póstumas*).
+   - **Manuel Justiniano Quintão:** *O Céu e o Inferno*.
+2. **Nova tradução oficial da FEB (projeto iniciado em 2006/2007):**
+   - **Evandro Noleto Bezerra:** traduziu todo o Pentateuco (e a *Revista Espírita*) para a FEB Editora, em português contemporâneo e revisado com base em edições francesas raras.
+
+### Diretriz adotada
+
+- **Chave canônica estável:** toda referência usa a numeração canônica da obra (ex.: `LE-q0013`, `LM-cap19-item223`, `ESE-cap19-item7`), que é independente de tradução ou paginação de PDF.
+- **Metadados obrigatórios em `fonte.json`:** cada obra extraída registra tradutor, editora, edição-base francesa e SHA-256 do PDF.
+- **Situação atual:** *O Livro dos Espíritos* foi extraído da edição digital da FEB na tradução clássica de **Guillon Ribeiro** (`fontes/LE/`). Caso decidamos uniformizar o Pentateuco na nova tradução da FEB (**Evandro Noleto Bezerra**) ou manter a clássica (Guillon Ribeiro + Manuel Quintão), a troca afeta apenas a Camada 0 sem quebrar IDs.
+- **Atenção especial para *A Gênese*:** há controvérsia conhecida entre a 1ª–4ª edições francesas (1868) e a 5ª edição francesa (1872, póstuma, tradicionalmente usada pela FEB). Quando *A Gênese* entrar, registraremos explicitamente qual edição-base foi usada e eventuais trechos divergentes.
+- **Original em francês:** não será incorporado por enquanto; o esquema permitirá adicionar `citacao_fr` no futuro sem alterações estruturais.
+
+---
+
+## 3. Arquitetura em camadas e papel dos teoremas
+
+A base evolui de um sistema puramente dedutivo para uma **arquitetura em camadas**
+voltada à checagem de coerência:
+
+| Camada | Local | Conteúdo | Papel |
+|---|---|---|---|
+| **0. Fontes literais** | `fontes/<OBRA>/` | Texto integral por questão/item (`.md` + `.jsonl` + `estrutura.json`), extraído deterministicamente | Garante citações literais exatas e distinção de voz (Espíritos vs. Kardec) |
+| **1. Proposições** | `conhecimento/proposicoes/` *(a migrar na Fase 2)* | Afirmações atômicas com `enunciado`, `citacao`, `fonte`, `voz`, `modalidade` e `conceitos` | Registra fielmente tudo o que a obra afirma — **mesmo quando derivável** |
+| **2. Conceitos** | `conhecimento/conceitos/` *(Fase 2)* | Glossário controlado, sinônimos e termos frequentemente confundidos (ex.: carma, metempsicose, possessão) | Base de busca e desambiguação |
+| **3. Princípios consolidados** | `conhecimento/principios/` *(Fase 2)* | Síntese entre questões e obras, com `suporte` e `incompativel_com` | Primeiro alvo consultado na checagem de coerência |
+| **4. Derivações (teoremas)** | `conhecimento/teoremas/` | Provas formais (`proof`) | **Camada complementar**, usada para consequências não declaradas explicitamente pelo texto |
+| **5. Casos de verificação** | `verificacoes/` *(Fase 1)* | Análises de afirmações e textos externos com vereditos padronizados | Servem de documentação viva e testes de regressão da base |
+
+### Categorias de veredito para checagem de coerência
+
+- `COMPATIVEL` — decorre ou harmoniza-se com os princípios consolidados.
+- `INCOMPATIVEL_DIRETO` — nega diretamente proposição categórica (com citação literal).
+- `INCOMPATIVEL_DERIVADO` — nega consequência lógica (explicitar cadeia e premissas de ponte).
+- `TENSAO` — depende de interpretação, modalidade não categórica ou divergência entre fontes.
+- `NAO_ABORDADO` — silêncio da doutrina ou tema declarado incognoscível.
+- `FORA_DO_ESCOPO` — questão empírica/factual que a doutrina não arbitra.
+
+---
+
+## 4. Direção de produto: Aplicativo Web (e futuro Mobile)
+
+A estrutura escolhida já nasce pronta para alimentar um **aplicativo web** (PWA
+responsivo) e, mais adiante, um **aplicativo mobile**, mantendo o repositório
+git como **fonte única de verdade** auditável:
+
+```
+Repositório git (Markdown + YAML + JSONL)
+        │
+        ▼  [script de compilação determinístico]
+Artefato compilado (SQLite FTS5 + grafo JSON + embeddings opcionais)
+        │
+        ▼
+API / Backend (busca lexical + semântica, travessia de grafo, motor de checagem com LLM)
+        │
+        ├──► App Web (PWA responsivo: explorador + grafo + analisador crítico de textos)
+        └──► App Mobile futuro (compartilha a mesma API e os mesmos contratos de dados)
+```
+
+### Princípios para o aplicativo
+
+1. **Separação entre curadoria e produto:** o conhecimento continua editável e revisável em git (Markdown/YAML); o app lê apenas o índice compilado.
+2. **Transparência total no veredito:** toda análise exibida na interface aponta frase analisada → princípio/proposição → citação literal da obra (com questão e voz) → passo lógico.
+3. **JSONL desde a Camada 0:** cada obra já gera `le.jsonl` e `textos.jsonl`, eliminando retrabalho na hora de indexar no banco do aplicativo.
+
+---
+
+## 5. Próximos passos
+
+- [x] **Fase 0:** versionar em git e extrair *O Livro dos Espíritos* integralmente (`fontes/LE/`).
+- [ ] **Fase 1 (próxima):** piloto de verificação com 5–8 afirmações reais de teste para validar na prática o esquema de Proposições, Conceitos, Princípios e Vereditos.
+- [ ] **Fase 2:** formalizar o novo esquema em `conhecimento/regras.md` e estender `ferramentas/verificar.py`.
+- [ ] **Fase 3:** migrar os 46 nós atuais (restaurar proposições explícitas como eternidade/unicidade, corrigir `T8` usando a nota introdutória do Cap. IV, revisar `O2`/`E5`/`E6`).
+- [ ] **Fase 4:** pipeline assistido por LLM + revisão humana para cobrir *O Livro dos Espíritos* inteiro e, em seguida, as demais 4 obras do Pentateuco.
+- [ ] **Fase 5:** protótipo do compilador (`SQLite FTS5`) e primeira versão do aplicativo web (explorador + analisador crítico).

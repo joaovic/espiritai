@@ -1,0 +1,14 @@
+{
+  "obra": "LE",
+  "titulo": "O Livro dos Espíritos",
+  "titulo_original": "Le Livre des Esprits",
+  "autor": "Allan Kardec",
+  "lancamento_original": "1857-04-18",
+  "edicao_base_original": "2ª edição francesa (março de 1860), definitiva",
+  "traducao": "Guillon Ribeiro",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "versao_digital": "L. Neilmoris (2007)",
+  "observacao": "Páginas citadas são as do PDF. A numeração das questões é estável entre edições e traduções; use-a como chave de citação.",
+  "pdf": "O Livro dos Espiritos.pdf",
+  "pdf_sha256": "406188d475159e787dc4ae007e74a0adcd07c3834fb4edbd90bc2aa99fcef0ca"
+}

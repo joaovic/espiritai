@@ -24,3 +24,10 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 - R11 revogado e desdobrado em R11A (elementos gerais do Universo) e R11B (Deus acima de tudo).
 - R17 revogado e desdobrado em R17A (distinto e intermediário) e R17B (dá vida).
 - Dependentes atualizados: T4B → R3A; T6 → R11A; T8 → R17B.
+
+## 2026-12-22 (Fase 0 — git, Camada 0 do LE e decisões de arquitetura)
+
+- Repositório inicializado em git (`main`); PDF movido para `fontes/pdf/` (ignorado pelo git).
+- Criado `ferramentas/extrair_le.py` e gerada a Camada 0 completa de *O Livro dos Espíritos* em `fontes/LE/` (1.018 itens numerados — 999 questões e 19 exposições — + Introdução, Prolegômenos, notas introdutórias, Conclusão, notas da editora e 8 notas de rodapé, em Markdown e JSONL, com 0 anomalias).
+- Registradas as decisões de cânone (Pentateuco de Kardec → Emmanuel e André Luiz), traduções FEB, arquitetura em camadas e direção para aplicativo web/mobile em `docs/decisoes.md`.
+- Nenhum nó de `conhecimento/` alterado nesta fase (migração prevista para as Fases 2–3 após o piloto de verificação).
