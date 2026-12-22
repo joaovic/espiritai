@@ -328,7 +328,7 @@ function buildNodeInspectorHtml(no) {
            ${no.blocos_literais.slice(0, 8).map((bl) => `
              <button type="button" class="detail-mini-card" data-inspect-ref="${esc(bl.id)}">
                <span class="mono-inline">${esc(bl.id)} · ${esc(ROLE_LABELS[bl.tipo] || bl.tipo)}</span>
-               ${bl.pergunta_questao && bl.tipo !== "pergunta" ? `<p style="font-style:italic">Pergunta: «${esc(bl.pergunta_questao.slice(0, 120))}${bl.pergunta_questao.length > 120 ? "…" : ""}»</p>` : ""}
+               ${bl.pergunta_questao && !["pergunta", "subpergunta"].includes(bl.tipo) ? `<p style="font-style:italic">Pergunta: «${esc(bl.pergunta_questao.slice(0, 120))}${bl.pergunta_questao.length > 120 ? "…" : ""}»</p>` : ""}
                <p>«${esc(bl.texto.slice(0, 190))}${bl.texto.length > 190 ? "…" : ""}»</p>
              </button>
            `).join("")}
@@ -741,7 +741,7 @@ function renderSearchResults(res) {
          <p class="muted-sm" style="margin:0 0 6px">Regra de integridade contextual: toda resposta é exibida abaixo da pergunta original da questão.</p>
          ${blocosLista.map((bl) => {
            const loc = `${bl.obra_titulo || bl.obra}${bl.parte ? ` · Parte ${bl.parte}` : ""}${bl.capitulo ? ` · Cap. ${bl.capitulo}` : ""}${bl.secao ? ` · ${bl.secao}` : ""}`;
-           const showPergunta = bl.pergunta_questao && bl.tipo !== "pergunta";
+           const showPergunta = bl.pergunta_questao && !["pergunta", "subpergunta"].includes(bl.tipo);
            return `
              <div class="excerpt-card">
                <div class="excerpt-head">

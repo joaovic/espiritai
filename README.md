@@ -195,7 +195,7 @@ Artefatos compilados (`python3 ferramentas/compilar.py`):
 
 - `build/crivarium.db`: `68.044,0 KB` (SQLite FTS5 + grafo, `PRAGMA integrity_check = ok`, `PRAGMA foreign_key_check = []`)
 - `build/grafo.json`: `311,7 KB` (`19` obras, `6.282` unidades, `45.525` blocos | `418` nós, `1.657` arestas | `20` verificações)
-- Suíte automatizada: **35/35 testes passando** (`21/21` em `ferramentas/`, `14/14` em `web/test_api.py` + `web/test_llm.py`) e `node --check web/static/app.js` **OK**.
+- Suíte automatizada: **36/36 testes passando** (`21/21` em `ferramentas/`, `15/15` em `web/test_api.py` + `web/test_llm.py`) e `node --check web/static/app.js` **OK**.
 
 Famílias de nós e destaques da expansão:
 
@@ -207,7 +207,7 @@ Famílias de nós e destaques da expansão:
 - `R*`: 23 axiomas de revelação legados (**revogados** com `substituido_por`).
 - `T1, T2, T3, T4, T6, T7, T8`: teoremas provados; `T4B`: conjectura ("Deus não tem fim").
 - `V01–V20`: 20 casos de verificação em `verificacoes/piloto/` (`V01–V08` revisados com cruzamento multi-obra; `V09–V20` cobrindo obsessão/possessão, aborto, eutanásia, anjos/demônios, pena de morte, casamento/divórcio, fatalidade, superstições/talismãs, adivinhação/futuro, prece, passe/magnetismo e desigualdade social/propriedade).
-- **Motor LLM (`web/llm.py`):** diagnóstico claro e sanitizado de erros HTTP 401/403/404/429 (sem expor chaves/tokens), hierarquia explícita entre Pentateuco (primário) e obras de apoio (`OP`, `QEE`, `RE-*`) no prompt, trava contextual `LE`/`QEE` e bateria de testes offline cobrindo casos adversariais. *(Nota: testes reais contra a API Gemini aguardam chave AI Studio `AIza...` com `gemini-2.5-flash` ou provedor alternativo; o `.env` local atual com chave não-`AIza...` e `gemini-4-hydrogen` encontra bloqueio externo `HTTP 401 ACCESS_TOKEN_TYPE_UNSUPPORTED`.)*
+- **Motor LLM (`web/llm.py`):** diagnóstico claro e sanitizado de erros HTTP 401/403/404/429 (sem expor chaves/tokens), envio de credencial Gemini via header `x-goog-api-key` com normalização de prefixos `google/` e `models/`, hierarquia explícita entre Pentateuco (primário) e obras de apoio (`OP`, `QEE`, `RE-*`) no prompt, trava contextual `LE`/`QEE`/`OP` e bateria de testes offline + **validação live Gemini em `2026-12-22`**: chave `AQ.` vinculada a conta de serviço (novo padrão obrigatório do Google Cloud/AI Studio) autenticou com `HTTP 200` em `generativelanguage.googleapis.com` (`50` modelos disponíveis); `gemini-2.5-flash` retornou `HTTP 404` (*"no longer available to new users"*) recomendando **`gemini-3.5-flash-lite`**; bateria real em `passar_pelo_crivo(..., modo="llm")` contra `build/crivarium.db` validou 3 afirmações inéditas (perdão/vingança → `INCOMPATIVEL_DIRETO` `1,76s`, animais → `INCOMPATIVEL_DIRETO` `1,74s`, previsão de IA 2030 → `NAO_ABORDADO` `1,44s` sem alucinação) e `gemini-4-hydrogen` também validado em `8,01s`. *(Nota: nunca exponha ou versione `.env`.)*
 
 Teoremas provados, em resumo:
 
@@ -234,7 +234,7 @@ python3 ferramentas/buscar.py --impacto P-LE-0001-B # análise de impacto via CT
 ./crivarium.sh                                      # inicia o app web (compila se faltar e abre http://127.0.0.1:8080)
 python3 web/servidor.py --port 8080                 # alternativa direta (sem abrir navegador)
 python3 -m unittest discover ferramentas -v         # executa a suíte do verificador, compilador e buscador (21 testes)
-python3 -m unittest web/test_api.py web/test_llm.py -v # executa testes de API, LLM e trava anti-alucinação (14 testes)
+python3 -m unittest web/test_api.py web/test_llm.py -v # executa testes de API, LLM e trava anti-alucinação (15 testes)
 node --check web/static/app.js                      # valida sintaxe do frontend
 ```
 
@@ -250,7 +250,7 @@ Fluxo para adicionar conhecimento:
 
 Próximos passos sugeridos:
 
-- Executar bateria LLM live com chave AI Studio (`AIza...` + `gemini-2.5-flash`) ou provedor alternativo (Ollama local, OpenAI ou Anthropic).
+- Configurar opcionalmente `.env` (ex.: Gemini com `gemini-3.5-flash-lite` ou `gemini-4-hydrogen`, Ollama local, OpenAI ou Anthropic) para análise livre via LLM aterrado.
 - Planejar migração controlada de `fontes/LE/` (Guillon Ribeiro, 338 p.) para a edição FEB 2026 (528 p.) validando todas as citações existentes.
 - Fase 5c: evoluir índice para PostgreSQL + `JSONB` + `pgvector` (busca semântica) e empacotar o app mobile offline.
 
@@ -286,4 +286,4 @@ Próximos passos sugeridos:
 - O repositório é versionado em git (`log.md` registra o histórico semântico das revisões do bundle).
 - A tradução do PDF pode conter erros de transcrição; o extrator `ferramentas/extrair_le.py` preserva o texto literal e registra qualquer correção de artefato de PDF em `fontes/LE/relatorio.txt`.
 - A Camada 0 cobre as 5 obras do Pentateuco (`11.675` blocos; `fontes/LE/` preservado intencionalmente na edição Guillon Ribeiro de 338 p. para manter integridade das referências auditadas; `LM`, `ESE`, `CI` e `AG` provêm das edições FEB de 4/2026) e as 14 obras de apoio histórico de Allan Kardec (`OP`, `QEE` e `RE-1858`–`RE-1869`: `33.850` blocos), totalizando `45.525` blocos em `19` obras. As Camadas 1–3 trazem Ondas 1–4 (`56` conceitos, `266` proposições, `45` princípios) e a Camada 5 traz `20` casos auditados (`V01–V20`). O detalhamento fino por capítulo e a eventual reextração controlada do `LE` FEB 2026 (528 p.) ficam para etapas futuras (ver `docs/decisoes.md`).
-- A bateria de LLM (`web/test_llm.py`) valida offline o comportamento de prompt multi-obra, diagnósticos HTTP e trava `M-ANTI-ALUCINACAO`; chamadas live dependem de credencial válida no `.env` (a configuração atual com chave não-`AIza...` e `gemini-4-hydrogen` falha com `HTTP 401 ACCESS_TOKEN_TYPE_UNSUPPORTED` na API AI Studio).
+- A bateria de LLM (`web/test_llm.py`) valida offline o comportamento de prompt multi-obra, header `x-goog-api-key`, diagnósticos HTTP e trava `M-ANTI-ALUCINACAO`; a integração live contra `generativelanguage.googleapis.com` foi validada em `2026-12-22` com `gemini-3.5-flash-lite` e `gemini-4-hydrogen` usando chave `AQ.` vinculada a conta de serviço (`gemini-2.5-flash` deixou de estar disponível para novos usuários).

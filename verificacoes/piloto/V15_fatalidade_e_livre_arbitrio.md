@@ -24,7 +24,7 @@ afirmacoes_atomicas:
     tipo: doutrinaria
     veredito: COMPATIVEL
     confianca: alta
-    blocos_citados: [LE-q0851-2, LE-q0853-1, LE-q0853-2, LE-q0861-3, ESE-c05-i0021-2]
+    blocos_citados: [LE-q0851-1, LE-q0851-2, LE-q0853-1, LE-q0853-2, LE-q0861-1, LE-q0861-3, ESE-c05-i0021-2]
     nos_citados: [PR-FATALIDADE-E-ESCOLHA, P-LE-0851-A, P-LE-0853-A, P-LE-0861-B]
 ---
 

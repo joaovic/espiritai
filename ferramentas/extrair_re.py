@@ -267,6 +267,8 @@ def juntar_texto(esq: str, dir_: str, simples: collections.Counter, hifenadas: c
     if not dir_:
         return esq
     m_esq = PALAVRA_HIFEN_FIM_RE.search(esq)
+    if m_esq and dir_.startswith("-") and len(dir_) > 1 and dir_[1].isalpha():
+        return esq + dir_[1:]
     m_dir = PALAVRA_INICIO_RE.match(dir_)
     if m_esq and m_dir:
         w1 = m_esq.group(1)

@@ -6,5 +6,5 @@ Artigos/unidades principais (re_1860.jsonl): 89
 Textos auxiliares: 1 + 123 notas de rodapé
 Total de blocos literais: 3355
 Blocos por tipo (unidades principais): {'texto': 2928, 'citacao': 159, 'assinatura': 125}
-Tamanho gerado em disco: 2.27 MB
+Tamanho gerado em disco: 2.26 MB
 Anomalias: nenhuma

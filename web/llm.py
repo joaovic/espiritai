@@ -47,7 +47,7 @@ VEREDITOS_CATEGORICOS = {
 }
 CONFIANCAS_VALIDAS = {"alta", "media", "baixa"}
 OBRAS_PENTATEUCO = {"LE", "LM", "ESE", "CI", "AG"}
-OBRAS_PERGUNTA_OBRIGATORIA = {"LE", "QEE"}
+OBRAS_PERGUNTA_OBRIGATORIA = {"LE", "QEE", "OP"}
 
 JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
 CTRL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -145,7 +145,7 @@ def detectar_config_llm(env: dict[str, str] | None = None) -> ConfigLLM | None:
         if gemini_key:
             return ConfigLLM(
                 provedor="gemini",
-                modelo=modelo_env or "gemini-2.5-flash",
+                modelo=modelo_env or "gemini-3.5-flash-lite",
                 base_url=(base_url or "https://generativelanguage.googleapis.com").rstrip("/"),
                 api_key=gemini_key,
                 timeout_s=timeout_s,
@@ -212,7 +212,7 @@ def _montar_prompts(texto_usuario: str, contexto: dict[str, Any]) -> tuple[str, 
         "divergência ou evolução histórica, registre TENSAO e priorize o Pentateuco.\n"
         "Regras obrigatórias (M-ANTI-ALUCINACAO):\n"
         "1. NUNCA invente IDs de bloco (bloco_id) ou IDs de nó (no_id). Use apenas os IDs exatos listados no contexto.\n"
-        "2. Regra contextual estrita: em LE e QEE, NUNCA interprete ou cite uma resposta isoladamente sem considerar e preservar sua pergunta/subpergunta original.\n"
+        "2. Regra contextual estrita: em LE, QEE e OP, NUNCA interprete ou cite uma resposta isoladamente sem considerar e preservar sua pergunta/subpergunta original.\n"
         "3. Todo veredito categórico (COMPATIVEL, COMPATIVEL_COM_RESSALVAS, INCOMPATIVEL_DIRETO, INCOMPATIVEL_DERIVADO) exige ao menos um bloco_id válido citado.\n"
         "4. Se as evidências não cobrirem integralmente as afirmações, marque cobertura_completa como false e use NAO_ABORDADO, COBERTURA_INSUFICIENTE ou TENSAO.\n"
         "5. Separe a entrada em afirmações atômicas (A1, A2, ...).\n"
@@ -324,15 +324,23 @@ def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
     detalhe_up = detalhe.upper()
 
     if code == 401:
-        if cfg.provedor == "gemini" and (
-            "ACCESS_TOKEN_TYPE_UNSUPPORTED" in detalhe_up
-            or (cfg.api_key and not cfg.api_key.startswith("AIza"))
-        ):
+        if cfg.provedor == "gemini" and "ACCESS_TOKEN_TYPE_UNSUPPORTED" in detalhe_up:
             return (
                 "Credencial recusada pelo Gemini (HTTP 401 · ACCESS_TOKEN_TYPE_UNSUPPORTED): "
-                "o token configurado não é uma chave AI Studio padrão (`AIza...`). "
-                "Use uma chave `GEMINI_API_KEY=AIza...` com `gemini-2.5-flash` ou configure "
-                "outro provedor (ex.: Ollama local ou OpenAI) no .env."
+                "o Google AI Studio agora gera chaves `AQ.` vinculadas a conta de serviço (além de `AIza...`). "
+                "Verifique no Google Cloud Console a ativação/restrição da Gemini API "
+                "(`generativelanguage.googleapis.com`), confira a chave sem aspas no .env e "
+                "use um modelo válido como `gemini-3.5-flash-lite` ou `gemini-4-hydrogen` "
+                "(ou configure outro provedor, ex.: Ollama local ou OpenAI)."
+            )
+        if cfg.provedor == "gemini":
+            sufixo = f" ({detalhe[:160]})" if detalhe else ""
+            return (
+                f"Falha de autenticação no provedor gemini (HTTP 401{sufixo}). "
+                "O Google AI Studio agora gera chaves `AQ.` vinculadas a conta de serviço: "
+                "verifique a ativação e eventuais restrições da Gemini API (`generativelanguage.googleapis.com`) "
+                "no Google Cloud Console, confira a chave sem aspas no .env e utilize um modelo válido como "
+                "`gemini-3.5-flash-lite` ou `gemini-4-hydrogen` (ou modo local / Ollama)."
             )
         return (
             f"Falha de autenticação no provedor {cfg.provedor} (HTTP 401). "
@@ -342,20 +350,20 @@ def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
     if code == 403:
         return (
             f"Acesso negado pelo provedor {cfg.provedor} (HTTP 403 para o modelo `{cfg.modelo}`). "
-            "Verifique permissões da conta/chave ou alterne para `gemini-2.5-flash` / Ollama local."
+            "Verifique permissões da conta/chave ou alterne para `gemini-3.5-flash-lite` / Ollama local."
         )
 
     if code == 404:
         return (
             f"Modelo ou endpoint não encontrado no provedor {cfg.provedor} "
             f"(HTTP 404 para `{cfg.modelo}`). Verifique `CRIVARIUM_LLM_MODEL` "
-            "(ex.: `gemini-2.5-flash`, `gpt-4o-mini` ou `llama3.1` no Ollama) e a URL base."
+            "(ex.: `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gpt-4o-mini` ou `llama3.1` no Ollama) e a URL base."
         )
 
     if code == 429:
         return (
             f"Limite de requisições ou cota excedida no provedor {cfg.provedor} (HTTP 429). "
-            "Aguarde antes de tentar novamente ou use `gemini-2.5-flash` / Ollama local."
+            "Aguarde antes de tentar novamente ou use `gemini-3.5-flash-lite` / Ollama local."
         )
 
     sufixo = f" ({detalhe[:160]})" if detalhe else ""
@@ -438,13 +446,18 @@ def chamar_llm(cfg: ConfigLLM, sistema: str, usuario: str) -> str:
         return "\n".join(partes)
 
     if cfg.provedor == "gemini":
-        url = f"{cfg.base_url}/v1beta/models/{cfg.modelo}:generateContent?key={cfg.api_key}"
+        modelo_norm = cfg.modelo.strip().removeprefix("google/").removeprefix("models/")
+        url = f"{cfg.base_url}/v1beta/models/{modelo_norm}:generateContent"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": cfg.api_key,
+        }
         payload = {
             "systemInstruction": {"parts": [{"text": sistema}]},
             "contents": [{"role": "user", "parts": [{"text": usuario}]}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
         }
-        res = _chamar_http_json(url, payload, {"Content-Type": "application/json"}, cfg.timeout_s, cfg=cfg)
+        res = _chamar_http_json(url, payload, headers, cfg.timeout_s, cfg=cfg)
         cands = res.get("candidates") or []
         if not cands:
             raise ErroLLM("Resposta vazia da API Gemini (nenhum candidato retornado).")
@@ -468,8 +481,8 @@ def _bloco_resposta_tem_pergunta(con: sqlite3.Connection, unidade_id: str, ordem
     if row is not None:
         return True
     row_first = con.execute(
-        "SELECT 1 FROM blocos WHERE unidade_id = ? AND tipo = 'pergunta' LIMIT 1",
-        (unidade_id,),
+        "SELECT 1 FROM blocos WHERE unidade_id = ? AND tipo = 'pergunta' AND ordem < ? LIMIT 1",
+        (unidade_id, ordem),
     ).fetchone()
     return row_first is not None
 

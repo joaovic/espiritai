@@ -58,7 +58,7 @@ PREFIXOS_HIFEN = {
 
 QEE_INTERLOCUTOR_RE = re.compile(r"^(Visitante|V\.|Um abade\.|Padre\.|Um livre-pensador\.)\s+[—–]\s+(.*)$")
 QEE_KARDEC_RE = re.compile(r"^(Allan Kardec|A\.\s*K\.)\s+[—–]\s+(.*)$")
-OP_PERGUNTA_RE = re.compile(r"^(?:P\.|Questão)\s+[—–]\s+(.*)$")
+OP_PERGUNTA_RE = re.compile(r"^(?:P\.|Questão|Pergunta(?:\s*\([^)]*\))?)\s+[—–]\s+(.*)$")
 OP_RESPOSTA_RE = re.compile(r"^(?:R\.|Resposta)\s+[—–]\s+(.*)$")
 NOTA_INLINE_RE = re.compile(r"^(?:Nota(?:\s*\([^)]+\))?|Observação)\s+[—–-]", re.I)
 
@@ -318,6 +318,8 @@ def juntar_texto(esq: str, dir_: str, simples: collections.Counter, hifenadas: c
     if not dir_:
         return esq
     m_esq = PALAVRA_HIFEN_FIM_RE.search(esq)
+    if m_esq and dir_.startswith("-") and len(dir_) > 1 and dir_[1].isalpha():
+        return esq + dir_[1:]
     m_dir = PALAVRA_INICIO_RE.match(dir_)
     if m_esq and m_dir:
         w1 = m_esq.group(1)
@@ -515,8 +517,7 @@ def extrair_texto_corrido(paginas, p_ini, p_fim, uid, grupo, titulo, cfg, notas_
                 or (ln.x1 >= body_x + 15)
             )
             if novo_par:
-                tipo_p = "resposta" if (bloco is not None and bloco.tipo == "resposta" and not OP_PERGUNTA_RE.match(ln.texto) and ln.x1 >= body_x + 15 and prev_ln is not None and prev_ln.pagina == pi and (ln.y1 - prev_ln.y1) <= 18.0 and False) else "texto"
-                bloco = Bloco(tipo_p, ln.texto, [pi])
+                bloco = Bloco("texto", ln.texto, [pi])
                 u.blocos.append(bloco)
             else:
                 bloco.juntar(ln, simples, hifenadas)
@@ -759,6 +760,18 @@ def extrair_corpo_op(paginas, cfg, notas, simples, hifenadas) -> tuple[list[dict
                 bloco.juntar(ln, simples, hifenadas)
             prev_ln = ln
             i += 1
+
+    # Garante que toda resposta em OP tenha bloco pergunta precedente na mesma unidade
+    for u in unidades:
+        viu_perg = False
+        for idx_b, b in enumerate(u.blocos):
+            if b.tipo in ("pergunta", "subpergunta"):
+                viu_perg = True
+            elif b.tipo == "resposta" and not viu_perg and idx_b > 0:
+                ant = u.blocos[idx_b - 1]
+                if ant.tipo == "texto" and "?" in ant.texto:
+                    ant.tipo = "pergunta"
+                    viu_perg = True
 
     # Validação de sequência dos capítulos numerados
     esperados = {1: 29, 2: 61, 3: 9}

@@ -31,7 +31,7 @@ afirmacoes_atomicas:
     tipo: doutrinaria
     veredito: COMPATIVEL
     confianca: alta
-    blocos_citados: [LE-q0811-1, LE-q0811-2, LE-q0882-1, LE-q0882-3, LE-q0884-2, ESE-c16-i0008-1]
+    blocos_citados: [LE-q0811-1, LE-q0811-2, LE-q0882-1, LE-q0882-3, LE-q0884-1, LE-q0884-2, ESE-c16-i0008-1]
     nos_citados: [PR-PROPRIEDADE-E-JUSTICA-SOCIAL, P-LE-0811-A, P-LE-0882-A, P-LE-0884-A]
 ---
 

@@ -472,7 +472,7 @@ Nota de Allan Kardec: Os detalhes circunstanciados e as provas
 
 ## Nota 73 (p. 474 do PDF)
 
-em apoio se acham numa obra intitulada: O passado e o futuro explicados pelos acontecimentos extraordinários ocorridos a Thomas Martin, lavrador da Beauce. — Paris, 1832, Casa Bricon livreiro, rua de Vieux-Colombier, 19; Marselha, mesma casa, rua de Saint- -Sépulcre, 17. — Esta obra, hoje esgotada, é muito rara.
+em apoio se acham numa obra intitulada: O passado e o futuro explicados pelos acontecimentos extraordinários ocorridos a Thomas Martin, lavrador da Beauce. — Paris, 1832, Casa Bricon livreiro, rua de Vieux-Colombier, 19; Marselha, mesma casa, rua de Saint-Sépulcre, 17. — Esta obra, hoje esgotada, é muito rara.
 
 ## Nota 118 (p. 482 do PDF)
 

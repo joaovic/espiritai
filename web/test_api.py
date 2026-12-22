@@ -144,6 +144,7 @@ class TestCrivariumAPI(unittest.TestCase):
         self.assertEqual(st_re, 200)
         self.assertGreater(len(dre["blocos_busca_direta"]), 0)
         self.assertTrue(all(bl["obra"].startswith("RE-") for bl in dre["blocos_busca_direta"]))
+        self.assertEqual(dre["blocos_relacionados_grafo"], [])
 
         # Inspeção de bloco da Revista Espírita
         st_bre, bre = self._get_json("/api/blocos/RE1858-m01-001-1")

@@ -187,7 +187,7 @@ class TestLLMGuardrails(unittest.TestCase):
             )
             err_401_gem = fazer_http_error(
                 401,
-                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={fake_aq}",
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent",
                 {
                     "error": {
                         "code": 401,
@@ -203,15 +203,39 @@ class TestLLMGuardrails(unittest.TestCase):
                 msg = str(ctx.exception)
                 self.assertIn("401", msg)
                 self.assertIn("ACCESS_TOKEN_TYPE_UNSUPPORTED", msg)
-                self.assertIn("AIza", msg)
-                self.assertIn("gemini-2.5-flash", msg)
+                self.assertIn("AQ.", msg)
+                self.assertIn("generativelanguage.googleapis.com", msg)
+                self.assertIn("gemini-3.5-flash-lite", msg)
                 self.assertNotIn(fake_aq, msg)
                 self.assertNotIn("AQ.Ab8", msg)
+
+            # 1b) Gemini 401 genérico (sem ACCESS_TOKEN_TYPE_UNSUPPORTED no corpo) não emite erro falso
+            err_401_gen = fazer_http_error(
+                401,
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+                {
+                    "error": {
+                        "code": 401,
+                        "message": f"API key not valid. key={fake_aq}",
+                        "status": "UNAUTHENTICATED",
+                        "details": [{"reason": "API_KEY_INVALID"}],
+                    }
+                },
+            )
+            with mock.patch("urllib.request.urlopen", side_effect=err_401_gen):
+                with self.assertRaises(llm_mod.ErroLLM) as ctx_gen:
+                    llm_mod.chamar_llm(cfg_gem, "sys", "usr")
+                msg_gen = str(ctx_gen.exception)
+                self.assertIn("401", msg_gen)
+                self.assertNotIn("ACCESS_TOKEN_TYPE_UNSUPPORTED", msg_gen)
+                self.assertIn("API_KEY_INVALID", msg_gen)
+                self.assertIn("generativelanguage.googleapis.com", msg_gen)
+                self.assertNotIn(fake_aq, msg_gen)
 
             # 2) Fallback completo no Crivo sem vazar a chave fake
             err_401_crivo = fazer_http_error(
                 401,
-                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={fake_aq}",
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent",
                 {"error": {"status": "UNAUTHENTICATED", "details": [{"reason": "ACCESS_TOKEN_TYPE_UNSUPPORTED"}]}},
             )
             with mock.patch.object(llm_mod, "detectar_config_llm", return_value=cfg_gem), mock.patch(
@@ -283,7 +307,7 @@ class TestLLMGuardrails(unittest.TestCase):
         self.assertIn("OP", sistema)
         self.assertIn("QEE", sistema)
         self.assertIn("RE-1858", sistema)
-        self.assertIn("LE e QEE", sistema)
+        self.assertIn("LE, QEE e OP", sistema)
         self.assertIn("Pentateuco · primário", usuario)
         self.assertIn("Apoio · complementar", usuario)
         self.assertIn("Pergunta original: Os Espíritos têm ação sobre o homem?", usuario)
@@ -340,7 +364,7 @@ class TestLLMGuardrails(unittest.TestCase):
         finally:
             con.close()
 
-        # 3) Resposta de LE/QEE sem pergunta pareada em fixture SQLite isolada
+        # 3) Resposta de LE/QEE/OP sem pergunta pareada (ou apenas com pergunta posterior) em fixture SQLite isolada
         mem = sqlite3.connect(":memory:")
         try:
             mem.executescript(
@@ -349,8 +373,12 @@ class TestLLMGuardrails(unittest.TestCase):
                 CREATE TABLE nos (id TEXT PRIMARY KEY, tipo TEXT, titulo TEXT);
                 INSERT INTO blocos VALUES ('LE-q9001-2', 'LE-q9001', 'LE', 2, 'resposta', 'Sim.');
                 INSERT INTO blocos VALUES ('QEE-c01-i9001-2', 'QEE-c01-i9001', 'QEE', 2, 'resposta', 'Não.');
+                INSERT INTO blocos VALUES ('OP-p2c01-i9001-2', 'OP-p2c01-i9001', 'OP', 2, 'resposta', 'Talvez.');
+                INSERT INTO blocos VALUES ('LE-q9002-1', 'LE-q9002', 'LE', 1, 'resposta', 'Resposta antes da pergunta.');
+                INSERT INTO blocos VALUES ('LE-q9002-2', 'LE-q9002', 'LE', 2, 'pergunta', 'Pergunta posterior?');
                 """
             )
+            self.assertFalse(llm_mod._bloco_resposta_tem_pergunta(mem, "LE-q9002", 1))
             bruto_orfa = {
                 "titulo": "Resposta sem pergunta",
                 "veredito_geral": "COMPATIVEL",
@@ -363,7 +391,7 @@ class TestLLMGuardrails(unittest.TestCase):
                         "veredito": "COMPATIVEL",
                         "confianca": "alta",
                         "explicacao": "Tentativa sem pergunta original.",
-                        "blocos_citados": ["LE-q9001-2", "QEE-c01-i9001-2"],
+                        "blocos_citados": ["LE-q9001-2", "QEE-c01-i9001-2", "OP-p2c01-i9001-2", "LE-q9002-1"],
                         "nos_citados": [],
                     }
                 ],
@@ -375,6 +403,59 @@ class TestLLMGuardrails(unittest.TestCase):
             self.assertTrue(any("sem pergunta/subpergunta pareada" in a for a in v_orfa["alertas_auditoria"]))
         finally:
             mem.close()
+
+    def test_gemini_header_x_goog_api_key_e_normalizacao_modelo(self):
+        class _FakeResp:
+            def __init__(self, payload: dict):
+                self._raw = json.dumps(payload).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        capturadas: list[tuple[str, dict[str, str]]] = []
+
+        def fake_urlopen(req, timeout=45):
+            headers_norm = {k.lower(): v for k, v in req.header_items()}
+            capturadas.append((req.full_url, headers_norm))
+            return _FakeResp({"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})
+
+        chave_teste = "AQ.FakeTestKeyHeader12345"
+        for modelo_in, modelo_esp in [
+            ("google/gemini-3.5-flash-lite", "gemini-3.5-flash-lite"),
+            ("models/gemini-4-hydrogen", "gemini-4-hydrogen"),
+            ("google/models/gemini-3.5-flash-lite", "gemini-3.5-flash-lite"),
+        ]:
+            cfg = llm_mod.ConfigLLM(
+                provedor="gemini",
+                modelo=modelo_in,
+                base_url="https://generativelanguage.googleapis.com",
+                api_key=chave_teste,
+            )
+            with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+                out = llm_mod.chamar_llm(cfg, "sys", "usr")
+                self.assertEqual(out, "{}")
+
+        self.assertEqual(len(capturadas), 3)
+        for (url, headers), (_, modelo_esp) in zip(
+            capturadas,
+            [
+                ("google/gemini-3.5-flash-lite", "gemini-3.5-flash-lite"),
+                ("models/gemini-4-hydrogen", "gemini-4-hydrogen"),
+                ("google/models/gemini-3.5-flash-lite", "gemini-3.5-flash-lite"),
+            ],
+        ):
+            self.assertEqual(
+                url,
+                f"https://generativelanguage.googleapis.com/v1beta/models/{modelo_esp}:generateContent",
+            )
+            self.assertNotIn("?key=", url)
+            self.assertEqual(headers.get("x-goog-api-key"), chave_teste)
 
 
 if __name__ == "__main__":

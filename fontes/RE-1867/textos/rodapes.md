@@ -12,7 +12,7 @@ Nota de Allan Kardec: Physiologie, médecine et métaphysique du
 
 ## Nota 1 (p. 31 do PDF)
 
-magnétisme [Fisiologia, medicina e metapsíquica do magnetismo] por Charpignon, 1 vol. In-8. Paris, Baillière, 17, rua da l’École- -de-Médecine. Preço: 6 fr.
+magnétisme [Fisiologia, medicina e metapsíquica do magnetismo] por Charpignon, 1 vol. In-8. Paris, Baillière, 17, rua da l’École-de-Médecine. Preço: 6 fr.
 
 ## Nota 3 (p. 33 do PDF)
 

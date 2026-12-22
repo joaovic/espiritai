@@ -500,7 +500,7 @@ def buscar_avancada(
         con,
         consulta,
         limite_nos=limite,
-        limite_blocos=limite,
+        limite_blocos=0 if obra_norm == "RE" else limite,
         obra=None if obra_norm == "RE" else obra_norm,
         voz=voz_norm,
         incluir_revogados=incluir_revogados,
@@ -532,9 +532,7 @@ def buscar_avancada(
             d["modo_busca"] = modo_re
             re_rows.append(d)
         res["blocos_busca_direta"] = re_rows
-        res["blocos_relacionados_grafo"] = [
-            bl for bl in res["blocos_relacionados_grafo"] if str(bl.get("obra") or "").startswith("RE-")
-        ]
+        res["blocos_relacionados_grafo"] = []
 
     # Se filtro de camada foi aplicado
     if camada_norm == "texto":
@@ -801,7 +799,8 @@ def passar_pelo_crivo(
                     "rotulo_modo": f"LLM aterrado ({res_llm['provedor']} · {res_llm['modelo']})",
                     "nota_transparencia": (
                         "Análise gerada por LLM restrito exclusivamente aos trechos literais recuperados "
-                        "de build/crivarium.db. Todos os IDs de bloco e nó foram verificados pela trava "
+                        "(top-N enviado ao prompt a partir da busca FTS5 sobre o universo listado em "
+                        "base_consultada). Todos os IDs de bloco e nó foram verificados pela trava "
                         "anti-alucinação (M-ANTI-ALUCINACAO)."
                     ),
                     "verificacao_id": None,

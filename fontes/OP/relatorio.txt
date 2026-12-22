@@ -5,5 +5,5 @@ Partes: 2 | Capítulos: 28
 Unidades principais (op.jsonl): 189
 Textos auxiliares: 6 + 28 notas de rodapé
 Total de blocos literais: 1660
-Blocos por tipo (unidades principais): {'texto': 1080, 'citacao': 198, 'nota': 88, 'assinatura': 19, 'pergunta': 53, 'resposta': 74}
+Blocos por tipo (unidades principais): {'texto': 1059, 'citacao': 198, 'nota': 88, 'assinatura': 19, 'pergunta': 74, 'resposta': 74}
 Anomalias: nenhuma
