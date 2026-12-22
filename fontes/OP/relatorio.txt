@@ -1,0 +1,9 @@
+Obra: OP — Obras Póstumas
+PDF: OP_Obras_Postumas.pdf  sha256=e96abc63594dbf02a2ee2c5a3d21f05f62beb3c043ad4ccefb39a686dd5e1af5
+Tradução: Guillon Ribeiro (41ª edição – 1ª impressão (7/2019))
+Partes: 2 | Capítulos: 28
+Unidades principais (op.jsonl): 189
+Textos auxiliares: 6 + 28 notas de rodapé
+Total de blocos literais: 1660
+Blocos por tipo (unidades principais): {'texto': 1080, 'citacao': 198, 'nota': 88, 'assinatura': 19, 'pergunta': 53, 'resposta': 74}
+Anomalias: nenhuma

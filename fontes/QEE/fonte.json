@@ -1,0 +1,16 @@
+{
+  "obra": "QEE",
+  "nivel": 1,
+  "titulo": "O que é o Espiritismo",
+  "titulo_original": "Qu’est-ce que le spiritisme",
+  "autor": "Allan Kardec",
+  "lancamento_original": "1859-06",
+  "edicao_base_original": "Edição francesa (Paris, 1859) e revisões posteriores",
+  "edicao_feb": "56ª edição – 7ª impressão (11/2019)",
+  "isbn": "978-85-7328-766-0",
+  "traducao": "Redação de Reformador (1884)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "pdf": "QEE_O_que_e_o_Espiritismo.pdf",
+  "pdf_sha256": "a515e6d968191141e1977d28cb2ca98c2c4e7484114cfdd9bfd88d1e2f4b1aeb",
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico do item e do bloco como chave estável entre edições."
+}

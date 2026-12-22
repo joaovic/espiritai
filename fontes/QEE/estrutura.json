@@ -1,0 +1,70 @@
+{
+  "obra": "QEE",
+  "partes": [
+    {
+      "numero": 1,
+      "titulo": "O que é o Espiritismo",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Pequena conferência espírita",
+          "pagina_pdf": 42,
+          "secoes": [
+            "Primeiro diálogo – O crítico",
+            "Segundo diálogo – O cético",
+            "Espiritismo e espiritualismo",
+            "Dissidências",
+            "Fenômenos espíritas simulados",
+            "Impotência dos detratores",
+            "O maravilhoso e o sobrenatural",
+            "Oposição da Ciência",
+            "Falsas explicações dos fenômenos",
+            "Não basta que os incrédulos vejam para que se convençam",
+            "Boa ou má vontade dos Espíritos para convencer",
+            "Origem das ideias espíritas modernas",
+            "Meios de comunicação",
+            "Médiuns interesseiros",
+            "Médiuns e feiticeiros",
+            "Diversidade dos Espíritos",
+            "Utilidade prática das manifestações",
+            "Loucura, suicídio e obsessão",
+            "Esquecimento do passado",
+            "Elementos de convicção",
+            "Sociedade Espírita de Paris",
+            "Interdição do Espiritismo",
+            "Terceiro diálogo – O padre"
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo": "Noções elementares de Espiritismo",
+          "pagina_pdf": 124,
+          "secoes": [
+            "Observações preliminares",
+            "Dos Espíritos",
+            "Comunicação com o Mundo Invisível",
+            "Fim providencial das manifestações espíritas",
+            "Dos médiuns",
+            "Escolhos da mediunidade",
+            "Qualidades dos médiuns",
+            "Charlatanismo",
+            "Identidade dos Espíritos",
+            "Contradições",
+            "Consequências do Espiritismo"
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "Solução de alguns problemas pela Doutrina Espírita",
+          "pagina_pdf": 158,
+          "secoes": [
+            "Pluralidade dos mundos",
+            "Da alma",
+            "O homem durante a vida terrena",
+            "O homem depois da morte"
+          ]
+        }
+      ]
+    }
+  ]
+}

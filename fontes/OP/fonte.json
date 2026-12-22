@@ -1,0 +1,16 @@
+{
+  "obra": "OP",
+  "nivel": 1,
+  "titulo": "Obras Póstumas",
+  "titulo_original": "Œuvres posthumes",
+  "autor": "Allan Kardec",
+  "lancamento_original": "1890",
+  "edicao_base_original": "1ª edição francesa (Paris, 1890), organizada por P.-G. Leymarie",
+  "edicao_feb": "41ª edição – 1ª impressão (7/2019)",
+  "isbn": "978-85-7328-767-7",
+  "traducao": "Guillon Ribeiro",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "pdf": "OP_Obras_Postumas.pdf",
+  "pdf_sha256": "e96abc63594dbf02a2ee2c5a3d21f05f62beb3c043ad4ccefb39a686dd5e1af5",
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico do item e do bloco como chave estável entre edições."
+}

@@ -1,0 +1,9 @@
+Obra: QEE — O que é o Espiritismo
+PDF: QEE_O_que_e_o_Espiritismo.pdf  sha256=a515e6d968191141e1977d28cb2ca98c2c4e7484114cfdd9bfd88d1e2f4b1aeb
+Tradução: Redação de Reformador (1884) (56ª edição – 7ª impressão (11/2019))
+Partes: 1 | Capítulos: 3
+Unidades principais (qee.jsonl): 234
+Textos auxiliares: 4 + 27 notas de rodapé
+Total de blocos literais: 1371
+Blocos por tipo (unidades principais): {'pergunta': 153, 'resposta': 669, 'texto': 239, 'nota': 15}
+Anomalias: nenhuma

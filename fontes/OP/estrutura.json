@@ -1,0 +1,274 @@
+{
+  "obra": "OP",
+  "partes": [
+    {
+      "numero": 1,
+      "titulo": "Primeira parte",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Profissão de fé espírita raciocinada",
+          "pagina_pdf": 32,
+          "secoes": [
+            "I – Deus",
+            "II – A alma",
+            "III – Criação"
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo": "Manifestações dos Espíritos",
+          "pagina_pdf": 40,
+          "secoes": [
+            "Caráter e consequências religiosas das manifestações dos Espíritos",
+            "I – O perispírito como princípio das manifestações",
+            "II – Manifestações visuais",
+            "III – Transfiguração. Invisibilidade",
+            "IV – Emancipação da alma",
+            "V – Aparição de pessoas vivas. Bicorporeidade",
+            "VI – Dos médiuns",
+            "VII – Da obsessão e da possessão"
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "Dos homens duplos e das aparições de pessoas vivas",
+          "pagina_pdf": 68,
+          "secoes": []
+        },
+        {
+          "numero": 4,
+          "titulo": "Controvérsias sobre a ideia da existência de seres intermediários entre o homem e Deus",
+          "pagina_pdf": 76,
+          "secoes": []
+        },
+        {
+          "numero": 5,
+          "titulo": "Causa e natureza da clarividência sonambúlica",
+          "pagina_pdf": 84,
+          "secoes": [
+            "Explicação do fenômeno da lucidez"
+          ]
+        },
+        {
+          "numero": 6,
+          "titulo": "A segunda vista",
+          "pagina_pdf": 88,
+          "secoes": [
+            "Conhecimento do futuro – Previsões"
+          ]
+        },
+        {
+          "numero": 7,
+          "titulo": "Introdução ao estudo da fotografia e da telegrafia do pensamento",
+          "pagina_pdf": 94,
+          "secoes": []
+        },
+        {
+          "numero": 8,
+          "titulo": "Fotografia e telegrafia do pensamento",
+          "pagina_pdf": 100,
+          "secoes": []
+        },
+        {
+          "numero": 9,
+          "titulo": "Estudo sobre a natureza do Cristo",
+          "pagina_pdf": 106,
+          "secoes": [
+            "I – Fontes das provas sobre a natureza do Cristo",
+            "II – Os milagres provam a divindade do Cristo?",
+            "III – As palavras de Jesus provam a sua divindade?",
+            "IV – Palavras de Jesus depois de sua morte",
+            "V – Dupla natureza de Jesus",
+            "VI – Opinião dos Apóstolos",
+            "VII – Predição dos profetas, com relação a Jesus",
+            "VIII – O Verbo se fez carne",
+            "IX – O Filho de Deus e o Filho do homem"
+          ]
+        },
+        {
+          "numero": 10,
+          "titulo": "Influência perniciosa das ideias materialistas",
+          "pagina_pdf": 134,
+          "secoes": [
+            "Sobre as Artes em geral; a regeneração delas por meio do Espiritismo"
+          ]
+        },
+        {
+          "numero": 11,
+          "titulo": "Teoria da beleza",
+          "pagina_pdf": 140,
+          "secoes": []
+        },
+        {
+          "numero": 12,
+          "titulo": "A música celeste",
+          "pagina_pdf": 150,
+          "secoes": []
+        },
+        {
+          "numero": 13,
+          "titulo": "Música espírita",
+          "pagina_pdf": 154,
+          "secoes": []
+        },
+        {
+          "numero": 14,
+          "titulo": "O caminho da vida",
+          "pagina_pdf": 162,
+          "secoes": []
+        },
+        {
+          "numero": 15,
+          "titulo": "As cinco alternativas da Humanidade",
+          "pagina_pdf": 168,
+          "secoes": [
+            "I – Doutrina materialista",
+            "II – Doutrina panteísta",
+            "III – Doutrina deísta",
+            "IV – Doutrina dogmática",
+            "V – Doutrina Espírita"
+          ]
+        },
+        {
+          "numero": 16,
+          "titulo": "A morte espiritual",
+          "pagina_pdf": 176,
+          "secoes": []
+        },
+        {
+          "numero": 17,
+          "titulo": "A vida futura",
+          "pagina_pdf": 182,
+          "secoes": []
+        },
+        {
+          "numero": 18,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 188,
+          "secoes": [
+            "As expiações coletivas"
+          ]
+        },
+        {
+          "numero": 19,
+          "titulo": "O egoísmo e o orgulho",
+          "pagina_pdf": 196,
+          "secoes": [
+            "Suas causas, seus efeitos e os meios de destruí-los"
+          ]
+        },
+        {
+          "numero": 20,
+          "titulo": "Liberdade, igualdade, fraternidade",
+          "pagina_pdf": 202,
+          "secoes": []
+        },
+        {
+          "numero": 21,
+          "titulo": "As aristocracias",
+          "pagina_pdf": 206,
+          "secoes": []
+        },
+        {
+          "numero": 22,
+          "titulo": "Os desertores",
+          "pagina_pdf": 212,
+          "secoes": []
+        },
+        {
+          "numero": 23,
+          "titulo": "Ligeira resposta aos detratores do Espiritismo",
+          "pagina_pdf": 220,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Segunda parte",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Extratos, in extenso, do livro das Previsões concernentes ao espiritismo",
+          "pagina_pdf": 226,
+          "secoes": [
+            "A minha primeira iniciação no Espiritismo",
+            "Meu Espírito protetor",
+            "Meu guia espiritual",
+            "Primeira revelação da minha missão",
+            "Minha missão",
+            "Acontecimentos",
+            "O livro dos espíritos",
+            "A tiara espiritual",
+            "Primeira notícia de uma nova encarnação",
+            "A Revista Espírita",
+            "Fundação da Sociedade Espírita de Paris",
+            "Duração dos meus trabalhos",
+            "Acontecimentos. Papado",
+            "Futuro do Espiritismo",
+            "Minha volta",
+            "Auto de fé em Barcelona. Apreensão dos livros",
+            "Auto de fé em Barcelona",
+            "Meu sucessor",
+            "Imitação do evangelho",
+            "A Igreja",
+            "Vida de Jesus por Renan",
+            "Precursores da tempestade",
+            "A nova geração",
+            "Instrução relativa à saúde do Sr. Allan Kardec",
+            "Regeneração da Humanidade",
+            "Marcha gradativa do Espiritismo. Dissidências e obstáculos",
+            "Publicações espíritas",
+            "Minha nova obra sobre a gênese",
+            "A gênese",
+            "Meus trabalhos pessoais. Conselhos diversos"
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo": "Fora da caridade não há salvação",
+          "pagina_pdf": 288,
+          "secoes": []
+        },
+        {
+          "numero": 3,
+          "titulo": "Projeto – 1868",
+          "pagina_pdf": 290,
+          "secoes": [
+            "Estabelecimento central",
+            "Ensino espírita",
+            "Publicidade",
+            "Viagens"
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo": "Constituição do Espiritismo",
+          "pagina_pdf": 294,
+          "secoes": [
+            "Exposição de motivos I – Considerações preliminares",
+            "II – Dos cismas",
+            "III – O chefe do Espiritismo",
+            "IV – Comissão central",
+            "V – Instituições acessórias e complementares da comissão central",
+            "VI – Amplitude de ação da comissão central",
+            "VII – Os estatutos constitutivos",
+            "VIII – Do programa das crenças",
+            "IX – Vias e meios",
+            "X – Allan Kardec e a nova constituição"
+          ]
+        },
+        {
+          "numero": 5,
+          "titulo": "Credo espírita",
+          "pagina_pdf": 324,
+          "secoes": [
+            "Preâmbulo",
+            "Princípios fundamentais da Doutrina Espírita, reconhecidos como verdades inconcussas"
+          ]
+        }
+      ]
+    }
+  ]
+}
