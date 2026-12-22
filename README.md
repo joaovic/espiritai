@@ -56,6 +56,7 @@ são **axiomas estruturais** (`E*`).
 ```
 README.md                     # este arquivo
 docs/decisoes.md              # decisões de cânone, traduções, camadas e direção do app web/mobile
+design/stitch/                # Design System e protótipos (4 telas Web + Mobile) gerados no Google Stitch
 fontes/
   pdf/                        # PDFs originais (ignorados pelo git)
   LE/                         # Camada 0: texto literal extraído de O Livro dos Espíritos

@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crivarium — Grafo de Princípios</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264673',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#ECF1FF',
+        'on-primary-soft': '#0A305C',
+        'gold-touchstone': '#B37D2C',
+        'gold-soft': '#FBF4E8',
+        'on-gold-soft': '#633F00',
+        'background': '#FAF9F6',
+        'on-background': '#18222F',
+        'surface': '#FFFFFF',
+        'on-surface': '#18222F',
+        'surface-subtle': '#F4F2ED',
+        'on-surface-subtle': '#5B6573',
+        'ink-secondary': '#5B6573',
+        'border-subtle': '#E5E2DC',
+        'border-strong': '#D0CCC4',
+        'verdict-compatible-bg': '#ECFDF5',
+        'on-verdict-compatible-bg': '#065F46',
+        'verdict-compatible-border': '#A7F3D0',
+        'verdict-incompatible-bg': '#FEF2F2',
+        'on-verdict-incompatible-bg': '#991B1B',
+        'verdict-incompatible-border': '#FECACA',
+        'verdict-tension-bg': '#FFFBEB',
+        'on-verdict-tension-bg': '#92400E',
+        'verdict-tension-border': '#FDE68A',
+        'verdict-unaddressed-bg': '#F1F5F9',
+        'on-verdict-unaddressed-bg': '#334155',
+        'verdict-unaddressed-border': '#CBD5E1',
+        'verdict-scope-bg': '#F4F4F5',
+        'on-verdict-scope-bg': '#3F3F46',
+        'verdict-scope-border': '#E4E4E7',
+        'theorem-bg': '#F2F4EC',
+        'on-theorem-bg': '#3B4A26',
+        'theorem-border': '#C9D3B8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'quote': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'quote-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-expand': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .graph-dotted-bg {
+      background-image: radial-gradient(#D0CCC4 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Superior Editorial (Shell idêntico) -->
+    <header class="bg-surface border-b border-border-subtle sticky top-0 z-20">
+      <div class="max-w-[1320px] mx-auto px-2xl h-16 flex items-center justify-between gap-xl">
+
+        <!-- Marca & Identidade -->
+        <div class="flex items-center gap-md shrink-0">
+          <div class="w-8 h-8 rounded-sm bg-primary-soft border border-border-subtle flex items-center justify-center text-primary" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="3" x2="12" y2="20"></line>
+              <line x1="5" y1="7" x2="19" y2="7"></line>
+              <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"></path>
+              <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"></path>
+              <line x1="8" y1="20" x2="16" y2="20"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface leading-none">Crivarium</span>
+            <span class="font-body text-label-md text-ink-secondary leading-none mt-xs">Crivo racional e base estruturada da Doutrina Espírita</span>
+          </div>
+        </div>
+
+        <!-- Navegação Principal (3 abas bem separadas) -->
+        <nav aria-label="Navegação principal" class="flex items-center gap-xl h-full">
+          <button type="button" class="h-full shrink-0 inline-flex items-center gap-sm border-b-2 border-transparent text-ink-secondary hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">balance</span>
+            <span data-design-text-token="label-lg">Passar pelo Crivo</span>
+          </button>
+          <button type="button" class="h-full shrink-0 inline-flex items-center gap-sm border-b-2 border-transparent text-ink-secondary hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Explorar &amp; Buscar</span>
+          </button>
+          <button type="button" aria-current="page" class="h-full shrink-0 inline-flex items-center gap-sm border-b-2 border-primary text-primary font-body text-label-lg cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Grafo de Princípios</span>
+          </button>
+        </nav>
+
+        <!-- Seletor Discreto de Cobertura da Base -->
+        <div class="shrink-0">
+          <button type="button" aria-label="Selecionar nível da base doutrinária" class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-background border border-border-subtle hover:border-border-strong text-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-gold-touchstone" aria-hidden="true"></span>
+            <span class="text-ink-secondary">Base atual:</span>
+            <span class="font-medium text-on-surface">Nível 1 · O Livro dos Espíritos</span>
+            <span class="material-symbols-outlined text-[16px] text-ink-secondary" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Área Central: 70% Canvas Interativo / 30% Painel Lateral -->
+    <main class="flex-1 w-full max-w-[1320px] mx-auto px-2xl py-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-10 gap-xl items-stretch">
+
+        <!-- CANVAS INTERATIVO DO GRAFO (70% -> 7/10 colunas) -->
+        <section aria-label="Canvas do grafo de princípios" class="lg:col-span-7 relative bg-background graph-dotted-bg border border-border-subtle rounded-lg shadow-sm min-h-[760px] overflow-hidden flex flex-col justify-between">
+
+          <!-- Controles Flutuantes Superiores -->
+          <div class="relative z-10 p-lg flex flex-wrap items-center justify-between gap-md pointer-events-none">
+            <!-- Busca de nó + Filtro por camada -->
+            <div class="flex flex-wrap items-center gap-sm pointer-events-auto">
+              <div class="relative flex items-center bg-surface border border-border-subtle rounded-sm shadow-sm">
+                <span class="material-symbols-outlined text-[16px] text-ink-secondary pl-md pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" id="graph-node-search" placeholder="Buscar nó..." aria-label="Buscar nó no grafo" class="w-44 border-0 bg-transparent px-sm py-xs font-body text-body-sm text-on-surface placeholder:text-ink-secondary focus:ring-0">
+              </div>
+
+              <select id="graph-layer-filter" aria-label="Filtrar por camada do grafo" class="bg-surface border border-border-subtle rounded-sm shadow-sm pl-md pr-xl py-xs font-body text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
+                <option value="all">Todas as camadas (5)</option>
+                <option value="meta">Meta-princípios</option>
+                <option value="principle">Princípios</option>
+                <option value="theorem">Teoremas</option>
+                <option value="concept">Conceitos</option>
+                <option value="proposition">Proposições</option>
+              </select>
+            </div>
+
+            <!-- Botão Analisar Impacto -->
+            <div class="pointer-events-auto">
+              <button type="button" id="btn-analyze-impact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-primary text-on-primary shadow-sm font-body text-label-md hover:opacity-95 transition-opacity duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_tree</span>
+                <span data-design-text-token="label-md">Analisar impacto</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Palco do Grafo Organizado por Camadas -->
+          <div class="relative flex-1 overflow-auto flex items-center justify-center p-lg">
+            <div id="graph-stage" class="relative w-[780px] h-[580px] shrink-0 transition-transform duration-state-change ease-state-change" style="transform: scale(1); transform-origin: center center;">
+
+              <!-- Arestas SVG Rotuladas -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 780 580" fill="none" aria-hidden="true">
+                <defs>
+                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B6573"></path>
+                  </marker>
+                  <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#264673"></path>
+                  </marker>
+                  <marker id="arrow-error" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"></path>
+                  </marker>
+                </defs>
+
+                <!-- MP-RACIONALIDADE -> PR-DEUS-CAUSA-ATRIBUTOS (pressupõe) -->
+                <line x1="390" y1="68" x2="390" y2="152" stroke="#5B6573" stroke-width="1.5" marker-end="url(#arrow-muted)"></line>
+                <rect x="348" y="96" width="84" height="20" rx="4" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+                <text x="390" y="110" text-anchor="middle" fill="#5B6573" font-family="JetBrains Mono, monospace" font-size="11">pressupõe</text>
+
+                <!-- PR-DEUS-CAUSA-ATRIBUTOS -> TEO-ETERNIDADE-DIVINA (suporte) -->
+                <line x1="330" y1="212" x2="210" y2="300" stroke="#264673" stroke-width="1.75" marker-end="url(#arrow-primary)"></line>
+                <rect x="234" y="242" width="64" height="20" rx="4" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+                <text x="266" y="256" text-anchor="middle" fill="#264673" font-family="JetBrains Mono, monospace" font-size="11">suporte</text>
+
+                <!-- PR-DEUS-CAUSA-ATRIBUTOS -> C-CAUSA-PRIMEIRA (usa_conceito) -->
+                <line x1="450" y1="212" x2="565" y2="300" stroke="#B37D2C" stroke-width="1.5" marker-end="url(#arrow-muted)"></line>
+                <rect x="466" y="242" width="96" height="20" rx="4" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+                <text x="514" y="256" text-anchor="middle" fill="#633F00" font-family="JetBrains Mono, monospace" font-size="11">usa_conceito</text>
+
+                <!-- PR-DEUS-CAUSA-ATRIBUTOS -> PR-PLURALIDADE-MUNDOS (pressupõe) -->
+                <line x1="495" y1="184" x2="575" y2="184" stroke="#5B6573" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"></line>
+                <rect x="502" y="160" width="70" height="20" rx="4" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+                <text x="537" y="174" text-anchor="middle" fill="#5B6573" font-family="JetBrains Mono, monospace" font-size="11">pressupõe</text>
+
+                <!-- P-LE-0001-A -> PR-DEUS-CAUSA-ATRIBUTOS (suporte) -->
+                <line x1="115" y1="455" x2="310" y2="212" stroke="#264673" stroke-width="1.5" marker-end="url(#arrow-primary)"></line>
+                <rect x="118" y="370" width="64" height="20" rx="4" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+                <text x="150" y="384" text-anchor="middle" fill="#264673" font-family="JetBrains Mono, monospace" font-size="11">suporte</text>
+
+                <!-- P-LE-0013-A -> TEO-ETERNIDADE-DIVINA (suporte) -->
+                <line x1="305" y1="455" x2="225" y2="358" stroke="#264673" stroke-width="1.5" marker-end="url(#arrow-primary)"></line>
+                <rect x="234" y="396" width="64" height="20" rx="4" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+                <text x="266" y="410" text-anchor="middle" fill="#264673" font-family="JetBrains Mono, monospace" font-size="11">suporte</text>
+
+                <!-- P-LE-0004-1 -> C-CAUSA-PRIMEIRA (usa_conceito) -->
+                <line x1="490" y1="455" x2="555" y2="358" stroke="#B37D2C" stroke-width="1.5" marker-end="url(#arrow-muted)"></line>
+                <rect x="478" y="396" width="96" height="20" rx="4" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+                <text x="526" y="410" text-anchor="middle" fill="#633F00" font-family="JetBrains Mono, monospace" font-size="11">usa_conceito</text>
+
+                <!-- P-LE-0013-A -> TESE-FINITUDE-DIVINA (contradiz) -->
+                <line x1="380" y1="484" x2="585" y2="484" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-error)"></line>
+                <rect x="446" y="460" width="76" height="20" rx="4" fill="#FEF2F2" stroke="#FECACA"></rect>
+                <text x="484" y="474" text-anchor="middle" fill="#991B1B" font-family="JetBrains Mono, monospace" font-size="11">contradiz</text>
+              </svg>
+
+              <!-- Rótulos discretos de camadas à esquerda -->
+              <div class="absolute left-0 top-6 font-body text-label-sm uppercase tracking-wide text-ink-secondary">Meta-princípio</div>
+              <div class="absolute left-0 top-44 font-body text-label-sm uppercase tracking-wide text-ink-secondary">Princípios</div>
+              <div class="absolute left-0 top-80 font-body text-label-sm uppercase tracking-wide text-ink-secondary">Teorema &amp; Conceito</div>
+              <div class="absolute left-0 top-[472px] font-body text-label-sm uppercase tracking-wide text-ink-secondary">Proposições</div>
+
+              <!-- CAMADA 1: Meta-princípio (Grafite) -->
+              <button type="button" data-node-id="MP-RACIONALIDADE" data-layer="meta" class="graph-node absolute left-[284px] top-4 w-[212px] px-md py-sm rounded-md bg-verdict-scope-bg border border-border-strong text-on-verdict-scope-bg shadow-sm text-left hover:border-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                <div class="font-mono text-mono-sm opacity-80">MP-RACIONALIDADE</div>
+                <div class="font-body text-label-md font-semibold">Coerência lógico-experimental</div>
+              </button>
+
+              <!-- CAMADA 2: Princípios (Azul-índigo) -->
+              <button type="button" data-node-id="PR-DEUS-CAUSA-ATRIBUTOS" data-layer="principle" class="graph-node absolute left-[280px] top-[152px] w-[220px] px-md py-md rounded-md bg-primary text-on-primary ring-2 ring-gold-touchstone ring-offset-2 ring-offset-background shadow-sm text-left cursor-pointer">
+                <div class="flex items-center justify-between gap-xs">
+                  <span class="font-mono text-mono-sm opacity-90">PR-DEUS-CAUSA-ATRIBUTOS</span>
+                  <span class="w-2 h-2 rounded-full bg-gold-touchstone shrink-0" aria-hidden="true"></span>
+                </div>
+                <div class="font-body text-label-lg font-semibold mt-xs">Causa Primeira e Atributos</div>
+              </button>
+
+              <button type="button" data-node-id="PR-PLURALIDADE-MUNDOS" data-layer="principle" class="graph-node absolute left-[576px] top-[156px] w-[192px] px-md py-sm rounded-md bg-primary text-on-primary opacity-90 hover:opacity-100 shadow-sm text-left transition-opacity duration-state-change ease-state-change cursor-pointer">
+                <div class="font-mono text-mono-sm opacity-90">PR-PLURALIDADE-MUNDOS</div>
+                <div class="font-body text-label-md font-semibold mt-xs">Pluralidade dos Mundos</div>
+              </button>
+
+              <!-- CAMADA 3: Teoremas (Verde-oliva) e Conceitos (Dourado suave) -->
+              <button type="button" data-node-id="TEO-ETERNIDADE-DIVINA" data-layer="theorem" class="graph-node absolute left-[116px] top-[300px] w-[200px] px-md py-sm rounded-md bg-theorem-bg border border-theorem-border text-on-theorem-bg shadow-sm text-left hover:border-on-theorem-bg transition-colors duration-state-change ease-state-change cursor-pointer">
+                <div class="font-mono text-mono-sm">TEO-ETERNIDADE-DIVINA</div>
+                <div class="font-body text-label-md font-semibold mt-xs">Eternidade necessária</div>
+              </button>
+
+              <button type="button" data-node-id="C-CAUSA-PRIMEIRA" data-layer="concept" class="graph-node absolute left-[480px] top-[300px] w-[192px] px-md py-sm rounded-md bg-gold-soft border border-gold-touchstone text-on-gold-soft shadow-sm text-left cursor-pointer">
+                <div class="font-mono text-mono-sm">C-CAUSA-PRIMEIRA</div>
+                <div class="font-body text-label-md font-semibold mt-xs">Inteligência Suprema</div>
+              </button>
+
+              <!-- CAMADA 4: Proposições (Branco com borda azul) e Tese incompatível -->
+              <button type="button" data-node-id="P-LE-0001-A" data-layer="proposition" class="graph-node absolute left-10 top-[456px] w-[152px] px-md py-sm rounded-md bg-surface border border-primary text-on-surface shadow-sm text-left hover:bg-primary-soft transition-colors duration-state-change ease-state-change cursor-pointer">
+                <div class="font-mono text-mono-sm text-primary">P-LE-0001-A</div>
+                <div class="font-body text-body-sm mt-xs">Causa primeira</div>
+              </button>
+
+              <button type="button" data-node-id="P-LE-0013-A" data-layer="proposition" class="graph-node absolute left-[220px] top-[456px] w-40 px-md py-sm rounded-md bg-surface border border-primary text-on-surface shadow-sm text-left hover:bg-primary-soft transition-colors duration-state-change ease-state-change cursor-pointer">
+                <div class="font-mono text-mono-sm text-primary">P-LE-0013-A</div>
+                <div class="font-body text-body-sm mt-xs">Deus é eterno</div>
+              </button>
+
+              <button type="button" data-node-id="P-LE-0004-1" data-layer="proposition" class="graph-node absolute left-[408px] top-[456px] w-[156px] px-md py-sm rounded-md bg-surface border border-primary text-on-surface shadow-sm text-left hover:bg-primary-soft transition-colors duration-state-change ease-state-change cursor-pointer">
+                <div class="font-mono text-mono-sm text-primary">P-LE-0004-1</div>
+                <div class="font-body text-body-sm mt-xs">Efeito e causa</div>
+              </button>
+
+              <div data-node-id="TESE-FINITUDE-DIVINA" data-layer="proposition" class="graph-node absolute left-[584px] top-[456px] w-[180px] px-md py-sm rounded-md bg-verdict-incompatible-bg border border-verdict-incompatible-border text-on-verdict-incompatible-bg shadow-sm text-left">
+                <div class="font-mono text-mono-sm">Tese Incompatível</div>
+                <div class="font-body text-body-sm mt-xs">Deus teve começo</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Rodapé Flutuante: Legenda de Tipos + Controles de Zoom -->
+          <div class="relative z-10 p-lg flex flex-wrap items-center justify-between gap-md pointer-events-none">
+            <!-- Legenda discreta -->
+            <div class="pointer-events-auto flex flex-wrap items-center gap-md bg-surface border border-border-subtle rounded-sm px-md py-xs shadow-sm">
+              <span class="inline-flex items-center gap-xs font-body text-label-md text-ink-secondary">
+                <span class="w-2.5 h-2.5 rounded-xs bg-primary" aria-hidden="true"></span>
+                Princípios
+              </span>
+              <span class="inline-flex items-center gap-xs font-body text-label-md text-ink-secondary">
+                <span class="w-2.5 h-2.5 rounded-xs bg-surface border border-primary" aria-hidden="true"></span>
+                Proposições
+              </span>
+              <span class="inline-flex items-center gap-xs font-body text-label-md text-ink-secondary">
+                <span class="w-2.5 h-2.5 rounded-xs bg-gold-soft border border-gold-touchstone" aria-hidden="true"></span>
+                Conceitos
+              </span>
+              <span class="inline-flex items-center gap-xs font-body text-label-md text-ink-secondary">
+                <span class="w-2.5 h-2.5 rounded-xs bg-verdict-scope-bg border border-border-strong" aria-hidden="true"></span>
+                Meta-princípios
+              </span>
+              <span class="inline-flex items-center gap-xs font-body text-label-md text-ink-secondary">
+                <span class="w-2.5 h-2.5 rounded-xs bg-theorem-bg border border-theorem-border" aria-hidden="true"></span>
+                Teoremas
+              </span>
+            </div>
+
+            <!-- Controles de Zoom -->
+            <div class="pointer-events-auto inline-flex items-center bg-surface border border-border-subtle rounded-sm shadow-sm divide-x divide-border-subtle">
+              <button type="button" id="zoom-out" aria-label="Diminuir zoom" class="px-sm py-xs text-ink-secondary hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="zoom-label" class="px-md py-xs font-mono text-mono-sm text-on-surface tabular-nums">100%</span>
+              <button type="button" id="zoom-in" aria-label="Aumentar zoom" class="px-sm py-xs text-ink-secondary hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- PAINEL LATERAL DIREITO (30% -> 3/10 colunas): Inspeção do Nó Selecionado -->
+        <aside aria-labelledby="node-inspector-heading" class="lg:col-span-3 bg-surface border border-border-subtle rounded-lg shadow-sm flex flex-col overflow-hidden">
+
+          <!-- Cabeçalho do Nó -->
+          <div class="p-lg border-b border-border-subtle bg-background flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="px-sm py-xs rounded-xs bg-primary-soft text-on-primary-soft font-body text-label-sm">Princípio</span>
+              <span class="px-sm py-xs rounded-xs bg-gold-soft text-on-gold-soft font-mono text-mono-sm">N1 · Codificação</span>
+            </div>
+            <h1 id="node-inspector-heading" class="font-mono text-mono-md text-primary font-medium">
+              PR-DEUS-CAUSA-ATRIBUTOS
+            </h1>
+            <p class="font-headline text-headline-md text-on-surface">
+              Causa Primeira e Atributos da Divindade
+            </p>
+          </div>
+
+          <!-- Abas Internas do Inspetor (Detalhes / Análise de Impacto) -->
+          <div role="tablist" aria-label="Seções do nó selecionado" class="grid grid-cols-2 border-b border-border-subtle bg-surface">
+            <button type="button" role="tab" id="inspector-tab-details" aria-selected="true" aria-controls="inspector-panel-details" class="py-md text-center border-b-2 border-primary text-primary font-body text-label-md font-semibold cursor-pointer">
+              Detalhes
+            </button>
+            <button type="button" role="tab" id="inspector-tab-impact" aria-selected="false" aria-controls="inspector-panel-impact" class="py-md text-center border-b-2 border-transparent text-ink-secondary hover:text-on-surface font-body text-label-md font-medium cursor-pointer">
+              Análise de impacto
+            </button>
+          </div>
+
+          <!-- Painel 1: Detalhes -->
+          <div id="inspector-panel-details" role="tabpanel" aria-labelledby="inspector-tab-details" class="p-lg flex flex-col gap-xl overflow-y-auto">
+
+            <!-- Enunciado Consolidado -->
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-body text-label-sm uppercase tracking-wide text-ink-secondary">Enunciado consolidado</h2>
+              <p class="font-quote text-quote-lg text-on-surface bg-background border border-border-subtle rounded-sm p-md text-pretty">
+                «Deus é a inteligência suprema, causa primeira de todas as coisas; é eterno, imutável, imaterial, único, onipotente, soberanamente justo e bom.»
+              </p>
+            </div>
+
+            <!-- Proposições de Suporte -->
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-body text-label-sm uppercase tracking-wide text-ink-secondary">Proposições de suporte</h2>
+                <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">3</span>
+              </div>
+
+              <ul class="flex flex-col gap-sm">
+                <li class="p-sm rounded-sm bg-background border border-border-subtle flex flex-col gap-xs">
+                  <code class="font-mono text-mono-sm text-primary">P-LE-0001-A</code>
+                  <span class="font-body text-body-sm text-on-surface">Deus é a inteligência suprema e causa primeira de todas as coisas.</span>
+                </li>
+                <li class="p-sm rounded-sm bg-background border border-border-subtle flex flex-col gap-xs">
+                  <code class="font-mono text-mono-sm text-primary">P-LE-0013-A</code>
+                  <span class="font-body text-body-sm text-on-surface">Deus é eterno; não teve começo nem terá fim.</span>
+                </li>
+                <li class="p-sm rounded-sm bg-background border border-border-subtle flex flex-col gap-xs">
+                  <code class="font-mono text-mono-sm text-primary">P-LE-0004-1</code>
+                  <span class="font-body text-body-sm text-on-surface">Não há efeito inteligente sem causa inteligente.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Teses Incompatíveis Registradas -->
+            <div class="flex flex-col gap-sm pt-md border-t border-border-subtle">
+              <div class="flex items-center justify-between">
+                <h2 class="font-body text-label-sm uppercase tracking-wide text-on-verdict-incompatible-bg">Teses incompatíveis registradas</h2>
+                <span class="font-mono text-mono-sm text-on-verdict-incompatible-bg tabular-nums">2</span>
+              </div>
+
+              <div class="p-md rounded-sm bg-verdict-incompatible-bg border border-verdict-incompatible-border flex flex-col gap-xs">
+                <span class="font-body text-label-sm font-semibold text-on-verdict-incompatible-bg uppercase">Contradição direta</span>
+                <p class="font-body text-body-sm text-on-surface">«Deus teve começo ou um dia deixará de existir.»</p>
+                <span class="font-mono text-mono-sm text-ink-secondary">Contradiz P-LE-0013-A</span>
+              </div>
+
+              <div class="p-md rounded-sm bg-verdict-incompatible-bg border border-verdict-incompatible-border flex flex-col gap-xs">
+                <span class="font-body text-label-sm font-semibold text-on-verdict-incompatible-bg uppercase">Contradição direta</span>
+                <p class="font-body text-body-sm text-on-surface">«O universo resulta apenas do acaso material sem causa inteligente.»</p>
+                <span class="font-mono text-mono-sm text-ink-secondary">Contradiz P-LE-0004-1</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Painel 2: Análise de Impacto -->
+          <div id="inspector-panel-impact" role="tabpanel" aria-labelledby="inspector-tab-impact" hidden class="p-lg flex flex-col gap-lg overflow-y-auto">
+            <div class="p-md rounded-md bg-primary-soft border border-border-subtle flex flex-col gap-xs">
+              <span class="font-body text-label-md text-on-primary-soft">Dependência estrutural</span>
+              <div class="font-headline text-display-md text-primary tabular-nums">14 nós</div>
+              <p class="font-body text-body-sm text-on-primary-soft">
+                dependem direta ou indiretamente de PR-DEUS-CAUSA-ATRIBUTOS na base Nível 1.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <h2 class="font-body text-label-sm uppercase tracking-wide text-ink-secondary">Distribuição por camada</h2>
+              <div class="divide-y divide-border-subtle border border-border-subtle rounded-sm bg-background">
+                <div class="px-md py-sm flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface">Teoremas derivados</span>
+                  <span class="font-mono text-mono-sm text-on-theorem-bg bg-theorem-bg px-sm py-xs rounded-xs tabular-nums">3</span>
+                </div>
+                <div class="px-md py-sm flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface">Conceitos vinculados</span>
+                  <span class="font-mono text-mono-sm text-on-gold-soft bg-gold-soft px-sm py-xs rounded-xs tabular-nums">4</span>
+                </div>
+                <div class="px-md py-sm flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface">Proposições dependentes</span>
+                  <span class="font-mono text-mono-sm text-primary bg-primary-soft px-sm py-xs rounded-xs tabular-nums">7</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-ink-secondary">
+              Alterar ou suspender este princípio compromete a validade dos teoremas de eternidade divina, justiça providencial e solidariedade entre os mundos.
+            </p>
+          </div>
+
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabDetails = document.getElementById('inspector-tab-details');
+      var tabImpact = document.getElementById('inspector-tab-impact');
+      var panelDetails = document.getElementById('inspector-panel-details');
+      var panelImpact = document.getElementById('inspector-panel-impact');
+      var btnImpact = document.getElementById('btn-analyze-impact');
+
+      function activateInspectorTab(which) {
+        var isImpact = which === 'impact';
+        tabDetails.setAttribute('aria-selected', String(!isImpact));
+        tabImpact.setAttribute('aria-selected', String(isImpact));
+
+        if (isImpact) {
+          tabImpact.classList.add('border-primary', 'text-primary', 'font-semibold');
+          tabImpact.classList.remove('border-transparent', 'text-ink-secondary');
+          tabDetails.classList.remove('border-primary', 'text-primary', 'font-semibold');
+          tabDetails.classList.add('border-transparent', 'text-ink-secondary');
+          panelDetails.setAttribute('hidden', '');
+          panelImpact.removeAttribute('hidden');
+        } else {
+          tabDetails.classList.add('border-primary', 'text-primary', 'font-semibold');
+          tabDetails.classList.remove('border-transparent', 'text-ink-secondary');
+          tabImpact.classList.remove('border-primary', 'text-primary', 'font-semibold');
+          tabImpact.classList.add('border-transparent', 'text-ink-secondary');
+          panelImpact.setAttribute('hidden', '');
+          panelDetails.removeAttribute('hidden');
+        }
+      }
+
+      if (tabDetails && tabImpact) {
+        tabDetails.addEventListener('click', function () { activateInspectorTab('details'); });
+        tabImpact.addEventListener('click', function () { activateInspectorTab('impact'); });
+      }
+      if (btnImpact) {
+        btnImpact.addEventListener('click', function () { activateInspectorTab('impact'); });
+      }
+
+      // Zoom simples no palco do grafo
+      var stage = document.getElementById('graph-stage');
+      var zoomLabel = document.getElementById('zoom-label');
+      var zoomIn = document.getElementById('zoom-in');
+      var zoomOut = document.getElementById('zoom-out');
+      var scale = 1;
+
+      function updateZoom(delta) {
+        scale = Math.min(1.3, Math.max(0.75, Math.round((scale + delta) * 100) / 100));
+        if (stage) stage.style.transform = 'scale(' + scale + ')';
+        if (zoomLabel) zoomLabel.textContent = Math.round(scale * 100) + '%';
+      }
+
+      if (zoomIn) zoomIn.addEventListener('click', function () { updateZoom(0.1); });
+      if (zoomOut) zoomOut.addEventListener('click', function () { updateZoom(-0.1); });
+
+      // Filtro por camada
+      var layerFilter = document.getElementById('graph-layer-filter');
+      if (layerFilter) {
+        layerFilter.addEventListener('change', function () {
+          var val = layerFilter.value;
+          document.querySelectorAll('.graph-node').forEach(function (node) {
+            if (val === 'all' || node.getAttribute('data-layer') === val) {
+              node.classList.remove('opacity-25');
+            } else {
+              node.classList.add('opacity-25');
+            }
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

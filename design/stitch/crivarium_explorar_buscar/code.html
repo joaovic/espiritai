@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crivarium — Explorar &amp; Buscar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264673',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#ECF1FF',
+        'on-primary-soft': '#0A305C',
+        'gold-touchstone': '#B37D2C',
+        'gold-soft': '#FBF4E8',
+        'on-gold-soft': '#633F00',
+        'background': '#FAF9F6',
+        'on-background': '#18222F',
+        'surface': '#FFFFFF',
+        'on-surface': '#18222F',
+        'surface-subtle': '#F4F2ED',
+        'on-surface-subtle': '#5B6573',
+        'ink-secondary': '#5B6573',
+        'border-subtle': '#E5E2DC',
+        'border-strong': '#D0CCC4',
+        'verdict-compatible-bg': '#ECFDF5',
+        'on-verdict-compatible-bg': '#065F46',
+        'verdict-compatible-border': '#A7F3D0',
+        'verdict-incompatible-bg': '#FEF2F2',
+        'on-verdict-incompatible-bg': '#991B1B',
+        'verdict-incompatible-border': '#FECACA',
+        'verdict-tension-bg': '#FFFBEB',
+        'on-verdict-tension-bg': '#92400E',
+        'verdict-tension-border': '#FDE68A',
+        'verdict-unaddressed-bg': '#F1F5F9',
+        'on-verdict-unaddressed-bg': '#334155',
+        'verdict-unaddressed-border': '#CBD5E1',
+        'verdict-scope-bg': '#F4F4F5',
+        'on-verdict-scope-bg': '#3F3F46',
+        'verdict-scope-border': '#E4E4E7',
+        'theorem-bg': '#F2F4EC',
+        'on-theorem-bg': '#3B4A26',
+        'theorem-border': '#C9D3B8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'quote': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'quote-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-expand': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Superior Editorial (Shell idêntico) -->
+    <header class="bg-surface border-b border-border-subtle sticky top-0 z-20">
+      <div class="max-w-[1320px] mx-auto px-2xl h-16 flex items-center justify-between gap-xl">
+
+        <!-- Marca & Identidade -->
+        <div class="flex items-center gap-md shrink-0">
+          <div class="w-8 h-8 rounded-sm bg-primary-soft border border-border-subtle flex items-center justify-center text-primary" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="3" x2="12" y2="20"></line>
+              <line x1="5" y1="7" x2="19" y2="7"></line>
+              <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"></path>
+              <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"></path>
+              <line x1="8" y1="20" x2="16" y2="20"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface leading-none">Crivarium</span>
+            <span class="font-body text-label-md text-ink-secondary leading-none mt-xs">Crivo racional e base estruturada da Doutrina Espírita</span>
+          </div>
+        </div>
+
+        <!-- Navegação Principal (3 abas bem separadas) -->
+        <nav aria-label="Navegação principal" class="flex items-center gap-xl h-full">
+          <button type="button" class="h-full shrink-0 inline-flex items-center gap-sm border-b-2 border-transparent text-ink-secondary hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">balance</span>
+            <span data-design-text-token="label-lg">Passar pelo Crivo</span>
+          </button>
+          <button type="button" aria-current="page" class="h-full shrink-0 inline-flex items-center gap-sm border-b-2 border-primary text-primary font-body text-label-lg cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Explorar &amp; Buscar</span>
+          </button>
+          <button type="button" class="h-full shrink-0 inline-flex items-center gap-sm border-b-2 border-transparent text-ink-secondary hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Grafo de Princípios</span>
+          </button>
+        </nav>
+
+        <!-- Seletor Discreto de Cobertura da Base -->
+        <div class="shrink-0">
+          <button type="button" aria-label="Selecionar nível da base doutrinária" class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-background border border-border-subtle hover:border-border-strong text-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-gold-touchstone" aria-hidden="true"></span>
+            <span class="text-ink-secondary">Base atual:</span>
+            <span class="font-medium text-on-surface">Nível 1 · O Livro dos Espíritos</span>
+            <span class="material-symbols-outlined text-[16px] text-ink-secondary" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Área Central Editorial -->
+    <main class="flex-1 w-full max-w-[1320px] mx-auto px-2xl py-2xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-xl">
+
+        <!-- 1. Barra de Busca Ampla + Chips de Filtro -->
+        <section aria-label="Busca na base estruturada" class="bg-surface border border-border-subtle rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+          <div class="flex items-center gap-md">
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-ink-secondary absolute left-lg pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" id="search-query" aria-label="Buscar termos, questões ou princípios" value="Deus deixará de existir" class="w-full rounded-sm border border-border-subtle bg-background pl-11 pr-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+            </div>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center gap-sm px-xl py-md rounded-sm bg-primary text-on-primary font-body text-label-lg hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Buscar</span>
+            </button>
+          </div>
+
+          <!-- Grupos de Chips de Filtro -->
+          <div class="flex flex-col gap-md pt-md border-t border-border-subtle">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="font-body text-label-md text-ink-secondary w-20 shrink-0">Obra</span>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-primary bg-primary-soft text-on-primary-soft font-mono text-mono-sm cursor-pointer" aria-pressed="true">LE</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-border-subtle bg-background text-ink-secondary hover:border-border-strong font-mono text-mono-sm cursor-pointer" aria-pressed="false">LM</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-border-subtle bg-background text-ink-secondary hover:border-border-strong font-mono text-mono-sm cursor-pointer" aria-pressed="false">ESE</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-border-subtle bg-background text-ink-secondary hover:border-border-strong font-mono text-mono-sm cursor-pointer" aria-pressed="false">CI</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-border-subtle bg-background text-ink-secondary hover:border-border-strong font-mono text-mono-sm cursor-pointer" aria-pressed="false">AG</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="font-body text-label-md text-ink-secondary w-20 shrink-0">Voz</span>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-primary bg-primary-soft text-on-primary-soft font-body text-label-md cursor-pointer" aria-pressed="true">Espíritos</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-primary bg-primary-soft text-on-primary-soft font-body text-label-md cursor-pointer" aria-pressed="true">Comentário de Kardec</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-border-subtle bg-background text-ink-secondary hover:border-border-strong font-body text-label-md cursor-pointer" aria-pressed="false">Exposição</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="font-body text-label-md text-ink-secondary w-20 shrink-0">Camada</span>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-primary bg-primary-soft text-on-primary-soft font-body text-label-md cursor-pointer" aria-pressed="true">Princípios</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-primary bg-primary-soft text-on-primary-soft font-body text-label-md cursor-pointer" aria-pressed="true">Conceitos</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-primary bg-primary-soft text-on-primary-soft font-body text-label-md cursor-pointer" aria-pressed="true">Proposições</button>
+              <button type="button" class="filter-chip px-md py-xs rounded-xs border border-primary bg-primary-soft text-on-primary-soft font-body text-label-md cursor-pointer" aria-pressed="true">Texto literal</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Banner Informativo Discreto -->
+        <div class="flex items-center justify-between gap-md px-lg py-md rounded-md bg-surface-subtle border border-border-subtle">
+          <div class="flex items-center gap-sm text-ink-secondary">
+            <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-on-surface-subtle">
+              Busca lexical e por grafo — para análise lógica com veredito, use a aba <strong class="font-medium text-on-surface">Passar pelo Crivo</strong>.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-ink-secondary shrink-0 tabular-nums">7 registros</span>
+        </div>
+
+        <!-- Primeiro Bloco em Destaque: Tese incompatível conhecida encontrada -->
+        <section aria-labelledby="incompatible-thesis-heading" class="bg-surface border border-border-subtle border-l-2 border-l-on-verdict-incompatible-bg rounded-lg p-xl shadow-sm flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-on-verdict-incompatible-bg" aria-hidden="true">warning</span>
+              <h2 id="incompatible-thesis-heading" class="font-body text-headline-sm text-on-surface">
+                Tese incompatível conhecida encontrada
+              </h2>
+            </div>
+            <span data-component-id="badge-incompatible" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-verdict-incompatible-bg text-on-verdict-incompatible-bg border border-verdict-incompatible-border font-body text-label-sm uppercase tracking-wide">
+              <span data-design-text-token="label-sm">CONTRADIÇÃO DIRETA</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-sm bg-background border border-border-subtle rounded-md p-lg">
+            <div class="flex flex-wrap items-center gap-sm">
+              <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">PR-DEUS-CAUSA-ATRIBUTOS</code>
+              <span class="font-headline text-headline-md text-on-surface">
+                «Deus teve começo ou um dia deixará de existir»
+              </span>
+            </div>
+            <p class="font-body text-body-md text-ink-secondary">
+              Contradiz diretamente <code class="font-mono text-mono-sm text-on-surface bg-surface px-xs py-xs rounded-xs border border-border-subtle">P-LE-0013-A</code> («Deus é eterno»).
+            </p>
+          </div>
+
+          <div class="flex items-center justify-end">
+            <button type="button" id="btn-jump-literal" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-surface text-primary border border-border-subtle hover:border-primary hover:bg-primary-soft font-body text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Ver citação literal (LE-q0013-3)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Segundo Bloco: Princípios, Conceitos e Proposições relacionados -->
+        <section aria-labelledby="related-entities-heading" class="bg-surface border border-border-subtle rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+          <div class="flex items-center justify-between border-b border-border-subtle pb-md">
+            <h2 id="related-entities-heading" class="font-headline text-headline-md text-on-surface">
+              Princípios, Conceitos e Proposições relacionados
+            </h2>
+            <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">4 nós estruturados</span>
+          </div>
+
+          <div class="divide-y divide-border-subtle">
+            <!-- Item 1 -->
+            <div class="py-md first:pt-0 last:pb-0 flex items-start justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">PR-DEUS-CAUSA-ATRIBUTOS</code>
+                  <span class="px-sm py-xs rounded-xs bg-surface-subtle text-on-surface-subtle border border-border-subtle font-body text-label-sm">Princípio</span>
+                  <span class="px-sm py-xs rounded-xs bg-gold-soft text-on-gold-soft font-mono text-mono-sm">N1</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface">
+                  Atributos essenciais da Divindade: eternidade, imutabilidade, imaterialidade, unicidade, onipotência e soberana justiça.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="py-md flex items-start justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">P-LE-0013-A</code>
+                  <span class="px-sm py-xs rounded-xs bg-surface-subtle text-on-surface-subtle border border-border-subtle font-body text-label-sm">Proposição</span>
+                  <span class="px-sm py-xs rounded-xs bg-gold-soft text-on-gold-soft font-mono text-mono-sm">N1</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface">
+                  Deus é eterno; se tivesse tido começo, teria saído do nada ou sido criado por um ser anterior.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="py-md flex items-start justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">C-ETERNIDADE-ABSOLUTA</code>
+                  <span class="px-sm py-xs rounded-xs bg-surface-subtle text-on-surface-subtle border border-border-subtle font-body text-label-sm">Conceito</span>
+                  <span class="px-sm py-xs rounded-xs bg-gold-soft text-on-gold-soft font-mono text-mono-sm">N1</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface">
+                  Ausência absoluta de princípio e de fim, aplicável exclusivamente à Causa Primeira e não às penas evolutivas.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="py-md last:pb-0 flex items-start justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">P-LE-1009-B</code>
+                  <span class="px-sm py-xs rounded-xs bg-surface-subtle text-on-surface-subtle border border-border-subtle font-body text-label-sm">Proposição</span>
+                  <span class="px-sm py-xs rounded-xs bg-gold-soft text-on-gold-soft font-mono text-mono-sm">N1</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface">
+                  A duração das penas impostas ao Espírito jamais se estende por toda a eternidade, cessando com a transformação moral.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Terceiro Bloco: Ocorrências textuais nos livros (SEMPRE com Pergunta original acima da resposta) -->
+        <section aria-labelledby="literal-occurrences-heading" class="bg-surface border border-border-subtle rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+          <div class="flex items-center justify-between border-b border-border-subtle pb-md">
+            <div class="flex flex-col gap-xs">
+              <h2 id="literal-occurrences-heading" class="font-headline text-headline-md text-on-surface">
+                Ocorrências textuais nos livros
+              </h2>
+              <p class="font-body text-body-sm text-ink-secondary">
+                Regra de integridade contextual: toda resposta é exibida abaixo da pergunta original da questão.
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">3 trechos encontrados</span>
+          </div>
+
+          <div class="flex flex-col gap-lg">
+
+            <!-- Ocorrência 1: LE-q0013-3 -->
+            <article id="occ-LE-q0013-3" class="occurrence-card border border-border-subtle rounded-md p-lg bg-background flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <span class="font-body text-label-md text-ink-secondary">
+                  O Livro dos Espíritos · Parte 1 · Cap. I · Dos atributos da Divindade
+                </span>
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-xs rounded-xs bg-surface border border-border-subtle font-body text-label-sm text-ink-secondary">Tradução Guillon Ribeiro (FEB)</span>
+                  <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">LE-q0013-3</code>
+                </div>
+              </div>
+
+              <!-- Pergunta Original obrigatória -->
+              <div class="pl-md border-l-2 border-border-strong flex flex-col gap-xs">
+                <span class="font-body text-label-sm uppercase tracking-wide text-ink-secondary">Pergunta original (q.0013)</span>
+                <p class="font-quote text-quote-lg text-ink-secondary text-pretty">
+                  «Quando dizemos que Deus é eterno, infinito, imutável, imaterial, único, todo-poderoso, soberanamente justo e bom, temos ideia completa de seus atributos?»
+                </p>
+              </div>
+
+              <!-- Recorte da Resposta -->
+              <div class="bg-surface border border-border-subtle border-l-2 border-l-gold-touchstone rounded-r-sm p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-sm uppercase tracking-wide text-on-gold-soft">Resposta dos Espíritos · LE-q0013-3</span>
+                </div>
+                <p class="font-quote text-quote-lg text-on-surface text-pretty">
+                  «<mark class="bg-gold-soft text-on-gold-soft px-xs rounded-xs">Deus é eterno</mark>. Se tivesse tido começo, teria saído do nada, ou então teria sido criado por um ser anterior. É assim que, de degrau em degrau, remontamos ao infinito e à eternidade.»
+                </p>
+              </div>
+            </article>
+
+            <!-- Ocorrência 2: LE-q1009-7 -->
+            <article id="occ-LE-q1009-7" class="occurrence-card border border-border-subtle rounded-md p-lg bg-background flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <span class="font-body text-label-md text-ink-secondary">
+                  O Livro dos Espíritos · Parte 4 · Cap. II · Das penas e gozos futuros
+                </span>
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-xs rounded-xs bg-surface border border-border-subtle font-body text-label-sm text-ink-secondary">Tradução Guillon Ribeiro (FEB)</span>
+                  <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">LE-q1009-7</code>
+                </div>
+              </div>
+
+              <!-- Pergunta Original obrigatória -->
+              <div class="pl-md border-l-2 border-border-strong flex flex-col gap-xs">
+                <span class="font-body text-label-sm uppercase tracking-wide text-ink-secondary">Pergunta original (q.1009)</span>
+                <p class="font-quote text-quote-lg text-ink-secondary text-pretty">
+                  «Assim, as penas impostas jamais o são por toda a eternidade?»
+                </p>
+              </div>
+
+              <!-- Recorte da Resposta -->
+              <div class="bg-surface border border-border-subtle rounded-sm p-md flex flex-col gap-xs">
+                <span class="font-body text-label-sm uppercase tracking-wide text-primary">Resposta dos Espíritos · LE-q1009-7</span>
+                <p class="font-quote text-quote-lg text-on-surface text-pretty">
+                  «Interrogai o vosso bom senso e a vossa razão e perguntai a vós mesmos se uma condenação perpétua, por alguns momentos de erro, não seria a negação da bondade de Deus. Que diríeis de um pai que punisse o filho sem lhe deixar esperança de perdão?»
+                </p>
+              </div>
+            </article>
+
+            <!-- Ocorrência 3: LE-q0004-1 -->
+            <article id="occ-LE-q0004-1" class="occurrence-card border border-border-subtle rounded-md p-lg bg-background flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <span class="font-body text-label-md text-ink-secondary">
+                  O Livro dos Espíritos · Parte 1 · Cap. I · Provas da existência de Deus
+                </span>
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-xs rounded-xs bg-surface border border-border-subtle font-body text-label-sm text-ink-secondary">Tradução Guillon Ribeiro (FEB)</span>
+                  <code class="font-mono text-mono-md text-primary bg-primary-soft px-sm py-xs rounded-xs">LE-q0004-1</code>
+                </div>
+              </div>
+
+              <!-- Pergunta Original obrigatória -->
+              <div class="pl-md border-l-2 border-border-strong flex flex-col gap-xs">
+                <span class="font-body text-label-sm uppercase tracking-wide text-ink-secondary">Pergunta original (q.0004)</span>
+                <p class="font-quote text-quote-lg text-ink-secondary text-pretty">
+                  «Onde se pode encontrar a prova da existência de Deus?»
+                </p>
+              </div>
+
+              <!-- Recorte da Resposta -->
+              <div class="bg-surface border border-border-subtle rounded-sm p-md flex flex-col gap-xs">
+                <span class="font-body text-label-sm uppercase tracking-wide text-primary">Resposta dos Espíritos · LE-q0004-1</span>
+                <p class="font-quote text-quote-lg text-on-surface text-pretty">
+                  «Num axioma que aplicais às vossas ciências: não há efeito sem causa. Procurai a causa de tudo o que não é obra do homem e a vossa razão responderá.»
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      // Alternar chips de filtro
+      var chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var active = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!active));
+          if (active) {
+            chip.classList.remove('border-primary', 'bg-primary-soft', 'text-on-primary-soft');
+            chip.classList.add('border-border-subtle', 'bg-background', 'text-ink-secondary');
+          } else {
+            chip.classList.remove('border-border-subtle', 'bg-background', 'text-ink-secondary');
+            chip.classList.add('border-primary', 'bg-primary-soft', 'text-on-primary-soft');
+          }
+        });
+      });
+
+      // Botão "Ver citação literal (LE-q0013-3)"
+      var jumpBtn = document.getElementById('btn-jump-literal');
+      var targetOcc = document.getElementById('occ-LE-q0013-3');
+      if (jumpBtn && targetOcc) {
+        jumpBtn.addEventListener('click', function () {
+          targetOcc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetOcc.classList.add('border-gold-touchstone');
+          setTimeout(function () {
+            targetOcc.classList.remove('border-gold-touchstone');
+          }, 1500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

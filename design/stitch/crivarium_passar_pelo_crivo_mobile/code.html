@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crivarium — Passar pelo Crivo (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264673',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#ECF1FF',
+        'on-primary-soft': '#0A305C',
+        'gold-touchstone': '#B37D2C',
+        'gold-soft': '#FBF4E8',
+        'on-gold-soft': '#633F00',
+        'background': '#FAF9F6',
+        'on-background': '#18222F',
+        'surface': '#FFFFFF',
+        'on-surface': '#18222F',
+        'surface-subtle': '#F4F2ED',
+        'on-surface-subtle': '#5B6573',
+        'ink-secondary': '#5B6573',
+        'border-subtle': '#E5E2DC',
+        'border-strong': '#D0CCC4',
+        'verdict-compatible-bg': '#ECFDF5',
+        'on-verdict-compatible-bg': '#065F46',
+        'verdict-compatible-border': '#A7F3D0',
+        'verdict-incompatible-bg': '#FEF2F2',
+        'on-verdict-incompatible-bg': '#991B1B',
+        'verdict-incompatible-border': '#FECACA',
+        'verdict-tension-bg': '#FFFBEB',
+        'on-verdict-tension-bg': '#92400E',
+        'verdict-tension-border': '#FDE68A',
+        'verdict-unaddressed-bg': '#F1F5F9',
+        'on-verdict-unaddressed-bg': '#334155',
+        'verdict-unaddressed-border': '#CBD5E1',
+        'verdict-scope-bg': '#F4F4F5',
+        'on-verdict-scope-bg': '#3F3F46',
+        'verdict-scope-border': '#E4E4E7',
+        'theorem-bg': '#F2F4EC',
+        'on-theorem-bg': '#3B4A26',
+        'theorem-border': '#C9D3B8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'quote': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'quote-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-expand': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft">
+  <div class="min-h-[884px] flex flex-col relative pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Barra Superior Compacta Mobile -->
+    <header class="bg-surface border-b border-border-subtle sticky top-0 z-20 px-lg h-14 flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="w-7 h-7 rounded-sm bg-primary-soft border border-border-subtle flex items-center justify-center text-primary" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="3" x2="12" y2="20"></line>
+            <line x1="5" y1="7" x2="19" y2="7"></line>
+            <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"></path>
+            <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"></path>
+            <line x1="8" y1="20" x2="16" y2="20"></line>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-on-surface leading-none">Crivarium</span>
+      </div>
+
+      <!-- Badge discreto: Base offline pronta -->
+      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-verdict-compatible-bg border border-verdict-compatible-border text-on-verdict-compatible-bg font-body text-label-sm shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-on-verdict-compatible-bg" aria-hidden="true"></span>
+        <span>Base offline pronta</span>
+      </span>
+    </header>
+
+    <!-- Conteúdo Principal Mobile -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- Campo compacto no topo para digitar ou colar afirmação -->
+      <section aria-labelledby="mobile-input-label" class="bg-surface border border-border-subtle rounded-lg p-md shadow-sm flex flex-col gap-sm">
+        <label for="mobile-proposition" id="mobile-input-label" class="font-body text-label-md text-ink-secondary">
+          Afirmação para análise racional
+        </label>
+        <textarea id="mobile-proposition" rows="2" class="w-full rounded-sm border border-border-subtle bg-background px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary resize-none">Eu posso ser um alienígena? (isto é, um Espírito que fez parte de sua evolução em outros mundos e agora continua sua jornada neste planeta)</textarea>
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-mono text-mono-sm text-ink-secondary">LE · Nível 1</span>
+          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs px-md py-xs rounded-sm bg-primary text-on-primary font-body text-label-md hover:opacity-95 cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">balance</span>
+            <span data-design-text-token="label-md">Analisar coerência</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Card de Veredito Claro -->
+      <section aria-labelledby="mobile-verdict-title" class="bg-surface border border-border-subtle rounded-lg p-md shadow-sm flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-xs">
+          <span data-component-id="badge-tension" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-verdict-tension-bg text-on-verdict-tension-bg border border-verdict-tension-border font-body text-label-sm uppercase tracking-wide">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-sm">COMPATÍVEL COM RESSALVAS</span>
+          </span>
+          <span class="font-body text-label-md text-ink-secondary">Confiança: <strong class="text-on-surface font-semibold">Alta</strong></span>
+        </div>
+
+        <h1 id="mobile-verdict-title" class="font-headline text-headline-md text-on-surface text-balance">
+          Procedência espiritual admitida; identificação individual rejeitada
+        </h1>
+
+        <!-- Resumo dobrável por afirmação atômica (A1, A2, A3) -->
+        <div class="flex flex-col gap-sm">
+          <!-- A1 -->
+          <article class="border border-border-subtle rounded-sm bg-background overflow-hidden">
+            <button type="button" aria-expanded="true" aria-controls="m-claim-a1" class="m-claim-toggle w-full text-left p-md flex items-center justify-between gap-sm cursor-pointer">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="font-mono text-mono-sm text-ink-secondary">A1</span>
+                <span class="px-sm py-xs rounded-xs bg-verdict-compatible-bg text-on-verdict-compatible-bg border border-verdict-compatible-border font-body text-label-sm uppercase">COMPATÍVEL</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-ink-secondary shrink-0 m-chevron" aria-hidden="true">expand_less</span>
+            </button>
+            <div id="m-claim-a1" class="px-md pb-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface text-pretty">
+                Um Espírito encarnado hoje na Terra pode ter evoluído em outros mundos.
+              </p>
+              <button type="button" id="btn-open-sheet" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-gold-soft border border-gold-touchstone text-on-gold-soft font-mono text-mono-sm cursor-pointer">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-touchstone" aria-hidden="true"></span>
+                <span>LE-q0176-2 · Ver fonte</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- A2 -->
+          <article class="border border-border-subtle rounded-sm bg-background overflow-hidden">
+            <button type="button" aria-expanded="false" aria-controls="m-claim-a2" class="m-claim-toggle w-full text-left p-md flex items-center justify-between gap-sm cursor-pointer">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="font-mono text-mono-sm text-ink-secondary">A2</span>
+                <span class="px-sm py-xs rounded-xs bg-verdict-compatible-bg text-on-verdict-compatible-bg border border-verdict-compatible-border font-body text-label-sm uppercase">COMPATÍVEL</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-ink-secondary shrink-0 m-chevron" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="m-claim-a2" hidden class="px-md pb-md">
+              <p class="font-body text-body-sm text-on-surface text-pretty">
+                O corpo físico continua sendo próprio do planeta Terra.
+              </p>
+            </div>
+          </article>
+
+          <!-- A3 -->
+          <article class="border border-border-subtle rounded-sm bg-background overflow-hidden">
+            <button type="button" aria-expanded="false" aria-controls="m-claim-a3" class="m-claim-toggle w-full text-left p-md flex items-center justify-between gap-sm cursor-pointer">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="font-mono text-mono-sm text-ink-secondary">A3</span>
+                <span class="px-sm py-xs rounded-xs bg-verdict-incompatible-bg text-on-verdict-incompatible-bg border border-verdict-incompatible-border font-body text-label-sm uppercase">INCOMPATÍVEL DIRETO</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-ink-secondary shrink-0 m-chevron" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="m-claim-a3" hidden class="px-md pb-md">
+              <p class="font-body text-body-sm text-on-surface text-pretty">
+                Seria útil identificar por indícios específicos quem está na Terra pela primeira vez.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom-Sheet Deslizando de Baixo: Citação Literal Completa de LE-q0176 -->
+    <div id="literal-sheet-backdrop" class="fixed inset-x-0 bottom-16 top-0 bg-on-background/20 z-30 flex flex-col justify-end">
+      <section id="literal-sheet" aria-labelledby="sheet-title" class="bg-surface border-t border-border-subtle rounded-t-lg shadow-lg p-lg flex flex-col gap-md max-h-[601px] overflow-y-auto" data-stitch-vh="max-h-[601px]===max-h-[68vh]">
+        <!-- Handle bar -->
+        <div class="w-10 h-1 rounded-full bg-border-strong mx-auto shrink-0" aria-hidden="true"></div>
+
+        <!-- Cabeçalho da Bottom-Sheet -->
+        <div class="flex items-center justify-between gap-sm pb-sm border-b border-border-subtle">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">library_books</span>
+            <h2 id="sheet-title" class="font-body text-headline-sm text-on-surface">Fonte Literal</h2>
+            <code class="font-mono text-mono-sm text-primary bg-primary-soft px-sm py-xs rounded-xs">LE-q0176</code>
+          </div>
+          <button type="button" id="btn-close-sheet" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Fechar citação literal" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-ink-secondary hover:bg-surface-subtle hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Breadcrumb & Tradução -->
+        <div class="flex flex-wrap items-center justify-between gap-xs">
+          <span class="font-body text-label-md text-ink-secondary">
+            O Livro dos Espíritos · P. 2 · Cap. IV
+          </span>
+          <span class="font-body text-label-sm text-ink-secondary bg-background px-sm py-xs rounded-xs border border-border-subtle">
+            Guillon Ribeiro (FEB)
+          </span>
+        </div>
+
+        <!-- Pergunta Original (Regra de contexto: sempre antes da resposta) -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm uppercase tracking-wide text-ink-secondary">Pergunta original</span>
+            <code class="font-mono text-mono-sm text-ink-secondary">LE-q0176-1</code>
+          </div>
+          <p class="font-quote text-quote-lg text-on-surface text-pretty">
+            «Depois de haverem encarnado noutros mundos, podem os Espíritos encarnar neste, sem que jamais aqui tenham estado?»
+          </p>
+        </div>
+
+        <!-- Resposta dos Espíritos (Destacada com barra dourada suave) -->
+        <div class="border-l-2 border-gold-touchstone bg-gold-soft rounded-r-sm p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-xs font-body text-label-sm uppercase tracking-wide text-on-gold-soft">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-touchstone" aria-hidden="true"></span>
+              Resposta dos Espíritos
+            </span>
+            <code class="font-mono text-mono-sm text-on-gold-soft font-medium">LE-q0176-2</code>
+          </div>
+          <p class="font-quote text-quote-lg text-on-surface text-pretty">
+            «Sim, do mesmo modo que vós outros nos outros mundos. Todos os mundos são solidários: o que não se faz num faz-se noutro.»
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Navegação Inferior Fixa de 3 Itens -->
+    <nav aria-label="Navegação mobile" class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-border-subtle z-40 grid grid-cols-3">
+      <button type="button" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">balance</span>
+        <span class="font-body text-label-sm font-semibold">Crivo</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-xs text-ink-secondary hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        <span class="font-body text-label-sm">Explorar</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-xs text-ink-secondary hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+        <span class="font-body text-label-sm">Obras</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      // Accordion para afirmações atômicas
+      document.querySelectorAll('.m-claim-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('aria-controls');
+          var panel = document.getElementById(targetId);
+          var chevron = btn.querySelector('.m-chevron');
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            if (expanded) panel.setAttribute('hidden', '');
+            else panel.removeAttribute('hidden');
+          }
+          if (chevron) chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+
+      // Bottom-sheet toggle
+      var backdrop = document.getElementById('literal-sheet-backdrop');
+      var closeBtn = document.getElementById('btn-close-sheet');
+      var openBtn = document.getElementById('btn-open-sheet');
+
+      if (closeBtn && backdrop) {
+        closeBtn.addEventListener('click', function () {
+          backdrop.setAttribute('hidden', '');
+        });
+      }
+      if (openBtn && backdrop) {
+        openBtn.addEventListener('click', function () {
+          backdrop.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

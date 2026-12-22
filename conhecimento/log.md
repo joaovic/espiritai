@@ -67,3 +67,7 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 
 - Corrigido o risco de trechos descontextualizados em `ferramentas/buscar.py`: todo bloco de resposta agora exibe a pergunta/subpergunta original imediatamente anterior (`pergunta_do_bloco`), teses incompatíveis conhecidas aparecem destacadas no topo expandindo proposição e bloco literal de suporte, e foi eliminado o ruído de verificações irrelevantes em fallback `OR`.
 - Adicionados testes de regressão em `ferramentas/test_compilar.py` e registradas as regras permanentes de UX segura em `docs/decisoes.md` para o futuro app web/mobile.
+
+## 2026-12-22 (Design System e protótipos Web/Mobile — Google Stitch)
+
+- Incorporado em `design/stitch/` o Design System completo (`crivarium_design_system.md`) e os 4 protótipos HTML/PNG (Passar pelo Crivo, Explorar & Buscar, Grafo de Princípios e Mobile PWA) gerados no Google Stitch.
