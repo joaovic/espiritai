@@ -1,0 +1,9 @@
+# PDFs de origem: não versionados (tamanho e direitos de digitalização).
+# O texto extraído em fontes/<OBRA>/ é a referência versionada.
+fontes/pdf/
+*.pdf
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.compozy/

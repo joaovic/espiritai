@@ -1,0 +1,26 @@
+# Log do bundle
+
+Histórico cronológico das revisões. Cada entrada registra o que entrou, o que mudou e o que foi invalidado.
+
+## 2026-12-21
+
+- Criado o bundle inicial a partir do Capítulo I ("De Deus") de *O Livro dos Espíritos*.
+- Axiomas estruturais: E1–E4. Premissas de ponte: O1–O2.
+- Axiomas de revelação: R1, R2, R3, R8, R9, R10.
+- Definições: D1–D2.
+- Teoremas: T1 (Universo ≠ Deus), T2 (não há muitos deuses), T3 (acaso não é causa primária), T4 (Deus não tem começo).
+- Conjectura: T4B (Deus não tem fim) — falta axioma de ponte.
+- Meta: T5 (limite de compreensão).
+
+## 2026-12-21 (acumulação P1, Cap. II–IV)
+
+- Cap. II: R11 (dois elementos gerais), D3 (espírito), D4 (composição), M2 (limites e questões em aberto), T6 (o Universo não é só matéria).
+- Cap. III: R12 (Universo obra de Deus), R13 (formação dos mundos), R14 (pluralidade dos mundos habitados), R15 (germens preexistentes), R16 (múltiplas origens humanas), E5 (ponte), T7 (o homem não provém de um único casal).
+- Cap. IV: R17 (princípio vital), R18 (destino do princípio vital), O3 (plantas vivem e não pensam), E6 (ponte), T8 (a inteligência não é atributo do princípio vital).
+
+## 2026-12-21 (refinamento dos nós grossos)
+
+- R3 revogado e desdobrado em R3A (imutável), R3B (imaterial), R3C (onipotente), R3D (justo e bom), R3E (infinito em perfeições). "Eterno" passou a T4 (sem começo) + T4B (sem fim, conjectura), e "único" já era T2.
+- R11 revogado e desdobrado em R11A (elementos gerais do Universo) e R11B (Deus acima de tudo).
+- R17 revogado e desdobrado em R17A (distinto e intermediário) e R17B (dá vida).
+- Dependentes atualizados: T4B → R3A; T6 → R11A; T8 → R17B.
