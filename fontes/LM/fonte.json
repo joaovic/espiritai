@@ -1,0 +1,16 @@
+{
+  "obra": "LM",
+  "nivel": 1,
+  "titulo": "O Livro dos Médiuns",
+  "titulo_original": "Le Livre des médiums ou Guide des médiums et des évocateurs",
+  "autor": "Allan Kardec",
+  "lancamento_original": "1861-01-15",
+  "edicao_base_original": "Edição histórica francesa (1861 e revisões de Kardec)",
+  "edicao_feb": "81ª edição – 14ª impressão (Edição Histórica, 4/2026)",
+  "isbn": "978-85-7328-729-5",
+  "traducao": "Guillon Ribeiro",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "pdf": "LM_O_Livro_dos_Mediuns.pdf",
+  "pdf_sha256": "91bc81f8a6bb59273f64124824a7de459199f6f7101a5e1df7630016e192acbc",
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico do item e do bloco como chave estável entre edições."
+}

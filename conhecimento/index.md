@@ -145,6 +145,6 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [V03](../verificacoes/piloto/V03_espirito_outros_mundos.md) | Eu posso ser um alienígena? (Espírito que evoluiu em outros mundos) | `COMPATIVEL` | completa |
 | [V04](../verificacoes/piloto/V04_suicidio_encerra_sofrimento.md) | O suicídio é uma forma eficaz de encerrar o sofrimento | `INCOMPATIVEL_DIRETO` | completa |
 | [V05](../verificacoes/piloto/V05_deus_castiga.md) | Deus castiga os pecadores | `TENSAO` | completa |
-| [V06](../verificacoes/piloto/V06_medium_cobrar_consulta.md) | Um médium pode cobrar dinheiro pelas consultas mediúnicas | `INCOMPATIVEL_DERIVADO` | parcial |
+| [V06](../verificacoes/piloto/V06_medium_cobrar_consulta.md) | Um médium pode cobrar dinheiro pelas consultas mediúnicas | `INCOMPATIVEL_DIRETO` | completa |
 | [V07](../verificacoes/piloto/V07_materia_eterna.md) | A matéria existe desde toda a eternidade, assim como Deus | `NAO_ABORDADO` | completa |
 | [V08](../verificacoes/piloto/V08_idade_da_terra_e_ciencia.md) | A Terra foi criada literalmente em seis dias há cerca de seis mil anos | `INCOMPATIVEL_DIRETO` | completa |

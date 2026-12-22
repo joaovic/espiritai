@@ -71,3 +71,15 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 ## 2026-12-22 (Design System e protótipos Web/Mobile — Google Stitch)
 
 - Incorporado em `design/stitch/` o Design System completo (`crivarium_design_system.md`) e os 4 protótipos HTML/PNG (Passar pelo Crivo, Explorar & Buscar, Grafo de Princípios e Mobile PWA) gerados no Google Stitch.
+
+## 2026-12-22 (Fase 4a — Camada 0 do Pentateuco: LM, ESE, CI e AG)
+
+- Criado `ferramentas/extrair_pentateuco.py` (extrator determinístico baseado em `pdftotext -bbox-layout`) e extraídas as 4 obras restantes do Pentateuco a partir dos PDFs oficiais da FEB (4/2026), com **0 anomalias**, **0 lacunas** e **0 duplicatas**:
+  - `fontes/LM/`: 2 partes, 36 capítulos, 350 unidades contínuas, 6 textos auxiliares, 42 rodapés (**2.865 blocos**).
+  - `fontes/ESE/`: 28 capítulos, 478 unidades, 4 textos auxiliares, 50 rodapés (**1.417 blocos**).
+  - `fontes/CI/`: 2 partes, 19 capítulos, 249 unidades (`p1cXX-iNNNN` e `p2cXX-eNN`), 2 textos auxiliares, 101 rodapés (**2.542 blocos**).
+  - `fontes/AG/`: 3 partes, 18 capítulos, 516 unidades, 3 textos auxiliares, 308 rodapés (**1.679 blocos**).
+- Expandido `BLOCO_CORPO_RE` em `ferramentas/verificar.py` para validar todos os novos formatos canônicos de `bloco_id`.
+- Enriquecidos os meta-princípios com citações literais verificadas: `M-CUEE` (`ESE-introducao-20`, `ESE-introducao-23`), `M-FE-RACIOCINADA` (`ESE-c19-i0007-3`) e `M-CIENCIA` (`AG-c01-i0055-1`, `AG-c01-i0055-2`).
+- Promovido `verificacoes/piloto/V06_medium_cobrar_consulta.md` de `INCOMPATIVEL_DERIVADO` (`cobertura_completa: false`) para `INCOMPATIVEL_DIRETO` (`confianca: alta`, `cobertura_completa: true`, `base_consultada: [LE, LM, ESE, CI]`) com citações literais de `ESE-c26-i0007-1`..`i0010-2`, `LM-i0305-1`..`i0307-1`, `LM-i0312-1` e `CI-p1c11-i0004-1`.
+- Atualizado `ferramentas/test_compilar.py` para os `11.675` blocos / 5 obras do Pentateuco e adicionados testes de busca entre obras.

@@ -1,0 +1,285 @@
+{
+  "obra": "LM",
+  "partes": [
+    {
+      "numero": 1,
+      "titulo": "Noções preliminares",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Há Espíritos?",
+          "pagina_pdf": 17,
+          "secoes": []
+        },
+        {
+          "numero": 2,
+          "titulo": "Do maravilhoso e do sobrenatural",
+          "pagina_pdf": 23,
+          "secoes": []
+        },
+        {
+          "numero": 3,
+          "titulo": "Do método",
+          "pagina_pdf": 33,
+          "secoes": []
+        },
+        {
+          "numero": 4,
+          "titulo": "Dos sistemas",
+          "pagina_pdf": 45,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Das manifestações espíritas",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Da ação dos Espíritos sobre a matéria",
+          "pagina_pdf": 63,
+          "secoes": []
+        },
+        {
+          "numero": 2,
+          "titulo": "Das manifestações físicas. Das mesas girantes",
+          "pagina_pdf": 69,
+          "secoes": []
+        },
+        {
+          "numero": 3,
+          "titulo": "Das manifestações inteligentes",
+          "pagina_pdf": 73,
+          "secoes": []
+        },
+        {
+          "numero": 4,
+          "titulo": "Da teoria das manifestações físicas",
+          "pagina_pdf": 77,
+          "secoes": [
+            "VIII. Como pode um Espírito produzir o movimento de um corpo sólido?"
+          ]
+        },
+        {
+          "numero": 5,
+          "titulo": "Das manifestações físicas espontâneas",
+          "pagina_pdf": 89,
+          "secoes": [
+            "Fenômeno de transporte"
+          ]
+        },
+        {
+          "numero": 6,
+          "titulo": "Das manifestações visuais",
+          "pagina_pdf": 109,
+          "secoes": [
+            "Ensaio teórico sobre as aparições",
+            "Teoria da alucinação"
+          ]
+        },
+        {
+          "numero": 7,
+          "titulo": "Da bicorporeidade e da transfiguração",
+          "pagina_pdf": 127,
+          "secoes": []
+        },
+        {
+          "numero": 8,
+          "titulo": "Do laboratório do Mundo Invisível",
+          "pagina_pdf": 137,
+          "secoes": []
+        },
+        {
+          "numero": 9,
+          "titulo": "Dos lugares assombrados",
+          "pagina_pdf": 145,
+          "secoes": []
+        },
+        {
+          "numero": 10,
+          "titulo": "Da natureza das comunicações",
+          "pagina_pdf": 151,
+          "secoes": []
+        },
+        {
+          "numero": 11,
+          "titulo": "Da sematologia e da tiptologia",
+          "pagina_pdf": 155,
+          "secoes": []
+        },
+        {
+          "numero": 12,
+          "titulo": "Da pneumatografia ou escrita direta. Da pneumatofonia",
+          "pagina_pdf": 161,
+          "secoes": [
+            "Escrita direta",
+            "Pneumatofonia"
+          ]
+        },
+        {
+          "numero": 13,
+          "titulo": "Da psicografia",
+          "pagina_pdf": 167,
+          "secoes": []
+        },
+        {
+          "numero": 14,
+          "titulo": "Dos médiuns",
+          "pagina_pdf": 171,
+          "secoes": [
+            "Médiuns de efeitos físicos",
+            "Médiuns sensitivos ou impressionáveis",
+            "Médiuns audientes",
+            "Médiuns falantes",
+            "Médiuns videntes",
+            "Médiuns sonambúlicos",
+            "Médiuns curadores",
+            "Médiuns pneumatógrafos"
+          ]
+        },
+        {
+          "numero": 15,
+          "titulo": "Dos médiuns escreventes ou psicógrafos",
+          "pagina_pdf": 185,
+          "secoes": [
+            "Médiuns mecânicos",
+            "Médiuns intuitivos",
+            "Médiuns semimecânicos",
+            "Médiuns inspirados ou involuntários",
+            "Médiuns de pressentimentos"
+          ]
+        },
+        {
+          "numero": 16,
+          "titulo": "Dos médiuns especiais",
+          "pagina_pdf": 191,
+          "secoes": [
+            "Variedades dos médiuns escreventes:"
+          ]
+        },
+        {
+          "numero": 17,
+          "titulo": "Da formação dos médiuns",
+          "pagina_pdf": 207,
+          "secoes": [
+            "Desenvolvimento da mediunidade",
+            "Mudança de caligrafia",
+            "Perda e suspensão da mediunidade"
+          ]
+        },
+        {
+          "numero": 18,
+          "titulo": "Dos inconvenientes e perigos da mediunidade",
+          "pagina_pdf": 223,
+          "secoes": []
+        },
+        {
+          "numero": 19,
+          "titulo": "Do papel dos médiuns nas comunicações espíritas",
+          "pagina_pdf": 227,
+          "secoes": []
+        },
+        {
+          "numero": 20,
+          "titulo": "Da influência moral do médium",
+          "pagina_pdf": 239,
+          "secoes": []
+        },
+        {
+          "numero": 21,
+          "titulo": "Da influência do meio",
+          "pagina_pdf": 247,
+          "secoes": []
+        },
+        {
+          "numero": 22,
+          "titulo": "Da mediunidade nos animais",
+          "pagina_pdf": 251,
+          "secoes": []
+        },
+        {
+          "numero": 23,
+          "titulo": "Da obsessão",
+          "pagina_pdf": 257,
+          "secoes": []
+        },
+        {
+          "numero": 24,
+          "titulo": "Da identidade dos Espíritos",
+          "pagina_pdf": 273,
+          "secoes": [
+            "Provas possíveis de identidade",
+            "Modo de se distinguirem os bons dos maus Espíritos"
+          ]
+        },
+        {
+          "numero": 25,
+          "titulo": "Das evocações",
+          "pagina_pdf": 291,
+          "secoes": [
+            "Considerações gerais",
+            "Espíritos que se podem evocar",
+            "Linguagem de que se deve usar com os Espíritos",
+            "Utilidade das evocações particulares"
+          ]
+        },
+        {
+          "numero": 26,
+          "titulo": "Das perguntas que se podem fazer aos Espíritos",
+          "pagina_pdf": 317,
+          "secoes": [
+            "Observações preliminares"
+          ]
+        },
+        {
+          "numero": 27,
+          "titulo": "Das contradições e das mistificações",
+          "pagina_pdf": 333,
+          "secoes": [
+            "Das contradições",
+            "Das mistificações"
+          ]
+        },
+        {
+          "numero": 28,
+          "titulo": "Do charlatanismo e do embuste",
+          "pagina_pdf": 343,
+          "secoes": [
+            "Médiuns interesseiros",
+            "Fraudes espíritas"
+          ]
+        },
+        {
+          "numero": 29,
+          "titulo": "Das reuniões e das Sociedades Espíritas",
+          "pagina_pdf": 353,
+          "secoes": [
+            "Das reuniões em geral",
+            "Das Sociedades propriamente ditas",
+            "Assuntos de estudo",
+            "Rivalidades entre as Sociedades"
+          ]
+        },
+        {
+          "numero": 30,
+          "titulo": "Regulamento da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 371,
+          "secoes": []
+        },
+        {
+          "numero": 31,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 381,
+          "secoes": []
+        },
+        {
+          "numero": 32,
+          "titulo": "Vocabulário espírita",
+          "pagina_pdf": 409,
+          "secoes": []
+        }
+      ]
+    }
+  ]
+}

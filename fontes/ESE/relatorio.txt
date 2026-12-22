@@ -1,0 +1,9 @@
+Obra: ESE — O Evangelho segundo o Espiritismo
+PDF: ESE_O_Evangelho_Segundo_o_Espiritismo.pdf  sha256=7a7781018ef6c5aac31488b503b40474c632db69a0834e95dd5064c8cd2d2e64
+Tradução: Guillon Ribeiro (131ª edição – 19ª impressão (4/2026))
+Partes: 1 | Capítulos: 28
+Unidades principais (ese.jsonl): 478
+Textos auxiliares: 4 + 50 notas de rodapé
+Total de blocos literais: 1417
+Blocos por tipo (unidades principais): {'citacao': 121, 'texto': 697, 'mensagem': 401, 'assinatura': 1}
+Anomalias: nenhuma

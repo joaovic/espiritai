@@ -1,0 +1,9 @@
+Obra: AG — A Gênese
+PDF: AG_A_Genese.pdf  sha256=05d3a1f0163c6d2221ccfe49f258e38f865899b7bcefc8baec02d1cbf0343183
+Tradução: Guillon Ribeiro (53ª edição – 15ª impressão (Edição Histórica, 4/2026))
+Partes: 3 | Capítulos: 18
+Unidades principais (ag.jsonl): 516
+Textos auxiliares: 3 + 308 notas de rodapé
+Total de blocos literais: 1679
+Blocos por tipo (unidades principais): {'texto': 1267, 'citacao': 59, 'assinatura': 8}
+Anomalias: nenhuma

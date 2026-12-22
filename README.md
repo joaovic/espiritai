@@ -33,21 +33,30 @@ são **axiomas estruturais** (`E*`).
 
 ---
 
-## 2. Fonte
+## 2. Fontes (Camada 0 — Pentateuco completo)
 
-- PDF de origem: `fontes/pdf/O Livro dos Espiritos.pdf` (não versionado no git; 338 páginas, tradução clássica de Guillon Ribeiro, FEB).
-- Texto literal extraído (Camada 0): `fontes/LE/` — gerado deterministicamente por `python3 ferramentas/extrair_le.py`:
-  - `fontes/LE/questoes/q0001.md` … `q1019.md`: 1.018 itens numerados (999 questões + 19 exposições de Kardec; a nº 1011 não existe no original).
-  - `fontes/LE/textos/`: Introdução, Prolegômenos, notas introdutórias de capítulos, Conclusão, notas da editora e rodapés.
-  - `fontes/LE/le.jsonl`, `textos.jsonl`, `estrutura.json`, `fonte.json` e `relatorio.txt`.
-- Primeira Parte, "Das causas primárias": páginas **41–61** do PDF.
-  - Cap. I — De Deus: p. 41–44
-  - Cap. II — Dos elementos gerais do Universo: p. 45–49
-  - Cap. III — Da Criação: p. 50–56
-  - Cap. IV — Do princípio vital: p. 57–60
-  - p. 61: abertura da Parte Segunda
-- As citações no bundle usam o formato `LE, P1, C1, q4` (ou ID estável `LE-q0004`).
-- **As páginas citadas são do PDF, não do livro impresso.** Prefira sempre a numeração canônica da questão como referência estável.
+As cinco obras básicas de Allan Kardec já estão extraídas deterministicamente em
+`fontes/<OBRA>/` (**11.675 blocos literais**), com IDs canônicos estáveis,
+JSONL, Markdown e relatórios de auditoria (**0 anomalias**):
+
+- **`fontes/LE/` — *O Livro dos Espíritos*** (`python3 ferramentas/extrair_le.py`):
+  - PDF de origem: `fontes/pdf/O Livro dos Espiritos.pdf` (338 p., tradução clássica de Guillon Ribeiro, FEB; não versionado no git).
+  - 1.018 itens numerados (999 questões + 19 exposições; a nº 1011 não existe no original) + Introdução, Prolegômenos, notas introdutórias, Conclusão, notas da editora e 8 rodapés (**3.172 blocos**).
+- **`fontes/LM/` — *O Livro dos Médiuns*** (`python3 ferramentas/extrair_pentateuco.py`):
+  - PDF oficial FEB: `LM_O_Livro_dos_Mediuns.pdf` (Guillon Ribeiro, 81ª ed. – 14ª impr., 4/2026).
+  - 2 partes, 36 capítulos, 350 unidades contínuas (`LM-i0001`–`LM-i0350`), 6 textos auxiliares e 42 rodapés (**2.865 blocos**).
+- **`fontes/ESE/` — *O Evangelho segundo o Espiritismo*** (`python3 ferramentas/extrair_pentateuco.py`):
+  - PDF oficial FEB: `ESE_O_Evangelho_Segundo_o_Espiritismo.pdf` (Guillon Ribeiro, 131ª ed. – 19ª impr., 4/2026).
+  - 28 capítulos, 478 unidades (`ESE-c01-i0001`–`ESE-c28-i0084`), 4 textos auxiliares e 50 rodapés (**1.417 blocos**).
+- **`fontes/CI/` — *O Céu e o Inferno*** (`python3 ferramentas/extrair_pentateuco.py`):
+  - PDF oficial FEB: `CI_O_Ceu_e_o_Inferno.pdf` (Manuel Justiniano Quintão, 61ª ed. – 15ª impr., 4/2026).
+  - 2 partes, 19 capítulos, 249 unidades (`CI-p1cXX-iNNNN` e exemplos `CI-p2cXX-eNN`), 2 textos auxiliares e 101 rodapés (**2.542 blocos**).
+- **`fontes/AG/` — *A Gênese*** (`python3 ferramentas/extrair_pentateuco.py`):
+  - PDF oficial FEB: `AG_A_Genese.pdf` (Guillon Ribeiro, 53ª ed. – 15ª impr., 4/2026).
+  - 3 partes, 18 capítulos, 516 unidades (`AG-c01-i0001`–`AG-c18-i0035`), 3 textos auxiliares e 308 rodapés (**1.679 blocos**).
+
+- **Atenção:** páginas citadas são do PDF, não do livro impresso. Prefira sempre o ID canônico (`LE-q0004-2`, `LM-i0305-1`, `ESE-c26-i0007-1`, `CI-p1c11-i0004-1`, `AG-c01-i0055-1`).
+- *(Apoio histórico já baixado em `fontes/pdf/`, ainda não extraído: *Obras Póstumas*, *O que é o Espiritismo* e *Revista Espírita* 1858–1869.)*
 
 ---
 
@@ -59,10 +68,16 @@ docs/decisoes.md              # decisões de cânone, traduções, camadas e dir
 design/stitch/                # Design System e protótipos (4 telas Web + Mobile) gerados no Google Stitch
 fontes/
   pdf/                        # PDFs originais (ignorados pelo git)
-  LE/                         # Camada 0: texto literal extraído de O Livro dos Espíritos
+  catalogo.json               # manifesto SHA-256 dos 20 PDFs oficiais FEB baixados
+  LE/                         # Camada 0: O Livro dos Espíritos (3.172 blocos)
+  LM/                         # Camada 0: O Livro dos Médiuns (2.865 blocos)
+  ESE/                        # Camada 0: O Evangelho segundo o Espiritismo (1.417 blocos)
+  CI/                         # Camada 0: O Céu e o Inferno (2.542 blocos)
+  AG/                         # Camada 0: A Gênese (1.679 blocos)
 ferramentas/
   baixar_fontes.py            # baixa os 20 PDFs oficiais da FEB (febnet.org.br)
   extrair_le.py               # extrator determinístico do PDF de O Livro dos Espíritos
+  extrair_pentateuco.py       # extrator determinístico baseado em bbox para LM, ESE, CI e AG
   verificar.py                # verificador completo (Camadas 0 a 5, fidelidade literal)
   compilar.py                 # compila o git em build/crivarium.db (SQLite FTS5) + build/grafo.json
   buscar.py                   # CLI de busca FTS5 + expansão por conceitos + impacto (CTE recursiva)
@@ -131,28 +146,30 @@ Regras de inferência aceitas e invariantes completos: `conhecimento/regras.md`.
 
 ---
 
-## 6. Estado atual (2026-12-21)
+## 6. Estado atual (2026-12-22)
 
-Saída do verificador:
+Saída do verificador estrito:
 
 ```
-Conceitos: 46 | Arestas: 22
-Por tipo: {'Axioma': 29, 'Definicao': 4, 'Meta': 2, 'Premissa': 3, 'Teorema': 8}
-Por status: {'aceito': 35, 'conjectura': 1, 'provado': 7, 'revogado': 3}
+Crivarium — Relatório de verificação
+Camada 0 (fontes): obras=['AG', 'CI', 'ESE', 'LE', 'LM'] | blocos=11675
+Camadas 1–4 (conhecimento): 94 nós | arestas: 73 (depends_on=23, suporte=27, relacoes=23)
+  Por tipo: {'Axioma': 29, 'Conceito': 10, 'Definicao': 4, 'Meta': 7, 'Premissa': 3, 'Principio': 6, 'Proposicao': 27, 'Teorema': 8}
+  Por status: {'aceito': 63, 'conjectura': 1, 'provado': 7, 'revogado': 23}
+Camada 5 (verificacoes): 8 caso(s)
 OK
 ```
 
 Famílias de nós:
 
-- `E1–E6`: axiomas estruturais (causalidade, distinção causa/efeito, matéria,
-  não-contradição, casal único, atributo de agente).
-- `O1–O3`: premissas de ponte empíricas.
-- `R1, R2, R8–R18`, `R3A–R3E`, `R11A–R11B`, `R17A–R17B`: axiomas de revelação.
-- `R3`, `R11`, `R17`: **revogados** e desdobrados em sub-axiomas.
-- `D1–D4`: definições.
-- `T1, T2, T3, T4, T6, T7, T8`: teoremas provados.
-- `T4B`: conjectura ("Deus não tem fim") — falta a ponte entre imutabilidade e não-cessação.
-- `T5, M2`: meta (limite de compreensão; questões em aberto).
+- `M-*`, `T5`, `M2`: 7 meta-princípios e notas de limite (incluindo `M-CUEE`, `M-FE-RACIOCINADA` e `M-CIENCIA`, agora ancorados em `ESE` e `AG`).
+- `C-*`: 10 conceitos controlados com `termos_populares`.
+- `P-LE-*`: 27 proposições literais da Parte 1 de *O Livro dos Espíritos*.
+- `PR-*`: 6 princípios consolidados com `incompativel_com`.
+- `E1–E6`: axiomas estruturais; `O1–O3`: premissas de ponte; `D1–D4`: definições.
+- `R*`: 23 axiomas de revelação legados (**revogados** com `substituido_por`).
+- `T1, T2, T3, T4, T6, T7, T8`: teoremas provados; `T4B`: conjectura ("Deus não tem fim").
+- `V01–V08`: 8 casos de verificação (`V06` promovido a `INCOMPATIVEL_DIRETO` com cobertura completa).
 
 Teoremas provados, em resumo:
 
@@ -228,4 +245,4 @@ Próximos passos sugeridos:
   independentemente da doutrina.
 - O repositório é versionado em git (`log.md` registra o histórico semântico das revisões do bundle).
 - A tradução do PDF pode conter erros de transcrição; o extrator `ferramentas/extrair_le.py` preserva o texto literal e registra qualquer correção de artefato de PDF em `fontes/LE/relatorio.txt`.
-- O bundle em `conhecimento/` já usa o esquema v2 para toda a Parte 1 do LE (`python3 ferramentas/verificar.py --estrito` passa com 0 erros e 0 avisos); as Partes 2–4 do LE e as demais obras do Pentateuco entram na Fase 4 (ver `docs/decisoes.md`).
+- A Camada 0 cobre as 5 obras do Pentateuco (`fontes/LE/` ainda provém do PDF Guillon Ribeiro de 338 p.; `LM`, `ESE`, `CI` e `AG` provêm das edições FEB de 4/2026). Já as Camadas 1–4 cobrem apenas a Parte 1 do `LE` — a expansão de Proposições, Conceitos e Princípios para `LE` P2–P4 e as demais obras é a próxima etapa (ver `docs/decisoes.md`).

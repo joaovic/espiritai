@@ -1,0 +1,16 @@
+{
+  "obra": "CI",
+  "nivel": 1,
+  "titulo": "O Céu e o Inferno",
+  "titulo_original": "Le Ciel et l'Enfer ou la Justice divine selon le spiritisme",
+  "autor": "Allan Kardec",
+  "lancamento_original": "1865-08-01",
+  "edicao_base_original": "Edição histórica francesa (1865 e revisões de Kardec)",
+  "edicao_feb": "61ª edição – 15ª impressão (Edição Histórica, 4/2026)",
+  "isbn": "978-85-7328-731-8",
+  "traducao": "Manuel Justiniano Quintão",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "pdf": "CI_O_Ceu_e_o_Inferno.pdf",
+  "pdf_sha256": "2bfc266eaa2dcf3f0aa6b73b9c03532a39dea84eac5e8ec13e1a24583dd240a0",
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico do item e do bloco como chave estável entre edições."
+}

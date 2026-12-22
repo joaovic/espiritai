@@ -1,0 +1,9 @@
+Obra: CI — O Céu e o Inferno
+PDF: CI_O_Ceu_e_o_Inferno.pdf  sha256=2bfc266eaa2dcf3f0aa6b73b9c03532a39dea84eac5e8ec13e1a24583dd240a0
+Tradução: Manuel Justiniano Quintão (61ª edição – 15ª impressão (Edição Histórica, 4/2026))
+Partes: 2 | Capítulos: 19
+Unidades principais (ci.jsonl): 249
+Textos auxiliares: 2 + 101 notas de rodapé
+Total de blocos literais: 2542
+Blocos por tipo (unidades principais): {'texto': 1463, 'citacao': 64, 'pergunta': 296, 'resposta': 462, 'assinatura': 59}
+Anomalias: nenhuma

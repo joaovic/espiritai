@@ -1,0 +1,256 @@
+{
+  "obra": "AG",
+  "partes": [
+    {
+      "numero": 1,
+      "titulo": "A Gênese segundo o Espiritismo",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "Caráter da revelação espírita",
+          "pagina_pdf": 14,
+          "secoes": []
+        },
+        {
+          "numero": 2,
+          "titulo": "Deus",
+          "pagina_pdf": 46,
+          "secoes": [
+            "Existência de Deus",
+            "Da natureza divina",
+            "A Providência",
+            "A visão de Deus"
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "O bem e o mal",
+          "pagina_pdf": 59,
+          "secoes": [
+            "Origem do bem e do mal",
+            "O instinto e a inteligência",
+            "Destruição dos seres vivos uns pelos outros"
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo": "Papel da Ciência na Gênese",
+          "pagina_pdf": 71,
+          "secoes": []
+        },
+        {
+          "numero": 5,
+          "titulo": "Antigos e modernos sistemas do mundo",
+          "pagina_pdf": 78,
+          "secoes": [
+            "(Itália), inventa o telescópio; em 1610, descobre os quatro 28 satélites de"
+          ]
+        },
+        {
+          "numero": 6,
+          "titulo": "Uranografia geral 29",
+          "pagina_pdf": 86,
+          "secoes": [
+            "O espaço e o tempo",
+            "A matéria",
+            "As leis e as forças",
+            "A criação primária",
+            "A criação universal",
+            "Os sóis e os planetas",
+            "Os satélites",
+            "Os cometas",
+            "A Via Láctea",
+            "As estrelas fixas",
+            "Os desertos do espaço",
+            "Eterna sucessão dos mundos",
+            "A vida universal",
+            "Diversidade dos mundos"
+          ]
+        },
+        {
+          "numero": 7,
+          "titulo": "Esboço geológico da Terra",
+          "pagina_pdf": 117,
+          "secoes": [
+            "Períodos geológicos",
+            "Estado primitivo do globo 55",
+            "Período primário 59",
+            "Período de transição 61",
+            "Período secundário 67",
+            "Período terciário 71",
+            "Período diluviano 75",
+            "Período pós-diluviano ou atual. 79",
+            "Nascimento do homem"
+          ]
+        },
+        {
+          "numero": 8,
+          "titulo": "Teorias sobre a formação da Terra",
+          "pagina_pdf": 140,
+          "secoes": [
+            "Teoria da projeção",
+            "Teoria da condensação",
+            "Teoria da incrustação",
+            "Alma da Terra"
+          ]
+        },
+        {
+          "numero": 9,
+          "titulo": "Revoluções do globo",
+          "pagina_pdf": 148,
+          "secoes": [
+            "Revoluções gerais ou parciais",
+            "Idade das montanhas",
+            "Dilúvio bíblico",
+            "Revoluções periódicas",
+            "Cataclismos futuros",
+            "Aumento ou diminuição do volume da Terra"
+          ]
+        },
+        {
+          "numero": 10,
+          "titulo": "Gênese orgânica",
+          "pagina_pdf": 159,
+          "secoes": [
+            "Formação primária dos seres vivos",
+            "Princípio vital",
+            "Geração espontânea 110",
+            "Escala dos seres orgânicos",
+            "O homem corpóreo"
+          ]
+        },
+        {
+          "numero": 11,
+          "titulo": "Gênese espiritual",
+          "pagina_pdf": 173,
+          "secoes": [
+            "Princípio espiritual",
+            "União do princípio espiritual à matéria",
+            "Hipótese sobre a origem do corpo humano",
+            "Encarnação dos Espíritos",
+            "Reencarnações",
+            "Emigrações e imigrações dos Espíritos",
+            "Raça adâmica",
+            "Doutrina dos anjos decaídos e",
+            "da perda do paraíso 120"
+          ]
+        },
+        {
+          "numero": 12,
+          "titulo": "Gênese moisaica",
+          "pagina_pdf": 198,
+          "secoes": [
+            "Os seis dias",
+            "Perda do paraíso 128"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Os milagres segundo o Espiritismo",
+      "capitulos": [
+        {
+          "numero": 13,
+          "titulo": "Caracteres dos milagres",
+          "pagina_pdf": 219,
+          "secoes": [
+            "Os milagres no sentido teológico",
+            "O Espiritismo não faz milagres",
+            "Faz Deus milagres?",
+            "O sobrenatural e as religiões"
+          ]
+        },
+        {
+          "numero": 14,
+          "titulo": "Os fluidos",
+          "pagina_pdf": 231,
+          "secoes": [
+            "I. Natureza e propriedades dos fluidos",
+            "Elementos fluídicos",
+            "Formação e propriedades do perispírito",
+            "Ação dos Espíritos sobre os fluidos. Criações",
+            "fluídicas. Fotografia do pensamento",
+            "Qualidades dos fluidos",
+            "II. Explicação de alguns fenômenos",
+            "considerados sobrenaturais",
+            "Vista espiritual ou psíquica. Dupla",
+            "vista. Sonambulismo. Sonhos",
+            "Catalepsia. Ressurreições",
+            "Curas",
+            "Aparições. Transfigurações",
+            "Manifestações físicas. Mediunidade",
+            "Obsessões e possessões"
+          ]
+        },
+        {
+          "numero": 15,
+          "titulo": "Os milagres do Evangelho",
+          "pagina_pdf": 260,
+          "secoes": [
+            "Superioridade da natureza de Jesus",
+            "Sonhos",
+            "Estrela dos magos",
+            "Dupla vista",
+            "Curas",
+            "Possessos",
+            "Ressurreições",
+            "Jesus caminha sobre a água",
+            "Transfiguração",
+            "Tempestade aplacada",
+            "Bodas de Caná",
+            "Multiplicação dos pães",
+            "Tentação de Jesus",
+            "Prodígios por ocasião da morte de Jesus",
+            "Aparição de Jesus após sua morte",
+            "Desaparecimento do corpo de Jesus"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "As predições segundo o Espiritismo",
+      "capitulos": [
+        {
+          "numero": 16,
+          "titulo": "Teoria da presciência",
+          "pagina_pdf": 302,
+          "secoes": []
+        },
+        {
+          "numero": 17,
+          "titulo": "Predições do Evangelho",
+          "pagina_pdf": 312,
+          "secoes": [
+            "Ninguém é profeta em sua terra",
+            "Morte e paixão de Jesus",
+            "Perseguição aos apóstolos",
+            "Cidades impenitentes",
+            "Ruína do Templo e de Jerusalém",
+            "Maldição contra os fariseus",
+            "Minhas palavras não passarão",
+            "A pedra angular",
+            "Parábola dos vinhateiros homicidas",
+            "Um só rebanho e um só pastor",
+            "Advento de Elias",
+            "Anunciação do Consolador",
+            "Segundo advento do Cristo",
+            "Sinais precursores",
+            "Vossos filhos e vossas filhas profetizarão",
+            "Juízo final"
+          ]
+        },
+        {
+          "numero": 18,
+          "titulo": "São chegados os tempos",
+          "pagina_pdf": 339,
+          "secoes": [
+            "Sinais dos tempos",
+            "A geração nova"
+          ]
+        }
+      ]
+    }
+  ]
+}

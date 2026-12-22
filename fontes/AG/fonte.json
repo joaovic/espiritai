@@ -1,0 +1,16 @@
+{
+  "obra": "AG",
+  "nivel": 1,
+  "titulo": "A Gênese",
+  "titulo_original": "La Genèse, les miracles et les prédictions selon le spiritisme",
+  "autor": "Allan Kardec",
+  "lancamento_original": "1868-01-06",
+  "edicao_base_original": "Edição Histórica FEB (trad. Guillon Ribeiro). Nota: existe debate editorial entre a 1ª–4ª edições francesas (1868) e a 5ª edição francesa (1872, póstuma), a conferir em eventual revisão com o original francês.",
+  "edicao_feb": "53ª edição – 15ª impressão (Edição Histórica, 4/2026)",
+  "isbn": "978-85-7328-732-5",
+  "traducao": "Guillon Ribeiro",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "pdf": "AG_A_Genese.pdf",
+  "pdf_sha256": "05d3a1f0163c6d2221ccfe49f258e38f865899b7bcefc8baec02d1cbf0343183",
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico do item e do bloco como chave estável entre edições."
+}

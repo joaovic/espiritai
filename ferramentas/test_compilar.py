@@ -38,9 +38,11 @@ class TestCompiladorEBuscador(unittest.TestCase):
         try:
             self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
-            self.assertEqual(self.info["totais"]["blocos"], 3172)
+            self.assertEqual(self.info["totais"]["blocos"], 11675)
             self.assertEqual(self.info["totais"]["nos"], 94)
             self.assertEqual(self.info["totais"]["verificacoes"], 8)
+            obras = {r[0] for r in con.execute("SELECT codigo FROM obras").fetchall()}
+            self.assertEqual(obras, {"LE", "LM", "ESE", "CI", "AG"})
         finally:
             con.close()
 
@@ -135,6 +137,28 @@ class TestCompiladorEBuscador(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 c.compilar(raiz, saida, estrito=True)
             self.assertFalse((saida / "crivarium.db").exists())
+
+    def test_busca_entre_obras_pentateuco(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            res_med = b.buscar_texto(con, "dom gratuito mediunidade vender")
+            self.assertIn("ESE-c26-i0007-1", {bl["id"] for bl in res_med["blocos_busca_direta"]})
+
+            res_cuee = b.buscar_texto(con, "controle universal ensino espiritos")
+            ids_cuee = {n["id"] for n in res_cuee["nos"]}
+            self.assertIn("M-CUEE", ids_cuee)
+
+            res_fe = b.buscar_texto(con, "fé raciocinada")
+            ids_fe = {n["id"] for n in res_fe["nos"]}
+            blocos_fe = {bl["id"] for bl in res_fe["blocos_busca_direta"]}
+            self.assertIn("M-FE-RACIOCINADA", ids_fe)
+            self.assertIn("ESE-c19-i0007-3", blocos_fe)
+
+            res_prog = b.buscar_texto(con, "essencialmente progressiva ciência")
+            blocos_prog = {bl["id"] for bl in res_prog["blocos_busca_direta"]}
+            self.assertIn("AG-c01-i0055-1", blocos_prog)
+        finally:
+            con.close()
 
 
 if __name__ == "__main__":

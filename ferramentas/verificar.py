@@ -137,8 +137,25 @@ REGRAS = {
 
 ID_RE = re.compile(r"^[A-Z][A-Z0-9_-]*$")
 BLOCO_CORPO_RE = re.compile(
-    r"\b([A-Z]{2,6}-(?:q\d{4}-\d+|prolegomenos-\d+|introducao(?:#[IVXL]+)?-\d+"
-    r"|conclusao(?:#[IVXL]+)?-\d+|P\d+C\d+-\d+|rodape-\d+-\d+|notas_editora-\d+))\b"
+    r"\b([A-Z]{2,6}-(?:"
+    r"q\d{4}-\d+"
+    r"|i\d{4}-\d+"
+    r"|c\d{2}-i\d{4}-\d+"
+    r"|c\d{2}-intro-\d+"
+    r"|p\d+c\d{2}-i\d{4}-\d+"
+    r"|p\d+c\d{2}-e\d{2}-\d+"
+    r"|p\d+c\d{2}-intro-\d+"
+    r"|cap\d{2}-\d+"
+    r"|prolegomenos-\d+"
+    r"|prefacio-\d+"
+    r"|introducao(?:#[IVXL]+)?-\d+"
+    r"|conclusao(?:#[IVXL]+)?-\d+"
+    r"|P\d+C\d+-\d+"
+    r"|rodape-\d+-\d+"
+    r"|nota_editora-\d+"
+    r"|notas_editora-\d+"
+    r"|nota_explicativa-\d+"
+    r"))\b"
 )
 
 

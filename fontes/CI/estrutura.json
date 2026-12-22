@@ -1,0 +1,243 @@
+{
+  "obra": "CI",
+  "partes": [
+    {
+      "numero": 1,
+      "titulo": "Doutrina",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "O porvir e o nada",
+          "pagina_pdf": 11,
+          "secoes": []
+        },
+        {
+          "numero": 2,
+          "titulo": "Temor da morte",
+          "pagina_pdf": 19,
+          "secoes": [
+            "Causas do temor da morte",
+            "Por que os espíritas não temem a morte"
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "O céu",
+          "pagina_pdf": 25,
+          "secoes": []
+        },
+        {
+          "numero": 4,
+          "titulo": "O inferno",
+          "pagina_pdf": 37,
+          "secoes": [
+            "Intuição das penas futuras",
+            "O inferno cristão imitado do inferno pagão",
+            "Os limbos",
+            "Quadro do inferno pagão",
+            "Esboço do inferno cristão"
+          ]
+        },
+        {
+          "numero": 5,
+          "titulo": "O purgatório",
+          "pagina_pdf": 57,
+          "secoes": []
+        },
+        {
+          "numero": 6,
+          "titulo": "Doutrina das penas eternas",
+          "pagina_pdf": 63,
+          "secoes": [
+            "Origem da doutrina das penas eternas",
+            "Argumentos a favor das penas eternas",
+            "Impossibilidade material das penas eternas",
+            "A doutrina das penas eternas fez sua época",
+            "Ezequiel contra a eternidade das",
+            "penas e o pecado original"
+          ]
+        },
+        {
+          "numero": 7,
+          "titulo": "As penas futuras segundo o Espiritismo",
+          "pagina_pdf": 79,
+          "secoes": [
+            "A carne é fraca 39",
+            "Princípios da Doutrina Espírita",
+            "sobre as penas futuras",
+            "Código penal da vida futura"
+          ]
+        },
+        {
+          "numero": 8,
+          "titulo": "Os anjos",
+          "pagina_pdf": 93,
+          "secoes": [
+            "Os anjos segundo a Igreja",
+            "Refutação",
+            "Os anjos segundo o Espiritismo"
+          ]
+        },
+        {
+          "numero": 9,
+          "titulo": "Os demônios",
+          "pagina_pdf": 105,
+          "secoes": [
+            "Origem da crença nos demônios",
+            "Os demônios segundo a Igreja",
+            "Os demônios segundo o Espiritismo"
+          ]
+        },
+        {
+          "numero": 10,
+          "titulo": "Intervenção dos demônios nas modernas manifestações",
+          "pagina_pdf": 121,
+          "secoes": []
+        },
+        {
+          "numero": 11,
+          "titulo": "N Da proibição de evocar os mortos",
+          "pagina_pdf": 139,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Exemplos",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "O passamento",
+          "pagina_pdf": 151,
+          "secoes": []
+        },
+        {
+          "numero": 2,
+          "titulo": "Espíritos felizes",
+          "pagina_pdf": 159,
+          "secoes": [
+            "Sanson",
+            "I",
+            "II",
+            "III",
+            "Jobard",
+            "Samuel Philippe",
+            "Van Durst",
+            "Sixdeniers",
+            "O doutor Demeure",
+            "A viúva Foulon, nascida Wollis",
+            "Um médico russo",
+            "Bernardin",
+            "A condessa Paula",
+            "Jean Reynaud",
+            "Antoine Costeau",
+            "A Srta. Emma 62",
+            "O doutor Vignal",
+            "Victor Lebufle",
+            "A Sra. Anaïs Gourdon",
+            "Maurice Gontran"
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo": "Espíritos em condições medianas",
+          "pagina_pdf": 219,
+          "secoes": [
+            "Joseph Bré",
+            "Sra. Hélène Michel",
+            "O marquês de Saint-Paul",
+            "Sr. Cardon, médico",
+            "Eric Stanislas",
+            "Sra. Anna Belleville"
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo": "Espíritos sofredores",
+          "pagina_pdf": 235,
+          "secoes": [
+            "O castigo",
+            "Novel",
+            "Auguste Michel",
+            "Exprobrações de um boêmio",
+            "Lisbeth",
+            "Príncipe Ouran",
+            "Pascal Lavic",
+            "Ferdinand Bertin",
+            "François Riquier",
+            "Claire"
+          ]
+        },
+        {
+          "numero": 5,
+          "titulo": "Suicidas",
+          "pagina_pdf": 263,
+          "secoes": [
+            "O suicida da Samaritana",
+            "O pai e o conscrito",
+            "François-Simon Louvet",
+            "Mãe e filho",
+            "Duplo suicídio, por amor e por dever",
+            "Louis e a pespontadeira de botinas",
+            "Um ateu",
+            "Félicien",
+            "Antoine Bell"
+          ]
+        },
+        {
+          "numero": 6,
+          "titulo": "Criminosos arrependidos",
+          "pagina_pdf": 293,
+          "secoes": [
+            "Verger",
+            "Lemaire",
+            "Benoist",
+            "O Espírito de Castelnaudary",
+            "Jacques Latour",
+            "I",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "numero": 7,
+          "titulo": "Espíritos endurecidos",
+          "pagina_pdf": 321,
+          "secoes": [
+            "Lapommeray",
+            "I",
+            "II",
+            "III",
+            "Angèle, nulidade sobre a Terra",
+            "Um Espírito aborrecido",
+            "A rainha de Oude",
+            "Xumène"
+          ]
+        },
+        {
+          "numero": 8,
+          "titulo": "Expiações terrestres",
+          "pagina_pdf": 337,
+          "secoes": [
+            "Marcel, o menino do n o 4",
+            "Szymel Slizgol",
+            "Julienne-Marie, a mendiga",
+            "Max, o mendigo",
+            "História de um criado",
+            "Antonio B...",
+            "Letil",
+            "Um sábio ambicioso",
+            "Charles de Saint-G..., idiota",
+            "Adélaïde-Marguerite Gosse",
+            "Clara Rivier",
+            "Françoise Vernhes",
+            "Anna Bitter",
+            "Joseph Maître, o cego"
+          ]
+        }
+      ]
+    }
+  ]
+}

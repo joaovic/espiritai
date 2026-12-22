@@ -1,0 +1,16 @@
+{
+  "obra": "ESE",
+  "nivel": 1,
+  "titulo": "O Evangelho segundo o Espiritismo",
+  "titulo_original": "L'Évangile selon le spiritisme",
+  "autor": "Allan Kardec",
+  "lancamento_original": "1864-04",
+  "edicao_base_original": "3ª edição francesa (1865), revista e modificada por Allan Kardec",
+  "edicao_feb": "131ª edição – 19ª impressão (4/2026)",
+  "isbn": "978-85-7328-730-1",
+  "traducao": "Guillon Ribeiro",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "pdf": "ESE_O_Evangelho_Segundo_o_Espiritismo.pdf",
+  "pdf_sha256": "7a7781018ef6c5aac31488b503b40474c632db69a0834e95dd5064c8cd2d2e64",
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico do item e do bloco como chave estável entre edições."
+}

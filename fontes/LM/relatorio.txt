@@ -1,0 +1,9 @@
+Obra: LM — O Livro dos Médiuns
+PDF: LM_O_Livro_dos_Mediuns.pdf  sha256=91bc81f8a6bb59273f64124824a7de459199f6f7101a5e1df7630016e192acbc
+Tradução: Guillon Ribeiro (81ª edição – 14ª impressão (Edição Histórica, 4/2026))
+Partes: 2 | Capítulos: 36
+Unidades principais (lm.jsonl): 350
+Textos auxiliares: 6 + 42 notas de rodapé
+Total de blocos literais: 2865
+Blocos por tipo (unidades principais): {'texto': 2279, 'assinatura': 4}
+Anomalias: nenhuma
