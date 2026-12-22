@@ -1,12 +1,18 @@
-# Projeto: análise axiomática de *O Livro dos Espíritos* (Primeira Parte)
+# Crivarium — Base estruturada e crivo racional da Doutrina Espírita
 
-Este repositório acumula conhecimento sobre os Capítulos I–IV da Primeira Parte
-("Das causas primárias") de *O Livro dos Espíritos*, de Allan Kardec, tratando as
-afirmações da obra como **axiomas** e derivando **teoremas** a partir delas.
+**Crivarium** é uma base de conhecimento auditável e legível por humanos e
+modelos de linguagem sobre a Doutrina Espírita (iniciando pelo Pentateuco de
+Allan Kardec e evoluindo para obras complementares), projetada para permitir a
+**checagem lógica, racional e fundamentada em citações literais** de textos,
+notícias, obras e afirmações externas.
 
-O objetivo é manter um registro cumulativo, auditável e legível por humanos e por
-modelos de linguagem, onde cada proposição tem um status explícito e cada
-conclusão remete à sua prova.
+O projeto combina:
+- **Camada 0 (`fontes/`):** texto integral extraído deterministicamente, com IDs estáveis por questão e por parágrafo (`bloco_id`).
+- **Camadas 1–4 (`conhecimento/`):** proposições com citação literal, glossário de conceitos, princípios consolidados, meta-princípios de arbitragem e teoremas dedutivos.
+- **Camada 5 (`verificacoes/`):** relatórios padronizados de verificação que também servem como suíte de testes de regressão.
+
+Decisões de arquitetura, cânone, traduções FEB e direção do aplicativo web/mobile: [`docs/decisoes.md`](docs/decisoes.md).
+Especificação completa do esquema: [`conhecimento/regras.md`](conhecimento/regras.md).
 
 ---
 

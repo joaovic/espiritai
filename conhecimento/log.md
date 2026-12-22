@@ -36,3 +36,10 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 
 - Criado o piloto em `verificacoes/piloto/` com 8 casos reais (`V01`–`V08`, incluindo "Eu posso ser um alienígena?"), avaliados exclusivamente contra `fontes/LE/` com citações literais no nível de `bloco_id`.
 - Consolidados os 6 requisitos revelados pelo piloto em `verificacoes/piloto/README.md` para orientar a especificação do novo esquema na Fase 2.
+
+## 2026-12-22 (Fase 2 — Crivarium, esquema v2, meta-princípios e verificador completo)
+
+- Adotado o nome **Crivarium** para o projeto/aplicativo em `README.md` e `docs/decisoes.md`.
+- Formalizado o esquema v2 em `conhecimento/regras.md` cobrindo todas as camadas (`Proposicao`, `Conceito`, `Principio`, `Meta`, `Teorema`, `Axioma`, `Premissa`, `Definicao`, `Verificacao`), arestas tipadas, critérios `E*`/`O*`/`P*` e invariantes de fidelidade literal.
+- Criados os 5 meta-princípios fundacionais em `conhecimento/meta/`: `M-HIERARQUIA`, `M-CUEE`, `M-FE-RACIOCINADA`, `M-CIENCIA` e `M-ANTI-ALUCINACAO`.
+- Estendido `ferramentas/verificar.py` para validar Camadas 0 a 5 (incluindo trava anti-alucinação de `bloco_id`, checagem de citação literal, coerência de `contradiz`, flag `--estrito`, `--index` e `--dag` atualizados) e criada a suíte de testes `ferramentas/test_verificar.py`.

@@ -1,7 +1,9 @@
-# Decisões arquiteturais e direção do projeto
+# Crivarium — Decisões arquiteturais e direção do projeto
 
-Registro das decisões tomadas em **2026-12-22** sobre escopo, fontes, traduções,
-modelagem em camadas e evolução futura para aplicativo web e mobile.
+**Nome do projeto / aplicativo:** **Crivarium** *(crivo racional + acervo estruturado da Doutrina Espírita)*.
+
+Registro das decisões tomadas em **2026-12-22** sobre identidade, escopo, fontes,
+traduções, modelagem em camadas e evolução futura para aplicativo web e mobile.
 
 ---
 
@@ -99,7 +101,7 @@ API / Backend (busca lexical + semântica, travessia de grafo, motor de checagem
 
 - [x] **Fase 0:** versionar em git e extrair *O Livro dos Espíritos* integralmente (`fontes/LE/`).
 - [x] **Fase 1:** piloto de verificação com 8 afirmações reais em `verificacoes/piloto/` (validou a decomposição em afirmações atômicas, citação por `bloco_id`, glossário com termos populares e separação entre `NAO_ABORDADO` e `cobertura_completa: false`).
-- [ ] **Fase 2 (próxima):** formalizar o novo esquema em `conhecimento/regras.md` e estender `ferramentas/verificar.py`.
-- [ ] **Fase 3:** migrar os 46 nós atuais (restaurar proposições explícitas como eternidade/unicidade, corrigir `T8` usando a nota introdutória do Cap. IV, revisar `O2`/`E5`/`E6`).
+- [x] **Fase 2:** formalizado o esquema v2 em `conhecimento/regras.md`, criados os 5 meta-princípios fundacionais (`M-HIERARQUIA`, `M-CUEE`, `M-FE-RACIOCINADA`, `M-CIENCIA`, `M-ANTI-ALUCINACAO`) e estendido `ferramentas/verificar.py` (com suíte de testes em `ferramentas/test_verificar.py`) para validar todas as camadas, fidelidade literal e trava anti-alucinação.
+- [ ] **Fase 3 (próxima):** migrar os 46 nós atuais (restaurar proposições explícitas como eternidade/unicidade, corrigir `T8` usando a nota introdutória do Cap. IV, revisar `O2`/`E5`/`E6`, e criar os primeiros Conceitos e Princípios da Parte 1).
 - [ ] **Fase 4:** pipeline assistido por LLM + revisão humana para cobrir *O Livro dos Espíritos* inteiro e, em seguida, as demais 4 obras do Pentateuco.
 - [ ] **Fase 5:** protótipo do compilador (`SQLite FTS5`) e primeira versão do aplicativo web (explorador + analisador crítico).
