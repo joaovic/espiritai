@@ -47,3 +47,11 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 ## 2026-12-22 (Download oficial do acervo da FEB)
 
 - Criado `ferramentas/baixar_fontes.py` e gerado `fontes/catalogo.json` com 20 PDFs oficiais gratuitos do portal da FEB (`febnet.org.br`): Pentateuco completo (Edições Históricas FEB — Guillon Ribeiro / Manuel Quintão), *Obras Póstumas*, *O que é o Espiritismo* e coleção integral da *Revista Espírita* (1858–1869 + Índice Geral, trad. Evandro Noleto Bezerra). Todos verificados com texto selecionável e SHA-256 (armazenados em `fontes/pdf/`, ignorados pelo git).
+
+## 2026-12-22 (Fase 3 — Migração da Parte 1 para o esquema v2)
+
+- Criados 10 Conceitos em `conhecimento/conceitos/` (`C-DEUS`, `C-PANTEISMO`, `C-ACASO`, `C-UNIVERSO`, `C-ESPIRITO`, `C-MATERIA`, `C-CRIACAO`, `C-PLURALIDADE-MUNDOS`, `C-PRINCIPIO-VITAL`, `C-INTELIGENCIA`).
+- Criadas 27 Proposições com citação literal verificada contra a Camada 0 em `conhecimento/proposicoes/` (`P-LE-0001-A` … `P-LE-0071-A`, `P-LE-P1C04-A`), restaurando afirmações explícitas antes suprimidas pela minimalidade (`P-LE-0013-A` "Deus é eterno", `P-LE-0013-D` "Deus é único", `P-LE-0014-A`, `P-LE-0071-A`) e desdobrando `M2` em `P-LE-0017-A`, `P-LE-0021-A` e `P-LE-0028-A`.
+- Criados 6 Princípios consolidados com teses incompatíveis em `conhecimento/principios/` (`PR-DEUS-CAUSA-ATRIBUTOS`, `PR-TRINDADE-UNIVERSAL`, `PR-CRIACAO-LEIS-NATURAIS`, `PR-PLURALIDADE-MUNDOS`, `PR-PRINCIPIO-VITAL-E-INTELIGENCIA`, `PR-LIMITES-CONHECIMENTO`).
+- Revogados os 20 axiomas `R*` legados (com `substituido_por`), adicionados `enunciado` em todos os nós legados, reclassificados `E5`/`E6` (`scope: operacional`) e `O1`/`O2` (`scope: metafisica`), atualizados `M2` e `T5`, e atualizados os 8 teoremas (`T1`–`T8`) com `esquema` explícito e correção lógica de `T8` via `P-LE-P1C04-A`.
+- `python3 ferramentas/verificar.py --estrito` passou com **0 erros e 0 avisos** (`94` nós, `73` arestas, `8` verificações, `9/9` testes).

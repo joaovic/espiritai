@@ -216,6 +216,6 @@ Próximos passos sugeridos:
   ciclos, aridade das regras), não a validade semântica de cada inferência.
 - Alguns axiomas de ponte (`E5`, `E6`, `O*`) são assumidos e podem ser contestados
   independentemente da doutrina.
-- O repositório agora é versionado em git (`log.md` complementa com histórico semântico das revisões do bundle).
-- A tradução do PDF pode conter erros de OCR/transcrição; o extrator `ferramentas/extrair_le.py` preserva o texto literal e registra qualquer correção de artefato de PDF em `fontes/LE/relatorio.txt`.
-- O bundle atual em `conhecimento/` ainda usa o esquema inicial (Parte 1); a migração para a arquitetura em camadas voltada à checagem de coerência está planejada em `docs/decisoes.md`.
+- O repositório é versionado em git (`log.md` registra o histórico semântico das revisões do bundle).
+- A tradução do PDF pode conter erros de transcrição; o extrator `ferramentas/extrair_le.py` preserva o texto literal e registra qualquer correção de artefato de PDF em `fontes/LE/relatorio.txt`.
+- O bundle em `conhecimento/` já usa o esquema v2 para toda a Parte 1 do LE (`python3 ferramentas/verificar.py --estrito` passa com 0 erros e 0 avisos); as Partes 2–4 do LE e as demais obras do Pentateuco entram na Fase 4 (ver `docs/decisoes.md`).

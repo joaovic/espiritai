@@ -152,6 +152,7 @@ class TestVerificadorCrivarium(unittest.TestCase):
     def test_repositorio_real_sem_erros(self):
         res = v.verificar(v.RAIZ)
         self.assertEqual(res["erros"], [], f"Erros no repositório real: {res['erros']}")
+        self.assertEqual(res["avisos"], [], f"Avisos no repositório real: {res['avisos']}")
         self.assertIn("LE", res["obras"])
         self.assertGreater(len(res["blocos"]), 3000)
         self.assertGreaterEqual(len(res["verificacoes"]), 8)
