@@ -31,16 +31,51 @@ from typing import Any
 
 VEREDITOS_VALIDOS = {
     "COMPATIVEL",
+    "COMPATIVEL_COM_RESSALVAS",
     "INCOMPATIVEL_DIRETO",
     "INCOMPATIVEL_DERIVADO",
     "TENSAO",
     "NAO_ABORDADO",
     "FORA_DO_ESCOPO",
+    "COBERTURA_INSUFICIENTE",
 }
-VEREDITOS_CATEGORICOS = {"COMPATIVEL", "INCOMPATIVEL_DIRETO", "INCOMPATIVEL_DERIVADO"}
+VEREDITOS_CATEGORICOS = {
+    "COMPATIVEL",
+    "COMPATIVEL_COM_RESSALVAS",
+    "INCOMPATIVEL_DIRETO",
+    "INCOMPATIVEL_DERIVADO",
+}
 CONFIANCAS_VALIDAS = {"alta", "media", "baixa"}
+OBRAS_PENTATEUCO = {"LE", "LM", "ESE", "CI", "AG"}
+OBRAS_PERGUNTA_OBRIGATORIA = {"LE", "QEE"}
 
 JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
+CTRL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+class ErroLLM(RuntimeError):
+    """Erro operacional ao consultar ou decodificar a resposta do LLM (sem vazar segredos)."""
+
+
+def _sanitizar_segredos(texto: str, api_key: str = "") -> str:
+    """Remove chaves de API, tokens Bearer e parâmetros sensíveis de URLs em mensagens."""
+    limpo = str(texto or "")
+    if api_key and len(api_key.strip()) >= 4:
+        limpo = limpo.replace(api_key.strip(), "[oculto]")
+    limpo = re.sub(r"([?&](?:key|api_key)=)[^&\s\"']+", r"\1[oculto]", limpo, flags=re.IGNORECASE)
+    limpo = re.sub(r"(Bearer\s+)[A-Za-z0-9._-]+", r"\1[oculto]", limpo, flags=re.IGNORECASE)
+    limpo = re.sub(r"\b(?:AIza|sk-ant-|sk-|AQ\.)[A-Za-z0-9._-]{6,}", "[chave-oculta]", limpo)
+    return limpo
+
+
+def _limpar_texto(valor: Any, max_len: int = 1200) -> str:
+    if valor is None:
+        return ""
+    txt = CTRL_CHARS_RE.sub("", str(valor)).strip()
+    txt = _sanitizar_segredos(txt)
+    if len(txt) > max_len:
+        txt = txt[: max_len - 1].rstrip() + "…"
+    return txt
 
 
 def carregar_env_arquivo(env_path: Path) -> None:
@@ -129,7 +164,7 @@ def obter_status_llm(env: dict[str, str] | None = None) -> dict[str, Any]:
             "modo_padrao": "local",
             "mensagem": (
                 "Nenhum LLM configurado. O Crivarium funciona normalmente em modo local "
-                "(casos auditados V01–V08 + triagem FTS5 e grafo). Para habilitar análise "
+                "(casos auditados V01–V20 + triagem FTS5 e grafo). Para habilitar análise "
                 "profunda de textos livres, configure .env a partir de .env.example."
             ),
         }
@@ -143,16 +178,22 @@ def obter_status_llm(env: dict[str, str] | None = None) -> dict[str, Any]:
 
 
 def _extrair_json(texto: str) -> dict[str, Any]:
-    bruto = texto.strip()
+    bruto = str(texto or "").strip()
+    if not bruto:
+        raise ValueError("Resposta do LLM veio vazia (JSON ausente).")
     m = JSON_BLOCK_RE.search(bruto)
     if m:
         bruto = m.group(1)
     else:
         i = bruto.find("{")
         j = bruto.rfind("}")
-        if i != -1 and j > i:
-            bruto = bruto[i: j + 1]
-    obj = json.loads(bruto)
+        if i == -1 or j <= i:
+            raise ValueError("Resposta do LLM não contém objeto JSON completo (JSON malformado ou truncado).")
+        bruto = bruto[i: j + 1]
+    try:
+        obj = json.loads(bruto)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"JSON malformado ou truncado na resposta do LLM ({exc.msg}).") from exc
     if not isinstance(obj, dict):
         raise ValueError("Resposta do LLM não é um objeto JSON.")
     return obj
@@ -161,25 +202,33 @@ def _extrair_json(texto: str) -> dict[str, Any]:
 def _montar_prompts(texto_usuario: str, contexto: dict[str, Any]) -> tuple[str, str]:
     sistema = (
         "Você é o motor racional do Crivarium. Avalie a coerência da entrada do usuário "
-        "EXCLUSIVAMENTE com base nas evidências fornecidas abaixo (Pentateuco Espírita, Nível 1). "
-        "Regras obrigatórias:\n"
-        "1. NUNCA invente IDs de bloco (bloco_id) ou IDs de nó (no_id). Use apenas os IDs listados no contexto.\n"
-        "2. Nunca interprete uma resposta isolada sem considerar sua pergunta original.\n"
-        "3. Se as evidências não forem suficientes para julgar, use NAO_ABORDADO ou TENSAO.\n"
-        "4. Separe a entrada em afirmações atômicas (A1, A2, ...).\n"
-        "5. Responda SOMENTE com um objeto JSON válido no formato:\n"
+        "EXCLUSIVAMENTE com base nas evidências fornecidas abaixo (Camada 0 e Camadas 1–4).\n"
+        "Hierarquia de fontes (M-HIERARQUIA):\n"
+        "- Nível 1 primário (núcleo normativo): Pentateuco Espírita (LE, LM, ESE, CI, AG). "
+        "Tem precedência normativa principal na avaliação de coerência.\n"
+        "- Nível 1 complementar (apoio histórico do Codificador): OP (Obras Póstumas), QEE "
+        "(O que é o Espiritismo) e RE-1858 a RE-1869 (Revista Espírita). Complementam, ilustram "
+        "e contextualizam o Pentateuco, nunca o revogam silenciosamente; diante de eventual "
+        "divergência ou evolução histórica, registre TENSAO e priorize o Pentateuco.\n"
+        "Regras obrigatórias (M-ANTI-ALUCINACAO):\n"
+        "1. NUNCA invente IDs de bloco (bloco_id) ou IDs de nó (no_id). Use apenas os IDs exatos listados no contexto.\n"
+        "2. Regra contextual estrita: em LE e QEE, NUNCA interprete ou cite uma resposta isoladamente sem considerar e preservar sua pergunta/subpergunta original.\n"
+        "3. Todo veredito categórico (COMPATIVEL, COMPATIVEL_COM_RESSALVAS, INCOMPATIVEL_DIRETO, INCOMPATIVEL_DERIVADO) exige ao menos um bloco_id válido citado.\n"
+        "4. Se as evidências não cobrirem integralmente as afirmações, marque cobertura_completa como false e use NAO_ABORDADO, COBERTURA_INSUFICIENTE ou TENSAO.\n"
+        "5. Separe a entrada em afirmações atômicas (A1, A2, ...).\n"
+        "6. Responda SOMENTE com um objeto JSON válido no formato:\n"
         "{\n"
         '  "titulo": "síntese curta em pt-BR",\n'
         '  "formulacao_caridosa": "reformulação fiel e clara da entrada",\n'
-        '  "veredito_geral": "COMPATIVEL|INCOMPATIVEL_DIRETO|INCOMPATIVEL_DERIVADO|TENSAO|NAO_ABORDADO|FORA_DO_ESCOPO",\n'
+        '  "veredito_geral": "COMPATIVEL|COMPATIVEL_COM_RESSALVAS|INCOMPATIVEL_DIRETO|INCOMPATIVEL_DERIVADO|TENSAO|NAO_ABORDADO|FORA_DO_ESCOPO|COBERTURA_INSUFICIENTE",\n'
         '  "confianca": "alta|media|baixa",\n'
         '  "cobertura_completa": false,\n'
-        '  "ressalva_geral": "limites ou nuances importantes",\n'
+        '  "ressalva_geral": "limites, hierarquia das fontes ou nuances importantes",\n'
         '  "afirmacoes_atomicas": [\n'
         "    {\n"
         '      "id": "A1",\n'
         '      "enunciado": "afirmação atômica avaliada",\n'
-        '      "veredito": "COMPATIVEL|INCOMPATIVEL_DIRETO|INCOMPATIVEL_DERIVADO|TENSAO|NAO_ABORDADO|FORA_DO_ESCOPO",\n'
+        '      "veredito": "COMPATIVEL|COMPATIVEL_COM_RESSALVAS|INCOMPATIVEL_DIRETO|INCOMPATIVEL_DERIVADO|TENSAO|NAO_ABORDADO|FORA_DO_ESCOPO|COBERTURA_INSUFICIENTE",\n'
         '      "confianca": "alta|media|baixa",\n'
         '      "explicacao": "argumentação lógica clara e concisa em pt-BR",\n'
         '      "blocos_citados": ["LE-q0013-3"],\n'
@@ -218,26 +267,136 @@ def _montar_prompts(texto_usuario: str, contexto: dict[str, Any]) -> tuple[str, 
             bid = bl["id"]
             if bid in vistos_bl:
                 continue
-            vistos_bl.add(bid)
+            obra = str(bl.get("obra") or "")
+            tipo_bl = str(bl.get("tipo") or "")
             perg = bl.get("pergunta_questao")
+            if obra in OBRAS_PERGUNTA_OBRIGATORIA and tipo_bl == "resposta" and not perg:
+                continue
+            vistos_bl.add(bid)
+            camada_h = "Pentateuco · primário" if obra in OBRAS_PENTATEUCO else "Apoio · complementar"
             txt = (bl.get("texto") or "").strip()
             if len(txt) > 550:
                 txt = txt[:550] + "…"
-            if perg and bl.get("tipo") != "pergunta":
-                linhas.append(f"- {bid} ({bl.get('obra')} · {bl.get('tipo')})\n  Pergunta: {perg}\n  Texto: {txt}")
+            if perg and tipo_bl not in ("pergunta", "subpergunta"):
+                linhas.append(
+                    f"- {bid} ({obra} · {camada_h} · {tipo_bl})\n"
+                    f"  Pergunta original: {perg}\n"
+                    f"  Texto: {txt}"
+                )
             else:
-                linhas.append(f"- {bid} ({bl.get('obra')} · {bl.get('tipo')}): {txt}")
+                linhas.append(f"- {bid} ({obra} · {camada_h} · {tipo_bl}): {txt}")
             if len(vistos_bl) >= 14:
                 break
 
     return sistema, "\n".join(linhas)
 
 
-def _chamar_http_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout_s: int) -> dict[str, Any]:
+def _ler_detalhe_http_error(err: urllib.error.HTTPError, api_key: str) -> str:
+    try:
+        bruto = err.read(4096).decode("utf-8", errors="replace")
+    except Exception:
+        bruto = ""
+    if not bruto:
+        return ""
+    try:
+        obj = json.loads(bruto)
+        if isinstance(obj, dict):
+            erro = obj.get("error")
+            if isinstance(erro, dict):
+                partes = [
+                    str(erro.get("status") or ""),
+                    str(erro.get("message") or ""),
+                ]
+                for d in erro.get("details") or []:
+                    if isinstance(d, dict) and d.get("reason"):
+                        partes.append(str(d["reason"]))
+                msg = " · ".join(p for p in partes if p)
+                if msg:
+                    return _sanitizar_segredos(msg, api_key)
+    except Exception:
+        pass
+    return _sanitizar_segredos(bruto[:300], api_key)
+
+
+def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
+    code = int(getattr(err, "code", 0) or 0)
+    detalhe = _ler_detalhe_http_error(err, cfg.api_key)
+    detalhe_up = detalhe.upper()
+
+    if code == 401:
+        if cfg.provedor == "gemini" and (
+            "ACCESS_TOKEN_TYPE_UNSUPPORTED" in detalhe_up
+            or (cfg.api_key and not cfg.api_key.startswith("AIza"))
+        ):
+            return (
+                "Credencial recusada pelo Gemini (HTTP 401 · ACCESS_TOKEN_TYPE_UNSUPPORTED): "
+                "o token configurado não é uma chave AI Studio padrão (`AIza...`). "
+                "Use uma chave `GEMINI_API_KEY=AIza...` com `gemini-2.5-flash` ou configure "
+                "outro provedor (ex.: Ollama local ou OpenAI) no .env."
+            )
+        return (
+            f"Falha de autenticação no provedor {cfg.provedor} (HTTP 401). "
+            "Verifique a chave configurada em .env ou utilize o modo local / Ollama."
+        )
+
+    if code == 403:
+        return (
+            f"Acesso negado pelo provedor {cfg.provedor} (HTTP 403 para o modelo `{cfg.modelo}`). "
+            "Verifique permissões da conta/chave ou alterne para `gemini-2.5-flash` / Ollama local."
+        )
+
+    if code == 404:
+        return (
+            f"Modelo ou endpoint não encontrado no provedor {cfg.provedor} "
+            f"(HTTP 404 para `{cfg.modelo}`). Verifique `CRIVARIUM_LLM_MODEL` "
+            "(ex.: `gemini-2.5-flash`, `gpt-4o-mini` ou `llama3.1` no Ollama) e a URL base."
+        )
+
+    if code == 429:
+        return (
+            f"Limite de requisições ou cota excedida no provedor {cfg.provedor} (HTTP 429). "
+            "Aguarde antes de tentar novamente ou use `gemini-2.5-flash` / Ollama local."
+        )
+
+    sufixo = f" ({detalhe[:160]})" if detalhe else ""
+    return (
+        f"Erro HTTP {code} ao consultar {cfg.provedor} ({cfg.modelo}){sufixo}. "
+        "Verifique o serviço ou utilize o modo local."
+    )
+
+
+def _chamar_http_json(
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    timeout_s: int,
+    cfg: ConfigLLM | None = None,
+) -> dict[str, Any]:
     dados = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=dados, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    api_key = cfg.api_key if cfg else ""
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        try:
+            if cfg is not None:
+                msg = _diagnosticar_erro_http(err, cfg)
+            else:
+                msg = f"Erro HTTP {err.code} ao consultar LLM."
+        finally:
+            err.close()
+        raise ErroLLM(_sanitizar_segredos(msg, api_key)) from None
+    except urllib.error.URLError as err:
+        razao = _sanitizar_segredos(str(getattr(err, "reason", err)), api_key)
+        alvo = f"{cfg.provedor} ({cfg.modelo})" if cfg else "LLM"
+        raise ErroLLM(f"Falha de conexão com {alvo}: {razao}") from None
+    except (TimeoutError, OSError) as err:
+        det = _sanitizar_segredos(str(err), api_key)
+        alvo = f"{cfg.provedor} ({cfg.modelo})" if cfg else "LLM"
+        raise ErroLLM(f"Tempo esgotado ou erro de rede ao consultar {alvo}: {det}") from None
+    except json.JSONDecodeError as err:
+        raise ErroLLM(f"Resposta HTTP inválida do provedor LLM ({err.msg}).") from None
 
 
 def chamar_llm(cfg: ConfigLLM, sistema: str, usuario: str) -> str:
@@ -253,8 +412,11 @@ def chamar_llm(cfg: ConfigLLM, sistema: str, usuario: str) -> str:
                 {"role": "user", "content": usuario},
             ],
         }
-        res = _chamar_http_json(f"{cfg.base_url}/chat/completions", payload, headers, cfg.timeout_s)
-        return str(res["choices"][0]["message"]["content"])
+        res = _chamar_http_json(f"{cfg.base_url}/chat/completions", payload, headers, cfg.timeout_s, cfg=cfg)
+        choices = res.get("choices") or []
+        if not choices or not isinstance(choices[0], dict) or "message" not in choices[0]:
+            raise ErroLLM(f"Resposta inesperada do provedor {cfg.provedor} (sem campo choices/message).")
+        return str(choices[0]["message"].get("content") or "")
 
     if cfg.provedor == "anthropic":
         headers = {
@@ -269,8 +431,10 @@ def chamar_llm(cfg: ConfigLLM, sistema: str, usuario: str) -> str:
             "system": sistema,
             "messages": [{"role": "user", "content": usuario}],
         }
-        res = _chamar_http_json(f"{cfg.base_url}/v1/messages", payload, headers, cfg.timeout_s)
-        partes = [p.get("text", "") for p in res.get("content") or [] if p.get("type") == "text"]
+        res = _chamar_http_json(f"{cfg.base_url}/v1/messages", payload, headers, cfg.timeout_s, cfg=cfg)
+        partes = [p.get("text", "") for p in res.get("content") or [] if isinstance(p, dict) and p.get("type") == "text"]
+        if not partes:
+            raise ErroLLM("Resposta vazia da API Anthropic.")
         return "\n".join(partes)
 
     if cfg.provedor == "gemini":
@@ -280,39 +444,81 @@ def chamar_llm(cfg: ConfigLLM, sistema: str, usuario: str) -> str:
             "contents": [{"role": "user", "parts": [{"text": usuario}]}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
         }
-        res = _chamar_http_json(url, payload, {"Content-Type": "application/json"}, cfg.timeout_s)
+        res = _chamar_http_json(url, payload, {"Content-Type": "application/json"}, cfg.timeout_s, cfg=cfg)
         cands = res.get("candidates") or []
-        return str(cands[0]["content"]["parts"][0]["text"])
+        if not cands:
+            raise ErroLLM("Resposta vazia da API Gemini (nenhum candidato retornado).")
+        partes = ((cands[0].get("content") or {}).get("parts")) or []
+        if not partes or "text" not in partes[0]:
+            raise ErroLLM("Resposta inesperada da API Gemini (sem texto em candidates).")
+        return str(partes[0]["text"])
 
     raise ValueError(f"Provedor LLM desconhecido: {cfg.provedor}")
 
 
+def _bloco_resposta_tem_pergunta(con: sqlite3.Connection, unidade_id: str, ordem: int) -> bool:
+    row = con.execute(
+        """
+        SELECT 1 FROM blocos
+        WHERE unidade_id = ? AND tipo IN ('pergunta', 'subpergunta') AND ordem < ?
+        LIMIT 1
+        """,
+        (unidade_id, ordem),
+    ).fetchone()
+    if row is not None:
+        return True
+    row_first = con.execute(
+        "SELECT 1 FROM blocos WHERE unidade_id = ? AND tipo = 'pergunta' LIMIT 1",
+        (unidade_id,),
+    ).fetchone()
+    return row_first is not None
+
+
 def validar_resposta_llm(con: sqlite3.Connection, bruto: dict[str, Any]) -> dict[str, Any]:
-    """Aplica trava anti-alucinação estrita validando cada ID contra build/crivarium.db."""
+    """Aplica trava anti-alucinação estrita validando cada ID e contexto contra build/crivarium.db."""
+    if not isinstance(bruto, dict):
+        raise ValueError("Estrutura de resposta do LLM inválida (esperado objeto JSON).")
+
     alertas: list[str] = []
 
     def filtrar_blocos(ids: Any) -> list[str]:
+        if ids is None:
+            return []
         if not isinstance(ids, list):
+            alertas.append("Campo blocos_citados inválido (esperado lista); citações ignoradas.")
             return []
         validos: list[str] = []
         for raw in ids:
-            bid = str(raw).strip()
+            bid = _limpar_texto(raw, max_len=80)
             if not bid:
                 continue
-            row = con.execute("SELECT 1 FROM blocos WHERE id = ?", (bid,)).fetchone()
-            if row:
-                if bid not in validos:
-                    validos.append(bid)
-            else:
+            row = con.execute(
+                "SELECT id, unidade_id, obra, ordem, tipo FROM blocos WHERE id = ?",
+                (bid,),
+            ).fetchone()
+            if not row:
                 alertas.append(f"bloco_id inexistente removido pela trava anti-alucinação: {bid}")
+                continue
+            _, unidade_id, obra, ordem, tipo_bl = row[0], row[1], row[2], row[3], row[4]
+            if obra in OBRAS_PERGUNTA_OBRIGATORIA and tipo_bl == "resposta":
+                if not _bloco_resposta_tem_pergunta(con, str(unidade_id), int(ordem)):
+                    alertas.append(
+                        f"bloco_id {bid} ({obra}) é resposta sem pergunta/subpergunta pareada e foi removido pela trava contextual."
+                    )
+                    continue
+            if bid not in validos:
+                validos.append(bid)
         return validos
 
     def filtrar_nos(ids: Any) -> list[str]:
+        if ids is None:
+            return []
         if not isinstance(ids, list):
+            alertas.append("Campo nos_citados inválido (esperado lista); referências ignoradas.")
             return []
         validos: list[str] = []
         for raw in ids:
-            nid = str(raw).strip()
+            nid = _limpar_texto(raw, max_len=80)
             if not nid:
                 continue
             row = con.execute("SELECT 1 FROM nos WHERE id = ?", (nid,)).fetchone()
@@ -323,17 +529,26 @@ def validar_resposta_llm(con: sqlite3.Connection, bruto: dict[str, Any]) -> dict
                 alertas.append(f"no_id inexistente removido pela trava anti-alucinação: {nid}")
         return validos
 
+    raw_atomicas = bruto.get("afirmacoes_atomicas")
+    if raw_atomicas is None:
+        raw_atomicas = []
+    elif not isinstance(raw_atomicas, list):
+        alertas.append("Campo afirmacoes_atomicas inválido (esperado lista); ignorado pela auditoria.")
+        raw_atomicas = []
+
     atomicas_limpas: list[dict[str, Any]] = []
     todos_blocos: list[str] = []
-    for idx, item in enumerate(bruto.get("afirmacoes_atomicas") or [], start=1):
+    alguma_sem_cobertura = False
+    for idx, item in enumerate(raw_atomicas, start=1):
         if not isinstance(item, dict):
+            alertas.append(f"Item #{idx} de afirmacoes_atomicas ignorado por formato inválido.")
             continue
-        aid = str(item.get("id") or f"A{idx}").strip()
-        ver = str(item.get("veredito") or "NAO_ABORDADO").strip().upper()
+        aid = _limpar_texto(item.get("id") or f"A{idx}", max_len=24) or f"A{idx}"
+        ver = _limpar_texto(item.get("veredito") or "NAO_ABORDADO", max_len=40).upper()
         if ver not in VEREDITOS_VALIDOS:
             alertas.append(f"Veredito inválido em {aid} ({ver}); reclassificado como TENSAO.")
             ver = "TENSAO"
-        conf = str(item.get("confianca") or "media").strip().lower()
+        conf = _limpar_texto(item.get("confianca") or "media", max_len=16).lower()
         if conf not in CONFIANCAS_VALIDAS:
             conf = "media"
         bcits = filtrar_blocos(item.get("blocos_citados"))
@@ -347,29 +562,32 @@ def validar_resposta_llm(con: sqlite3.Connection, bruto: dict[str, Any]) -> dict
             ver = "NAO_ABORDADO"
             conf = "baixa"
 
+        if ver in ("NAO_ABORDADO", "COBERTURA_INSUFICIENTE") or not bcits:
+            alguma_sem_cobertura = True
+
         nos_rel = []
         if ncits:
             ph = ",".join("?" * len(ncits))
             for r in con.execute(f"SELECT id, tipo, titulo FROM nos WHERE id IN ({ph})", ncits).fetchall():
-                nos_rel.append(dict(r))
+                nos_rel.append({"id": r[0], "tipo": r[1], "titulo": r[2]})
 
         atomicas_limpas.append({
             "id": aid,
-            "enunciado": str(item.get("enunciado") or "").strip(),
+            "enunciado": _limpar_texto(item.get("enunciado"), max_len=800),
             "tipo": "analise_llm_aterrada",
             "veredito": ver,
             "confianca": conf,
-            "explicacao": str(item.get("explicacao") or "").strip(),
+            "explicacao": _limpar_texto(item.get("explicacao"), max_len=1600),
             "blocos_citados": bcits,
             "nos_citados": ncits,
             "nos_relacionados": nos_rel,
         })
 
-    ver_geral = str(bruto.get("veredito_geral") or "NAO_ABORDADO").strip().upper()
+    ver_geral = _limpar_texto(bruto.get("veredito_geral") or "NAO_ABORDADO", max_len=40).upper()
     if ver_geral not in VEREDITOS_VALIDOS:
         alertas.append(f"Veredito geral inválido ({ver_geral}); reclassificado como TENSAO.")
         ver_geral = "TENSAO"
-    conf_geral = str(bruto.get("confianca") or "media").strip().lower()
+    conf_geral = _limpar_texto(bruto.get("confianca") or "media", max_len=16).lower()
     if conf_geral not in CONFIANCAS_VALIDAS:
         conf_geral = "media"
 
@@ -380,13 +598,30 @@ def validar_resposta_llm(con: sqlite3.Connection, bruto: dict[str, Any]) -> dict
         ver_geral = "NAO_ABORDADO"
         conf_geral = "baixa"
 
+    cob_raw = bool(bruto.get("cobertura_completa"))
+    cobertura_final = (
+        cob_raw
+        and bool(todos_blocos)
+        and bool(atomicas_limpas)
+        and not alguma_sem_cobertura
+        and ver_geral not in ("NAO_ABORDADO", "COBERTURA_INSUFICIENTE")
+    )
+    if cob_raw and not cobertura_final:
+        alertas.append(
+            "cobertura_completa rebaixada para false por ausência de cobertura integral em todas as afirmações."
+        )
+
+    titulo = _limpar_texto(bruto.get("titulo"), max_len=240) or "Análise aterrada pela Codificação"
+    form_caridosa = _limpar_texto(bruto.get("formulacao_caridosa"), max_len=1000) or None
+    ressalva = _limpar_texto(bruto.get("ressalva_geral"), max_len=1200) or None
+
     return {
-        "titulo": str(bruto.get("titulo") or "Análise aterrada pela Codificação").strip(),
-        "formulacao_caridosa": (str(bruto.get("formulacao_caridosa")).strip() if bruto.get("formulacao_caridosa") else None),
+        "titulo": titulo,
+        "formulacao_caridosa": form_caridosa,
         "veredito_geral": ver_geral,
         "confianca": conf_geral,
-        "cobertura_completa": bool(bruto.get("cobertura_completa")) and bool(todos_blocos),
-        "ressalva_geral": (str(bruto.get("ressalva_geral")).strip() if bruto.get("ressalva_geral") else None),
+        "cobertura_completa": cobertura_final,
+        "ressalva_geral": ressalva,
         "afirmacoes_atomicas": atomicas_limpas,
         "blocos_validos": list(dict.fromkeys(todos_blocos)),
         "alertas_auditoria": alertas,
@@ -401,7 +636,10 @@ def analisar_com_llm(
 ) -> dict[str, Any]:
     sistema, usuario = _montar_prompts(texto_usuario, contexto)
     resposta_txt = chamar_llm(cfg, sistema, usuario)
-    bruto = _extrair_json(resposta_txt)
+    try:
+        bruto = _extrair_json(resposta_txt)
+    except (ValueError, json.JSONDecodeError) as exc:
+        raise ErroLLM(_sanitizar_segredos(str(exc), cfg.api_key)) from None
     validado = validar_resposta_llm(con, bruto)
     validado["provedor"] = cfg.provedor
     validado["modelo"] = cfg.modelo

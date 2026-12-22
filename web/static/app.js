@@ -37,11 +37,13 @@ const EXAMPLES = [
 
 const VERDICT_META = {
   COMPATIVEL: { label: "Compatível", cls: "badge-compatible", icon: "✓" },
+  COMPATIVEL_COM_RESSALVAS: { label: "Compatível c/ ressalvas", cls: "badge-compatible", icon: "✓" },
   INCOMPATIVEL_DIRETO: { label: "Incompatível direto", cls: "badge-incompatible", icon: "✕" },
   INCOMPATIVEL_DERIVADO: { label: "Incompatível derivado", cls: "badge-incompatible", icon: "✕" },
   TENSAO: { label: "Tensão / Ressalvas", cls: "badge-tension", icon: "⚠" },
   NAO_ABORDADO: { label: "Não abordado", cls: "badge-unaddressed", icon: "○" },
   FORA_DO_ESCOPO: { label: "Fora do escopo", cls: "badge-scope", icon: "◇" },
+  COBERTURA_INSUFICIENTE: { label: "Cobertura insuficiente", cls: "badge-unaddressed", icon: "○" },
   TRIAGEM_LOCAL: { label: "Triagem local", cls: "badge-primary-soft", icon: "◎" },
 };
 
@@ -86,7 +88,7 @@ function renderSnippet(texto) {
 }
 
 function isBlockId(ref) {
-  return /^(LE|LM|ESE|CI|AG|OP|QEE)-/.test(ref);
+  return /^(?:LE|LM|ESE|CI|AG|OP|QEE|RE\d{4})-/.test(ref);
 }
 
 function isMobile() {
@@ -185,7 +187,7 @@ function renderBasePopover() {
       <strong>Proposições:</strong> ${esc(state.resumo.por_tipo.Proposicao || 0)}
     </p>
     <p class="muted-sm" style="margin-top:8px;font-size:11.5px;">
-      <strong>Motor:</strong> ${state.llmStatus?.disponivel ? `LLM (${esc(state.llmStatus.provedor)} · ${esc(state.llmStatus.modelo)})` : "Local (V01–V08 + FTS5/grafo)"}
+      <strong>Motor:</strong> ${state.llmStatus?.disponivel ? `LLM (${esc(state.llmStatus.provedor)} · ${esc(state.llmStatus.modelo)})` : "Local (V01–V20 + FTS5/grafo)"}
     </p>
   `;
 }
@@ -207,7 +209,7 @@ function openHelpGuide() {
   const html = `
     <div class="help-guide">
       <h4>O que é o Crivarium?</h4>
-      <p>É um crivo racional sobre as 5 obras básicas de Allan Kardec (Pentateuco Espírita). Ele não dá respostas dogmáticas: toda afirmação avaliada aponta para o texto literal exato, com a pergunta original.</p>
+      <p>É um crivo racional sobre o Pentateuco Espírita (LE, LM, ESE, CI, AG) e obras de apoio de Allan Kardec (OP, QEE e Revista Espírita 1858–1869). Ele não dá respostas dogmáticas: toda afirmação avaliada aponta para o texto literal exato, com a pergunta original.</p>
 
       <h4>As 3 abas</h4>
       <ul>
@@ -423,12 +425,23 @@ function buildMarkdownReport(res) {
   return lines.join("\n");
 }
 
+function formatBaseConsultada(lista) {
+  const arr = Array.isArray(lista) ? lista : [];
+  if (!arr.length) return "Pentateuco";
+  const reItems = arr.filter((c) => /^RE-\d{4}$/.test(c));
+  if (reItems.length >= 4) {
+    const outros = arr.filter((c) => !/^RE-\d{4}$/.test(c));
+    return `${[...outros, `${reItems[0]}–${reItems[reItems.length - 1]}`].join(", ")} (${arr.length} obras)`;
+  }
+  return arr.join(", ");
+}
+
 function renderCrivoResult(res) {
   state.activeCrivo = res;
   const wrap = document.getElementById("crivo-result");
   const isTriage = res.modo_analise !== "verificacao_auditada";
   const cobLabel = res.cobertura_completa ? "Cobertura completa" : "Cobertura parcial";
-  const baseStr = (res.base_consultada || []).join(", ") || "Pentateuco";
+  const baseStr = formatBaseConsultada(res.base_consultada);
 
   const atomsHtml = (res.afirmacoes_atomicas || []).map((a, idx) => {
     const isOpen = idx === 0 || a.veredito === "INCOMPATIVEL_DIRETO";
@@ -595,7 +608,7 @@ function renderExploreInitial() {
 
     <div class="card">
       <div class="card-header-row" style="margin-bottom:4px">
-        <h3 class="serif-title">Pentateuco (Camada 0 · Fontes literais)</h3>
+        <h3 class="serif-title">Acervo Kardec (Camada 0 · Fontes literais)</h3>
         <span class="meta-hint">${esc(obras.length)} obras oficiais FEB</span>
       </div>
       <div class="catalog-grid">
@@ -776,7 +789,7 @@ async function runSearch(query) {
   }
   document.getElementById("search-input").value = q;
   const wrap = document.getElementById("explore-results");
-  wrap.innerHTML = `<div class="card"><div class="loading-state">Buscando no Pentateuco e no grafo…</div></div>`;
+  wrap.innerHTML = `<div class="card"><div class="loading-state">Buscando nas obras e no grafo…</div></div>`;
   const params = new URLSearchParams({
     q,
     obra: state.exploreFilters.obra,
@@ -1132,11 +1145,8 @@ function bindEvents() {
 
     const jumpObra = ev.target.closest("[data-filter-obra-jump]");
     if (jumpObra) {
-      state.exploreFilters.obra = jumpObra.dataset.filterObraJump;
-      document.querySelectorAll("#filter-obra .chip").forEach((c) => {
-        c.classList.toggle("active", c.dataset.value === state.exploreFilters.obra);
-      });
-      runSearch("princípio");
+      setObraFilterUI(jumpObra.dataset.filterObraJump);
+      runSearch("espírito");
       return;
     }
 
@@ -1240,6 +1250,19 @@ function bindEvents() {
   });
 
   // Search form & filters
+  function setObraFilterUI(val) {
+    state.exploreFilters.obra = val;
+    const isRe = val === "RE" || /^RE-\d{4}$/.test(val);
+    document.querySelectorAll("#filter-obra .chip").forEach((c) => {
+      c.classList.toggle("active", !isRe && c.dataset.value === val);
+    });
+    const reSel = document.getElementById("filter-re-select");
+    if (reSel) {
+      reSel.value = isRe ? val : "";
+      reSel.classList.toggle("active", isRe);
+    }
+  }
+
   document.getElementById("search-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
     runSearch();
@@ -1248,8 +1271,20 @@ function bindEvents() {
     document.getElementById(`filter-${key}`).addEventListener("click", (ev) => {
       const btn = ev.target.closest(".chip");
       if (!btn) return;
-      state.exploreFilters[key] = btn.dataset.value;
-      btn.parentElement.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+      if (key === "obra") {
+        setObraFilterUI(btn.dataset.value);
+      } else {
+        state.exploreFilters[key] = btn.dataset.value;
+        btn.parentElement.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+      }
+      if (state.lastSearchQuery) runSearch(state.lastSearchQuery);
+    });
+  }
+  const reSelect = document.getElementById("filter-re-select");
+  if (reSelect) {
+    reSelect.addEventListener("change", (ev) => {
+      const val = ev.target.value || "TODAS";
+      setObraFilterUI(val);
       if (state.lastSearchQuery) runSearch(state.lastSearchQuery);
     });
   }
@@ -1348,7 +1383,7 @@ async function init() {
     const [resumo, verifs, nos] = await Promise.all([
       apiGet("/api/saude"),
       apiGet("/api/verificacoes"),
-      apiGet("/api/nos?limite=400"),
+      apiGet("/api/nos?limite=500"),
     ]);
     state.resumo = resumo;
     state.llmStatus = resumo.llm || null;

@@ -160,7 +160,7 @@ class CrivariumHandler(BaseHTTPRequestHandler):
                 status = (qs.get("status") or [None])[0]
                 q = (qs.get("q") or [None])[0]
                 incluir_rev = _parse_bool(qs, "incluir_revogados", False)
-                limite = _parse_int(qs, "limite", 120, 1, 500)
+                limite = _parse_int(qs, "limite", 120, 1, 1000)
                 self._send_json(
                     c.listar_nos(
                         con, tipo=tipo, status=status, q=q,
@@ -317,7 +317,7 @@ def main() -> int:
     llm_st = llm_mod.obter_status_llm()
     print(f"Crivarium MVP rodando em http://{args.host}:{args.port}")
     print(f"  Banco: {args.db}")
-    print(f"  Motor: {'LLM aterrado (' + str(llm_st['provedor']) + ' · ' + str(llm_st['modelo']) + ')' if llm_st['disponivel'] else 'Local (V01–V08 + triagem FTS5/grafo)'}")
+    print(f"  Motor: {'LLM aterrado (' + str(llm_st['provedor']) + ' · ' + str(llm_st['modelo']) + ')' if llm_st['disponivel'] else 'Local (V01–V20 + triagem FTS5/grafo)'}")
     print("  Pressione Ctrl+C para encerrar.")
     try:
         srv.serve_forever()

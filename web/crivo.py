@@ -38,7 +38,22 @@ CAMADA_PARA_TIPOS = {
     "axiomas": {"Axioma", "Premissa", "Definicao"},
 }
 
-ORDEM_OBRAS = {"LE": 1, "LM": 2, "ESE": 3, "CI": 4, "AG": 5}
+ORDEM_OBRAS = {
+    "LE": 1,
+    "LM": 2,
+    "ESE": 3,
+    "CI": 4,
+    "AG": 5,
+    "OP": 6,
+    "QEE": 7,
+    **{f"RE-{ano}": 8 + idx for idx, ano in enumerate(range(1858, 1870))},
+}
+
+
+def _obras_ordenadas(con: sqlite3.Connection) -> list[str]:
+    codigos = [r[0] for r in con.execute("SELECT codigo FROM obras").fetchall()]
+    codigos.sort(key=lambda c: (ORDEM_OBRAS.get(c, 99), c))
+    return codigos
 
 
 def _carregar_mapa_obras(con: sqlite3.Connection) -> dict[str, dict[str, Any]]:
@@ -291,16 +306,25 @@ def _extrair_secao_md(corpo_md: str, prefixo_titulo: str) -> str | None:
     return trecho.strip() or None
 
 
-def _fronteira_padrao(obras_consultadas: list[str] | None = None) -> dict[str, Any]:
-    obras = obras_consultadas or ["LE", "LM", "ESE", "CI", "AG"]
+def _fronteira_padrao(
+    obras_consultadas: list[str] | None = None,
+    con: sqlite3.Connection | None = None,
+) -> dict[str, Any]:
+    if obras_consultadas:
+        obras = list(obras_consultadas)
+    elif con is not None:
+        obras = _obras_ordenadas(con)
+    else:
+        obras = list(ORDEM_OBRAS.keys())
     return {
         "nivel_1": {
-            "titulo": "Nível 1 · Allan Kardec (Codificação)",
+            "titulo": "Nível 1 · Allan Kardec (Codificação e Apoio)",
             "status": "Ativo",
             "obras_consultadas": obras,
             "descricao": (
-                "Núcleo normativo consolidado no Pentateuco (LE, LM, ESE, CI e AG) "
-                "compilado em build/crivarium.db com citações literais auditáveis."
+                "Núcleo normativo primário no Pentateuco (LE, LM, ESE, CI e AG) e obras de "
+                "apoio histórico do Codificador (OP, QEE e Revista Espírita 1858–1869) "
+                "compilados em build/crivarium.db com citações literais auditáveis."
             ),
         },
         "nivel_2": {
@@ -411,15 +435,19 @@ def obter_verificacao(con: sqlite3.Connection, vid: str) -> dict[str, Any] | Non
                 contagem_unidade[uid] = contagem_unidade.get(uid, 0) + 1
         if unidade_do_bloco:
             melhor_uid = max(contagem_unidade, key=lambda uid: contagem_unidade[uid])
-            bloco_destaque = next(
-                (bid for bid in todos_blocos if unidade_do_bloco.get(bid) == melhor_uid),
-                todos_blocos[0],
-            )
+            candidatos_u = [bid for bid in todos_blocos if unidade_do_bloco.get(bid) == melhor_uid]
+            nao_perg = None
+            for bid in candidatos_u:
+                t_row = con.execute("SELECT tipo FROM blocos WHERE id = ?", (bid,)).fetchone()
+                if t_row and t_row["tipo"] not in ("pergunta", "subpergunta"):
+                    nao_perg = bid
+                    break
+            bloco_destaque = nao_perg or (candidatos_u[0] if candidatos_u else todos_blocos[0])
         else:
             bloco_destaque = todos_blocos[0]
 
     fronteira_md = _extrair_secao_md(d["corpo_md"], "Fronteira") or _extrair_secao_md(d["corpo_md"], "Ressalva")
-    fronteira = _fronteira_padrao(d["base_consultada"])
+    fronteira = _fronteira_padrao(d["base_consultada"], con=con)
     if fronteira_md:
         fronteira["nota_caso_md"] = fronteira_md
 
@@ -473,10 +501,40 @@ def buscar_avancada(
         consulta,
         limite_nos=limite,
         limite_blocos=limite,
-        obra=obra_norm,
+        obra=None if obra_norm == "RE" else obra_norm,
         voz=voz_norm,
         incluir_revogados=incluir_revogados,
     )
+
+    if obra_norm == "RE":
+        filtros_re = ["b.obra LIKE 'RE-%'"]
+        extra_re: list[Any] = []
+        if voz_norm:
+            filtros_re.append("b.tipo = ?")
+            extra_re.append(voz_norm)
+        sql_re = f"""
+            SELECT b.id, b.unidade_id, b.obra, b.ordem, b.tipo, u.questao, u.parte, u.capitulo, u.secao,
+                   snippet(fts_blocos, 5, '«', '»', '…', 24) AS trecho,
+                   b.texto,
+                   bm25(fts_blocos, 0, 0, 0, 0, 2.0, 1.0) AS score
+            FROM fts_blocos
+            JOIN blocos b ON b.id = fts_blocos.bloco_id
+            JOIN unidades u ON u.id = b.unidade_id
+            WHERE fts_blocos MATCH ? AND {" AND ".join(filtros_re)}
+            ORDER BY score
+            LIMIT ?
+        """
+        re_raw, modo_re = b.consultar_fts(con, sql_re, consulta, tuple(extra_re), limite, permitir_or=False)
+        re_rows = []
+        for r in re_raw:
+            d = dict(r)
+            d["pergunta_questao"] = b.pergunta_do_bloco(con, d["unidade_id"], d["ordem"])
+            d["modo_busca"] = modo_re
+            re_rows.append(d)
+        res["blocos_busca_direta"] = re_rows
+        res["blocos_relacionados_grafo"] = [
+            bl for bl in res["blocos_relacionados_grafo"] if str(bl.get("obra") or "").startswith("RE-")
+        ]
 
     # Se filtro de camada foi aplicado
     if camada_norm == "texto":
@@ -612,7 +670,7 @@ def obter_grafo(
 
 
 def _casar_verificacao_existente(con: sqlite3.Connection, texto: str) -> dict[str, Any] | None:
-    """Identifica correspondência forte com um caso auditado da Camada 5 (V01–V08)."""
+    """Identifica correspondência forte com um caso auditado da Camada 5 (V01–V20)."""
     txt_norm = b.sem_acento(texto).strip()
     termos_in = {b.sem_acento(t) for t in b.extrair_termos(texto) if len(b.sem_acento(t)) >= 3}
     if not termos_in:
@@ -673,9 +731,16 @@ def passar_pelo_crivo(
         modo_norm = "auto"
 
     # 1. Em modo auto/local, prioriza correspondência forte com caso auditado da Camada 5
+    obra_up = obra.upper().strip() if obra and obra.strip() else None
     if modo_norm != "llm":
         caso = _casar_verificacao_existente(con, entrada)
-        if caso and (not obra or obra.upper() in ("TODAS", *(caso["base_consultada"] or []))):
+        obra_compativel = (
+            not obra_up
+            or obra_up == "TODAS"
+            or (obra_up == "RE" and any(x.startswith("RE-") for x in (caso["base_consultada"] or [])))
+            or obra_up in (caso["base_consultada"] or [])
+        ) if caso else False
+        if caso and obra_compativel:
             return {
                 "modo_analise": "verificacao_auditada",
                 "rotulo_modo": "Caso auditado (Camada 5)",
@@ -703,7 +768,14 @@ def passar_pelo_crivo(
 
     # 2. Recuperação aterrada (FTS5 + grafo + teses incompatíveis)
     busca_global = buscar_avancada(con, entrada, obra=obra, limite=10)
-    base_cons = [obra.upper()] if obra and obra.upper() != "TODAS" else ["LE", "LM", "ESE", "CI", "AG"]
+    obras_disp = _obras_ordenadas(con)
+    if obra_up and obra_up != "TODAS":
+        if obra_up == "RE":
+            base_cons = [c for c in obras_disp if c.startswith("RE-")] or ["RE"]
+        else:
+            base_cons = [obra_up]
+    else:
+        base_cons = obras_disp
     alertas_llm: list[str] = []
 
     # 3. Se LLM estiver configurado e solicitado/auto, roda análise aterrada com trava M-ANTI-ALUCINACAO
@@ -721,7 +793,7 @@ def passar_pelo_crivo(
                     ).fetchone()
                     if br:
                         blocos_resumo_llm.append(_enriquecer_bloco_resumo(con, mapa_obras, dict(br)))
-                fronteira = _fronteira_padrao(base_cons)
+                fronteira = _fronteira_padrao(base_cons, con=con)
                 if res_llm.get("ressalva_geral"):
                     fronteira["nota_caso_md"] = res_llm["ressalva_geral"]
                 return {
@@ -750,7 +822,8 @@ def passar_pelo_crivo(
                     "alertas_auditoria": res_llm["alertas_auditoria"],
                 }
             except Exception as exc:  # noqa: BLE001
-                alertas_llm.append(f"LLM indisponível ({exc}); executada triagem local determinística.")
+                msg_limpa = llm_mod._sanitizar_segredos(str(exc), cfg_llm.api_key)
+                alertas_llm.append(f"LLM indisponível ({msg_limpa}); executada triagem local determinística.")
         elif modo_norm == "llm":
             alertas_llm.append("Nenhum LLM configurado em .env; executada triagem local determinística.")
 
@@ -874,7 +947,7 @@ def passar_pelo_crivo(
         "base_consultada": base_cons,
         "afirmacoes_atomicas": atomicas,
         "incompativeis_conhecidas": busca_global["incompativeis_conhecidas"],
-        "fronteira_fontes": _fronteira_padrao(base_cons),
+        "fronteira_fontes": _fronteira_padrao(base_cons, con=con),
         "bloco_destaque": blocos_ids_vistos[0] if blocos_ids_vistos else None,
         "blocos_resumo": blocos_resumo[:10],
         "nos_relacionados": list(nos_vistos.values())[:10],

@@ -7,10 +7,13 @@ Uso:
 
 from __future__ import annotations
 
+import io
 import json
+import sqlite3
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -19,11 +22,21 @@ if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
 from ferramentas import buscar as b  # noqa: E402
+from ferramentas import compilar as comp_mod  # noqa: E402
 from web import crivo as c  # noqa: E402
 from web import llm as llm_mod  # noqa: E402
 
 
 class TestLLMGuardrails(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmpdir = tempfile.TemporaryDirectory()
+        info = comp_mod.compilar(comp_mod.RAIZ, Path(cls._tmpdir.name), estrito=True)
+        cls.db_path = info["db"]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmpdir.cleanup()
     def test_detectar_config_e_status_nao_expoe_chave(self):
         st_off = llm_mod.obter_status_llm({})
         self.assertFalse(st_off["disponivel"])
@@ -53,7 +66,7 @@ class TestLLMGuardrails(unittest.TestCase):
                 self.assertEqual(llm_mod.os.environ["CRIVARIUM_TEST_B"], "aspas")
 
     def test_trava_anti_alucinacao_remove_ids_falsos_e_rebaixa_veredito(self):
-        con = b.abrir_db()
+        con = b.abrir_db(self.db_path)
         try:
             # Caso 1: mistura de ID real e falso -> mantém real, remove falso e registra alerta
             bruto1 = {
@@ -107,7 +120,7 @@ class TestLLMGuardrails(unittest.TestCase):
             con.close()
 
     def test_crivo_usa_llm_quando_disponivel_e_faz_fallback_em_erro(self):
-        con = b.abrir_db()
+        con = b.abrir_db(self.db_path)
         try:
             cfg = llm_mod.ConfigLLM(
                 provedor="openai_compat",
@@ -150,6 +163,218 @@ class TestLLMGuardrails(unittest.TestCase):
                 self.assertTrue(any("rede indisponível" in a for a in res_fb["alertas_auditoria"]))
         finally:
             con.close()
+
+    def test_diagnostico_http_401_403_404_429_sem_vazar_chave(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            def fazer_http_error(code: int, url: str, body_dict: dict) -> urllib.error.HTTPError:
+                raw = json.dumps(body_dict).encode("utf-8")
+                return urllib.error.HTTPError(
+                    url=url,
+                    code=code,
+                    msg=f"HTTP {code}",
+                    hdrs={},
+                    fp=io.BytesIO(raw),
+                )
+
+            # 1) Gemini 401 com ACCESS_TOKEN_TYPE_UNSUPPORTED e token não-AIza
+            fake_aq = "AQ.Ab8FAKE_TOKEN_NAO_VAZAR_999"
+            cfg_gem = llm_mod.ConfigLLM(
+                provedor="gemini",
+                modelo="gemini-4-hydrogen",
+                base_url="https://generativelanguage.googleapis.com",
+                api_key=fake_aq,
+            )
+            err_401_gem = fazer_http_error(
+                401,
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={fake_aq}",
+                {
+                    "error": {
+                        "code": 401,
+                        "message": f"API keys are not supported by this API. key={fake_aq}",
+                        "status": "UNAUTHENTICATED",
+                        "details": [{"reason": "ACCESS_TOKEN_TYPE_UNSUPPORTED"}],
+                    }
+                },
+            )
+            with mock.patch("urllib.request.urlopen", side_effect=err_401_gem):
+                with self.assertRaises(llm_mod.ErroLLM) as ctx:
+                    llm_mod.chamar_llm(cfg_gem, "sys", "usr")
+                msg = str(ctx.exception)
+                self.assertIn("401", msg)
+                self.assertIn("ACCESS_TOKEN_TYPE_UNSUPPORTED", msg)
+                self.assertIn("AIza", msg)
+                self.assertIn("gemini-2.5-flash", msg)
+                self.assertNotIn(fake_aq, msg)
+                self.assertNotIn("AQ.Ab8", msg)
+
+            # 2) Fallback completo no Crivo sem vazar a chave fake
+            err_401_crivo = fazer_http_error(
+                401,
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={fake_aq}",
+                {"error": {"status": "UNAUTHENTICATED", "details": [{"reason": "ACCESS_TOKEN_TYPE_UNSUPPORTED"}]}},
+            )
+            with mock.patch.object(llm_mod, "detectar_config_llm", return_value=cfg_gem), mock.patch(
+                "urllib.request.urlopen", side_effect=err_401_crivo
+            ):
+                res = c.passar_pelo_crivo(con, "Como a obsessão atua no pensamento?", modo="auto")
+                self.assertEqual(res["modo_analise"], "triagem_local")
+                dump_alertas = json.dumps(res["alertas_auditoria"], ensure_ascii=False)
+                self.assertIn("ACCESS_TOKEN_TYPE_UNSUPPORTED", dump_alertas)
+                self.assertNotIn(fake_aq, dump_alertas)
+
+            # 3) 401 genérico, 403, 404 e 429 sem vazar chave sk-
+            fake_sk = "sk-fake-secret-never-leak-12345"
+            cfg_oai = llm_mod.ConfigLLM(
+                provedor="openai_compat",
+                modelo="modelo-invalido",
+                base_url="https://api.openai.com/v1",
+                api_key=fake_sk,
+            )
+            for code, esperado in [
+                (401, "autenticação"),
+                (403, "Acesso negado"),
+                (404, "não encontrado"),
+                (429, "Limite de requisições"),
+            ]:
+                err = fazer_http_error(
+                    code,
+                    "https://api.openai.com/v1/chat/completions",
+                    {"error": {"message": f"Bearer {fake_sk} falhou"}},
+                )
+                with mock.patch("urllib.request.urlopen", side_effect=err):
+                    with self.assertRaises(llm_mod.ErroLLM) as ctx:
+                        llm_mod.chamar_llm(cfg_oai, "sys", "usr")
+                    msg = str(ctx.exception)
+                    self.assertIn(str(code), msg)
+                    self.assertIn(esperado, msg)
+                    self.assertNotIn(fake_sk, msg)
+        finally:
+            con.close()
+
+    def test_prompt_multi_obra_e_hierarquia(self):
+        contexto = {
+            "incompativeis_conhecidas": [],
+            "nos": [{"id": "PR-OBSESSAO-E-LIVRE-ARBITRIO", "tipo": "Principio", "enunciado": "Enunciado teste"}],
+            "nos_expandidos_por_grafo": [],
+            "blocos_relacionados_grafo": [
+                {
+                    "id": "LE-q0474-2",
+                    "obra": "LE",
+                    "tipo": "resposta",
+                    "pergunta_questao": "Os Espíritos têm ação sobre o homem?",
+                    "texto": "Sim, atuam sobre o pensamento.",
+                },
+                {
+                    "id": "LE-q0999-2",
+                    "obra": "LE",
+                    "tipo": "resposta",
+                    "pergunta_questao": None,
+                    "texto": "Resposta órfã que não deve entrar no prompt.",
+                },
+            ],
+            "blocos_busca_direta": [
+                {"id": "OP-p1c02-i0024-2", "obra": "OP", "tipo": "citacao", "texto": "Trecho de Obras Póstumas."},
+                {"id": "RE1858-m01-001-1", "obra": "RE-1858", "tipo": "texto", "texto": "Trecho da Revista Espírita."},
+            ],
+        }
+        sistema, usuario = llm_mod._montar_prompts("Obsessão e ação espiritual", contexto)
+        self.assertIn("M-HIERARQUIA", sistema)
+        self.assertIn("OP", sistema)
+        self.assertIn("QEE", sistema)
+        self.assertIn("RE-1858", sistema)
+        self.assertIn("LE e QEE", sistema)
+        self.assertIn("Pentateuco · primário", usuario)
+        self.assertIn("Apoio · complementar", usuario)
+        self.assertIn("Pergunta original: Os Espíritos têm ação sobre o homem?", usuario)
+        self.assertNotIn("LE-q0999-2", usuario)
+
+    def test_casos_adversariais_anti_alucinacao(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            # 1) IDs inventados de OP e RE-* + cobertura_completa: true com afirmação sem lastro
+            bruto_adv = {
+                "titulo": "Teste adversarial\x00",
+                "veredito_geral": "COMPATIVEL_COM_RESSALVAS",
+                "confianca": "alta",
+                "cobertura_completa": True,
+                "afirmacoes_atomicas": [
+                    {
+                        "id": "A1",
+                        "enunciado": "Afirmação com IDs inventados de apoio",
+                        "veredito": "COMPATIVEL_COM_RESSALVAS",
+                        "confianca": "alta",
+                        "explicacao": "Cita IDs inventados.",
+                        "blocos_citados": ["RE1858-m99-999-1", "OP-inventado-1"],
+                        "nos_citados": ["P-RE1858-FAKE"],
+                    }
+                ],
+            }
+            res_adv = llm_mod.validar_resposta_llm(con, bruto_adv)
+            self.assertEqual(res_adv["titulo"], "Teste adversarial")
+            self.assertEqual(res_adv["veredito_geral"], "NAO_ABORDADO")
+            self.assertEqual(res_adv["confianca"], "baixa")
+            self.assertFalse(res_adv["cobertura_completa"])
+            self.assertEqual(res_adv["afirmacoes_atomicas"][0]["veredito"], "NAO_ABORDADO")
+            self.assertTrue(any("RE1858-m99-999-1" in a for a in res_adv["alertas_auditoria"]))
+            self.assertTrue(any("cobertura_completa" in a for a in res_adv["alertas_auditoria"]))
+
+            # 2) JSON malformado / truncado -> ErroLLM limpo e fallback seguro no crivo
+            cfg = llm_mod.ConfigLLM(
+                provedor="openai_compat",
+                modelo="modelo-teste",
+                base_url="http://localhost:11434/v1",
+                api_key="",
+            )
+            with mock.patch.object(llm_mod, "chamar_llm", return_value='{"titulo": "Truncado", "veredito_geral": "COMPAT'):
+                with self.assertRaises(llm_mod.ErroLLM) as ctx:
+                    llm_mod.analisar_com_llm(con, cfg, "Teste truncado", {})
+                self.assertIn("JSON", str(ctx.exception))
+
+            with mock.patch.object(llm_mod, "detectar_config_llm", return_value=cfg), mock.patch.object(
+                llm_mod, "chamar_llm", return_value="Texto solto sem JSON válido"
+            ):
+                res_fb = c.passar_pelo_crivo(con, "Como atua a prece?", modo="auto")
+                self.assertEqual(res_fb["modo_analise"], "triagem_local")
+                self.assertTrue(any("JSON" in a for a in res_fb["alertas_auditoria"]))
+        finally:
+            con.close()
+
+        # 3) Resposta de LE/QEE sem pergunta pareada em fixture SQLite isolada
+        mem = sqlite3.connect(":memory:")
+        try:
+            mem.executescript(
+                """
+                CREATE TABLE blocos (id TEXT PRIMARY KEY, unidade_id TEXT, obra TEXT, ordem INTEGER, tipo TEXT, texto TEXT);
+                CREATE TABLE nos (id TEXT PRIMARY KEY, tipo TEXT, titulo TEXT);
+                INSERT INTO blocos VALUES ('LE-q9001-2', 'LE-q9001', 'LE', 2, 'resposta', 'Sim.');
+                INSERT INTO blocos VALUES ('QEE-c01-i9001-2', 'QEE-c01-i9001', 'QEE', 2, 'resposta', 'Não.');
+                """
+            )
+            bruto_orfa = {
+                "titulo": "Resposta sem pergunta",
+                "veredito_geral": "COMPATIVEL",
+                "confianca": "alta",
+                "cobertura_completa": True,
+                "afirmacoes_atomicas": [
+                    {
+                        "id": "A1",
+                        "enunciado": "Cita resposta isolada.",
+                        "veredito": "COMPATIVEL",
+                        "confianca": "alta",
+                        "explicacao": "Tentativa sem pergunta original.",
+                        "blocos_citados": ["LE-q9001-2", "QEE-c01-i9001-2"],
+                        "nos_citados": [],
+                    }
+                ],
+            }
+            v_orfa = llm_mod.validar_resposta_llm(mem, bruto_orfa)
+            self.assertEqual(v_orfa["blocos_validos"], [])
+            self.assertEqual(v_orfa["veredito_geral"], "NAO_ABORDADO")
+            self.assertFalse(v_orfa["cobertura_completa"])
+            self.assertTrue(any("sem pergunta/subpergunta pareada" in a for a in v_orfa["alertas_auditoria"]))
+        finally:
+            mem.close()
 
 
 if __name__ == "__main__":

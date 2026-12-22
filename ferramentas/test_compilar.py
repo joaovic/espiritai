@@ -38,11 +38,12 @@ class TestCompiladorEBuscador(unittest.TestCase):
         try:
             self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
-            self.assertEqual(self.info["totais"]["blocos"], 11675)
-            self.assertEqual(self.info["totais"]["nos"], 345)
-            self.assertEqual(self.info["totais"]["verificacoes"], 8)
+            self.assertEqual(self.info["totais"]["blocos"], 45525)
+            self.assertEqual(self.info["totais"]["nos"], 418)
+            self.assertEqual(self.info["totais"]["verificacoes"], 20)
             obras = {r[0] for r in con.execute("SELECT codigo FROM obras").fetchall()}
-            self.assertEqual(obras, {"LE", "LM", "ESE", "CI", "AG"})
+            esperadas = {"LE", "LM", "ESE", "CI", "AG", "OP", "QEE", *(f"RE-{ano}" for ano in range(1858, 1870))}
+            self.assertEqual(obras, esperadas)
         finally:
             con.close()
 
@@ -91,6 +92,11 @@ class TestCompiladorEBuscador(unittest.TestCase):
             self.assertIn("LE-q0013-3", {bl["id"] for bl in res2["blocos_relacionados_grafo"]})
             self.assertEqual(res2["verificacoes"], [])
             for bl in res2["blocos_busca_direta"]:
+                if bl["obra"] in ("LE", "QEE") and bl["tipo"] == "resposta":
+                    self.assertTrue(bl["pergunta_questao"])
+            res2_le = b.buscar_texto(con, "Deus deixara de existir", obra="LE")
+            self.assertGreaterEqual(len(res2_le["blocos_busca_direta"]), 1)
+            for bl in res2_le["blocos_busca_direta"]:
                 self.assertTrue(bl["pergunta_questao"])
 
             # Regressão subpergunta: LE-q0176-6 deve trazer a subpergunta b) e não a pergunta principal
@@ -248,6 +254,46 @@ class TestCompiladorEBuscador(unittest.TestCase):
                 ("talismã feitiço superstição", {"C-SUPERSTICAO", "PR-SEM-SUPERSTICOES"}),
                 ("adivinhação futuro", {"C-ADIVINHACAO", "PR-INCOGNOSCIBILIDADE-DO-FUTURO"}),
                 ("trabalho repouso", {"C-TRABALHO", "PR-LEI-DO-TRABALHO"}),
+            ]
+            for consulta, esperados in casos:
+                res = b.buscar_texto(con, consulta)
+                encontrados = {n["id"] for n in res["nos"]} | {
+                    n["id"] for n in res["nos_expandidos_por_conceito"]
+                }
+                for eid in esperados:
+                    self.assertIn(eid, encontrados, f"Esperava {eid} ao buscar {consulta!r}")
+        finally:
+            con.close()
+
+    def test_busca_obras_apoio_op_qee_re(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            for obra in ("OP", "QEE", "RE-1858", "RE-1869"):
+                res = b.buscar_texto(con, "espírito", obra=obra, limite_blocos=5)
+                blocos = res["blocos_busca_direta"]
+                self.assertGreater(len(blocos), 0, f"Esperava resultados em {obra}")
+                self.assertTrue(all(bl["obra"] == obra for bl in blocos))
+
+            bl_qee = b.inspecionar_bloco(con, "QEE-c01-i0001-2")
+            self.assertIsNotNone(bl_qee)
+            self.assertEqual(bl_qee["bloco"]["tipo"], "resposta")
+            self.assertTrue(b.pergunta_do_bloco(con, bl_qee["bloco"]["unidade_id"], bl_qee["bloco"]["ordem"]))
+
+            bl_re = b.inspecionar_bloco(con, "RE1858-m01-001-1")
+            self.assertIsNotNone(bl_re)
+            self.assertEqual(bl_re["unidade"]["obra"], "RE-1858")
+        finally:
+            con.close()
+
+    def test_busca_onda4_lacunas_pentateuco(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            casos = [
+                ("perdão vingança", {"PR-PERDAO-E-RECONCILIACAO", "C-PERDAO"}),
+                ("indulgência maledicência", {"PR-INDULGENCIA-E-MALEDICENCIA", "C-INDULGENCIA"}),
+                ("orgulho humildade", {"PR-ORGULHO-E-HUMILDADE", "C-ORGULHO"}),
+                ("egoísmo caridade", {"PR-COMBATE-AO-EGOISMO", "C-EGOISMO"}),
+                ("animais princípio inteligente", {"C-ANIMAIS-PRINCIPIO-INTELIGENTE"}),
             ]
             for consulta, esperados in casos:
                 res = b.buscar_texto(con, consulta)

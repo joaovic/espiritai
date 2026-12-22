@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -20,13 +21,17 @@ RAIZ = Path(__file__).resolve().parent.parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
+from ferramentas import compilar as comp_mod  # noqa: E402
 from web import servidor as srv_mod  # noqa: E402
 
 
 class TestCrivariumAPI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = srv_mod.criar_servidor("127.0.0.1", 0, srv_mod.DB_PADRAO, silencioso=True)
+        cls._tmpdir = tempfile.TemporaryDirectory()
+        info = comp_mod.compilar(comp_mod.RAIZ, Path(cls._tmpdir.name), estrito=True)
+        cls.db_path = info["db"]
+        cls.server = srv_mod.criar_servidor("127.0.0.1", 0, cls.db_path, silencioso=True)
         cls.port = cls.server.server_address[1]
         cls.base = f"http://127.0.0.1:{cls.port}"
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
@@ -37,6 +42,7 @@ class TestCrivariumAPI(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
         cls.thread.join(timeout=5)
+        cls._tmpdir.cleanup()
 
     def _get(self, path: str) -> tuple[int, str, str]:
         req = urllib.request.Request(f"{self.base}{path}", method="GET")
@@ -91,14 +97,25 @@ class TestCrivariumAPI(unittest.TestCase):
         st, data = self._get_json("/api/saude")
         self.assertEqual(st, 200)
         self.assertEqual(data["status"], "ok")
-        self.assertEqual(int(data["meta"]["total_blocos"]), 11675)
-        self.assertEqual(int(data["meta"]["total_nos"]), 345)
-        self.assertEqual(int(data["meta"]["total_verificacoes"]), 8)
+        self.assertEqual(int(data["meta"]["total_blocos"]), 45525)
+        self.assertEqual(int(data["meta"]["total_nos"]), 418)
+        self.assertEqual(int(data["meta"]["total_verificacoes"]), 20)
 
         st_o, obras_data = self._get_json("/api/obras")
         self.assertEqual(st_o, 200)
         codigos = [o["codigo"] for o in obras_data["obras"]]
-        self.assertEqual(codigos, ["LE", "LM", "ESE", "CI", "AG"])
+        esperadas = ["LE", "LM", "ESE", "CI", "AG", "OP", "QEE", *(f"RE-{ano}" for ano in range(1858, 1870))]
+        self.assertEqual(codigos, esperadas)
+
+        st_n, nos_data = self._get_json("/api/nos?limite=500")
+        self.assertEqual(st_n, 200)
+        self.assertEqual(nos_data["total"], 395)
+        self.assertEqual(len(nos_data["nos"]), 395)
+
+        st_n_all, nos_all = self._get_json("/api/nos?limite=500&incluir_revogados=true")
+        self.assertEqual(st_n_all, 200)
+        self.assertEqual(nos_all["total"], 418)
+        self.assertEqual(len(nos_all["nos"]), 418)
 
     def test_buscar_ux_segura_e_filtros(self):
         q = urllib.parse.quote("Deus deixará de existir")
@@ -107,7 +124,7 @@ class TestCrivariumAPI(unittest.TestCase):
         self.assertTrue(any(ic["principio_id"] == "PR-DEUS-CAUSA-ATRIBUTOS" for ic in data["incompativeis_conhecidas"]))
         self.assertTrue(any(ic.get("bloco_suporte") for ic in data["incompativeis_conhecidas"]))
         for bl in data["blocos_busca_direta"]:
-            if bl["tipo"] != "pergunta":
+            if bl["obra"] in ("LE", "QEE") and bl["tipo"] == "resposta":
                 self.assertTrue(bl.get("pergunta_questao"))
 
         # Filtro de camada
@@ -115,10 +132,23 @@ class TestCrivariumAPI(unittest.TestCase):
         self.assertEqual(st_f, 200)
         self.assertTrue(all(n["tipo"] == "Principio" for n in df["nos"]))
 
-        # Filtro de obra
-        st_ob, dob = self._get_json("/api/buscar?q=prece&obra=ESE")
-        self.assertEqual(st_ob, 200)
-        self.assertTrue(all(bl["obra"] == "ESE" for bl in dob["blocos_busca_direta"]))
+        # Filtro por obras do Pentateuco, apoio e Revista Espírita
+        for obra_cod in ("ESE", "OP", "QEE", "RE-1858"):
+            st_ob, dob = self._get_json(f"/api/buscar?q=espirito&obra={obra_cod}")
+            self.assertEqual(st_ob, 200)
+            self.assertGreater(len(dob["blocos_busca_direta"]), 0, f"Sem hits em {obra_cod}")
+            self.assertTrue(all(bl["obra"] == obra_cod for bl in dob["blocos_busca_direta"]))
+
+        # Filtro agrupado RE (todas as Revistas Espíritas 1858-1869)
+        st_re, dre = self._get_json("/api/buscar?q=espirito&obra=RE")
+        self.assertEqual(st_re, 200)
+        self.assertGreater(len(dre["blocos_busca_direta"]), 0)
+        self.assertTrue(all(bl["obra"].startswith("RE-") for bl in dre["blocos_busca_direta"]))
+
+        # Inspeção de bloco da Revista Espírita
+        st_bre, bre = self._get_json("/api/blocos/RE1858-m01-001-1")
+        self.assertEqual(st_bre, 200)
+        self.assertEqual(bre["unidade"]["obra"], "RE-1858")
 
     def test_inspecionar_no_bloco_e_impacto(self):
         st_n, no = self._get_json("/api/nos/PR-DEUS-CAUSA-ATRIBUTOS")
@@ -156,7 +186,7 @@ class TestCrivariumAPI(unittest.TestCase):
     def test_verificacoes_e_crivo_auditado_vs_triagem(self):
         st_v, vl = self._get_json("/api/verificacoes")
         self.assertEqual(st_v, 200)
-        self.assertEqual(len(vl["verificacoes"]), 8)
+        self.assertEqual(len(vl["verificacoes"]), 20)
 
         # Caso auditado V03
         st_c3, c3 = self._post_json(
@@ -180,6 +210,7 @@ class TestCrivariumAPI(unittest.TestCase):
         self.assertEqual(st_t, 200)
         self.assertEqual(tr["modo_analise"], "triagem_local")
         self.assertTrue(tr["afirmacoes_atomicas"])
+        self.assertEqual(len(tr["base_consultada"]), 19)
 
         # Tema inexistente -> NAO_ABORDADO honesto
         st_n, na = self._post_json("/api/crivo", {"texto": "xkzqwerty zzzqplm"})
@@ -191,6 +222,57 @@ class TestCrivariumAPI(unittest.TestCase):
         # Entrada vazia -> 400
         st_400, _ = self._post_json("/api/crivo", {"texto": "   "})
         self.assertEqual(st_400, 400)
+
+    def test_triagem_casos_representativos_v09_a_v20(self):
+        casos = [
+            (
+                "A obsessão é uma possessão demoníaca definitiva que acontece contra a vontade da vítima e só se cura com rituais de exorcismo.",
+                "V09",
+                "INCOMPATIVEL_DIRETO",
+            ),
+            (
+                "O aborto provocado é uma decisão moralmente neutra, sem consequências para o Espírito em formação.",
+                "V10",
+                "INCOMPATIVEL_DIRETO",
+            ),
+            (
+                "A eutanásia é lícita: diante de sofrimento incurável, o homem tem o direito de abreviar a própria vida ou a de um moribundo para poupar dor.",
+                "V11",
+                "INCOMPATIVEL_DIRETO",
+            ),
+            (
+                "A pena de morte é uma exigência eterna da justiça divina que os tribunais humanos devem aplicar em nome de Deus.",
+                "V13",
+                "INCOMPATIVEL_DIRETO",
+            ),
+            (
+                "A indissolubilidade absoluta do casamento civil vem da Lei de Deus, de modo que o divórcio é sempre contrário à lei divina.",
+                "V14",
+                "INCOMPATIVEL_DIRETO",
+            ),
+            (
+                "Amuletos, talismãs, palavras mágicas e a posição dos astros têm poder sobrenatural sobre os Espíritos e sobre o destino.",
+                "V16",
+                "INCOMPATIVEL_DIRETO",
+            ),
+            (
+                "A prece é útil e eficaz para ajudar a nós mesmos, aos vivos e aos mortos.",
+                "V18",
+                "COMPATIVEL_COM_RESSALVAS",
+            ),
+            (
+                "O passe e a imposição das mãos atuam por leis naturais dos fluidos e do magnetismo, potencializados pelos bons Espíritos e pela elevação moral.",
+                "V19",
+                "COMPATIVEL",
+            ),
+        ]
+        for texto, vid_esp, veredito_esp in casos:
+            st, res = self._post_json("/api/crivo", {"texto": texto, "modo": "local"})
+            self.assertEqual(st, 200)
+            self.assertEqual(res["modo_analise"], "verificacao_auditada")
+            self.assertEqual(res["verificacao_id"], vid_esp)
+            self.assertEqual(res["veredito_geral"], veredito_esp)
+            self.assertTrue(res["bloco_destaque"])
 
 
 if __name__ == "__main__":

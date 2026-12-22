@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#264673">
   <title>Crivarium — Crivo racional da Doutrina Espírita</title>
-  <meta name="description" content="Base estruturada e verificador lógico-racional do Pentateuco Espírita com citações literais auditáveis.">
+  <meta name="description" content="Base estruturada e verificador lógico-racional do acervo de Allan Kardec (Pentateuco, Obras Póstumas, O que é o Espiritismo e Revista Espírita) com citações literais auditáveis.">
   <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@
         <button type="button" class="base-pill" id="base-pill-btn" aria-expanded="false" aria-controls="base-popover">
           <span class="status-dot" aria-hidden="true"></span>
           <span class="base-pill-label">Base atual:</span>
-          <strong id="base-pill-text">Nível 1 · Pentateuco</strong>
+          <strong id="base-pill-text">Nível 1 · 19 obras</strong>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="base-popover" id="base-popover" hidden></div>
@@ -84,7 +84,7 @@
               </div>
               <div class="onboarding-step">
                 <span class="step-num">2</span>
-                <span><strong>Confira o veredito e as partes</strong><br>Veja se é caso auditado (V01–V08), LLM aterrado ou triagem local.</span>
+                <span><strong>Confira o veredito e as partes</strong><br>Veja se é caso auditado (V01–V20), LLM aterrado ou triagem local.</span>
               </div>
               <div class="onboarding-step">
                 <span class="step-num">3</span>
@@ -164,6 +164,24 @@
                 <button type="button" class="chip" data-value="ESE">ESE</button>
                 <button type="button" class="chip" data-value="CI">CI</button>
                 <button type="button" class="chip" data-value="AG">AG</button>
+                <button type="button" class="chip" data-value="OP">OP</button>
+                <button type="button" class="chip" data-value="QEE">QEE</button>
+                <select id="filter-re-select" class="chip-select" aria-label="Filtrar por Revista Espírita">
+                  <option value="">Revista Espírita…</option>
+                  <option value="RE">RE (todas 1858–1869)</option>
+                  <option value="RE-1858">RE-1858 (Ano I)</option>
+                  <option value="RE-1859">RE-1859 (Ano II)</option>
+                  <option value="RE-1860">RE-1860 (Ano III)</option>
+                  <option value="RE-1861">RE-1861 (Ano IV)</option>
+                  <option value="RE-1862">RE-1862 (Ano V)</option>
+                  <option value="RE-1863">RE-1863 (Ano VI)</option>
+                  <option value="RE-1864">RE-1864 (Ano VII)</option>
+                  <option value="RE-1865">RE-1865 (Ano VIII)</option>
+                  <option value="RE-1866">RE-1866 (Ano IX)</option>
+                  <option value="RE-1867">RE-1867 (Ano X)</option>
+                  <option value="RE-1868">RE-1868 (Ano XI)</option>
+                  <option value="RE-1869">RE-1869 (Ano XII)</option>
+                </select>
               </div>
             </div>
             <div class="filter-group">
