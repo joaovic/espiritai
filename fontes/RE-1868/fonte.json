@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1868",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano XI (1868)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année XI, 1868)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1868",
+  "edicao_base_original": "Coleção original francesa de 1868 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1868.pdf",
+  "pdf_sha256": "91918e6a8248f9bcfdd11ce052bc1351083f054d73b4c8b105980d2868b796a0",
+  "paginas_pdf_total": 521,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

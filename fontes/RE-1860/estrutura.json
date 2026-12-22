@@ -1,0 +1,911 @@
+{
+  "obra": "RE-1860",
+  "ano": 1860,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 16,
+      "artigos": [
+        {
+          "id": "RE1860-m01-001",
+          "ordem": 1,
+          "titulo": "O Espiritismo em 1860",
+          "pagina_pdf": 16,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m01-002",
+          "ordem": 2,
+          "titulo": "O magnetismo perante a Academia",
+          "pagina_pdf": 22,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m01-003",
+          "ordem": 3,
+          "titulo": "O Espírito de um lado, o corpo do outro",
+          "pagina_pdf": 29,
+          "secoes": [
+            "Conversa com o Espírito de uma pessoa viva"
+          ]
+        },
+        {
+          "id": "RE1860-m01-004",
+          "ordem": 4,
+          "titulo": "Conselhos de família",
+          "pagina_pdf": 42,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m01-005",
+          "ordem": 5,
+          "titulo": "As pedras de Java",
+          "pagina_pdf": 47,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m01-006",
+          "ordem": 6,
+          "titulo": "Correspondência",
+          "pagina_pdf": 49,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m01-007",
+          "ordem": 7,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 54,
+          "secoes": [
+            "Sexta-feira, 2 de dezembro de 1859 – Sessão particular"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 62,
+      "artigos": [
+        {
+          "id": "RE1860-m02-001",
+          "ordem": 1,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 62,
+          "secoes": [
+            "Sexta-feira, 30 de dezembro de 1859 – Sessão particular"
+          ]
+        },
+        {
+          "id": "RE1860-m02-002",
+          "ordem": 2,
+          "titulo": "Os Espíritos glóbulos",
+          "pagina_pdf": 71,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m02-003",
+          "ordem": 3,
+          "titulo": "Médiuns especiais",
+          "pagina_pdf": 76,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m02-004",
+          "ordem": 4,
+          "titulo": "Bibliografia – Condessa Mathilde de Canossa",
+          "pagina_pdf": 79,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m02-005",
+          "ordem": 5,
+          "titulo": "História de um danado",
+          "pagina_pdf": 85,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m02-006",
+          "ordem": 6,
+          "titulo": "Comunicações espontâneas",
+          "pagina_pdf": 104,
+          "secoes": [
+            "Estelle Riquier",
+            "O tempo presente",
+            "Os sinos",
+            "Conselhos de família"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 110,
+      "artigos": [
+        {
+          "id": "RE1860-m03-001",
+          "ordem": 1,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 110,
+          "secoes": [
+            "Sexta-feira, 27 de janeiro de 1859 – Sessão geral"
+          ]
+        },
+        {
+          "id": "RE1860-m03-002",
+          "ordem": 2,
+          "titulo": "Os pré-adamitas",
+          "pagina_pdf": 117,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m03-003",
+          "ordem": 3,
+          "titulo": "Um médium curador",
+          "pagina_pdf": 121,
+          "secoes": [
+            "Senhorita Désirée Godu, de Hennebon (Morbihan)"
+          ]
+        },
+        {
+          "id": "RE1860-m03-004",
+          "ordem": 4,
+          "titulo": "Manifestações físicas espontâneas",
+          "pagina_pdf": 125,
+          "secoes": [
+            "O padeiro de Dieppe"
+          ]
+        },
+        {
+          "id": "RE1860-m03-005",
+          "ordem": 5,
+          "titulo": "Estudo sobre o Espírito de pessoas vivas",
+          "pagina_pdf": 130,
+          "secoes": [
+            "O Dr. Vignal",
+            "Senhorita Indermuhle",
+            "Surda-muda de nascença, 32 anos, viva, residente em Berna",
+            "Sessão de 10 de fevereiro de 1860"
+          ]
+        },
+        {
+          "id": "RE1860-m03-006",
+          "ordem": 6,
+          "titulo": "Bibliografia – Siamora, a Druidesa ou o Espiritualismo no Século XV18",
+          "pagina_pdf": 147,
+          "secoes": [
+            "Por Clément de la Chave"
+          ]
+        },
+        {
+          "id": "RE1860-m03-007",
+          "ordem": 7,
+          "titulo": "Ditados espontâneos",
+          "pagina_pdf": 150,
+          "secoes": [
+            "O gênio das flores",
+            "Perguntas sobre o gênio das flores",
+            "Sociedade, 30 de dezembro de 1859 – Médium: Sr. Roze",
+            "Felicidade"
+          ]
+        },
+        {
+          "id": "RE1860-m03-008",
+          "ordem": 8,
+          "titulo": "À venda – O livro dos espíritos – Segunda edição",
+          "pagina_pdf": 154,
+          "secoes": [
+            "Inteiramente refundida e consideravelmente aumentada"
+          ]
+        },
+        {
+          "id": "RE1860-m03-009",
+          "ordem": 9,
+          "titulo": "Aos leitores da Revista – Cartas não assinadas",
+          "pagina_pdf": 155,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 156,
+      "artigos": [
+        {
+          "id": "RE1860-m04-001",
+          "ordem": 1,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 156,
+          "secoes": [
+            "Sexta-feira, 24 de fevereiro de 1860 – Sessão geral"
+          ]
+        },
+        {
+          "id": "RE1860-m04-002",
+          "ordem": 2,
+          "titulo": "Formação da Terra – Teoria da incrustação planetária19,20",
+          "pagina_pdf": 165,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m04-003",
+          "ordem": 3,
+          "titulo": "Cartas do Dr. Morhéry sobre a Srta. Désirée Godu",
+          "pagina_pdf": 173,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m04-004",
+          "ordem": 4,
+          "titulo": "Variedades",
+          "pagina_pdf": 179,
+          "secoes": [
+            "O fabricante de São Petersburgo",
+            "Aparição tangível"
+          ]
+        },
+        {
+          "id": "RE1860-m04-005",
+          "ordem": 5,
+          "titulo": "Ditados espontâneos",
+          "pagina_pdf": 183,
+          "secoes": [
+            "O anjo das crianças",
+            "Conselhos",
+            "A ostentação",
+            "Amor e liberdade",
+            "A imortalidade",
+            "Parábola",
+            "O Espiritismo",
+            "Filosofia"
+          ]
+        },
+        {
+          "id": "RE1860-m04-006",
+          "ordem": 6,
+          "titulo": "Comunicações lidas na sociedade",
+          "pagina_pdf": 191,
+          "secoes": [
+            "A consciência",
+            "A morada dos eleitos",
+            "O Espírito e o julgamento",
+            "O incrédulo",
+            "O sobrenatural"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 198,
+      "artigos": [
+        {
+          "id": "RE1860-m05-001",
+          "ordem": 1,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 198,
+          "secoes": [
+            "Sexta-feira, 30 de março de 1860 – Sessão particular"
+          ]
+        },
+        {
+          "id": "RE1860-m05-002",
+          "ordem": 2,
+          "titulo": "História do Espírito familiar do senhor de Corasse",
+          "pagina_pdf": 206,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m05-003",
+          "ordem": 3,
+          "titulo": "Correspondência",
+          "pagina_pdf": 213,
+          "secoes": [
+            "Carta do Dr. Morhéry sobre diversas curas obtidas",
+            "pela medicação da senhorita Désirée Godu:"
+          ]
+        },
+        {
+          "id": "RE1860-m05-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 217,
+          "secoes": [
+            "Jardin",
+            "Uma convulsionária"
+          ]
+        },
+        {
+          "id": "RE1860-m05-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 227,
+          "secoes": [
+            "A biblioteca de Nova York",
+            "A noiva traída",
+            "Superstição",
+            "Pneumatografia ou escrita direta",
+            "Espiritismo e espiritualismo"
+          ]
+        },
+        {
+          "id": "RE1860-m05-006",
+          "ordem": 6,
+          "titulo": "Ditados espontâneos",
+          "pagina_pdf": 238,
+          "secoes": [
+            "As diferentes ordens de Espíritos",
+            "I – Remorso e arrependimento",
+            "II – Os médiuns"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 242,
+      "artigos": [
+        {
+          "id": "RE1860-m06-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 242,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m06-002",
+          "ordem": 2,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 242,
+          "secoes": [
+            "Sexta-feira, 4 de maio de 1860 – Sessão particular"
+          ]
+        },
+        {
+          "id": "RE1860-m06-003",
+          "ordem": 3,
+          "titulo": "O Espiritismo na Inglaterra",
+          "pagina_pdf": 251,
+          "secoes": [
+            "Um espírito falador",
+            "Estando em Worcester, há algumas semanas, na casa de um ban-",
+            "queiro da cidade, encontrei casualmente uma senhora, com cuja",
+            "filha travei conhecimento, ouvindo, de sua própria boca, uma his-",
+            "tória de tal forma surpreendente que necessitei de mais de uma tes-",
+            "temunha para lhe dar crédito. Quando interroguei nosso hóspede",
+            "sobre aquela senhora, disse-me que a conhecia há mais de trinta",
+            "anos. “Ela é tão verídica” — acrescentou ele —, “sua exatidão é tão",
+            "bem conhecida por todos que não tenho a menor dúvida quanto",
+            "à realidade do que contou. É uma senhora de reputação sem man-",
+            "cha, de costumes irrepreensíveis, de espírito forte e inteligente, e",
+            "de instrução variada.” Achava, portanto, impossível que procurasse",
+            "enganar os outros ou que ela própria se enganasse. Dela várias vezes",
+            "ouvira contar aquela história, sempre de maneira clara e precisa, de",
+            "modo que ele se achava extremamente embaraçado. Repugnava-lhe",
+            "admitir semelhantes fatos, mas, por outro lado, não ousava pôr em"
+          ]
+        },
+        {
+          "id": "RE1860-m06-004",
+          "ordem": 4,
+          "titulo": "O Espírito e o cãozinho",
+          "pagina_pdf": 256,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m06-005",
+          "ordem": 5,
+          "titulo": "O Espírito de um idiota",
+          "pagina_pdf": 259,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m06-006",
+          "ordem": 6,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 261,
+          "secoes": [
+            "Sra. Duret"
+          ]
+        },
+        {
+          "id": "RE1860-m06-007",
+          "ordem": 7,
+          "titulo": "Medicina intuitiva",
+          "pagina_pdf": 272,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m06-008",
+          "ordem": 8,
+          "titulo": "Uma semente de loucura",
+          "pagina_pdf": 275,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m06-009",
+          "ordem": 9,
+          "titulo": "Tradição muçulmana",
+          "pagina_pdf": 277,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m06-010",
+          "ordem": 10,
+          "titulo": "Erro de linguagem de um Espírito",
+          "pagina_pdf": 279,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m06-011",
+          "ordem": 11,
+          "titulo": "Ditados espontâneos e dissertações espíritas",
+          "pagina_pdf": 281,
+          "secoes": [
+            "Recebidos ou lidos nas sessões da Sociedade A vaidade",
+            "A miséria humana",
+            "A tristeza e o pesar",
+            "A fantasia",
+            "Influência do médium sobre o Espírito"
+          ]
+        },
+        {
+          "id": "RE1860-m06-012",
+          "ordem": 12,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 286,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 288,
+      "artigos": [
+        {
+          "id": "RE1860-m07-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 288,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m07-002",
+          "ordem": 2,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 288,
+          "secoes": [
+            "Sexta-feira, 1o de junho de 1860 – Sessão particular"
+          ]
+        },
+        {
+          "id": "RE1860-m07-003",
+          "ordem": 3,
+          "titulo": "Frenologia e fisiognomonia",
+          "pagina_pdf": 296,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m07-004",
+          "ordem": 4,
+          "titulo": "Os fantasmas",
+          "pagina_pdf": 303,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m07-005",
+          "ordem": 5,
+          "titulo": "Lembrança de uma existência anterior",
+          "pagina_pdf": 304,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m07-006",
+          "ordem": 6,
+          "titulo": "Os animais",
+          "pagina_pdf": 309,
+          "secoes": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI",
+            "VII",
+            "VIII",
+            "IX"
+          ]
+        },
+        {
+          "id": "RE1860-m07-007",
+          "ordem": 7,
+          "titulo": "Exame crítico das dissertações de Charlet sobre os animais",
+          "pagina_pdf": 318,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m07-008",
+          "ordem": 8,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 329,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 330,
+      "artigos": [
+        {
+          "id": "RE1860-m08-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 330,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m08-002",
+          "ordem": 2,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 330,
+          "secoes": [
+            "Sexta-feira, 29 de junho de 1860 – Sessão particular"
+          ]
+        },
+        {
+          "id": "RE1860-m08-003",
+          "ordem": 3,
+          "titulo": "Concordância espírita e cristã",
+          "pagina_pdf": 340,
+          "secoes": [
+            "A carta seguinte foi dirigida à Sociedade de Estudos Espíritas pelo"
+          ]
+        },
+        {
+          "id": "RE1860-m08-004",
+          "ordem": 4,
+          "titulo": "O trapeiro da rua des Noyers",
+          "pagina_pdf": 345,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m08-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 355,
+          "secoes": [
+            "Thilorier, o físico",
+            "O suicida da rua Quincampoix"
+          ]
+        },
+        {
+          "id": "RE1860-m08-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 366,
+          "secoes": [
+            "O prisioneiro de Limoges",
+            "Perguntas de um espírita de Sétif ao Sr. Oscar Comettant"
+          ]
+        },
+        {
+          "id": "RE1860-m08-007",
+          "ordem": 7,
+          "titulo": "Ditados espontâneos e dissertações espíritas",
+          "pagina_pdf": 369,
+          "secoes": [
+            "Recebidas ou lidas nas sessões da Sociedade Desenvolvimento das ideias",
+            "Mascaradas humanas",
+            "O saber dos Espíritos",
+            "Origens",
+            "O futuro",
+            "Eletricidade espiritual"
+          ]
+        },
+        {
+          "id": "RE1860-m08-008",
+          "ordem": 8,
+          "titulo": "Instrução prática sobre as manifestações espíritas",
+          "pagina_pdf": 376,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 378,
+      "artigos": [
+        {
+          "id": "RE1860-m09-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 378,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m09-002",
+          "ordem": 2,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 378,
+          "secoes": [
+            "Sexta-feira, 27 de julho de 1860 – Sessão geral"
+          ]
+        },
+        {
+          "id": "RE1860-m09-003",
+          "ordem": 3,
+          "titulo": "O maravilhoso e o sobrenatural",
+          "pagina_pdf": 392,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m09-004",
+          "ordem": 4,
+          "titulo": "História do maravilhoso e do sobrenatural",
+          "pagina_pdf": 402,
+          "secoes": [
+            "Por Louis Figuier"
+          ]
+        },
+        {
+          "id": "RE1860-m09-005",
+          "ordem": 5,
+          "titulo": "Correspondência ao Sr. Presidente da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 414,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m09-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 419,
+          "secoes": [
+            "Recebidas ou lidas na Sociedade por diversos médiuns Devaneio",
+            "Sobre os trabalhos da Sociedade"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 422,
+      "artigos": [
+        {
+          "id": "RE1860-m10-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 422,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m10-002",
+          "ordem": 2,
+          "titulo": "Resposta do Sr. Allan Kardec à Gazette de Lyon",
+          "pagina_pdf": 422,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m10-003",
+          "ordem": 3,
+          "titulo": "Banquete oferecido pelos espíritas lioneses ao Sr. Allan Kardec",
+          "pagina_pdf": 435,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m10-004",
+          "ordem": 4,
+          "titulo": "Sobre o valor das comunicações espíritas",
+          "pagina_pdf": 446,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m10-005",
+          "ordem": 5,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 455,
+          "secoes": [
+            "Recebidas ou lidas na Sociedade por vários médiuns Formação dos Espíritos",
+            "Os Espíritos errantes",
+            "O castigo",
+            "Marte",
+            "Júpiter",
+            "Os Espíritos puros",
+            "Morada dos bem-aventurados",
+            "A reencarnação",
+            "O despertar de um Espírito",
+            "Progresso dos Espíritos",
+            "A caridade material e a caridade moral",
+            "A eletricidade do pensamento",
+            "A hipocrisia"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 476,
+      "artigos": [
+        {
+          "id": "RE1860-m11-001",
+          "ordem": 1,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 476,
+          "secoes": [
+            "Sexta-feira, 5 de outubro de 1860 – Sessão particular"
+          ]
+        },
+        {
+          "id": "RE1860-m11-002",
+          "ordem": 2,
+          "titulo": "Bibliografia – Carta de um católico sobre o espiritismo",
+          "pagina_pdf": 483,
+          "secoes": [
+            "Pelo Dr. Grand, antigo vice-cônsul da França"
+          ]
+        },
+        {
+          "id": "RE1860-m11-003",
+          "ordem": 3,
+          "titulo": "Homero",
+          "pagina_pdf": 484,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m11-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 488,
+          "secoes": [
+            "Baltazar, o Espírito gastrônomo"
+          ]
+        },
+        {
+          "id": "RE1860-m11-005",
+          "ordem": 5,
+          "titulo": "Um espírita a seu Espírito familiar",
+          "pagina_pdf": 492,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m11-006",
+          "ordem": 6,
+          "titulo": "Relações afetuosas dos Espíritos",
+          "pagina_pdf": 494,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m11-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 496,
+          "secoes": [
+            "Recebidas ou lidas na Sociedade por vários médiuns Primeiras impressões de um Espírito",
+            "Os órfãos",
+            "Um irmão morto à sua irmã viva",
+            "O Cristianismo",
+            "O tempo perdido",
+            "Os sábios",
+            "O homem",
+            "A firmeza nos trabalhos espíritas",
+            "Os inimigos do progresso",
+            "Distinção da natureza dos Espíritos",
+            "Scarron",
+            "O nada da vida",
+            "Aos médiuns",
+            "A honestidade relativa",
+            "Proveito dos conselhos",
+            "Pensamentos avulsos"
+          ]
+        },
+        {
+          "id": "RE1860-m11-008",
+          "ordem": 8,
+          "titulo": "Maria de Agreda – Fenômeno de bicorporeidade",
+          "pagina_pdf": 510,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m11-009",
+          "ordem": 9,
+          "titulo": "Aviso",
+          "pagina_pdf": 515,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 518,
+      "artigos": [
+        {
+          "id": "RE1860-m12-001",
+          "ordem": 1,
+          "titulo": "Aos assinantes da Revista Espírita",
+          "pagina_pdf": 518,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m12-002",
+          "ordem": 2,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 520,
+          "secoes": [
+            "Sexta-feira, 26 de outubro de 1860 – Sessão geral"
+          ]
+        },
+        {
+          "id": "RE1860-m12-003",
+          "ordem": 3,
+          "titulo": "Arte pagã, arte cristã, arte espírita",
+          "pagina_pdf": 524,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m12-004",
+          "ordem": 4,
+          "titulo": "História do maravilhoso",
+          "pagina_pdf": 528,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m12-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 538,
+          "secoes": [
+            "Baltazar, o Espírito gastrônomo"
+          ]
+        },
+        {
+          "id": "RE1860-m12-006",
+          "ordem": 6,
+          "titulo": "A educação de um Espírito",
+          "pagina_pdf": 540,
+          "secoes": []
+        },
+        {
+          "id": "RE1860-m12-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 546,
+          "secoes": [
+            "Recebidas ou lidas na Sociedade por diversos médiuns Entrada de um culpado no mundo dos Espíritos",
+            "Castigo do egoísta",
+            "I",
+            "II",
+            "III",
+            "IV",
+            "Alfred de Musset",
+            "Intuição da vida futura",
+            "A reencarnação",
+            "O dia dos mortos",
+            "Alegoria de Lázaro",
+            "O duende familiar"
+          ]
+        }
+      ]
+    }
+  ]
+}

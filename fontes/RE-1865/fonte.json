@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1865",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano VIII (1865)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année VIII, 1865)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1865",
+  "edicao_base_original": "Coleção original francesa de 1865 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1865.pdf",
+  "pdf_sha256": "94595aadbb5e9da09c4e53822113724dd7b07a226fb2625c8a74051c94090163",
+  "paginas_pdf_total": 505,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

@@ -1,0 +1,831 @@
+{
+  "obra": "RE-1859",
+  "ano": 1859,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 14,
+      "artigos": [
+        {
+          "id": "RE1859-m01-001",
+          "ordem": 1,
+          "titulo": "À S. A. o príncipe G.",
+          "pagina_pdf": 14,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m01-002",
+          "ordem": 2,
+          "titulo": "Sr. Adrien, médium vidente",
+          "pagina_pdf": 22,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m01-003",
+          "ordem": 3,
+          "titulo": "O louquinho de Bayonne",
+          "pagina_pdf": 27,
+          "secoes": [
+            "Considerações sobre o louquinho de Bayonne"
+          ]
+        },
+        {
+          "id": "RE1859-m01-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 37,
+          "secoes": [
+            "Chaudruc-Duclos e Diógenes",
+            "Diógenes"
+          ]
+        },
+        {
+          "id": "RE1859-m01-005",
+          "ordem": 5,
+          "titulo": "Os anjos da guarda",
+          "pagina_pdf": 44,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m01-006",
+          "ordem": 6,
+          "titulo": "Uma noite esquecida ou a feiticeira Manouza",
+          "pagina_pdf": 46,
+          "secoes": [
+            "III",
+            "IV",
+            "V",
+            "VI"
+          ]
+        },
+        {
+          "id": "RE1859-m01-007",
+          "ordem": 7,
+          "titulo": "Aforismos espíritas",
+          "pagina_pdf": 51,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m01-008",
+          "ordem": 8,
+          "titulo": "Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 52,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 54,
+      "artigos": [
+        {
+          "id": "RE1859-m02-001",
+          "ordem": 1,
+          "titulo": "Escolhos dos médiuns",
+          "pagina_pdf": 54,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m02-002",
+          "ordem": 2,
+          "titulo": "Os agêneres",
+          "pagina_pdf": 63,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m02-003",
+          "ordem": 3,
+          "titulo": "Meu amigo Hermann",
+          "pagina_pdf": 70,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m02-004",
+          "ordem": 4,
+          "titulo": "Espíritos barulhentos",
+          "pagina_pdf": 76,
+          "secoes": [
+            "Como se livrar deles"
+          ]
+        },
+        {
+          "id": "RE1859-m02-005",
+          "ordem": 5,
+          "titulo": "Dissertação de Além-Túmulo",
+          "pagina_pdf": 79,
+          "secoes": [
+            "A infância",
+            "Comunicação espontânea do Sr. Nélo, médium, lida",
+            "na Sociedade em 14 de janeiro de 1859"
+          ]
+        },
+        {
+          "id": "RE1859-m02-006",
+          "ordem": 6,
+          "titulo": "Correspondência",
+          "pagina_pdf": 81,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m02-007",
+          "ordem": 7,
+          "titulo": "Uma noite esquecida ou a feiticeira Manouza",
+          "pagina_pdf": 84,
+          "secoes": [
+            "VII",
+            "VIII",
+            "IX",
+            "X"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 92,
+      "artigos": [
+        {
+          "id": "RE1859-m03-001",
+          "ordem": 1,
+          "titulo": "Estudo sobre os médiuns",
+          "pagina_pdf": 92,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m03-002",
+          "ordem": 2,
+          "titulo": "Médiuns interesseiros",
+          "pagina_pdf": 96,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m03-003",
+          "ordem": 3,
+          "titulo": "Fenômeno de transfiguração",
+          "pagina_pdf": 98,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m03-004",
+          "ordem": 4,
+          "titulo": "Diatribes",
+          "pagina_pdf": 104,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m03-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 106,
+          "secoes": [
+            "Paul Gaimard",
+            "Médico da marinha e viajante naturalista, falecido no dia",
+            "11 de dezembro de 1858, com 58 anos. Evocado a 24 do",
+            "mesmo mês por um de seus amigos, o Sr. Sardou",
+            "Sra. Reynaud",
+            "Hitoti, chefe taitiano",
+            "Um Espírito travesso"
+          ]
+        },
+        {
+          "id": "RE1859-m03-006",
+          "ordem": 6,
+          "titulo": "Plínio, o moço",
+          "pagina_pdf": 126,
+          "secoes": [
+            "Carta de Plínio, o moço, a Sura – Livro VII – Carta 27"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 134,
+      "artigos": [
+        {
+          "id": "RE1859-m04-001",
+          "ordem": 1,
+          "titulo": "Quadro da vida espírita",
+          "pagina_pdf": 134,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m04-002",
+          "ordem": 2,
+          "titulo": "Fraudes espíritas",
+          "pagina_pdf": 145,
+          "secoes": [
+            "Os que não admitem a realidade das manifestações físicas geral-",
+            "mente atribuem à fraude os efeitos produzidos. Baseiam-se no fato",
+            "de que os prestidigitadores hábeis fazem coisas que parecem prodí-",
+            "gios, para quem não lhes conhece os segredos, concluindo que os",
+            "médiuns não passam de escamoteadores. Já refutamos este argu-",
+            "mento, ou melhor, esta opinião, principalmente nos nossos artigos",
+            "sobre o Sr. Home e nos números da Revista Espírita de janeiro e",
+            "fevereiro de 1858. Aqui, pois, diremos apenas algumas palavras,"
+          ]
+        },
+        {
+          "id": "RE1859-m04-003",
+          "ordem": 3,
+          "titulo": "Problema moral",
+          "pagina_pdf": 149,
+          "secoes": [
+            "Os canibais"
+          ]
+        },
+        {
+          "id": "RE1859-m04-004",
+          "ordem": 4,
+          "titulo": "A indústria",
+          "pagina_pdf": 151,
+          "secoes": [
+            "Comunicação espontânea do Sr. Croz, médium psicógrafo,",
+            "lida na Sociedade no dia 21 de janeiro de 1859"
+          ]
+        },
+        {
+          "id": "RE1859-m04-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 152,
+          "secoes": [
+            "Benvenuto Cellini",
+            "Sessão da Sociedade Parisiense de Estudos Espíritas",
+            "11 de março de 1859",
+            "Sr. Girard de Codemberg",
+            "Sr. Poitevin, aeronauta",
+            "Morto há cerca de dois meses, de febre tifoide, contraída em",
+            "consequência de uma descida forçada em pleno mar",
+            "Sessão da Sociedade Parisiense de Estudos Espíritas",
+            "11 de fevereiro de 1859",
+            "Pensamentos poéticos",
+            "Ditados pelo Espírito Alfred de Musset à Sra. M***",
+            "Se tu sofres na Terra,",
+            "Ó aflito coração,",
+            "Tua vida se aferra",
+            "Em justa expiação;",
+            "Se esse é pois teu cadinho,",
+            "Pensa na tua dor,",
+            "Pode ser-te o caminho",
+            "A um destino melhor",
+            "Os desgostos da vida",
+            "Quanto maiores são",
+            "Mais dizem da assumida",
+            "Falta em teu coração,",
+            "Será tal preço, em dores",
+            "Por depurar teu ser,",
+            "Tão alto se onde fores",
+            "Sonâmbulos assalariados"
+          ]
+        },
+        {
+          "id": "RE1859-m04-006",
+          "ordem": 6,
+          "titulo": "Aforismos espíritas e pensamentos avulsos",
+          "pagina_pdf": 172,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m04-007",
+          "ordem": 7,
+          "titulo": "Aviso",
+          "pagina_pdf": 172,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 174,
+      "artigos": [
+        {
+          "id": "RE1859-m05-001",
+          "ordem": 1,
+          "titulo": "Cenas da vida privada espírita",
+          "pagina_pdf": 174,
+          "secoes": [
+            "Primeira conversa",
+            "Segunda conversa"
+          ]
+        },
+        {
+          "id": "RE1859-m05-002",
+          "ordem": 2,
+          "titulo": "Música de Além-Túmulo",
+          "pagina_pdf": 189,
+          "secoes": [
+            "Mozart",
+            "Chopin"
+          ]
+        },
+        {
+          "id": "RE1859-m05-003",
+          "ordem": 3,
+          "titulo": "Mundos intermediários ou transitórios",
+          "pagina_pdf": 194,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m05-004",
+          "ordem": 4,
+          "titulo": "Ligação entre o Espírito e o corpo",
+          "pagina_pdf": 197,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m05-005",
+          "ordem": 5,
+          "titulo": "Refutação de um artigo do Univers",
+          "pagina_pdf": 199,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m05-006",
+          "ordem": 6,
+          "titulo": "O livro dos espíritos entre os selvagens",
+          "pagina_pdf": 211,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m05-007",
+          "ordem": 7,
+          "titulo": "Aforismos espíritas e pensamentos avulsos",
+          "pagina_pdf": 213,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 216,
+      "artigos": [
+        {
+          "id": "RE1859-m06-001",
+          "ordem": 1,
+          "titulo": "O músculo estalante",
+          "pagina_pdf": 216,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m06-002",
+          "ordem": 2,
+          "titulo": "Intervenção da Ciência no Espiritismo",
+          "pagina_pdf": 228,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m06-003",
+          "ordem": 3,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 234,
+          "secoes": [
+            "Espírito Alexandre de Humboldt",
+            "Falecido em 6 de maio de 1859; evocado na Sociedade Parisiense",
+            "de Estudos Espíritas nos dias 13 e 20 do mesmo mês",
+            "Goethe",
+            "Sociedade Parisiense de Estudos Espíritas",
+            "25 de março de 1856",
+            "O negro pai César",
+            "Pai César, homem livre, de cor, falecido em 8 de fevereiro de 1859, com",
+            "138 anos, perto de Covington, nos Estados Unidos. Nasceu na África e",
+            "foi levado para a Louisiana com cerca de 15 anos. Os restos mortais desse"
+          ]
+        },
+        {
+          "id": "RE1859-m06-004",
+          "ordem": 4,
+          "titulo": "Variedades",
+          "pagina_pdf": 248,
+          "secoes": [
+            "A princesa de Rébinine",
+            "O major Georges Sydenham"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 258,
+      "artigos": [
+        {
+          "id": "RE1859-m07-001",
+          "ordem": 1,
+          "titulo": "Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 258,
+          "secoes": [
+            "Discurso de encerramento do ano social 1858–1859"
+          ]
+        },
+        {
+          "id": "RE1859-m07-002",
+          "ordem": 2,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 276,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m07-003",
+          "ordem": 3,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 277,
+          "secoes": [
+            "Notícias da guerra",
+            "O zuavo de Magenta",
+            "Primeira conversa",
+            "Um oficial superior morto em Magenta"
+          ]
+        },
+        {
+          "id": "RE1859-m07-004",
+          "ordem": 4,
+          "titulo": "Resposta à réplica do abade Chesnel no Univers",
+          "pagina_pdf": 290,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m07-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 292,
+          "secoes": [
+            "Lorde Castlereagh e Bernadotte"
+          ]
+        },
+        {
+          "id": "RE1859-m07-006",
+          "ordem": 6,
+          "titulo": "O que é o espiritismo",
+          "pagina_pdf": 296,
+          "secoes": [
+            "Introdução ao conhecimento do mundo invisível ou dos",
+            "Espíritos, contendo os princípios fundamentais da Doutrina"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 298,
+      "artigos": [
+        {
+          "id": "RE1859-m08-001",
+          "ordem": 1,
+          "titulo": "Mobiliário de Além-Túmulo",
+          "pagina_pdf": 298,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m08-002",
+          "ordem": 2,
+          "titulo": "Pneumatografia ou escrita direta",
+          "pagina_pdf": 309,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m08-003",
+          "ordem": 3,
+          "titulo": "Um Espírito serviçal",
+          "pagina_pdf": 317,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m08-004",
+          "ordem": 4,
+          "titulo": "O guia da senhora Mally",
+          "pagina_pdf": 322,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m08-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 328,
+          "secoes": [
+            "Voltaire e Frederico"
+          ]
+        },
+        {
+          "id": "RE1859-m08-006",
+          "ordem": 6,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 333,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m08-007",
+          "ordem": 7,
+          "titulo": "Ao Sr. L..., de Limoges",
+          "pagina_pdf": 341,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 342,
+      "artigos": [
+        {
+          "id": "RE1859-m09-001",
+          "ordem": 1,
+          "titulo": "Processos para afastar os Espíritos maus",
+          "pagina_pdf": 342,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m09-002",
+          "ordem": 2,
+          "titulo": "Confissão de Voltaire",
+          "pagina_pdf": 353,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m09-003",
+          "ordem": 3,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 361,
+          "secoes": [
+            "Um oficial do exército da Itália",
+            "Segunda entrevista",
+            "O general Hoche",
+            "Morte de um espírita"
+          ]
+        },
+        {
+          "id": "RE1859-m09-004",
+          "ordem": 4,
+          "titulo": "Tempestades – Papel dos Espíritos nos fenômenos naturais",
+          "pagina_pdf": 375,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m09-005",
+          "ordem": 5,
+          "titulo": "Intimidade de uma família espírita",
+          "pagina_pdf": 377,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m09-006",
+          "ordem": 6,
+          "titulo": "Aforismos espíritas e pensamentos avulsos",
+          "pagina_pdf": 380,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 382,
+      "artigos": [
+        {
+          "id": "RE1859-m10-001",
+          "ordem": 1,
+          "titulo": "Os milagres",
+          "pagina_pdf": 382,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m10-002",
+          "ordem": 2,
+          "titulo": "O magnetismo reconhecido pelo Poder Judiciário",
+          "pagina_pdf": 386,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m10-003",
+          "ordem": 3,
+          "titulo": "Médiuns inertes",
+          "pagina_pdf": 394,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m10-004",
+          "ordem": 4,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 399,
+          "secoes": [
+            "Sexta-feira, 29 de julho de 1859"
+          ]
+        },
+        {
+          "id": "RE1859-m10-005",
+          "ordem": 5,
+          "titulo": "Sociedade Espírita no século XVIII",
+          "pagina_pdf": 410,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m10-006",
+          "ordem": 6,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 412,
+          "secoes": [
+            "O pai Crépin",
+            "Sra. E. de Girardin, médium"
+          ]
+        },
+        {
+          "id": "RE1859-m10-007",
+          "ordem": 7,
+          "titulo": "As mesas volantes",
+          "pagina_pdf": 419,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 424,
+      "artigos": [
+        {
+          "id": "RE1859-m11-001",
+          "ordem": 1,
+          "titulo": "Deve-se publicar tudo quanto dizem os Espíritos?",
+          "pagina_pdf": 424,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m11-002",
+          "ordem": 2,
+          "titulo": "Médiuns sem saber",
+          "pagina_pdf": 428,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m11-003",
+          "ordem": 3,
+          "titulo": "Urânia",
+          "pagina_pdf": 430,
+          "secoes": [
+            "Fragmentos de um poema do Sr. de Porry, de Marselha"
+          ]
+        },
+        {
+          "id": "RE1859-m11-004",
+          "ordem": 4,
+          "titulo": "Swedenborg",
+          "pagina_pdf": 439,
+          "secoes": [
+            "Comunicação de Swedenborg prometida na sessão de 16 de setembro"
+          ]
+        },
+        {
+          "id": "RE1859-m11-005",
+          "ordem": 5,
+          "titulo": "A alma errante",
+          "pagina_pdf": 448,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m11-006",
+          "ordem": 6,
+          "titulo": "O Espírito e o jurado",
+          "pagina_pdf": 450,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m11-007",
+          "ordem": 7,
+          "titulo": "Advertências de Além-Túmulo",
+          "pagina_pdf": 453,
+          "secoes": [
+            "O oficial da Crimeia"
+          ]
+        },
+        {
+          "id": "RE1859-m11-008",
+          "ordem": 8,
+          "titulo": "Os convulsionários de Saint-Médard",
+          "pagina_pdf": 456,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m11-009",
+          "ordem": 9,
+          "titulo": "Observação a propósito da palavra milagre",
+          "pagina_pdf": 460,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m11-010",
+          "ordem": 10,
+          "titulo": "Aviso",
+          "pagina_pdf": 461,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 462,
+      "artigos": [
+        {
+          "id": "RE1859-m12-001",
+          "ordem": 1,
+          "titulo": "Resposta ao Sr. Oscar Comettant",
+          "pagina_pdf": 462,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m12-002",
+          "ordem": 2,
+          "titulo": "Efeitos da prece",
+          "pagina_pdf": 470,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m12-003",
+          "ordem": 3,
+          "titulo": "Um Espírito que não se acredita morto",
+          "pagina_pdf": 475,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m12-004",
+          "ordem": 4,
+          "titulo": "Doutrina da reencarnação entre os hindus",
+          "pagina_pdf": 480,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m12-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 482,
+          "secoes": [
+            "Sra. Ida Pfeiffer, célebre viajante",
+            "Privat d’Anglemont",
+            "Dirkse Lammers",
+            "Michel François"
+          ]
+        },
+        {
+          "id": "RE1859-m12-006",
+          "ordem": 6,
+          "titulo": "Comunicações espontâneas obtidas em sessões da Sociedade",
+          "pagina_pdf": 502,
+          "secoes": [
+            "O menino e o riacho – Parábola",
+            "Os três cegos – Parábola",
+            "Comunicações estrangeiras lidas nas Sociedades"
+          ]
+        },
+        {
+          "id": "RE1859-m12-007",
+          "ordem": 7,
+          "titulo": "Um antigo carreteiro",
+          "pagina_pdf": 510,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m12-008",
+          "ordem": 8,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 515,
+          "secoes": [
+            "Sexta-feira, 30 de setembro de 1859 – Sessão geral"
+          ]
+        },
+        {
+          "id": "RE1859-m12-009",
+          "ordem": 9,
+          "titulo": "Os convulsionários de Saint-Médard",
+          "pagina_pdf": 532,
+          "secoes": []
+        },
+        {
+          "id": "RE1859-m12-010",
+          "ordem": 10,
+          "titulo": "Aforismos espíritas e pensamentos avulsos",
+          "pagina_pdf": 533,
+          "secoes": []
+        }
+      ]
+    }
+  ]
+}

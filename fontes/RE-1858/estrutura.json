@@ -1,0 +1,912 @@
+{
+  "obra": "RE-1858",
+  "ano": 1858,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 21,
+      "artigos": [
+        {
+          "id": "RE1858-m01-001",
+          "ordem": 1,
+          "titulo": "Introdução",
+          "pagina_pdf": 21,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-002",
+          "ordem": 2,
+          "titulo": "Diferentes Naturezas de Manifestações",
+          "pagina_pdf": 28,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-003",
+          "ordem": 3,
+          "titulo": "Diferentes Modos de Comunicação",
+          "pagina_pdf": 30,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-004",
+          "ordem": 4,
+          "titulo": "Respostas dos Espíritos a algumas Perguntas",
+          "pagina_pdf": 34,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-005",
+          "ordem": 5,
+          "titulo": "Manifestações Físicas",
+          "pagina_pdf": 37,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-006",
+          "ordem": 6,
+          "titulo": "Os Duendes",
+          "pagina_pdf": 40,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-007",
+          "ordem": 7,
+          "titulo": "Evocações Particulares",
+          "pagina_pdf": 42,
+          "secoes": [
+            "MÃE, ESTOU AQUI!",
+            "UMA CONVERSÃO"
+          ]
+        },
+        {
+          "id": "RE1858-m01-008",
+          "ordem": 8,
+          "titulo": "Os Médiuns Julgados",
+          "pagina_pdf": 49,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-009",
+          "ordem": 9,
+          "titulo": "Visões",
+          "pagina_pdf": 52,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-010",
+          "ordem": 10,
+          "titulo": "Reconhecimento da Existência dos Espíritos e de suas Manifestações",
+          "pagina_pdf": 55,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-011",
+          "ordem": 11,
+          "titulo": "História de Joana d’Arc",
+          "pagina_pdf": 62,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m01-012",
+          "ordem": 12,
+          "titulo": "O Livro dos Espíritos",
+          "pagina_pdf": 63,
+          "secoes": [
+            "Contém",
+            "A Doutrina Espírita"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 71,
+      "artigos": [
+        {
+          "id": "RE1858-m02-001",
+          "ordem": 1,
+          "titulo": "Diferentes Ordens de Espíritos",
+          "pagina_pdf": 71,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m02-002",
+          "ordem": 2,
+          "titulo": "Escala Espírita",
+          "pagina_pdf": 73,
+          "secoes": [
+            "TERCEIRA ORDEM – ESPÍRITOS IMPERFEITOS",
+            "SEGUNDA ORDEM – ESPÍRITOS BONS",
+            "ESPÍRITOS ERRANTES OU ENCARNADOS"
+          ]
+        },
+        {
+          "id": "RE1858-m02-003",
+          "ordem": 3,
+          "titulo": "O Fantasma da Senhorita Clairon",
+          "pagina_pdf": 80,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m02-004",
+          "ordem": 4,
+          "titulo": "Isolamento dos Corpos Pesados",
+          "pagina_pdf": 86,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m02-005",
+          "ordem": 5,
+          "titulo": "A Floresta de Dodona e a Estátua de Memnon",
+          "pagina_pdf": 89,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m02-006",
+          "ordem": 6,
+          "titulo": "A Avareza",
+          "pagina_pdf": 94,
+          "secoes": [
+            "ERMANCE DUFAUX"
+          ]
+        },
+        {
+          "id": "RE1858-m02-007",
+          "ordem": 7,
+          "titulo": "Conversas de Além-Túmulo",
+          "pagina_pdf": 97,
+          "secoes": [
+            "SENHORITA CLARY D... – EVOCAÇÃO"
+          ]
+        },
+        {
+          "id": "RE1858-m02-008",
+          "ordem": 8,
+          "titulo": "Sr. Home",
+          "pagina_pdf": 99,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m02-009",
+          "ordem": 9,
+          "titulo": "Manifestações dos Espíritos",
+          "pagina_pdf": 106,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m02-010",
+          "ordem": 10,
+          "titulo": "Aos Leitores da Revista Espírita",
+          "pagina_pdf": 107,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 109,
+      "artigos": [
+        {
+          "id": "RE1858-m03-001",
+          "ordem": 1,
+          "titulo": "Pluralidade dos Mundos",
+          "pagina_pdf": 109,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m03-002",
+          "ordem": 2,
+          "titulo": "Júpiter e alguns outros Mundos",
+          "pagina_pdf": 112,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m03-003",
+          "ordem": 3,
+          "titulo": "Confissões de Luís XI",
+          "pagina_pdf": 120,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m03-004",
+          "ordem": 4,
+          "titulo": "A Fatalidade e os Pressentimentos",
+          "pagina_pdf": 123,
+          "secoes": [
+            "INSTRUÇÕES DADAS POR SÃO LUÍS"
+          ]
+        },
+        {
+          "id": "RE1858-m03-005",
+          "ordem": 5,
+          "titulo": "Utilidade de Certas Evocações Particulares",
+          "pagina_pdf": 126,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m03-006",
+          "ordem": 6,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 128,
+          "secoes": [
+            "O DOUTOR XAVIER"
+          ]
+        },
+        {
+          "id": "RE1858-m03-007",
+          "ordem": 7,
+          "titulo": "Sr. Home",
+          "pagina_pdf": 143,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m03-008",
+          "ordem": 8,
+          "titulo": "Magnetismo e Espiritismo",
+          "pagina_pdf": 148,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 151,
+      "artigos": [
+        {
+          "id": "RE1858-m04-001",
+          "ordem": 1,
+          "titulo": "Período Psicológico",
+          "pagina_pdf": 151,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m04-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo entre os Druidas",
+          "pagina_pdf": 153,
+          "secoes": [
+            "DEUS E O UNIVERSO",
+            "OS TRÊS CÍRCULOS",
+            "O CÍRCULO DE ABRED"
+          ]
+        },
+        {
+          "id": "RE1858-m04-003",
+          "ordem": 3,
+          "titulo": "Evocação dos Espíritos na Abssínia",
+          "pagina_pdf": 169,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m04-004",
+          "ordem": 4,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 171,
+          "secoes": [
+            "DESCRIÇÃO DE JÚPITER",
+            "ESTADO FÍSICO DO GLOBO",
+            "ESTADO FÍSICO DOS HABITANTES",
+            "OS ANIMAIS",
+            "ESTADO MORAL DOS HABITANTES",
+            "MEHEMET-ALI, ANTIGO PAXÁ DO EGITO"
+          ]
+        },
+        {
+          "id": "RE1858-m04-005",
+          "ordem": 5,
+          "titulo": "Sr. Home",
+          "pagina_pdf": 188,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m04-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 191,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 193,
+      "artigos": [
+        {
+          "id": "RE1858-m05-001",
+          "ordem": 1,
+          "titulo": "Teoria das Manifestações Físicas",
+          "pagina_pdf": 193,
+          "secoes": [
+            "(PRIMEIRO ARTIGO)"
+          ]
+        },
+        {
+          "id": "RE1858-m05-002",
+          "ordem": 2,
+          "titulo": "O Espírito Batedor de Bergzabern",
+          "pagina_pdf": 199,
+          "secoes": [
+            "PREFÁCIO"
+          ]
+        },
+        {
+          "id": "RE1858-m05-003",
+          "ordem": 3,
+          "titulo": "Considerações sobre o Espírito Batedor de Bergzabern",
+          "pagina_pdf": 206,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m05-004",
+          "ordem": 4,
+          "titulo": "O Orgulho",
+          "pagina_pdf": 208,
+          "secoes": [
+            "ERMANCE DUFAUX",
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "id": "RE1858-m05-005",
+          "ordem": 5,
+          "titulo": "Problemas Morais Dirigidos a São Luís",
+          "pagina_pdf": 210,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m05-006",
+          "ordem": 6,
+          "titulo": "Metades Eternas",
+          "pagina_pdf": 211,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m05-007",
+          "ordem": 7,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 216,
+          "secoes": [
+            "MOZART",
+            "PRIMEIRA CONVERSA",
+            "SEGUNDA CONVERSA",
+            "O ESPÍRITO E OS HERDEIROS"
+          ]
+        },
+        {
+          "id": "RE1858-m05-008",
+          "ordem": 8,
+          "titulo": "Morte de Luís XI",
+          "pagina_pdf": 227,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m05-009",
+          "ordem": 9,
+          "titulo": "Variedades",
+          "pagina_pdf": 229,
+          "secoes": [
+            "O FALSO HOME"
+          ]
+        },
+        {
+          "id": "RE1858-m05-010",
+          "ordem": 10,
+          "titulo": "Manifestações no Hospital de Saintes",
+          "pagina_pdf": 232,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m05-011",
+          "ordem": 11,
+          "titulo": "Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 233,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 235,
+      "artigos": [
+        {
+          "id": "RE1858-m06-001",
+          "ordem": 1,
+          "titulo": "Teoria das Manifestações Físicas",
+          "pagina_pdf": 235,
+          "secoes": [
+            "(SEGUNDO ARTIGO)"
+          ]
+        },
+        {
+          "id": "RE1858-m06-002",
+          "ordem": 2,
+          "titulo": "O Espírito Batedor de Bergzabern",
+          "pagina_pdf": 241,
+          "secoes": [
+            "(SEGUNDO ARTIGO)"
+          ]
+        },
+        {
+          "id": "RE1858-m06-003",
+          "ordem": 3,
+          "titulo": "A Preguiça",
+          "pagina_pdf": 254,
+          "secoes": [
+            "I",
+            "II"
+          ]
+        },
+        {
+          "id": "RE1858-m06-004",
+          "ordem": 4,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 255,
+          "secoes": [
+            "O SR. MORISSON, MONOMANÍACO"
+          ]
+        },
+        {
+          "id": "RE1858-m06-005",
+          "ordem": 5,
+          "titulo": "Confissões de Luís XI",
+          "pagina_pdf": 263,
+          "secoes": [
+            "EXTRATO DA VIDA DE LUÍS XI, DITADA POR ELE MESMO À SENHORITA ERMANCE DUFAUX",
+            "ENVENENAMENTO DO DUQUE DE GUYENNE"
+          ]
+        },
+        {
+          "id": "RE1858-m06-006",
+          "ordem": 6,
+          "titulo": "Henri Martin",
+          "pagina_pdf": 268,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m06-007",
+          "ordem": 7,
+          "titulo": "Variedades",
+          "pagina_pdf": 272,
+          "secoes": [
+            "OS BANQUETES MAGNÉTICOS",
+            "ERRATA"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 275,
+      "artigos": [
+        {
+          "id": "RE1858-m07-001",
+          "ordem": 1,
+          "titulo": "A Inveja",
+          "pagina_pdf": 275,
+          "secoes": [
+            "DISSERTAÇÃO MORAL DITADA PELO ESPÍRITO SÃO LUÍS AO SR. D..."
+          ]
+        },
+        {
+          "id": "RE1858-m07-002",
+          "ordem": 2,
+          "titulo": "Uma Nova Descoberta Fotográfica",
+          "pagina_pdf": 277,
+          "secoes": [
+            "CONSIDERAÇÕES SOBRE A FOTOGRAFIA ESPONTÂNEA"
+          ]
+        },
+        {
+          "id": "RE1858-m07-003",
+          "ordem": 3,
+          "titulo": "O Espírito Batedor de Bergzabern",
+          "pagina_pdf": 284,
+          "secoes": [
+            "(TERCEIRO ARTIGO)"
+          ]
+        },
+        {
+          "id": "RE1858-m07-004",
+          "ordem": 4,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 287,
+          "secoes": [
+            "O TAMBOR DE BERESINA"
+          ]
+        },
+        {
+          "id": "RE1858-m07-005",
+          "ordem": 5,
+          "titulo": "Espíritos Impostores",
+          "pagina_pdf": 298,
+          "secoes": [
+            "O FALSO PADRE AMBRÓSIO"
+          ]
+        },
+        {
+          "id": "RE1858-m07-006",
+          "ordem": 6,
+          "titulo": "Uma Lição de Caligrafia por um Espírito",
+          "pagina_pdf": 304,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m07-007",
+          "ordem": 7,
+          "titulo": "Correspondência",
+          "pagina_pdf": 309,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 321,
+      "artigos": [
+        {
+          "id": "RE1858-m08-001",
+          "ordem": 1,
+          "titulo": "Contradições na Linguagem dos Espíritos",
+          "pagina_pdf": 321,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m08-002",
+          "ordem": 2,
+          "titulo": "A Caridade",
+          "pagina_pdf": 335,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m08-003",
+          "ordem": 3,
+          "titulo": "O Espírito Batedor de Dibbelsdorf",
+          "pagina_pdf": 340,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m08-004",
+          "ordem": 4,
+          "titulo": "Observações a Propósito dos Desenhos de Júpiter",
+          "pagina_pdf": 344,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m08-005",
+          "ordem": 5,
+          "titulo": "Habitações do Planeta Júpiter",
+          "pagina_pdf": 347,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 363,
+      "artigos": [
+        {
+          "id": "RE1858-m09-001",
+          "ordem": 1,
+          "titulo": "Propagação do Espiritismo",
+          "pagina_pdf": 363,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m09-002",
+          "ordem": 2,
+          "titulo": "Platão: Doutrina da Escolha das Provas",
+          "pagina_pdf": 371,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m09-003",
+          "ordem": 3,
+          "titulo": "Um Aviso de Além-Túmulo",
+          "pagina_pdf": 379,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m09-004",
+          "ordem": 4,
+          "titulo": "Os Gritos da Noite de São Bartolomeu",
+          "pagina_pdf": 385,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m09-005",
+          "ordem": 5,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 386,
+          "secoes": [
+            "SENHORA SCHWABEN HAUS. LETARGIA EXTÁTICA"
+          ]
+        },
+        {
+          "id": "RE1858-m09-006",
+          "ordem": 6,
+          "titulo": "Os Talismãs",
+          "pagina_pdf": 393,
+          "secoes": [
+            "MEDALHA CABALÍSTICA"
+          ]
+        },
+        {
+          "id": "RE1858-m09-007",
+          "ordem": 7,
+          "titulo": "Problemas Morais",
+          "pagina_pdf": 396,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m09-008",
+          "ordem": 8,
+          "titulo": "Observações sobre o Desenho da Casa de Mozart",
+          "pagina_pdf": 399,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 403,
+      "artigos": [
+        {
+          "id": "RE1858-m10-001",
+          "ordem": 1,
+          "titulo": "Obsediados e Subjugados",
+          "pagina_pdf": 403,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m10-002",
+          "ordem": 2,
+          "titulo": "Emprego Oficial do Magnetismo Animal",
+          "pagina_pdf": 419,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m10-003",
+          "ordem": 3,
+          "titulo": "O Magnetismo e o Sonambulismo Ensinados pela Igreja",
+          "pagina_pdf": 421,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m10-004",
+          "ordem": 4,
+          "titulo": "O Mal do Medo",
+          "pagina_pdf": 423,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m10-005",
+          "ordem": 5,
+          "titulo": "Teoria do Móvel de Nossas Ações",
+          "pagina_pdf": 425,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m10-006",
+          "ordem": 6,
+          "titulo": "Assassinato de Cinco Crianças por outra de Doze Anos",
+          "pagina_pdf": 429,
+          "secoes": [
+            "PROBLEMA MORAL"
+          ]
+        },
+        {
+          "id": "RE1858-m10-007",
+          "ordem": 7,
+          "titulo": "Questões de Espiritismo Legal",
+          "pagina_pdf": 432,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m10-008",
+          "ordem": 8,
+          "titulo": "Fenômenos de Aparição",
+          "pagina_pdf": 439,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 443,
+      "artigos": [
+        {
+          "id": "RE1858-m11-001",
+          "ordem": 1,
+          "titulo": "Polêmica Espírita",
+          "pagina_pdf": 443,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m11-002",
+          "ordem": 2,
+          "titulo": "Pluralidade das Existências Corpóreas",
+          "pagina_pdf": 445,
+          "secoes": [
+            "(PRIMEIRO ARTIGO)"
+          ]
+        },
+        {
+          "id": "RE1858-m11-003",
+          "ordem": 3,
+          "titulo": "Problemas Morais",
+          "pagina_pdf": 455,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m11-004",
+          "ordem": 4,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 457,
+          "secoes": [
+            "MEHEMET-ALI",
+            "O DOUTOR MUHR",
+            "MADAME DE STAËL"
+          ]
+        },
+        {
+          "id": "RE1858-m11-005",
+          "ordem": 5,
+          "titulo": "Médium Pintor",
+          "pagina_pdf": 467,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m11-006",
+          "ordem": 6,
+          "titulo": "Independência Sonambúlica",
+          "pagina_pdf": 472,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m11-007",
+          "ordem": 7,
+          "titulo": "Uma Noite Esquecida ou a Feiticeira Manouza",
+          "pagina_pdf": 475,
+          "secoes": [
+            "DITADO PELO ESPÍRITO FRÉDÉRIC SOULIÉ PREFÁCIO DO EDITOR"
+          ]
+        },
+        {
+          "id": "RE1858-m11-008",
+          "ordem": 8,
+          "titulo": "Uma Noite Esquecida",
+          "pagina_pdf": 478,
+          "secoes": [
+            "I",
+            "II"
+          ]
+        },
+        {
+          "id": "RE1858-m11-009",
+          "ordem": 9,
+          "titulo": "Variedades",
+          "pagina_pdf": 482,
+          "secoes": [
+            "O GENERAL MARCEAU"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 483,
+      "artigos": [
+        {
+          "id": "RE1858-m12-001",
+          "ordem": 1,
+          "titulo": "Aparições",
+          "pagina_pdf": 483,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m12-002",
+          "ordem": 2,
+          "titulo": "Sr. Adrien, Médium Vidente",
+          "pagina_pdf": 487,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m12-003",
+          "ordem": 3,
+          "titulo": "Um Espírito nos Funerais de seu Corpo",
+          "pagina_pdf": 490,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m12-004",
+          "ordem": 4,
+          "titulo": "Fenômeno de Bicorporeidade",
+          "pagina_pdf": 493,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m12-005",
+          "ordem": 5,
+          "titulo": "Sensações dos Espíritos",
+          "pagina_pdf": 498,
+          "secoes": []
+        },
+        {
+          "id": "RE1858-m12-006",
+          "ordem": 6,
+          "titulo": "Dissertações de Além-Túmulo",
+          "pagina_pdf": 507,
+          "secoes": [
+            "O SONO",
+            "AS FLORES",
+            "O PAPEL DA MULHER"
+          ]
+        },
+        {
+          "id": "RE1858-m12-007",
+          "ordem": 7,
+          "titulo": "Poesia Espírita",
+          "pagina_pdf": 513,
+          "secoes": [
+            "O DESPERTAR DE UM ESPÍRITO"
+          ]
+        },
+        {
+          "id": "RE1858-m12-008",
+          "ordem": 8,
+          "titulo": "Conversas Familiares de Além-Túmulo",
+          "pagina_pdf": 515,
+          "secoes": [
+            "UMA VIÚVA DE MALABAR",
+            "A BELA CORDOEIRA"
+          ]
+        },
+        {
+          "id": "RE1858-m12-009",
+          "ordem": 9,
+          "titulo": "Variedades",
+          "pagina_pdf": 523,
+          "secoes": [
+            "MONOMANIA",
+            "UMA QUESTÃO DE PRIORIDADE A RESPEITO DO ESPIRITISMO"
+          ]
+        },
+        {
+          "id": "RE1858-m12-010",
+          "ordem": 10,
+          "titulo": "Aos Leitores da Revista Espírita",
+          "pagina_pdf": 526,
+          "secoes": [
+            "CONCLUSÃO DO ANO DE 1858"
+          ]
+        }
+      ]
+    }
+  ]
+}

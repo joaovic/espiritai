@@ -1,0 +1,785 @@
+{
+  "obra": "RE-1868",
+  "ano": 1868,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 16,
+      "artigos": [
+        {
+          "id": "RE1868-m01-001",
+          "ordem": 1,
+          "titulo": "Golpe de vista retrospectivo",
+          "pagina_pdf": 16,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m01-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo diante da História e da Igreja",
+          "pagina_pdf": 21,
+          "secoes": [
+            "Sua origem, sua natureza, sua certeza, seus perigos"
+          ]
+        },
+        {
+          "id": "RE1868-m01-003",
+          "ordem": 3,
+          "titulo": "Os Aïssaouas – Ou os convulsionários da Rua Le Peletier",
+          "pagina_pdf": 37,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m01-004",
+          "ordem": 4,
+          "titulo": "Manifestação antes da morte",
+          "pagina_pdf": 43,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m01-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 47,
+          "secoes": [
+            "Estranha violação de sepultura"
+          ]
+        },
+        {
+          "id": "RE1868-m01-006",
+          "ordem": 6,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 52,
+          "secoes": [
+            "À venda no dia 6 de janeiro de 1868 A gênese – Os milagres e as predições",
+            "segundo o espiritismo",
+            "Por Allan Kardec Introdução"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 56,
+      "artigos": [
+        {
+          "id": "RE1868-m02-001",
+          "ordem": 1,
+          "titulo": "Extrato dos Manuscritos de um Jovem Médium Bretão",
+          "pagina_pdf": 56,
+          "secoes": [
+            "Alucinados, inspirados, fluídicos e sonâmbulos",
+            "I Os alucinados",
+            "II Os inspirados"
+          ]
+        },
+        {
+          "id": "RE1868-m02-002",
+          "ordem": 2,
+          "titulo": "Votos de Ano-Novo de um Espírita de Leipzig",
+          "pagina_pdf": 68,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m02-003",
+          "ordem": 3,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 71,
+          "secoes": [
+            "Os messias do Espiritismo",
+            "Os Espíritos marcados",
+            "Futuro do Espiritismo",
+            "As estrelas cairão do céu",
+            "Os mortos sairão de seus túmulos",
+            "O juízo final",
+            "Apreciação da obra A gênese"
+          ]
+        },
+        {
+          "id": "RE1868-m02-004",
+          "ordem": 4,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 90,
+          "secoes": [
+            "Síntese da doutrina espírita",
+            "Por Florent Loth, de Amiens",
+            "Caráter da revelação espírita",
+            "Por Allan Kardec",
+            "Segunda edição de A gênese",
+            "Os pensamenteos do zuavo Jacob",
+            "Psiché – Giornale di Studi Psicologici"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 100,
+      "artigos": [
+        {
+          "id": "RE1868-m03-001",
+          "ordem": 1,
+          "titulo": "Comentários sobre os messias do Espiritismo",
+          "pagina_pdf": 100,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m03-002",
+          "ordem": 2,
+          "titulo": "Correspondência Inédita de Lavater com a Imperatriz Maria da Rússia",
+          "pagina_pdf": 108,
+          "secoes": [
+            "Preâmbulo",
+            "Primeira carta",
+            "Sobre o estado da alma após a morte",
+            "Ideias gerais",
+            "Segunda carta"
+          ]
+        },
+        {
+          "id": "RE1868-m03-003",
+          "ordem": 3,
+          "titulo": "Fageolet – Espírito mistificador",
+          "pagina_pdf": 121,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m03-004",
+          "ordem": 4,
+          "titulo": "Ensaio teórico das curas instantâneas",
+          "pagina_pdf": 124,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m03-005",
+          "ordem": 5,
+          "titulo": "Notas Bibliográficas",
+          "pagina_pdf": 132,
+          "secoes": [
+            "Os pensamentos do zuavo Jacob",
+            "Precedidos de sua prece e da maneira de curar os que sofrem",
+            "O Espiritismo ante a razão",
+            "Terceira edição de A gênese"
+          ]
+        },
+        {
+          "id": "RE1868-m03-006",
+          "ordem": 6,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 137,
+          "secoes": [
+            "A regeneração"
+          ]
+        },
+        {
+          "id": "RE1868-m03-007",
+          "ordem": 7,
+          "titulo": "Errata",
+          "pagina_pdf": 139,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 140,
+      "artigos": [
+        {
+          "id": "RE1868-m04-001",
+          "ordem": 1,
+          "titulo": "Correspondência Inédita de Lavater com a Imperatriz Maria da Rússia",
+          "pagina_pdf": 140,
+          "secoes": [
+            "Terceira carta",
+            "Quarta carta",
+            "Carta de um defunto ao seu amigo da Terra",
+            "Quinta carta",
+            "Carta de um Espírito bem-aventurado"
+          ]
+        },
+        {
+          "id": "RE1868-m04-002",
+          "ordem": 2,
+          "titulo": "O fim do mundo em 1911",
+          "pagina_pdf": 152,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m04-003",
+          "ordem": 3,
+          "titulo": "Intolerância e Perseguição com Respeito ao Espiritismo",
+          "pagina_pdf": 165,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m04-004",
+          "ordem": 4,
+          "titulo": "O Espiritismo em Cadiz, em 1853 e 1868",
+          "pagina_pdf": 171,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m04-005",
+          "ordem": 5,
+          "titulo": "Dissertação Espírita",
+          "pagina_pdf": 177,
+          "secoes": [
+            "Instrução das mulheres"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 180,
+      "artigos": [
+        {
+          "id": "RE1868-m05-001",
+          "ordem": 1,
+          "titulo": "Correspondência Inédita de Lavater com a Imperatriz Maria da Rússia",
+          "pagina_pdf": 180,
+          "secoes": [
+            "Sexta carta",
+            "Carta de um defunto ao seu amigo",
+            "Opinião atual de Lavater sobre o Espiritismo",
+            "Comunicação verbal pelo sr. Morin, em sonambulismo espontâneo"
+          ]
+        },
+        {
+          "id": "RE1868-m05-002",
+          "ordem": 2,
+          "titulo": "Educação de Além-Túmulo",
+          "pagina_pdf": 194,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m05-003",
+          "ordem": 3,
+          "titulo": "O Doutor Philippeau",
+          "pagina_pdf": 197,
+          "secoes": [
+            "Impressões de um médico materialista no mundo dos Espíritos"
+          ]
+        },
+        {
+          "id": "RE1868-m05-004",
+          "ordem": 4,
+          "titulo": "O Espiritismo em toda parte",
+          "pagina_pdf": 200,
+          "secoes": [
+            "A condessa de Monte-Cristo",
+            "O barão Clootz",
+            "Metempsicose",
+            "Enterro do sr. Marc Michel",
+            "Um sonho",
+            "Espíritos batedores na rússia",
+            "A fome na Argélia"
+          ]
+        },
+        {
+          "id": "RE1868-m05-005",
+          "ordem": 5,
+          "titulo": "Dissertação dos Espíritos",
+          "pagina_pdf": 216,
+          "secoes": [
+            "Ontem, hoje e amanhã"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 220,
+      "artigos": [
+        {
+          "id": "RE1868-m06-001",
+          "ordem": 1,
+          "titulo": "Mediunidade no copo d’água",
+          "pagina_pdf": 220,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m06-002",
+          "ordem": 2,
+          "titulo": "Fotografia do Pensamento",
+          "pagina_pdf": 227,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m06-003",
+          "ordem": 3,
+          "titulo": "A morte do Sr. Bizet, Cura de Sétif",
+          "pagina_pdf": 231,
+          "secoes": [
+            "A fome entre os espíritos"
+          ]
+        },
+        {
+          "id": "RE1868-m06-004",
+          "ordem": 4,
+          "titulo": "O Espiritismo em toda parte",
+          "pagina_pdf": 237,
+          "secoes": [
+            "Jornal Solidariedade",
+            "Conferências"
+          ]
+        },
+        {
+          "id": "RE1868-m06-005",
+          "ordem": 5,
+          "titulo": "Nota Bibliográfica",
+          "pagina_pdf": 247,
+          "secoes": [
+            "A religião e a política na sociedade moderna",
+            "por Frédéric Herrenschneider"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 260,
+      "artigos": [
+        {
+          "id": "RE1868-m07-001",
+          "ordem": 1,
+          "titulo": "A Ciência da Concordância dos Números e a Fatalidade",
+          "pagina_pdf": 260,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m07-002",
+          "ordem": 2,
+          "titulo": "A geração espontânea e A gênese",
+          "pagina_pdf": 270,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m07-003",
+          "ordem": 3,
+          "titulo": "O partido espírita",
+          "pagina_pdf": 277,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m07-004",
+          "ordem": 4,
+          "titulo": "O Espiritismo em toda parte",
+          "pagina_pdf": 284,
+          "secoes": [
+            "O jornal Siècle – Paris sonâmbula",
+            "Teatro – Cornélio – O Galo de Mycille",
+            "Alexandre Dumas – Monte-Cristo",
+            "Escutai, Valentin. Jamais sentistes por alguém uma dessas simpatias",
+            "irresistíveis, que fazem que, em vendo uma pessoa pela primeira",
+            "vez, julgais conhecê-la há muito tempo, e vos perguntais onde e",
+            "quando a vistes, embora não vos podendo recordar nem do lugar,",
+            "nem do tempo, chegais a crer que foi num mundo anterior ao nos-"
+          ]
+        },
+        {
+          "id": "RE1868-m07-005",
+          "ordem": 5,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 290,
+          "secoes": [
+            "A alma, demonstração de sua realidade, deduzida do estudo dos",
+            "efeitos do clorofórmio e do curare sobre a economia animal, pelo",
+            "Sr. RAMON DE LA SAGRA, membro correspondente do Institu-",
+            "to de França. (Academia de Ciências Morais e Políticas), da Acade-"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 298,
+      "artigos": [
+        {
+          "id": "RE1868-m08-001",
+          "ordem": 1,
+          "titulo": "O materialismo e o direito",
+          "pagina_pdf": 298,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m08-002",
+          "ordem": 2,
+          "titulo": "O jornal Solidarité",
+          "pagina_pdf": 307,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m08-003",
+          "ordem": 3,
+          "titulo": "O partido espírita",
+          "pagina_pdf": 316,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m08-004",
+          "ordem": 4,
+          "titulo": "Perseguições",
+          "pagina_pdf": 318,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m08-005",
+          "ordem": 5,
+          "titulo": "Espiritismo Retrospectivo",
+          "pagina_pdf": 323,
+          "secoes": [
+            "A mediunidade no copo d’água em 1706",
+            "Reencarnação no Japão",
+            "São Francisco Xavier e o bonzo japonês"
+          ]
+        },
+        {
+          "id": "RE1868-m08-006",
+          "ordem": 6,
+          "titulo": "Carta do Sr. Monico ao jornal Mahouna, de Guelma, Argélia",
+          "pagina_pdf": 331,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m08-007",
+          "ordem": 7,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 334,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 336,
+      "artigos": [
+        {
+          "id": "RE1868-m09-001",
+          "ordem": 1,
+          "titulo": "Aumento e diminuição do volume da Terra – A propósito de A gênese",
+          "pagina_pdf": 336,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m09-002",
+          "ordem": 2,
+          "titulo": "Alma da Terra",
+          "pagina_pdf": 341,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m09-003",
+          "ordem": 3,
+          "titulo": "Proteção do Espírito dos Santos Patronos",
+          "pagina_pdf": 345,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m09-004",
+          "ordem": 4,
+          "titulo": "A poltrona dos antepassados",
+          "pagina_pdf": 347,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m09-005",
+          "ordem": 5,
+          "titulo": "Círculo da moral espírita em Toulouse",
+          "pagina_pdf": 348,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m09-006",
+          "ordem": 6,
+          "titulo": "Memórias de um Marido",
+          "pagina_pdf": 349,
+          "secoes": [
+            "Pelo Sr. Fernand Duplessis"
+          ]
+        },
+        {
+          "id": "RE1868-m09-007",
+          "ordem": 7,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 353,
+          "secoes": [
+            "O regimento fantástico",
+            "Por Victor Dazur",
+            "Conferências sobre a alma",
+            "Pelo Sr. Alexandre Chaseray"
+          ]
+        },
+        {
+          "id": "RE1868-m09-008",
+          "ordem": 8,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 372,
+          "secoes": [
+            "Que fizeram de mim?"
+          ]
+        },
+        {
+          "id": "RE1868-m09-009",
+          "ordem": 9,
+          "titulo": "Liga Internacional da Paz",
+          "pagina_pdf": 374,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m09-010",
+          "ordem": 10,
+          "titulo": "No Prelo",
+          "pagina_pdf": 375,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 376,
+      "artigos": [
+        {
+          "id": "RE1868-m10-001",
+          "ordem": 1,
+          "titulo": "Meditações",
+          "pagina_pdf": 376,
+          "secoes": [
+            "Por C. Tschokke",
+            "141a meditação – do nascimento e da morte",
+            "143a meditação – da transfiguração após a morte"
+          ]
+        },
+        {
+          "id": "RE1868-m10-002",
+          "ordem": 2,
+          "titulo": "Doutrina de Lao-Tseu",
+          "pagina_pdf": 388,
+          "secoes": [
+            "Filosofia chinesa"
+          ]
+        },
+        {
+          "id": "RE1868-m10-003",
+          "ordem": 3,
+          "titulo": "Exéquias da senhora Victor Hugo",
+          "pagina_pdf": 395,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m10-004",
+          "ordem": 4,
+          "titulo": "Efeito Moralizador da Reencarnação",
+          "pagina_pdf": 398,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m10-005",
+          "ordem": 5,
+          "titulo": "Profissão de fé materialista",
+          "pagina_pdf": 400,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m10-006",
+          "ordem": 6,
+          "titulo": "Profissão de fé semiespírita",
+          "pagina_pdf": 402,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m10-007",
+          "ordem": 7,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 404,
+          "secoes": [
+            "Influência dos planetas nas"
+          ]
+        },
+        {
+          "id": "RE1868-m10-008",
+          "ordem": 8,
+          "titulo": "Variedades",
+          "pagina_pdf": 411,
+          "secoes": [
+            "Belo exemplo de caridade evangélica",
+            "Um castelo mal-assombrado"
+          ]
+        },
+        {
+          "id": "RE1868-m10-009",
+          "ordem": 9,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 415,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 416,
+      "artigos": [
+        {
+          "id": "RE1868-m11-001",
+          "ordem": 1,
+          "titulo": "Epidemia da Ilha Maurício",
+          "pagina_pdf": 416,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m11-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo em toda parte",
+          "pagina_pdf": 424,
+          "secoes": [
+            "A amizade após a morte",
+            "A cabana do Pai Tomás"
+          ]
+        },
+        {
+          "id": "RE1868-m11-003",
+          "ordem": 3,
+          "titulo": "O pecado original segundo o Judaísmo",
+          "pagina_pdf": 431,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m11-004",
+          "ordem": 4,
+          "titulo": "Os lazeres de um espírita no deserto",
+          "pagina_pdf": 433,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m11-005",
+          "ordem": 5,
+          "titulo": "Fenômeno de Linguística",
+          "pagina_pdf": 435,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m11-006",
+          "ordem": 6,
+          "titulo": "Música do Espaço",
+          "pagina_pdf": 439,
+          "secoes": []
+        },
+        {
+          "id": "RE1868-m11-007",
+          "ordem": 7,
+          "titulo": "O Espiritualismo e o ideal na arte e na poesia dos gregos",
+          "pagina_pdf": 442,
+          "secoes": [
+            "Por Chassang"
+          ]
+        },
+        {
+          "id": "RE1868-m11-008",
+          "ordem": 8,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 446,
+          "secoes": [
+            "Regeneração dos povos do Oriente",
+            "A melhor propaganda",
+            "O verdadeiro recolhimento"
+          ]
+        },
+        {
+          "id": "RE1868-m11-009",
+          "ordem": 9,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 452,
+          "secoes": [
+            "O Espiritismo na Bíblia",
+            "O Espiritismo em Lyon",
+            "Destinos da alma"
+          ]
+        },
+        {
+          "id": "RE1868-m11-010",
+          "ordem": 10,
+          "titulo": "Aviso",
+          "pagina_pdf": 455,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 456,
+      "artigos": [
+        {
+          "id": "RE1868-m12-001",
+          "ordem": 1,
+          "titulo": "Sessão anual comemorativa do Dia dos Mortos",
+          "pagina_pdf": 456,
+          "secoes": [
+            "Discurso de abertura pelo sr. Allan Kardec: o Espiritismo é uma religião?",
+            "Onde quer que se encontrem duas ou três pessoas reunidas em meu nome,",
+            "O Dia de Todos os Santos",
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "id": "RE1868-m12-002",
+          "ordem": 2,
+          "titulo": "Constituição Transitória do Espiritismo",
+          "pagina_pdf": 477,
+          "secoes": [
+            "I Considerações preliminares",
+            "II Extrato do Relatório da Caixa do Espiritismo, feito à Sociedade de Paris, em 5 de maio de 1865",
+            "III Cismas",
+            "IV O chefe do Espiritismo",
+            "V Comissão central",
+            "VI Obras fundamentais da Doutrina",
+            "VII Atribuições da comissão",
+            "VIII Vias e meios",
+            "IX Conclusão"
+          ]
+        },
+        {
+          "id": "RE1868-m12-003",
+          "ordem": 3,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 508,
+          "secoes": [
+            "El Criterio Espiritista"
+          ]
+        },
+        {
+          "id": "RE1868-m12-004",
+          "ordem": 4,
+          "titulo": "Aviso",
+          "pagina_pdf": 511,
+          "secoes": []
+        }
+      ]
+    }
+  ]
+}

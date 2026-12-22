@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1862",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano V (1862)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année V, 1862)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1862",
+  "edicao_base_original": "Coleção original francesa de 1862 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1862.pdf",
+  "pdf_sha256": "00ebaa9b564e66c82b912843be24e5961c8e67ab2f09705245f60e9c615d1a88",
+  "paginas_pdf_total": 521,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

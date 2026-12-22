@@ -1,0 +1,10 @@
+Obra: RE-1863 — Revista Espírita — Ano VI (1863)
+PDF: RE_1863.pdf (513 páginas)  sha256=23fa187d3365d30de6b0f10c1b1b5e795873dd36ad5b870ecab9599d167634bf
+Tradução: Evandro Noleto Bezerra (FEB – Federação Espírita Brasileira)
+Meses detectados: 12
+Artigos/unidades principais (re_1863.jsonl): 98
+Textos auxiliares: 1 + 105 notas de rodapé
+Total de blocos literais: 2033
+Blocos por tipo (unidades principais): {'texto': 1709, 'citacao': 115, 'assinatura': 84}
+Tamanho gerado em disco: 2.11 MB
+Anomalias: nenhuma

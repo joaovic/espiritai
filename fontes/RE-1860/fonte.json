@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1860",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano III (1860)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année III, 1860)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1860",
+  "edicao_base_original": "Coleção original francesa de 1860 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1860.pdf",
+  "pdf_sha256": "6d0d3ac3aa74d98f74224a99f3cb5d183627cbfa9d28b7d7cf943860bdf91803",
+  "paginas_pdf_total": 569,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

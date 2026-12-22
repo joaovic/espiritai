@@ -1,0 +1,10 @@
+Obra: RE-1864 — Revista Espírita — Ano VII (1864)
+PDF: RE_1864.pdf (537 páginas)  sha256=b1c01b8541d2b62c10fab63ab5c716939519f7cdd75d7fcd7330fd4316125c6d
+Tradução: Evandro Noleto Bezerra (FEB – Federação Espírita Brasileira)
+Meses detectados: 12
+Artigos/unidades principais (re_1864.jsonl): 84
+Textos auxiliares: 1 + 118 notas de rodapé
+Total de blocos literais: 2084
+Blocos por tipo (unidades principais): {'texto': 1743, 'assinatura': 74, 'citacao': 130}
+Tamanho gerado em disco: 2.15 MB
+Anomalias: nenhuma

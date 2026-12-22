@@ -1,0 +1,10 @@
+Obra: RE-1862 — Revista Espírita — Ano V (1862)
+PDF: RE_1862.pdf (521 páginas)  sha256=00ebaa9b564e66c82b912843be24e5961c8e67ab2f09705245f60e9c615d1a88
+Tradução: Evandro Noleto Bezerra (FEB – Federação Espírita Brasileira)
+Meses detectados: 12
+Artigos/unidades principais (re_1862.jsonl): 96
+Textos auxiliares: 1 + 154 notas de rodapé
+Total de blocos literais: 2802
+Blocos por tipo (unidades principais): {'texto': 2426, 'citacao': 90, 'assinatura': 113}
+Tamanho gerado em disco: 2.15 MB
+Anomalias: nenhuma

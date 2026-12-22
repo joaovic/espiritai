@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1864",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano VII (1864)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année VII, 1864)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1864",
+  "edicao_base_original": "Coleção original francesa de 1864 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1864.pdf",
+  "pdf_sha256": "b1c01b8541d2b62c10fab63ab5c716939519f7cdd75d7fcd7330fd4316125c6d",
+  "paginas_pdf_total": 537,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

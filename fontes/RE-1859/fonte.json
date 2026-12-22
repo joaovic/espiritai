@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1859",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano II (1859)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année II, 1859)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1859",
+  "edicao_base_original": "Coleção original francesa de 1859 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1859.pdf",
+  "pdf_sha256": "0397b5e24ef17b17377bb0f0eed9f9d43eb95b86364bccddfac7f4cdbcae13a4",
+  "paginas_pdf_total": 545,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

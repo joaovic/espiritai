@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1861",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano IV (1861)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année IV, 1861)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1861",
+  "edicao_base_original": "Coleção original francesa de 1861 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1861.pdf",
+  "pdf_sha256": "f29c7892b05919cdbb84e3e3e3ea06aa00b6421f35fbc33ef16044b0ef052eb5",
+  "paginas_pdf_total": 561,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

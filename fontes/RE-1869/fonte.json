@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1869",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano XII (1869)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année XII, 1869)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1869",
+  "edicao_base_original": "Coleção original francesa de 1869 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1869.pdf",
+  "pdf_sha256": "15f44328b6d23376ac74a4b248a8ea31474dcc5fee4ac1b1317de89bebb54c39",
+  "paginas_pdf_total": 513,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

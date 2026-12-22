@@ -1,0 +1,839 @@
+{
+  "obra": "RE-1864",
+  "ano": 1864,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 16,
+      "artigos": [
+        {
+          "id": "RE1864-m01-001",
+          "ordem": 1,
+          "titulo": "Aos assinantes da Revista Espírita",
+          "pagina_pdf": 16,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m01-002",
+          "ordem": 2,
+          "titulo": "Estado do Espiritismo em 1863",
+          "pagina_pdf": 17,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m01-003",
+          "ordem": 3,
+          "titulo": "Médiuns curadores",
+          "pagina_pdf": 21,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m01-004",
+          "ordem": 4,
+          "titulo": "Um caso de possessão",
+          "pagina_pdf": 28,
+          "secoes": [
+            "Senhorita Julie"
+          ]
+        },
+        {
+          "id": "RE1864-m01-005",
+          "ordem": 5,
+          "titulo": "Conversas de Além-Túmulo",
+          "pagina_pdf": 36,
+          "secoes": [
+            "Frédégonde"
+          ]
+        },
+        {
+          "id": "RE1864-m01-006",
+          "ordem": 6,
+          "titulo": "Inauguração de vários Grupos e Sociedades Espíritas",
+          "pagina_pdf": 41,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m01-007",
+          "ordem": 7,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 47,
+          "secoes": [
+            "Progresso nas primeiras encarnações"
+          ]
+        },
+        {
+          "id": "RE1864-m01-008",
+          "ordem": 8,
+          "titulo": "Variedades",
+          "pagina_pdf": 49,
+          "secoes": [
+            "Fontenelle e os Espíritos batedores",
+            "Santo Atanásio, espírita sem o saber",
+            "Extrato do Opinion Nationale",
+            "Um Espírito batedor no século XVI"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 56,
+      "artigos": [
+        {
+          "id": "RE1864-m02-001",
+          "ordem": 1,
+          "titulo": "O Sr. Home em Roma",
+          "pagina_pdf": 56,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m02-002",
+          "ordem": 2,
+          "titulo": "Primeiras lições de moral da infância",
+          "pagina_pdf": 61,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m02-003",
+          "ordem": 3,
+          "titulo": "Um drama íntimo",
+          "pagina_pdf": 65,
+          "secoes": [
+            "Apreciação moral"
+          ]
+        },
+        {
+          "id": "RE1864-m02-004",
+          "ordem": 4,
+          "titulo": "O Espiritismo nas prisões",
+          "pagina_pdf": 68,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m02-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 71,
+          "secoes": [
+            "Cura de uma obsessão",
+            "Manifestações de Poitiers"
+          ]
+        },
+        {
+          "id": "RE1864-m02-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 74,
+          "secoes": [
+            "Necessidade da encarnação",
+            "Estudos sobre a reencarnação"
+          ]
+        },
+        {
+          "id": "RE1864-m02-007",
+          "ordem": 7,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 85,
+          "secoes": [
+            "Revista Espírita de Antuérpia",
+            "Reconhecemo-nos no Céu",
+            "A lenda do homem eterno"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 96,
+      "artigos": [
+        {
+          "id": "RE1864-m03-001",
+          "ordem": 1,
+          "titulo": "Da perfeição dos seres criados",
+          "pagina_pdf": 96,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m03-002",
+          "ordem": 2,
+          "titulo": "Sobre a não-perfeição dos seres criados",
+          "pagina_pdf": 103,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m03-003",
+          "ordem": 3,
+          "titulo": "Um médium pintor cego",
+          "pagina_pdf": 104,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m03-004",
+          "ordem": 4,
+          "titulo": "Variedades",
+          "pagina_pdf": 108,
+          "secoes": [
+            "Uma tentação",
+            "Manifestações de Poitiers",
+            "A jovem obsedada de Marmande",
+            "Resumo da pastoral do Sr. bispo de Estrasburgo",
+            "Uma rainha médium",
+            "Participação espírita",
+            "O Sr. Home em Roma"
+          ]
+        },
+        {
+          "id": "RE1864-m03-005",
+          "ordem": 5,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 125,
+          "secoes": [
+            "Jacquard e Vaucanson",
+            "Objetivo final do homem na Terra"
+          ]
+        },
+        {
+          "id": "RE1864-m03-006",
+          "ordem": 6,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 132,
+          "secoes": [
+            "Annali dello Spiritismo in Italia",
+            "Necrológio Sr. P.-F. Mathieu"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 136,
+      "artigos": [
+        {
+          "id": "RE1864-m04-001",
+          "ordem": 1,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 136,
+          "secoes": [
+            "Imitação do evangelho segundo o Espiritismo"
+          ]
+        },
+        {
+          "id": "RE1864-m04-002",
+          "ordem": 2,
+          "titulo": "Autoridade da Doutrina Espírita",
+          "pagina_pdf": 139,
+          "secoes": [
+            "Controle universal do ensino dos Espíritos"
+          ]
+        },
+        {
+          "id": "RE1864-m04-003",
+          "ordem": 3,
+          "titulo": "Resumo da Lei dos Fenômenos Espíritas",
+          "pagina_pdf": 147,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m04-004",
+          "ordem": 4,
+          "titulo": "Correspondência",
+          "pagina_pdf": 156,
+          "secoes": [
+            "Sociedades de Antuérpia e de Marselha"
+          ]
+        },
+        {
+          "id": "RE1864-m04-005",
+          "ordem": 5,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 158,
+          "secoes": [
+            "Progressão do globo terrestre",
+            "A imprensa",
+            "Sobre a Arquitetura e a Imprensa, a propósito da comunicação de Gutenberg",
+            "O Espiritismo e a franco-maçonaria",
+            "I",
+            "II",
+            "III",
+            "Aos operários"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 178,
+      "artigos": [
+        {
+          "id": "RE1864-m05-001",
+          "ordem": 1,
+          "titulo": "Teoria da presciência",
+          "pagina_pdf": 178,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m05-002",
+          "ordem": 2,
+          "titulo": "Vida de Jesus, pelo Sr. Renan",
+          "pagina_pdf": 185,
+          "secoes": [
+            "À alma pura de minha irmã Henriette"
+          ]
+        },
+        {
+          "id": "RE1864-m05-003",
+          "ordem": 3,
+          "titulo": "Sociedade Espírita de Paris",
+          "pagina_pdf": 192,
+          "secoes": [
+            "Discurso de abertura do sétimo ano social"
+          ]
+        },
+        {
+          "id": "RE1864-m05-004",
+          "ordem": 4,
+          "titulo": "A Escola Espírita Americana",
+          "pagina_pdf": 199,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m05-005",
+          "ordem": 5,
+          "titulo": "Cursos públicos de Espiritismo em Lyon e em Bordeaux",
+          "pagina_pdf": 205,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m05-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 210,
+          "secoes": [
+            "Manifestações de Poitiers",
+            "Tasso e seu duende",
+            "Instrução de Ciro a seus filhos",
+            "no momento da morte"
+          ]
+        },
+        {
+          "id": "RE1864-m05-007",
+          "ordem": 7,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 217,
+          "secoes": [
+            "A guerra ao diabo e ao inferno",
+            "Cartas aos ignorantes"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 218,
+      "artigos": [
+        {
+          "id": "RE1864-m06-001",
+          "ordem": 1,
+          "titulo": "Vida de Jesus, pelo Sr. Renan",
+          "pagina_pdf": 218,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m06-002",
+          "ordem": 2,
+          "titulo": "Relato completo da cura da jovem obsedada de Marmande",
+          "pagina_pdf": 226,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m06-003",
+          "ordem": 3,
+          "titulo": "Algumas refutações",
+          "pagina_pdf": 240,
+          "secoes": [
+            "Conspirações contra a fé",
+            "Uma instrução de catecismo"
+          ]
+        },
+        {
+          "id": "RE1864-m06-004",
+          "ordem": 4,
+          "titulo": "O Espírito batedor da irmã Marie",
+          "pagina_pdf": 248,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m06-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 256,
+          "secoes": [
+            "O Índex da cúria romana",
+            "Perseguições militares",
+            "Um ato de justiça"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 260,
+      "artigos": [
+        {
+          "id": "RE1864-m07-001",
+          "ordem": 1,
+          "titulo": "Reclamação do abade Barricand",
+          "pagina_pdf": 260,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m07-002",
+          "ordem": 2,
+          "titulo": "A religião e o progresso",
+          "pagina_pdf": 267,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m07-003",
+          "ordem": 3,
+          "titulo": "O Espiritismo em Constantinopla",
+          "pagina_pdf": 274,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m07-004",
+          "ordem": 4,
+          "titulo": "Extrato do Jornal do Commercio do Rio de Janeiro de 23 de setembro de 1863",
+          "pagina_pdf": 281,
+          "secoes": [
+            "Crônica de Paris",
+            "A propósito dos espectros dos teatros, assim concluiu o correspon-",
+            "dente, depois de haver feito o seu histórico:",
+            "“Assim, no próximo inverno, cada um poderá brindar seus amigos",
+            "com o espetáculo, tornado popular, de alguns fantasmas e outras",
+            "curiosidades sobrenaturais. À sobremesa apagarão as velas e ver-",
+            "-se-ão aparecer, envoltos em seus sudários, os espectros modernos,"
+          ]
+        },
+        {
+          "id": "RE1864-m07-005",
+          "ordem": 5,
+          "titulo": "Extrato do Progrès Colonial, jornal da ilha Maurício de 28 de março de 1864",
+          "pagina_pdf": 285,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m07-006",
+          "ordem": 6,
+          "titulo": "Extrato da Revista Espírita de Antuérpia sobre a cruzada contra o Espiritismo",
+          "pagina_pdf": 287,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m07-007",
+          "ordem": 7,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 290,
+          "secoes": [
+            "O castigo pela luz"
+          ]
+        },
+        {
+          "id": "RE1864-m07-008",
+          "ordem": 8,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 296,
+          "secoes": [
+            "A educação materna",
+            "O espiritismo na sua expressão mais simples"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 300,
+      "artigos": [
+        {
+          "id": "RE1864-m08-001",
+          "ordem": 1,
+          "titulo": "Novos detalhes sobre os possessos de Morzine",
+          "pagina_pdf": 300,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m08-002",
+          "ordem": 2,
+          "titulo": "Suplemento ao capítulo das preces da Imitação do evangelho",
+          "pagina_pdf": 308,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m08-003",
+          "ordem": 3,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 319,
+          "secoes": [
+            "Destruição dos aborígenes do México"
+          ]
+        },
+        {
+          "id": "RE1864-m08-004",
+          "ordem": 4,
+          "titulo": "Correspondência",
+          "pagina_pdf": 325,
+          "secoes": [
+            "Resposta do redator do Vérité à reclamação do abade Barricand"
+          ]
+        },
+        {
+          "id": "RE1864-m08-005",
+          "ordem": 5,
+          "titulo": "Conversas de Além-Túmulo",
+          "pagina_pdf": 326,
+          "secoes": [
+            "Julienne-Marie, a mendiga"
+          ]
+        },
+        {
+          "id": "RE1864-m08-006",
+          "ordem": 6,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 331,
+          "secoes": [
+            "L’Avenir, monitor do espiritismo",
+            "Cartas sobre o Espiritismo",
+            "Os milagres de nossos dias",
+            "Por Aug. Bez",
+            "Pluralidade dos mundos habitados"
+          ]
+        },
+        {
+          "id": "RE1864-m08-007",
+          "ordem": 7,
+          "titulo": "Aviso",
+          "pagina_pdf": 338,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 340,
+      "artigos": [
+        {
+          "id": "RE1864-m09-001",
+          "ordem": 1,
+          "titulo": "Influência da música sobre os criminosos, os loucos e os idiotas",
+          "pagina_pdf": 340,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m09-002",
+          "ordem": 2,
+          "titulo": "O novo bispo de Barcelona",
+          "pagina_pdf": 349,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m09-003",
+          "ordem": 3,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 366,
+          "secoes": [
+            "Os Espíritos na Espanha"
+          ]
+        },
+        {
+          "id": "RE1864-m09-004",
+          "ordem": 4,
+          "titulo": "Conversas de Além-Túmulo",
+          "pagina_pdf": 371,
+          "secoes": [
+            "Um Espírito que se julga médium"
+          ]
+        },
+        {
+          "id": "RE1864-m09-005",
+          "ordem": 5,
+          "titulo": "Estudos morais",
+          "pagina_pdf": 373,
+          "secoes": [
+            "Uma família de monstros"
+          ]
+        },
+        {
+          "id": "RE1864-m09-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 377,
+          "secoes": [
+            "Suicídio falsamente atribuído ao Espiritismo"
+          ]
+        },
+        {
+          "id": "RE1864-m09-007",
+          "ordem": 7,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 379,
+          "secoes": [
+            "Pluralidade dos mundos habitados",
+            "A voz de Além-Túmulo"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 382,
+      "artigos": [
+        {
+          "id": "RE1864-m10-001",
+          "ordem": 1,
+          "titulo": "O sexto sentido e a visão espiritual",
+          "pagina_pdf": 382,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m10-002",
+          "ordem": 2,
+          "titulo": "Transmissão do pensamento",
+          "pagina_pdf": 395,
+          "secoes": [
+            "Meu fantástico"
+          ]
+        },
+        {
+          "id": "RE1864-m10-003",
+          "ordem": 3,
+          "titulo": "O Espiritismo na Bélgica",
+          "pagina_pdf": 402,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m10-004",
+          "ordem": 4,
+          "titulo": "Tiptologia rápida e inversa",
+          "pagina_pdf": 406,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m10-005",
+          "ordem": 5,
+          "titulo": "Um criminoso arrependido",
+          "pagina_pdf": 407,
+          "secoes": [
+            "Numa reunião íntima de cerca de oito pessoas, ocorrida em Bruxe-",
+            "las no dia 13 de setembro de 1864, e à qual estávamos presente, foi",
+            "pedido a um médium que tomasse do lápis para escrever. Logo em",
+            "seguida, e sem que houvéssemos feito qualquer evocação especial, o",
+            "médium foi tomado de extraordinária agitação e começou a traçar",
+            "caracteres muito grossos, após o que rasgou o papel e exclamou:"
+          ]
+        },
+        {
+          "id": "RE1864-m10-006",
+          "ordem": 6,
+          "titulo": "Estudos morais",
+          "pagina_pdf": 412,
+          "secoes": [
+            "A volta da fortuna",
+            "Uma vingança"
+          ]
+        },
+        {
+          "id": "RE1864-m10-007",
+          "ordem": 7,
+          "titulo": "Variedades",
+          "pagina_pdf": 416,
+          "secoes": [
+            "Sociedade alemã dos pesquisadores de tesouros",
+            "Um quadro espírita na exposição de Antuérpia"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 420,
+      "artigos": [
+        {
+          "id": "RE1864-m11-001",
+          "ordem": 1,
+          "titulo": "O Espiritismo é uma ciência positiva",
+          "pagina_pdf": 420,
+          "secoes": [
+            "Alocução do Sr. Allan Kardec aos espíritas de Bruxelas e Antuérpia, em 1864"
+          ]
+        },
+        {
+          "id": "RE1864-m11-002",
+          "ordem": 2,
+          "titulo": "Uma lembrança de existências passadas",
+          "pagina_pdf": 429,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m11-003",
+          "ordem": 3,
+          "titulo": "Um criminoso arrependido",
+          "pagina_pdf": 435,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m11-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 442,
+          "secoes": [
+            "Pierre Legay, o Grand-Pierrot"
+          ]
+        },
+        {
+          "id": "RE1864-m11-005",
+          "ordem": 5,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 451,
+          "secoes": [
+            "Sobre os Espíritos que ainda se julgam vivos"
+          ]
+        },
+        {
+          "id": "RE1864-m11-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 454,
+          "secoes": [
+            "Suicídio falsamente atribuído ao Espiritismo",
+            "Suicídio impedido pelo Espiritismo"
+          ]
+        },
+        {
+          "id": "RE1864-m11-007",
+          "ordem": 7,
+          "titulo": "Periodicidade da Revista Espírita",
+          "pagina_pdf": 459,
+          "secoes": [
+            "Suas relações com outros jornais especiais"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 462,
+      "artigos": [
+        {
+          "id": "RE1864-m12-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 462,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m12-002",
+          "ordem": 2,
+          "titulo": "Comunhão de pensamentos",
+          "pagina_pdf": 462,
+          "secoes": [
+            "A propósito da comemoração dos mortos"
+          ]
+        },
+        {
+          "id": "RE1864-m12-003",
+          "ordem": 3,
+          "titulo": "Sessão comemorativa na Sociedade de Paris",
+          "pagina_pdf": 470,
+          "secoes": []
+        },
+        {
+          "id": "RE1864-m12-004",
+          "ordem": 4,
+          "titulo": "O Sr. Jobard e os médiuns mercenários",
+          "pagina_pdf": 484,
+          "secoes": [
+            "Exemplo notável de concordância"
+          ]
+        },
+        {
+          "id": "RE1864-m12-005",
+          "ordem": 5,
+          "titulo": "Louis-Henri, o trapeiro",
+          "pagina_pdf": 496,
+          "secoes": [
+            "Estudo moral"
+          ]
+        },
+        {
+          "id": "RE1864-m12-006",
+          "ordem": 6,
+          "titulo": "Necrológio",
+          "pagina_pdf": 506,
+          "secoes": [
+            "Morte do Sr. Bruneau"
+          ]
+        },
+        {
+          "id": "RE1864-m12-007",
+          "ordem": 7,
+          "titulo": "Variedades",
+          "pagina_pdf": 512,
+          "secoes": [
+            "Comunicações pelo avesso"
+          ]
+        },
+        {
+          "id": "RE1864-m12-008",
+          "ordem": 8,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 513,
+          "secoes": [
+            "Como e por que me tornei espírita",
+            "Le Monde Musical",
+            "Auto de fé de Barcelona"
+          ]
+        },
+        {
+          "id": "RE1864-m12-009",
+          "ordem": 9,
+          "titulo": "Comunicação espírita",
+          "pagina_pdf": 520,
+          "secoes": [
+            "A propósito da Imitação do evangelho"
+          ]
+        },
+        {
+          "id": "RE1864-m12-010",
+          "ordem": 10,
+          "titulo": "Subscrição em favor dos queimados de Limoges",
+          "pagina_pdf": 522,
+          "secoes": []
+        }
+      ]
+    }
+  ]
+}

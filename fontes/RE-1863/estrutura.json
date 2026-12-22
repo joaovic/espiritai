@@ -1,0 +1,944 @@
+{
+  "obra": "RE-1863",
+  "ano": 1863,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 14,
+      "artigos": [
+        {
+          "id": "RE1863-m01-001",
+          "ordem": 1,
+          "titulo": "Estudo sobre os possessos de Morzine",
+          "pagina_pdf": 14,
+          "secoes": [
+            "Causas da obsessão e meios de combatê-la"
+          ]
+        },
+        {
+          "id": "RE1863-m01-002",
+          "ordem": 2,
+          "titulo": "Os servos",
+          "pagina_pdf": 23,
+          "secoes": [
+            "História de um criado"
+          ]
+        },
+        {
+          "id": "RE1863-m01-003",
+          "ordem": 3,
+          "titulo": "Boïeldieu na milésima representação da Dama Branca",
+          "pagina_pdf": 26,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m01-004",
+          "ordem": 4,
+          "titulo": "Carta sobre o Espiritismo",
+          "pagina_pdf": 31,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m01-005",
+          "ordem": 5,
+          "titulo": "Algumas palavras sobre o Espiritismo",
+          "pagina_pdf": 33,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m01-006",
+          "ordem": 6,
+          "titulo": "Resposta a uma pergunta sobre o Espiritismo, do ponto de vista religioso",
+          "pagina_pdf": 35,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m01-007",
+          "ordem": 7,
+          "titulo": "Identidade de um Espírito encarnado",
+          "pagina_pdf": 39,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m01-008",
+          "ordem": 8,
+          "titulo": "Barbárie na civilização",
+          "pagina_pdf": 43,
+          "secoes": [
+            "O horrível suplício de um negro"
+          ]
+        },
+        {
+          "id": "RE1863-m01-009",
+          "ordem": 9,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 46,
+          "secoes": [
+            "Chegada do inverno",
+            "Lei do progresso"
+          ]
+        },
+        {
+          "id": "RE1863-m01-010",
+          "ordem": 10,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 49,
+          "secoes": [
+            "Pluralidade dos mundos habitados",
+            "Estudo em que são expostas as condições de habitabilidade das terras celes-"
+          ]
+        },
+        {
+          "id": "RE1863-m01-011",
+          "ordem": 11,
+          "titulo": "Subscrição em favor dos operários de Rouen",
+          "pagina_pdf": 54,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 56,
+      "artigos": [
+        {
+          "id": "RE1863-m02-001",
+          "ordem": 1,
+          "titulo": "Estudo sobre os possessos de Morzine",
+          "pagina_pdf": 56,
+          "secoes": [
+            "Causas da obsessão e meios de combatê-la"
+          ]
+        },
+        {
+          "id": "RE1863-m02-002",
+          "ordem": 2,
+          "titulo": "Sermões contra o Espiritismo",
+          "pagina_pdf": 65,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m02-003",
+          "ordem": 3,
+          "titulo": "A loucura espírita",
+          "pagina_pdf": 77,
+          "secoes": [
+            "Resposta ao Sr. Burlet, de Lyon"
+          ]
+        },
+        {
+          "id": "RE1863-m02-004",
+          "ordem": 4,
+          "titulo": "Círculo espírita de Tours",
+          "pagina_pdf": 86,
+          "secoes": [
+            "Discurso pronunciado pelo presidente na sessão de abertura",
+            "Terça-feira, 12 de novembro de 1862"
+          ]
+        },
+        {
+          "id": "RE1863-m02-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 92,
+          "secoes": [
+            "Cura por um Espírito"
+          ]
+        },
+        {
+          "id": "RE1863-m02-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 94,
+          "secoes": [
+            "Paz aos homens de boa vontade"
+          ]
+        },
+        {
+          "id": "RE1863-m02-007",
+          "ordem": 7,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 96,
+          "secoes": [
+            "O doente e o médico",
+            "Conto dedicado ao Sr. Redator do Renard, de Bordeaux,",
+            "pelo Espírito batedor de Carcassonne",
+            "Não há como aguentar, doutor; é muito forte,"
+          ]
+        },
+        {
+          "id": "RE1863-m02-008",
+          "ordem": 8,
+          "titulo": "Subscrição ruanesa",
+          "pagina_pdf": 97,
+          "secoes": [
+            "Depósitos feitos no escritório da Revista Espírita, em 27 de janeiro"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 100,
+      "artigos": [
+        {
+          "id": "RE1863-m03-001",
+          "ordem": 1,
+          "titulo": "A luta entre o passado e o futuro",
+          "pagina_pdf": 100,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m03-002",
+          "ordem": 2,
+          "titulo": "Falsos irmãos e amigos inábeis",
+          "pagina_pdf": 106,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m03-003",
+          "ordem": 3,
+          "titulo": "Morte do Sr. Guillaume Renaud, de Lyon",
+          "pagina_pdf": 114,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m03-004",
+          "ordem": 4,
+          "titulo": "Resposta da Sociedade Espírita de Paris sobre questões religiosas",
+          "pagina_pdf": 118,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m03-005",
+          "ordem": 5,
+          "titulo": "François-Simon Louvet, do Havre",
+          "pagina_pdf": 122,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m03-006",
+          "ordem": 6,
+          "titulo": "Conversas de Além-Túmulo",
+          "pagina_pdf": 125,
+          "secoes": [
+            "Clara Rivier"
+          ]
+        },
+        {
+          "id": "RE1863-m03-007",
+          "ordem": 7,
+          "titulo": "Fotografia dos Espíritos",
+          "pagina_pdf": 130,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m03-008",
+          "ordem": 8,
+          "titulo": "Variedades",
+          "pagina_pdf": 133,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m03-009",
+          "ordem": 9,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 135,
+          "secoes": [
+            "Por que se lamentar",
+            "Mãe e filho"
+          ]
+        },
+        {
+          "id": "RE1863-m03-010",
+          "ordem": 10,
+          "titulo": "Subscrição ruanesa",
+          "pagina_pdf": 140,
+          "secoes": [
+            "Montante das contribuições depositadas no escritório da Revista"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 142,
+      "artigos": [
+        {
+          "id": "RE1863-m04-001",
+          "ordem": 1,
+          "titulo": "Estudo sobre os possessos de Morzine",
+          "pagina_pdf": 142,
+          "secoes": [
+            "Causas da obsessão e meios de combatê-las"
+          ]
+        },
+        {
+          "id": "RE1863-m04-002",
+          "ordem": 2,
+          "titulo": "Resultado da leitura das obras espíritas",
+          "pagina_pdf": 158,
+          "secoes": [
+            "Cartas dos Srs. Michel, de Lyon, e De..., de Albi I"
+          ]
+        },
+        {
+          "id": "RE1863-m04-003",
+          "ordem": 3,
+          "titulo": "Os sermões continuam, mas não se assemelham",
+          "pagina_pdf": 166,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m04-004",
+          "ordem": 4,
+          "titulo": "Suicídio falsamente atribuído ao Espiritismo",
+          "pagina_pdf": 167,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m04-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 172,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m04-006",
+          "ordem": 6,
+          "titulo": "Extratos da Revista francesa",
+          "pagina_pdf": 173,
+          "secoes": [
+            "Os Espíritos e o Espiritismo, pelo sr. Flammarion"
+          ]
+        },
+        {
+          "id": "RE1863-m04-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 175,
+          "secoes": [
+            "Cartão de visita do Sr. Jobard",
+            "Sede severos convosco e indulgentes",
+            "com os vossos irmãos",
+            "Festa de Natal"
+          ]
+        },
+        {
+          "id": "RE1863-m04-008",
+          "ordem": 8,
+          "titulo": "Encerramento da Subscrição ruanesa",
+          "pagina_pdf": 180,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m04-009",
+          "ordem": 9,
+          "titulo": "Aos leitores da Revista",
+          "pagina_pdf": 181,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 182,
+      "artigos": [
+        {
+          "id": "RE1863-m05-001",
+          "ordem": 1,
+          "titulo": "Estudo sobre os possessos de Morzine",
+          "pagina_pdf": 182,
+          "secoes": [
+            "Causas da obsessão e meios de combatê-la",
+            "Algumas refutações"
+          ]
+        },
+        {
+          "id": "RE1863-m05-002",
+          "ordem": 2,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 200,
+          "secoes": [
+            "Sr. Philibert Viennois"
+          ]
+        },
+        {
+          "id": "RE1863-m05-003",
+          "ordem": 3,
+          "titulo": "Um argumento terrível contra o Espiritismo",
+          "pagina_pdf": 204,
+          "secoes": [
+            "História de um asno"
+          ]
+        },
+        {
+          "id": "RE1863-m05-004",
+          "ordem": 4,
+          "titulo": "Algumas palavras sérias a propósito de bordoadas",
+          "pagina_pdf": 206,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m05-005",
+          "ordem": 5,
+          "titulo": "Exame das comunicações mediúnicas que nos são enviadas",
+          "pagina_pdf": 210,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m05-006",
+          "ordem": 6,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 214,
+          "secoes": [
+            "Espíritos incrédulos e materialistas"
+          ]
+        },
+        {
+          "id": "RE1863-m05-007",
+          "ordem": 7,
+          "titulo": "Nota bibliográfica",
+          "pagina_pdf": 219,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 222,
+      "artigos": [
+        {
+          "id": "RE1863-m06-001",
+          "ordem": 1,
+          "titulo": "Princípio da não retrogradação dos Espíritos35,",
+          "pagina_pdf": 222,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m06-002",
+          "ordem": 2,
+          "titulo": "Algumas refutações",
+          "pagina_pdf": 227,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m06-003",
+          "ordem": 3,
+          "titulo": "Orçamento do Espiritismo",
+          "pagina_pdf": 235,
+          "secoes": [
+            "Ou exploração da credulidade humana"
+          ]
+        },
+        {
+          "id": "RE1863-m06-004",
+          "ordem": 4,
+          "titulo": "Um Espírito premiado nos Jogos Florais",
+          "pagina_pdf": 243,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m06-005",
+          "ordem": 5,
+          "titulo": "Considerações sobre o Espírito batedor de Carcassonne",
+          "pagina_pdf": 249,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m06-006",
+          "ordem": 6,
+          "titulo": "Meditações sobre o futuro",
+          "pagina_pdf": 254,
+          "secoes": [
+            "Poesia pela Sra. Raoul de Navery",
+            "Lida na Sociedade Espírita de Paris, em 27 de março de 1863"
+          ]
+        },
+        {
+          "id": "RE1863-m06-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 257,
+          "secoes": [
+            "Conhecer-se a si mesmo",
+            "A amizade e a prece",
+            "Futuro do Espiritismo"
+          ]
+        },
+        {
+          "id": "RE1863-m06-008",
+          "ordem": 8,
+          "titulo": "Nota bibliográfica",
+          "pagina_pdf": 261,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 264,
+      "artigos": [
+        {
+          "id": "RE1863-m07-001",
+          "ordem": 1,
+          "titulo": "Dualidade do homem provada pelo sonambulismo",
+          "pagina_pdf": 264,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m07-002",
+          "ordem": 2,
+          "titulo": "Caráter filosófico da Sociedade Espírita de Paris",
+          "pagina_pdf": 268,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m07-003",
+          "ordem": 3,
+          "titulo": "Aparições simuladas no teatro",
+          "pagina_pdf": 273,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m07-004",
+          "ordem": 4,
+          "titulo": "Quadro mediúnico na Exposição de Constantinopla",
+          "pagina_pdf": 279,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m07-005",
+          "ordem": 5,
+          "titulo": "Um novo jornal espírita na Sicília",
+          "pagina_pdf": 282,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m07-006",
+          "ordem": 6,
+          "titulo": "O poder da vontade sobre as paixões",
+          "pagina_pdf": 286,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m07-007",
+          "ordem": 7,
+          "titulo": "Primeira carta ao padre Marouzeau",
+          "pagina_pdf": 289,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m07-008",
+          "ordem": 8,
+          "titulo": "Expiação terrestre",
+          "pagina_pdf": 292,
+          "secoes": [
+            "Max, o mendigo"
+          ]
+        },
+        {
+          "id": "RE1863-m07-009",
+          "ordem": 9,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 295,
+          "secoes": [
+            "Bem-aventurados os que têm fechados os olhos",
+            "O arrependimento",
+            "Os fatos realizados",
+            "Períodos de transição na humanidade",
+            "Sobre as comunicações dos Espíritos"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 304,
+      "artigos": [
+        {
+          "id": "RE1863-m08-001",
+          "ordem": 1,
+          "titulo": "Jean Reynaud e os precursores do Espiritismo",
+          "pagina_pdf": 304,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m08-002",
+          "ordem": 2,
+          "titulo": "Pensamentos espíritas em vários escritores",
+          "pagina_pdf": 311,
+          "secoes": [
+            "Extrato da Viagem ao Oriente, do Sr. de Lamartine",
+            "Oh! digo-lhe eu, isto é uma outra questão. Ninguém mais do que",
+            "eu geme e sofre do gemido universal da natureza, dos homens e",
+            "das sociedades. Ninguém confessa mais alto os enormes abusos",
+            "sociais, políticos e religiosos. Ninguém deseja e espera mais uma",
+            "reparação a esses males intoleráveis da humanidade. Ninguém",
+            "está mais convencido que esse reparador não pode ser senão divi-",
+            "no! Se a isso chamais esperar um messias, eu o espero como vós",
+            "e mais que vós suspiro por seu próximo aparecimento; como vós",
+            "e mais que vós, vejo nas crenças abaladas do homem, no tumul-",
+            "to de suas ideias, na vida de seu coração, na depravação de seu",
+            "estado social, nos repetidos abalos de suas instituições políticas,",
+            "todos os sintomas de uma perturbação e, por conseguinte, de",
+            "uma renovação próxima e iminente. Creio que Deus sempre se",
+            "mostra no momento preciso, em que tudo quanto é humano é",
+            "insuficiente, em que o homem confessa nada poder por si mes-",
+            "mo. O mundo está nisto. Creio, pois, num messias; não vejo o",
+            "Cristo, que nada mais tem a nos dar em sabedoria, em virtude",
+            "e em verdade; vejo aquele que o Cristo anunciou que viria após",
+            "Ele: este Espírito Santo sempre diligente, sempre assistindo o",
+            "homem, sempre a lhe revelar, conforme os tempos e as necessida-",
+            "des, o que deve fazer e saber. Que este Espírito Divino se encarne",
+            "num homem ou numa doutrina, num fato ou numa ideia, pouco",
+            "importa, é sempre ele, homem ou doutrina, fato ou ideia. Creio",
+            "nele, espero nele, aguardo a sua vinda e mais que vós, senhora,",
+            "eu o invoco! Vedes, pois, que nos podemos entender e que nossas",
+            "estrelas não são tão divergentes quanto esta conversa pôde vo-lo"
+          ]
+        },
+        {
+          "id": "RE1863-m08-003",
+          "ordem": 3,
+          "titulo": "Destino do homem nos dois mundos",
+          "pagina_pdf": 314,
+          "secoes": [
+            "Por Hippolyte Renaud, antigo aluno da Escola Politécnica"
+          ]
+        },
+        {
+          "id": "RE1863-m08-004",
+          "ordem": 4,
+          "titulo": "Ação material dos Espíritos sobre o organismo",
+          "pagina_pdf": 321,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m08-005",
+          "ordem": 5,
+          "titulo": "Ainda uma palavra sobre os espectros artificiais e ao Sr. Oscar Comettant",
+          "pagina_pdf": 324,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m08-006",
+          "ordem": 6,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 328,
+          "secoes": [
+            "Mistificações",
+            "Infinito e indefinido"
+          ]
+        },
+        {
+          "id": "RE1863-m08-007",
+          "ordem": 7,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 332,
+          "secoes": [
+            "Sr. Cardon, médico falecido em setembro de 1862 (Sociedade de Paris – Médium: Sr. Leymarie)"
+          ]
+        },
+        {
+          "id": "RE1863-m08-008",
+          "ordem": 8,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 337,
+          "secoes": [
+            "Espírito Jean Reynaud",
+            "Medicina homeopática"
+          ]
+        },
+        {
+          "id": "RE1863-m08-009",
+          "ordem": 9,
+          "titulo": "Correspondência",
+          "pagina_pdf": 342,
+          "secoes": [
+            "Carta do Sr. T. Jaubert, de Carcassonne"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 346,
+      "artigos": [
+        {
+          "id": "RE1863-m09-001",
+          "ordem": 1,
+          "titulo": "União da Filosofia e do Espiritismo",
+          "pagina_pdf": 346,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m09-002",
+          "ordem": 2,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 355,
+          "secoes": [
+            "Sobre a expiação e a prova"
+          ]
+        },
+        {
+          "id": "RE1863-m09-003",
+          "ordem": 3,
+          "titulo": "Segunda carta ao padre Marouzeau",
+          "pagina_pdf": 362,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m09-004",
+          "ordem": 4,
+          "titulo": "O Écho de Sétif ao Sr. Leblanc de Prébois",
+          "pagina_pdf": 368,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m09-005",
+          "ordem": 5,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 370,
+          "secoes": [
+            "Revelações sobre minha vida sobrenatural",
+            "Por Daniel Dunglas Home",
+            "Sermões sobre o Espiritismo"
+          ]
+        },
+        {
+          "id": "RE1863-m09-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 376,
+          "secoes": [
+            "Uma morte prematura",
+            "O purgatório",
+            "A castidade",
+            "O dedo de Deus",
+            "O verdadeiro"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 386,
+      "artigos": [
+        {
+          "id": "RE1863-m10-001",
+          "ordem": 1,
+          "titulo": "Reação das ideias espiritualistas",
+          "pagina_pdf": 386,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m10-002",
+          "ordem": 2,
+          "titulo": "Enterro de um espírita na vala comum",
+          "pagina_pdf": 391,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m10-003",
+          "ordem": 3,
+          "titulo": "Inauguração do retiro de Cempuis",
+          "pagina_pdf": 398,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m10-004",
+          "ordem": 4,
+          "titulo": "Benfeitores anônimos",
+          "pagina_pdf": 403,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m10-005",
+          "ordem": 5,
+          "titulo": "Espíritos visitantes",
+          "pagina_pdf": 405,
+          "secoes": [
+            "François Franckowski"
+          ]
+        },
+        {
+          "id": "RE1863-m10-006",
+          "ordem": 6,
+          "titulo": "Proibição de evocar os mortos",
+          "pagina_pdf": 408,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m10-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 412,
+          "secoes": [
+            "É permitido evocar os mortos, já que Moisés o proibiu?",
+            "Os falsos devotos",
+            "Longevidade dos patriarcas",
+            "A voz de Deus",
+            "O livre-arbítrio e a Presciência Divina",
+            "O panteísmo"
+          ]
+        },
+        {
+          "id": "RE1863-m10-008",
+          "ordem": 8,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 421,
+          "secoes": [
+            "O Espiritismo racional",
+            "Sermões sobre o Espiritismo"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 426,
+      "artigos": [
+        {
+          "id": "RE1863-m11-001",
+          "ordem": 1,
+          "titulo": "União da Filosofia e do Espiritismo",
+          "pagina_pdf": 426,
+          "secoes": [
+            "Pelo Sr. M. Herrenschneider – Segundo artigo",
+            "O princípio da dualidade da essência da alma e o sistema espiritual do",
+            "Sr. Cousin e de sua escola"
+          ]
+        },
+        {
+          "id": "RE1863-m11-002",
+          "ordem": 2,
+          "titulo": "Pastoral do Sr. bispo de Argel contra o Espiritismo",
+          "pagina_pdf": 439,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m11-003",
+          "ordem": 3,
+          "titulo": "Exemplos da ação moralizadora do Espiritismo",
+          "pagina_pdf": 451,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m11-004",
+          "ordem": 4,
+          "titulo": "Novo sucesso do Espírito de Carcassonne",
+          "pagina_pdf": 459,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m11-005",
+          "ordem": 5,
+          "titulo": "Pluralidade das existências e dos mundos habitados",
+          "pagina_pdf": 460,
+          "secoes": [
+            "Pelo Dr. Gelpke"
+          ]
+        },
+        {
+          "id": "RE1863-m11-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 462,
+          "secoes": [
+            "A nova Torre de Babel",
+            "O verdadeiro espírito das tradições"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 466,
+      "artigos": [
+        {
+          "id": "RE1863-m12-001",
+          "ordem": 1,
+          "titulo": "Utilidade do ensino dos Espíritos",
+          "pagina_pdf": 466,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m12-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo na Argélia",
+          "pagina_pdf": 470,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m12-003",
+          "ordem": 3,
+          "titulo": "Elias e João Batista",
+          "pagina_pdf": 477,
+          "secoes": [
+            "Refutação"
+          ]
+        },
+        {
+          "id": "RE1863-m12-004",
+          "ordem": 4,
+          "titulo": "Paulo, precursor do Espiritismo",
+          "pagina_pdf": 481,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m12-005",
+          "ordem": 5,
+          "titulo": "Um caso de possessão",
+          "pagina_pdf": 485,
+          "secoes": [
+            "Senhorita Júlia"
+          ]
+        },
+        {
+          "id": "RE1863-m12-006",
+          "ordem": 6,
+          "titulo": "Período de luta",
+          "pagina_pdf": 490,
+          "secoes": []
+        },
+        {
+          "id": "RE1863-m12-007",
+          "ordem": 7,
+          "titulo": "Instrução dos Espíritos",
+          "pagina_pdf": 493,
+          "secoes": [
+            "A guerra surda",
+            "Os conflitos",
+            "O dever",
+            "Sobre a alimentação do homem"
+          ]
+        }
+      ]
+    }
+  ]
+}

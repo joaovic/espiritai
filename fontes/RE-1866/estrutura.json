@@ -1,0 +1,768 @@
+{
+  "obra": "RE-1866",
+  "ano": 1866,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 14,
+      "artigos": [
+        {
+          "id": "RE1866-m01-001",
+          "ordem": 1,
+          "titulo": "As mulheres têm alma?",
+          "pagina_pdf": 14,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m01-002",
+          "ordem": 2,
+          "titulo": "Considerações sobre a prece no Espiritismo",
+          "pagina_pdf": 19,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m01-003",
+          "ordem": 3,
+          "titulo": "Necrológio",
+          "pagina_pdf": 24,
+          "secoes": [
+            "Morte do Sr. Didier, livreiro-editor"
+          ]
+        },
+        {
+          "id": "RE1866-m01-004",
+          "ordem": 4,
+          "titulo": "Correspondência",
+          "pagina_pdf": 30,
+          "secoes": [
+            "Carta do Sr. Jaubert"
+          ]
+        },
+        {
+          "id": "RE1866-m01-005",
+          "ordem": 5,
+          "titulo": "A jovem cataléptica da Suábia",
+          "pagina_pdf": 34,
+          "secoes": [
+            "Estudo psicológico"
+          ]
+        },
+        {
+          "id": "RE1866-m01-006",
+          "ordem": 6,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 43,
+          "secoes": [
+            "Alfred de Musset"
+          ]
+        },
+        {
+          "id": "RE1866-m01-007",
+          "ordem": 7,
+          "titulo": "O Espiritismo tem lugar reservado na filosofia e nos conhecimentos usuais",
+          "pagina_pdf": 49,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 54,
+      "artigos": [
+        {
+          "id": "RE1866-m02-001",
+          "ordem": 1,
+          "titulo": "O Espiritismo segundo os espíritas",
+          "pagina_pdf": 54,
+          "secoes": [
+            "Extraído do jornal La Discussion"
+          ]
+        },
+        {
+          "id": "RE1866-m02-002",
+          "ordem": 2,
+          "titulo": "Curas de obsessões",
+          "pagina_pdf": 61,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m02-003",
+          "ordem": 3,
+          "titulo": "O naufrágio do Borysthène",
+          "pagina_pdf": 66,
+          "secoes": [
+            "I",
+            "II"
+          ]
+        },
+        {
+          "id": "RE1866-m02-004",
+          "ordem": 4,
+          "titulo": "Antropofagia",
+          "pagina_pdf": 70,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m02-005",
+          "ordem": 5,
+          "titulo": "A espineta de Henrique III",
+          "pagina_pdf": 74,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m02-006",
+          "ordem": 6,
+          "titulo": "Os ratos de Équihen",
+          "pagina_pdf": 82,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m02-007",
+          "ordem": 7,
+          "titulo": "Novo e definitivo enterro do Espiritismo",
+          "pagina_pdf": 85,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m02-008",
+          "ordem": 8,
+          "titulo": "Os quiproquós",
+          "pagina_pdf": 88,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m02-009",
+          "ordem": 9,
+          "titulo": "Nota bibliográfica",
+          "pagina_pdf": 93,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m02-010",
+          "ordem": 10,
+          "titulo": "Errata",
+          "pagina_pdf": 93,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 94,
+      "artigos": [
+        {
+          "id": "RE1866-m03-001",
+          "ordem": 1,
+          "titulo": "Introdução ao estudo dos fluidos espirituais",
+          "pagina_pdf": 94,
+          "secoes": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI",
+            "VII",
+            "VIII",
+            "IX",
+            "X"
+          ]
+        },
+        {
+          "id": "RE1866-m03-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo e a magistratura",
+          "pagina_pdf": 108,
+          "secoes": [
+            "Perseguições judiciais contra o Espiritismo Cartas de um juiz de instrução"
+          ]
+        },
+        {
+          "id": "RE1866-m03-003",
+          "ordem": 3,
+          "titulo": "A lei humana",
+          "pagina_pdf": 117,
+          "secoes": [
+            "Instrução do Espírito Bonnamy, pai"
+          ]
+        },
+        {
+          "id": "RE1866-m03-004",
+          "ordem": 4,
+          "titulo": "Mediunidade mental",
+          "pagina_pdf": 120,
+          "secoes": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "id": "RE1866-m03-005",
+          "ordem": 5,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 126,
+          "secoes": [
+            "Espírita – História fantástica Por Théophile Gautier",
+            "A mulher do espírita Por Ange de Kéraniou",
+            "Forças naturais desconhecidas Por Hermès"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 134,
+      "artigos": [
+        {
+          "id": "RE1866-m04-001",
+          "ordem": 1,
+          "titulo": "Revelação",
+          "pagina_pdf": 134,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m04-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo sem os Espíritos",
+          "pagina_pdf": 144,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m04-003",
+          "ordem": 3,
+          "titulo": "O Espiritismo independente",
+          "pagina_pdf": 151,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m04-004",
+          "ordem": 4,
+          "titulo": "O dia de Carlos Magno no colégio de Chartres",
+          "pagina_pdf": 157,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m04-005",
+          "ordem": 5,
+          "titulo": "Uma visão de Paulo I",
+          "pagina_pdf": 161,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m04-006",
+          "ordem": 6,
+          "titulo": "O despertar do Sr. de Cosnac",
+          "pagina_pdf": 166,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m04-007",
+          "ordem": 7,
+          "titulo": "Pensamentos espíritas",
+          "pagina_pdf": 168,
+          "secoes": [
+            "Poesia do Sr. Eugène Nus"
+          ]
+        },
+        {
+          "id": "RE1866-m04-008",
+          "ordem": 8,
+          "titulo": "Carta do Sr. F. Blanchard ao jornal La Liberté",
+          "pagina_pdf": 170,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m04-009",
+          "ordem": 9,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 170,
+          "secoes": [
+            "Sou espírita?",
+            "Carta ao Srs. diretores e redatores",
+            "do jornais antiespíritas",
+            "Por A. Grelez, oficial de administração aposentado. Brochura in-8o;",
+            "preço: 50 c. – Paris, Bordeaux, nas principais livrarias",
+            "Filosofia espírita extraída do divino",
+            "O guia da felicidade, ou Deveres gerais do homem por amor a Deus;",
+            "Noções de astronomia científica, psicológica e moral,",
+            "Pelo mesmo. Brochura in-12 de 100 páginas; preço: 75 c. – Angoulême,"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 174,
+      "artigos": [
+        {
+          "id": "RE1866-m05-001",
+          "ordem": 1,
+          "titulo": "Deus está em toda parte",
+          "pagina_pdf": 174,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m05-002",
+          "ordem": 2,
+          "titulo": "A visão de Deus",
+          "pagina_pdf": 178,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m05-003",
+          "ordem": 3,
+          "titulo": "Uma ressurreição",
+          "pagina_pdf": 180,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m05-004",
+          "ordem": 4,
+          "titulo": "Conversas de Além-Túmulo",
+          "pagina_pdf": 183,
+          "secoes": [
+            "O abade Laverdet",
+            "Um pai negligente com os filhos"
+          ]
+        },
+        {
+          "id": "RE1866-m05-005",
+          "ordem": 5,
+          "titulo": "Lembrança retrospectiva de um Espírito",
+          "pagina_pdf": 190,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m05-006",
+          "ordem": 6,
+          "titulo": "Necrológio",
+          "pagina_pdf": 194,
+          "secoes": [
+            "Morte do doutor Cailleux",
+            "Presidente do grupo espírita de Montreuil-sur-Mer"
+          ]
+        },
+        {
+          "id": "RE1866-m05-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 203,
+          "secoes": [
+            "Instruções para o Sr. Allan Kardec",
+            "Aquiescência à prece",
+            "O Espiritismo obriga"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 214,
+      "artigos": [
+        {
+          "id": "RE1866-m06-001",
+          "ordem": 1,
+          "titulo": "Monomania incendiária precoce",
+          "pagina_pdf": 214,
+          "secoes": [
+            "Estudo moral",
+            "I",
+            "II"
+          ]
+        },
+        {
+          "id": "RE1866-m06-002",
+          "ordem": 2,
+          "titulo": "Tentativa de assassinato do Imperador da Rússia",
+          "pagina_pdf": 222,
+          "secoes": [
+            "Estudo psicológico"
+          ]
+        },
+        {
+          "id": "RE1866-m06-003",
+          "ordem": 3,
+          "titulo": "Um sonho instrutivo",
+          "pagina_pdf": 227,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m06-004",
+          "ordem": 4,
+          "titulo": "Visão retrospectiva das várias encarnações de um Espírito",
+          "pagina_pdf": 231,
+          "secoes": [
+            "Sono dos Espíritos",
+            "Pelo Dr. Cailleux",
+            "Estudo"
+          ]
+        },
+        {
+          "id": "RE1866-m06-005",
+          "ordem": 5,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 235,
+          "secoes": [
+            "Está no ar"
+          ]
+        },
+        {
+          "id": "RE1866-m06-006",
+          "ordem": 6,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 237,
+          "secoes": [
+            "Para teu livro",
+            "A lagarta e a borboleta"
+          ]
+        },
+        {
+          "id": "RE1866-m06-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 241,
+          "secoes": [
+            "Ocupações dos Espíritos",
+            "Suspensão da assistência dos Espíritos",
+            "O trabalho"
+          ]
+        },
+        {
+          "id": "RE1866-m06-008",
+          "ordem": 8,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 250,
+          "secoes": [
+            "Os Evangelhos explicados",
+            "Pelo Sr. Roustaing",
+            "La Voice di Dio",
+            "A Voz de Deus, jornal ditado pelos Espíritos,",
+            "na Sociedade de Scordia, Sicília"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 254,
+      "artigos": [
+        {
+          "id": "RE1866-m07-001",
+          "ordem": 1,
+          "titulo": "Projeto de caixa geral de socorro e outras instituições para os espíritas",
+          "pagina_pdf": 254,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m07-002",
+          "ordem": 2,
+          "titulo": "Estatística da loucura",
+          "pagina_pdf": 268,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m07-003",
+          "ordem": 3,
+          "titulo": "Morte de Joseph Méry",
+          "pagina_pdf": 277,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m07-004",
+          "ordem": 4,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 284,
+          "secoes": [
+            "Identidade dos Espíritos nas",
+            "comunicações particulares",
+            "Qualificação de santo aplicada a certos Espíritos",
+            "Visão retrospectiva das existências do Espírito",
+            "A propósito do Dr. Cailleux"
+          ]
+        },
+        {
+          "id": "RE1866-m07-005",
+          "ordem": 5,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 292,
+          "secoes": [
+            "A prece pelo Espíritos"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 294,
+      "artigos": [
+        {
+          "id": "RE1866-m08-001",
+          "ordem": 1,
+          "titulo": "Maomé e o Islamismo",
+          "pagina_pdf": 294,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m08-002",
+          "ordem": 2,
+          "titulo": "Os Profetas do passado",
+          "pagina_pdf": 307,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m08-003",
+          "ordem": 3,
+          "titulo": "Criações fantásticas da imaginação",
+          "pagina_pdf": 312,
+          "secoes": [
+            "As visões da Sra. Cantianille B..."
+          ]
+        },
+        {
+          "id": "RE1866-m08-004",
+          "ordem": 4,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 319,
+          "secoes": [
+            "Filhos, guias espirituais dos pais",
+            "Comunicação com os seres que nos são caros",
+            "Perfectibildade dos Espíritos"
+          ]
+        },
+        {
+          "id": "RE1866-m08-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 326,
+          "secoes": [
+            "A rainha Vitória e o Espiritismo"
+          ]
+        },
+        {
+          "id": "RE1866-m08-006",
+          "ordem": 6,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 327,
+          "secoes": [
+            "Méry, o sonhador",
+            "A prece da morte pelos mortos"
+          ]
+        },
+        {
+          "id": "RE1866-m08-007",
+          "ordem": 7,
+          "titulo": "Nota bibliográfica",
+          "pagina_pdf": 333,
+          "secoes": [
+            "Cantata espírita"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 334,
+      "artigos": [
+        {
+          "id": "RE1866-m09-001",
+          "ordem": 1,
+          "titulo": "Os irmãos Davenport em Bruxelas",
+          "pagina_pdf": 334,
+          "secoes": [
+            "Crônica Bruxelense"
+          ]
+        },
+        {
+          "id": "RE1866-m09-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo só pede para ser conhecido",
+          "pagina_pdf": 348,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m09-003",
+          "ordem": 3,
+          "titulo": "Extrato do Progrès Colonial da ilha Maurício",
+          "pagina_pdf": 354,
+          "secoes": [
+            "Comunicação espírita"
+          ]
+        },
+        {
+          "id": "RE1866-m09-004",
+          "ordem": 4,
+          "titulo": "Fenômenos apócrifos",
+          "pagina_pdf": 356,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m09-005",
+          "ordem": 5,
+          "titulo": "Cabelos esbranquiçados sob a impressão de um sonho",
+          "pagina_pdf": 366,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m09-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 371,
+          "secoes": [
+            "Mediunidade de vidência nas crianças"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 374,
+      "artigos": [
+        {
+          "id": "RE1866-m10-001",
+          "ordem": 1,
+          "titulo": "Os tempos são chegados",
+          "pagina_pdf": 374,
+          "secoes": [
+            "Instrução dos Espíritos sobre a regeneração da Humanidade"
+          ]
+        },
+        {
+          "id": "RE1866-m10-002",
+          "ordem": 2,
+          "titulo": "O zuavo curador do campo de Châlons",
+          "pagina_pdf": 403,
+          "secoes": [
+            "Observação"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 416,
+      "artigos": [
+        {
+          "id": "RE1866-m11-001",
+          "ordem": 1,
+          "titulo": "Maomé e o Islamismo",
+          "pagina_pdf": 416,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m11-002",
+          "ordem": 2,
+          "titulo": "Sonambulismo mediúnico espontâneo",
+          "pagina_pdf": 437,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m11-003",
+          "ordem": 3,
+          "titulo": "Considerações sobre a propagação da mediunidade curadora",
+          "pagina_pdf": 450,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m11-004",
+          "ordem": 4,
+          "titulo": "Subscrição em favor dos inundados",
+          "pagina_pdf": 460,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 462,
+      "artigos": [
+        {
+          "id": "RE1866-m12-001",
+          "ordem": 1,
+          "titulo": "O lavrador Thomas Martin e Luís XVIII",
+          "pagina_pdf": 462,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m12-002",
+          "ordem": 2,
+          "titulo": "O príncipe de Hohenlohe, médium curador",
+          "pagina_pdf": 481,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m12-003",
+          "ordem": 3,
+          "titulo": "Variedades",
+          "pagina_pdf": 490,
+          "secoes": [
+            "Senhorita Dumesnil, jovem atraente",
+            "Revista da imprensa relativa ao Espiritismo"
+          ]
+        },
+        {
+          "id": "RE1866-m12-004",
+          "ordem": 4,
+          "titulo": "Santo Agostinho, acusado de cretinice",
+          "pagina_pdf": 504,
+          "secoes": []
+        },
+        {
+          "id": "RE1866-m12-005",
+          "ordem": 5,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 506,
+          "secoes": [
+            "Novos princípios de filosofia médica",
+            "Pelo Dr. Chauvet, de Tours",
+            "Os dogmas da Igreja do Cristo explicados pelo Espiritismo",
+            "por Apolônio Boltinn",
+            "União Espírita Bordelesa",
+            "No prelo"
+          ]
+        },
+        {
+          "id": "RE1866-m12-006",
+          "ordem": 6,
+          "titulo": "Necrológio",
+          "pagina_pdf": 509,
+          "secoes": [
+            "Sra. Dozon – Sr. Forneir Duplan – Sr. d’Ambel"
+          ]
+        },
+        {
+          "id": "RE1866-m12-007",
+          "ordem": 7,
+          "titulo": "Aviso",
+          "pagina_pdf": 512,
+          "secoes": []
+        }
+      ]
+    }
+  ]
+}

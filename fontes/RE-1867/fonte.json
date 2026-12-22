@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1867",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano X (1867)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année X, 1867)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1867",
+  "edicao_base_original": "Coleção original francesa de 1867 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1867.pdf",
+  "pdf_sha256": "c8cdaa4bf9fa9d2aa94dcd9288c9aff0fbdb1fd416dad33e1a283961e69217d4",
+  "paginas_pdf_total": 529,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

@@ -1,0 +1,823 @@
+{
+  "obra": "RE-1867",
+  "ano": 1867,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 16,
+      "artigos": [
+        {
+          "id": "RE1867-m01-001",
+          "ordem": 1,
+          "titulo": "Aos nossos correspondentes",
+          "pagina_pdf": 16,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m01-002",
+          "ordem": 2,
+          "titulo": "Olhar retrospectivo sobre o Movimento Espírita",
+          "pagina_pdf": 18,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m01-003",
+          "ordem": 3,
+          "titulo": "Pensamentos espíritas que correm o mundo",
+          "pagina_pdf": 28,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m01-004",
+          "ordem": 4,
+          "titulo": "Romance espírita",
+          "pagina_pdf": 32,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m01-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 44,
+          "secoes": [
+            "Retrato físico dos espíritas"
+          ]
+        },
+        {
+          "id": "RE1867-m01-006",
+          "ordem": 6,
+          "titulo": "Necrológio",
+          "pagina_pdf": 49,
+          "secoes": [
+            "Sr. Leclerc"
+          ]
+        },
+        {
+          "id": "RE1867-m01-007",
+          "ordem": 7,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 52,
+          "secoes": [
+            "Poesias diversas do Mundo Invisível",
+            "Retrato do Sr. Allan Kardec",
+            "L’Union Spirite de Bordeaux",
+            "La Voœ di Dio",
+            "Retificação aos evangelhos do Sr. Roustaing"
+          ]
+        },
+        {
+          "id": "RE1867-m01-008",
+          "ordem": 8,
+          "titulo": "Aviso aos Srs. Assinantes",
+          "pagina_pdf": 55,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 58,
+      "artigos": [
+        {
+          "id": "RE1867-m02-001",
+          "ordem": 1,
+          "titulo": "Livre-pensamento e livre-consciência",
+          "pagina_pdf": 58,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m02-002",
+          "ordem": 2,
+          "titulo": "As três filhas da Bíblia",
+          "pagina_pdf": 67,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m02-003",
+          "ordem": 3,
+          "titulo": "O abade Lacordaire e as mesas girantes",
+          "pagina_pdf": 70,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m02-004",
+          "ordem": 4,
+          "titulo": "Refutação da intervenção do demônio",
+          "pagina_pdf": 73,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m02-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 75,
+          "secoes": [
+            "Eugénie Colombe – precocidade fenomenal",
+            "Tom, o cego, músico natural",
+            "Suicídio dos animais"
+          ]
+        },
+        {
+          "id": "RE1867-m02-006",
+          "ordem": 6,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 82,
+          "secoes": [
+            "Lembrança"
+          ]
+        },
+        {
+          "id": "RE1867-m02-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 86,
+          "secoes": [
+            "As três causas principais das doenças",
+            "A clareza",
+            "Comunicação providencial dos Espíritos"
+          ]
+        },
+        {
+          "id": "RE1867-m02-008",
+          "ordem": 8,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 91,
+          "secoes": [
+            "Mirette",
+            "Ecos poéticos de Além-Túmulo",
+            "Nova teoria médico-espírita",
+            "O livro dos médiuns – tradução em espanhol"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 100,
+      "artigos": [
+        {
+          "id": "RE1867-m03-001",
+          "ordem": 1,
+          "titulo": "A homeopatia nas doenças morais",
+          "pagina_pdf": 100,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m03-002",
+          "ordem": 2,
+          "titulo": "Exploração das ideias espíritas",
+          "pagina_pdf": 107,
+          "secoes": [
+            "A propósito da apreciação crítica de Mirette",
+            "Robinson Crusoé espírita"
+          ]
+        },
+        {
+          "id": "RE1867-m03-003",
+          "ordem": 3,
+          "titulo": "Tolerância e caridade",
+          "pagina_pdf": 114,
+          "secoes": [
+            "Carta do novo arcebispo de Argel"
+          ]
+        },
+        {
+          "id": "RE1867-m03-004",
+          "ordem": 4,
+          "titulo": "Lincoln e seu assassino",
+          "pagina_pdf": 115,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m03-005",
+          "ordem": 5,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 117,
+          "secoes": [
+            "A Bernard Palissy"
+          ]
+        },
+        {
+          "id": "RE1867-m03-006",
+          "ordem": 6,
+          "titulo": "A Liga do Ensino",
+          "pagina_pdf": 118,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m03-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 119,
+          "secoes": [
+            "Comunicação coletiva",
+            "Mangin, o charlatão",
+            "O lápis",
+            "O papel",
+            "A solidariedade",
+            "Tudo vem a seu tempo",
+            "Respeito devido às crenças passadas",
+            "A comédia humana"
+          ]
+        },
+        {
+          "id": "RE1867-m03-008",
+          "ordem": 8,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 137,
+          "secoes": [
+            "Lumen – Relato extraterreno",
+            "Nova teoria médico-espírita",
+            "O livro dos médiuns – tradução em espanhol"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 144,
+      "artigos": [
+        {
+          "id": "RE1867-m04-001",
+          "ordem": 1,
+          "titulo": "Galileu",
+          "pagina_pdf": 144,
+          "secoes": [
+            "A propósito do drama do Sr. Ponsard"
+          ]
+        },
+        {
+          "id": "RE1867-m04-002",
+          "ordem": 2,
+          "titulo": "Espírito profético",
+          "pagina_pdf": 148,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m04-003",
+          "ordem": 3,
+          "titulo": "A Liga do Ensino",
+          "pagina_pdf": 159,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m04-004",
+          "ordem": 4,
+          "titulo": "Manifestações espontâneas",
+          "pagina_pdf": 168,
+          "secoes": [
+            "O moinho de Vicq-sur-Nahon",
+            "Manifestações de Ménilmontant"
+          ]
+        },
+        {
+          "id": "RE1867-m04-005",
+          "ordem": 5,
+          "titulo": "Dissertação espírita",
+          "pagina_pdf": 177,
+          "secoes": [
+            "Missão da mulher"
+          ]
+        },
+        {
+          "id": "RE1867-m04-006",
+          "ordem": 6,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 180,
+          "secoes": [
+            "Mudança de título do La Vérité, de Lyon",
+            "Carta de un espiritista"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 184,
+      "artigos": [
+        {
+          "id": "RE1867-m05-001",
+          "ordem": 1,
+          "titulo": "Atmosfera espiritual",
+          "pagina_pdf": 184,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m05-002",
+          "ordem": 2,
+          "titulo": "Emprego da palavra milagre",
+          "pagina_pdf": 188,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m05-003",
+          "ordem": 3,
+          "titulo": "Revista Retrospectiva das Ideias Espíritas",
+          "pagina_pdf": 191,
+          "secoes": [
+            "Punição do ateu"
+          ]
+        },
+        {
+          "id": "RE1867-m05-004",
+          "ordem": 4,
+          "titulo": "Uma expiação terrestre",
+          "pagina_pdf": 198,
+          "secoes": [
+            "O jovem François"
+          ]
+        },
+        {
+          "id": "RE1867-m05-005",
+          "ordem": 5,
+          "titulo": "Galileu",
+          "pagina_pdf": 203,
+          "secoes": [
+            "Fragmentos do drama do Sr. Ponsard"
+          ]
+        },
+        {
+          "id": "RE1867-m05-006",
+          "ordem": 6,
+          "titulo": "Lumen",
+          "pagina_pdf": 212,
+          "secoes": [
+            "Por Camille Flammarion"
+          ]
+        },
+        {
+          "id": "RE1867-m05-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 219,
+          "secoes": [
+            "A vida espiritual",
+            "Provas terrestres dos homens em missão",
+            "O gênio"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 226,
+      "artigos": [
+        {
+          "id": "RE1867-m06-001",
+          "ordem": 1,
+          "titulo": "Emancipação das mulheres nos Estados Unidos",
+          "pagina_pdf": 226,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m06-002",
+          "ordem": 2,
+          "titulo": "A homeopatia no tratamento das doenças morais",
+          "pagina_pdf": 235,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m06-003",
+          "ordem": 3,
+          "titulo": "O sentido espiritual",
+          "pagina_pdf": 240,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m06-004",
+          "ordem": 4,
+          "titulo": "Grupo Curador de Marmande",
+          "pagina_pdf": 243,
+          "secoes": [
+            "Intervenção dos parentes nas curas"
+          ]
+        },
+        {
+          "id": "RE1867-m06-005",
+          "ordem": 5,
+          "titulo": "Nova Sociedade Espírita de Bordeaux",
+          "pagina_pdf": 247,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m06-006",
+          "ordem": 6,
+          "titulo": "Necrológio",
+          "pagina_pdf": 253,
+          "secoes": [
+            "Sr. Quinemant, de Sétif",
+            "O conde de Ourches"
+          ]
+        },
+        {
+          "id": "RE1867-m06-007",
+          "ordem": 7,
+          "titulo": "Dissertação espírita",
+          "pagina_pdf": 258,
+          "secoes": [
+            "O magnetismo e o Espiritismo comparados"
+          ]
+        },
+        {
+          "id": "RE1867-m06-008",
+          "ordem": 8,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 262,
+          "secoes": [
+            "L’Union Spirite de Bordeaux",
+            "Progresso espiritualista",
+            "Pesquisas sobre as causas do ateísmo",
+            "Le Roman de l’avenir"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 268,
+      "artigos": [
+        {
+          "id": "RE1867-m07-001",
+          "ordem": 1,
+          "titulo": "Breve excursão espírita",
+          "pagina_pdf": 268,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m07-002",
+          "ordem": 2,
+          "titulo": "A lei e os médiuns curadores",
+          "pagina_pdf": 272,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m07-003",
+          "ordem": 3,
+          "titulo": "Illiers e os espíritas",
+          "pagina_pdf": 277,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m07-004",
+          "ordem": 4,
+          "titulo": "Epidemia da ilha Maurício",
+          "pagina_pdf": 287,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m07-005",
+          "ordem": 5,
+          "titulo": "Variedade",
+          "pagina_pdf": 291,
+          "secoes": [
+            "Caso de identidade"
+          ]
+        },
+        {
+          "id": "RE1867-m07-006",
+          "ordem": 6,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 293,
+          "secoes": [
+            "Aos Espíritos Protetores"
+          ]
+        },
+        {
+          "id": "RE1867-m07-007",
+          "ordem": 7,
+          "titulo": "Nota bibliográfica",
+          "pagina_pdf": 295,
+          "secoes": [
+            "Le Roman de l’avenir"
+          ]
+        },
+        {
+          "id": "RE1867-m07-008",
+          "ordem": 8,
+          "titulo": "Dissertação espírita",
+          "pagina_pdf": 305,
+          "secoes": [
+            "Luta dos Espíritos para voltar ao bem"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 308,
+      "artigos": [
+        {
+          "id": "RE1867-m08-001",
+          "ordem": 1,
+          "titulo": "Fernande",
+          "pagina_pdf": 308,
+          "secoes": [
+            "Novela espírita"
+          ]
+        },
+        {
+          "id": "RE1867-m08-002",
+          "ordem": 2,
+          "titulo": "Simonet",
+          "pagina_pdf": 316,
+          "secoes": [
+            "Médium curador de Bordeaux"
+          ]
+        },
+        {
+          "id": "RE1867-m08-003",
+          "ordem": 3,
+          "titulo": "Entrada dos incrédulos no Mundo dos Espíritos",
+          "pagina_pdf": 320,
+          "secoes": [
+            "O doutor Claudius",
+            "Um operário de Marselha"
+          ]
+        },
+        {
+          "id": "RE1867-m08-004",
+          "ordem": 4,
+          "titulo": "Variedades",
+          "pagina_pdf": 327,
+          "secoes": [
+            "A Liga do Ensino",
+            "Sra. Walker, doutora em cirurgia",
+            "O imã, grão-capelão do sultão",
+            "Jean Ryzak – A força do remorso",
+            "Estudo moral",
+            "Instruções dos Espíritos sobre este caso"
+          ]
+        },
+        {
+          "id": "RE1867-m08-005",
+          "ordem": 5,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 333,
+          "secoes": [
+            "Plano de Campanha – a Era Nova – considerações",
+            "sobre o sonambulismo espontâneo",
+            "Os espiões",
+            "A responsabilidade moral"
+          ]
+        },
+        {
+          "id": "RE1867-m08-006",
+          "ordem": 6,
+          "titulo": "Reclamação ao jornal La Marionnette",
+          "pagina_pdf": 345,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 348,
+      "artigos": [
+        {
+          "id": "RE1867-m09-001",
+          "ordem": 1,
+          "titulo": "Caráter da Revelação Espírita32,",
+          "pagina_pdf": 348,
+          "secoes": [
+            "Robinson Crusoé espírita"
+          ]
+        },
+        {
+          "id": "RE1867-m09-002",
+          "ordem": 2,
+          "titulo": "Nota bibliográfica",
+          "pagina_pdf": 389,
+          "secoes": [
+            "Deus na natureza",
+            "Por Camille Flammarion"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 394,
+      "artigos": [
+        {
+          "id": "RE1867-m10-001",
+          "ordem": 1,
+          "titulo": "O Espiritismo em toda parte",
+          "pagina_pdf": 394,
+          "secoes": [
+            "A propósito das poesias do Sr. Marteau"
+          ]
+        },
+        {
+          "id": "RE1867-m10-002",
+          "ordem": 2,
+          "titulo": "Sra. condessa Adélaïde de Clérambert",
+          "pagina_pdf": 402,
+          "secoes": [
+            "Médium-médico"
+          ]
+        },
+        {
+          "id": "RE1867-m10-003",
+          "ordem": 3,
+          "titulo": "Os médicos-médiuns",
+          "pagina_pdf": 406,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m10-004",
+          "ordem": 4,
+          "titulo": "O alcaide Hassan, curador tripolitano",
+          "pagina_pdf": 410,
+          "secoes": [
+            "Ou a bênção do sangue"
+          ]
+        },
+        {
+          "id": "RE1867-m10-005",
+          "ordem": 5,
+          "titulo": "O zuavo Jacob",
+          "pagina_pdf": 415,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m10-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 422,
+          "secoes": [
+            "Conselhos sobre a mediunidade curadora I",
+            "II",
+            "III",
+            "Os adeuses"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 434,
+      "artigos": [
+        {
+          "id": "RE1867-m11-001",
+          "ordem": 1,
+          "titulo": "Impressões de um médium inconsciente a propósito do Le Roman de l’avenir",
+          "pagina_pdf": 434,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m11-002",
+          "ordem": 2,
+          "titulo": "O cura Gassner",
+          "pagina_pdf": 446,
+          "secoes": [
+            "Médium curador"
+          ]
+        },
+        {
+          "id": "RE1867-m11-003",
+          "ordem": 3,
+          "titulo": "Pressentimentos e prognósticos",
+          "pagina_pdf": 448,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m11-004",
+          "ordem": 4,
+          "titulo": "O zuavo Jacob",
+          "pagina_pdf": 457,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m11-005",
+          "ordem": 5,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 462,
+          "secoes": [
+            "La Raison du spiritisme por Michel Bonnamy"
+          ]
+        },
+        {
+          "id": "RE1867-m11-006",
+          "ordem": 6,
+          "titulo": "No prelo",
+          "pagina_pdf": 474,
+          "secoes": [
+            "Para aparecer em dezembro A gênese, os milagres e as predições,",
+            "segundo o espiritismo",
+            "Por Allan Kardec",
+            "1 vol. in-12, de 500 páginas"
+          ]
+        },
+        {
+          "id": "RE1867-m11-007",
+          "ordem": 7,
+          "titulo": "Aviso",
+          "pagina_pdf": 474,
+          "secoes": [
+            "Resposta ao Sr. S. B., de Marselha"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 476,
+      "artigos": [
+        {
+          "id": "RE1867-m12-001",
+          "ordem": 1,
+          "titulo": "O homem à frente da História48,49",
+          "pagina_pdf": 476,
+          "secoes": [
+            "Ancianidade da raça humana"
+          ]
+        },
+        {
+          "id": "RE1867-m12-002",
+          "ordem": 2,
+          "titulo": "Um ressurrecto contrariado",
+          "pagina_pdf": 481,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m12-003",
+          "ordem": 3,
+          "titulo": "Carta de Benjamin Franklin à Sra. Jone Mecone sobre a preexistência",
+          "pagina_pdf": 486,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m12-004",
+          "ordem": 4,
+          "titulo": "Reflexo da preexistência",
+          "pagina_pdf": 487,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m12-005",
+          "ordem": 5,
+          "titulo": "Joana d’Arc e seus comentadores",
+          "pagina_pdf": 488,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m12-006",
+          "ordem": 6,
+          "titulo": "A jovem camponesa de Monin",
+          "pagina_pdf": 498,
+          "secoes": [
+            "Caso de aparição"
+          ]
+        },
+        {
+          "id": "RE1867-m12-007",
+          "ordem": 7,
+          "titulo": "Algumas palavras à Revista Espírita",
+          "pagina_pdf": 501,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m12-008",
+          "ordem": 8,
+          "titulo": "O abade de Saint-Pierre",
+          "pagina_pdf": 508,
+          "secoes": []
+        },
+        {
+          "id": "RE1867-m12-009",
+          "ordem": 9,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 511,
+          "secoes": [
+            "Erros científicos",
+            "A exposição"
+          ]
+        }
+      ]
+    }
+  ]
+}

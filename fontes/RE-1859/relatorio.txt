@@ -1,0 +1,10 @@
+Obra: RE-1859 — Revista Espírita — Ano II (1859)
+PDF: RE_1859.pdf (545 páginas)  sha256=0397b5e24ef17b17377bb0f0eed9f9d43eb95b86364bccddfac7f4cdbcae13a4
+Tradução: Evandro Noleto Bezerra (FEB – Federação Espírita Brasileira)
+Meses detectados: 12
+Artigos/unidades principais (re_1859.jsonl): 85
+Textos auxiliares: 1 + 144 notas de rodapé
+Total de blocos literais: 3343
+Blocos por tipo (unidades principais): {'texto': 3058, 'assinatura': 39, 'citacao': 83}
+Tamanho gerado em disco: 2.17 MB
+Anomalias: nenhuma

@@ -1,0 +1,880 @@
+{
+  "obra": "RE-1865",
+  "ano": 1865,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 14,
+      "artigos": [
+        {
+          "id": "RE1865-m01-001",
+          "ordem": 1,
+          "titulo": "Aos assinantes da Revista Espírita",
+          "pagina_pdf": 14,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m01-002",
+          "ordem": 2,
+          "titulo": "Vista de olhos sobre o Espiritismo em 1864",
+          "pagina_pdf": 15,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m01-003",
+          "ordem": 3,
+          "titulo": "Nova cura de uma jovem obsedada de Marmande",
+          "pagina_pdf": 18,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m01-004",
+          "ordem": 4,
+          "titulo": "Evocação de um surdo-mudo encarnado",
+          "pagina_pdf": 38,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m01-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 41,
+          "secoes": [
+            "O perispírito descrito em 1805",
+            "Um novo ovo de Saumur"
+          ]
+        },
+        {
+          "id": "RE1865-m01-006",
+          "ordem": 6,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 44,
+          "secoes": [
+            "Pluralidade das existências da alma",
+            "Por André Pezzani, advogado na Corte Imperial de Lyon",
+            "O Médium Évangélique",
+            "Novo jornal espírita de Toulouse",
+            "Alfabeto espírita",
+            "Para ensinar a ser feliz"
+          ]
+        },
+        {
+          "id": "RE1865-m01-007",
+          "ordem": 7,
+          "titulo": "Instruções dos Espíritos",
+          "pagina_pdf": 50,
+          "secoes": [
+            "I",
+            "II",
+            "III"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 54,
+      "artigos": [
+        {
+          "id": "RE1865-m02-001",
+          "ordem": 1,
+          "titulo": "Temor da morte",
+          "pagina_pdf": 54,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m02-002",
+          "ordem": 2,
+          "titulo": "Perpetuidade do Espiritismo",
+          "pagina_pdf": 60,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m02-003",
+          "ordem": 3,
+          "titulo": "Espíritos instrutores da infância",
+          "pagina_pdf": 64,
+          "secoes": [
+            "Criança afetada de mutismo"
+          ]
+        },
+        {
+          "id": "RE1865-m02-004",
+          "ordem": 4,
+          "titulo": "Mediunidade na infância",
+          "pagina_pdf": 68,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m02-005",
+          "ordem": 5,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 69,
+          "secoes": [
+            "Obras-primas por via mediúnica"
+          ]
+        },
+        {
+          "id": "RE1865-m02-006",
+          "ordem": 6,
+          "titulo": "O ramanenjana",
+          "pagina_pdf": 76,
+          "secoes": [
+            "Estudo sobre o fenômeno do ramanenjana"
+          ]
+        },
+        {
+          "id": "RE1865-m02-007",
+          "ordem": 7,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 83,
+          "secoes": [
+            "Inspiração de um ex-incrédulo a propósito de O livro dos espíritos",
+            "Pelo Dr. Niéger"
+          ]
+        },
+        {
+          "id": "RE1865-m02-008",
+          "ordem": 8,
+          "titulo": "Discurso de Victor Hugo junto ao túmulo de uma jovem",
+          "pagina_pdf": 86,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m02-009",
+          "ordem": 9,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 91,
+          "secoes": [
+            "La Luce",
+            "Giornale dello Spiritismo in Bologna (Itália)",
+            "Le Monde Musical",
+            "Jornal da Literatura e das Belas-artes"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 96,
+      "artigos": [
+        {
+          "id": "RE1865-m03-001",
+          "ordem": 1,
+          "titulo": "Onde é o Céu?",
+          "pagina_pdf": 96,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m03-002",
+          "ordem": 2,
+          "titulo": "Necrológio",
+          "pagina_pdf": 107,
+          "secoes": [
+            "Sra. viúva Foulon",
+            "O doutor Demeure",
+            "Morto em Albi (Tarn), em 26 de janeiro de 1865"
+          ]
+        },
+        {
+          "id": "RE1865-m03-003",
+          "ordem": 3,
+          "titulo": "O processo Hillaire",
+          "pagina_pdf": 121,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m03-004",
+          "ordem": 4,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 131,
+          "secoes": [
+            "Un ange du ciel sur la Terre39,"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 136,
+      "artigos": [
+        {
+          "id": "RE1865-m04-001",
+          "ordem": 1,
+          "titulo": "Destruição dos seres vivos uns pelos outros",
+          "pagina_pdf": 136,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m04-002",
+          "ordem": 2,
+          "titulo": "Um sermão sobre o progresso",
+          "pagina_pdf": 139,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m04-003",
+          "ordem": 3,
+          "titulo": "Extrato do Journal de Saint-Jean d’Angely",
+          "pagina_pdf": 142,
+          "secoes": [
+            "5 de março de 1865",
+            "Golpe de vista sobre o Espiritismo",
+            "e suas consequências",
+            "Existe uma harmonia secreta e contínua entre o mundo visível e o",
+            "mundo dos Espíritos. Esta harmonia, suas manifestações possíveis,"
+          ]
+        },
+        {
+          "id": "RE1865-m04-004",
+          "ordem": 4,
+          "titulo": "Correspondência de além-túmulo",
+          "pagina_pdf": 148,
+          "secoes": [
+            "Estudo mediúnico"
+          ]
+        },
+        {
+          "id": "RE1865-m04-005",
+          "ordem": 5,
+          "titulo": "Poder curativo do magnetismo espiritual",
+          "pagina_pdf": 155,
+          "secoes": [
+            "Espírito doutor Demeure"
+          ]
+        },
+        {
+          "id": "RE1865-m04-006",
+          "ordem": 6,
+          "titulo": "Conversas familiares de além-túmulo",
+          "pagina_pdf": 160,
+          "secoes": [
+            "Pierre Legay, dito Grand-Pierrot"
+          ]
+        },
+        {
+          "id": "RE1865-m04-007",
+          "ordem": 7,
+          "titulo": "Manifestações espontâneas de Marselha",
+          "pagina_pdf": 165,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m04-008",
+          "ordem": 8,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 168,
+          "secoes": [
+            "O Espiritismo",
+            "O Espiritismo é o desenvolvimento do Evangelho, a extensão e a",
+            "Aos poetas",
+            "Despertai vós, apóstolos e poetas;"
+          ]
+        },
+        {
+          "id": "RE1865-m04-009",
+          "ordem": 9,
+          "titulo": "Enterro espírita",
+          "pagina_pdf": 171,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m04-010",
+          "ordem": 10,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 174,
+          "secoes": [
+            "Confusão no império de Satã",
+            "Por L.-A. G. Salgues (de Angers.)",
+            "Brochura pequena in-8o, de 150 páginas – Angers, Lemesle & Cia. – Paris,",
+            "Dentu, Palais-Royal – Preço: 2 francos",
+            "L’Echo d’outre-tombe",
+            "Concordância da fé e da razão",
+            "Pela Sra. J.-B. Dedicado ao Clero"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 176,
+      "artigos": [
+        {
+          "id": "RE1865-m05-001",
+          "ordem": 1,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 176,
+          "secoes": [
+            "Manifestação do Espírito dos animais"
+          ]
+        },
+        {
+          "id": "RE1865-m05-002",
+          "ordem": 2,
+          "titulo": "Considerações sobre os ruídos de Poitiers",
+          "pagina_pdf": 182,
+          "secoes": [
+            "Extraídas do Journal de la Vienne, de 22 de novembro de 1864"
+          ]
+        },
+        {
+          "id": "RE1865-m05-003",
+          "ordem": 3,
+          "titulo": "Conversas de além-túmulo",
+          "pagina_pdf": 186,
+          "secoes": [
+            "O doutor Vignal"
+          ]
+        },
+        {
+          "id": "RE1865-m05-004",
+          "ordem": 4,
+          "titulo": "Correspondência",
+          "pagina_pdf": 190,
+          "secoes": [
+            "Cartas do Sr. Salgues, de Angers"
+          ]
+        },
+        {
+          "id": "RE1865-m05-005",
+          "ordem": 5,
+          "titulo": "Manifestações diversas; curas; chuva de amêndoas",
+          "pagina_pdf": 193,
+          "secoes": [
+            "Carta do Sr. Delanne"
+          ]
+        },
+        {
+          "id": "RE1865-m05-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 198,
+          "secoes": [
+            "O tabaco e a loucura"
+          ]
+        },
+        {
+          "id": "RE1865-m05-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 200,
+          "secoes": [
+            "I Ideias preconcebidas",
+            "II Deus não se vinga",
+            "III A verdade",
+            "Estudo sobre a mediunidade",
+            "Progresso intelectual",
+            "Da seriedade das reuniões",
+            "Imigração de Espíritos superiores na Terra",
+            "Sobre as criações fluídicas"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 216,
+      "artigos": [
+        {
+          "id": "RE1865-m06-001",
+          "ordem": 1,
+          "titulo": "Relatório da caixa do Espiritismo",
+          "pagina_pdf": 216,
+          "secoes": [
+            "Apresentado pelo Sr. Allan Kardec em 5 de maio de 1865"
+          ]
+        },
+        {
+          "id": "RE1865-m06-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo de alto a baixo da escala",
+          "pagina_pdf": 225,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m06-003",
+          "ordem": 3,
+          "titulo": "Os Espíritos na Espanha",
+          "pagina_pdf": 229,
+          "secoes": [
+            "Cura de uma obsedada em Barcelona"
+          ]
+        },
+        {
+          "id": "RE1865-m06-004",
+          "ordem": 4,
+          "titulo": "Os dois espiões",
+          "pagina_pdf": 237,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m06-005",
+          "ordem": 5,
+          "titulo": "Nova tática dos adversários do Espiritismo",
+          "pagina_pdf": 248,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m06-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 253,
+          "secoes": [
+            "Carta de Dante ao Sr. Thiers"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 256,
+      "artigos": [
+        {
+          "id": "RE1865-m07-001",
+          "ordem": 1,
+          "titulo": "Ária e letra composta pelo rei Henrique III",
+          "pagina_pdf": 256,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m07-002",
+          "ordem": 2,
+          "titulo": "Gontran, vencedor das corridas de Chantilly",
+          "pagina_pdf": 267,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m07-003",
+          "ordem": 3,
+          "titulo": "Teoria dos sonhos",
+          "pagina_pdf": 273,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m07-004",
+          "ordem": 4,
+          "titulo": "Questões e problemas",
+          "pagina_pdf": 277,
+          "secoes": [
+            "Cura moral dos encarnados",
+            "I",
+            "II",
+            "Sobre a morte dos espíritas"
+          ]
+        },
+        {
+          "id": "RE1865-m07-005",
+          "ordem": 5,
+          "titulo": "Estudos morais",
+          "pagina_pdf": 281,
+          "secoes": [
+            "A comuna de Koenigsfeld, mundo",
+            "futuro em miniatura"
+          ]
+        },
+        {
+          "id": "RE1865-m07-006",
+          "ordem": 6,
+          "titulo": "Variedades",
+          "pagina_pdf": 284,
+          "secoes": [
+            "Manifestações espontâneas diversas"
+          ]
+        },
+        {
+          "id": "RE1865-m07-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 287,
+          "secoes": [
+            "O cardeal Wiseman",
+            "I",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "id": "RE1865-m07-008",
+          "ordem": 8,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 291,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 294,
+      "artigos": [
+        {
+          "id": "RE1865-m08-001",
+          "ordem": 1,
+          "titulo": "O que ensina o Espiritismo",
+          "pagina_pdf": 294,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m08-002",
+          "ordem": 2,
+          "titulo": "Abade Dégenettes, médium",
+          "pagina_pdf": 302,
+          "secoes": [
+            "Antigo cura de Notre-Dame des Victories, em Paris"
+          ]
+        },
+        {
+          "id": "RE1865-m08-003",
+          "ordem": 3,
+          "titulo": "Manifestações de Fives, perto de Lille (Norte)",
+          "pagina_pdf": 308,
+          "secoes": [
+            "I",
+            "Há cerca de quinze dias, na rua do Prieuré, em Fives, passam-se",
+            "fatos ainda inexplicáveis e causam uma profunda sensação em todo",
+            "o bairro. A certos intervalos, no pátio de duas casas dessa rua, cai",
+            "uma saraivada de projéteis que quebram vidraças, por vezes atin-",
+            "gem os moradores, sem que se possa descobrir nem o lugar de onde",
+            "partem, nem a pessoa que os atira. As coisas chegaram a tal ponto",
+            "que um dos dois locatários teve de proteger suas janelas com grade,",
+            "II",
+            "Os fenômenos bizarros que se produzem na rua do Prieuré, em",
+            "Fives, desde quinta-feira, 14 de junho, e dos quais já tínhamos fa-",
+            "lado, desde sábado entraram numa nova fase, diz o jornal de onde"
+          ]
+        },
+        {
+          "id": "RE1865-m08-004",
+          "ordem": 4,
+          "titulo": "Problema psicológico",
+          "pagina_pdf": 312,
+          "secoes": [
+            "Dois irmãos idiotas"
+          ]
+        },
+        {
+          "id": "RE1865-m08-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 316,
+          "secoes": [
+            "Epitáfio de Benjamim Franklin"
+          ]
+        },
+        {
+          "id": "RE1865-m08-006",
+          "ordem": 6,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 317,
+          "secoes": [
+            "O manual de Xéfolius"
+          ]
+        },
+        {
+          "id": "RE1865-m08-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 325,
+          "secoes": [
+            "A chave do céu",
+            "A fé",
+            "Aviso"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 332,
+      "artigos": [
+        {
+          "id": "RE1865-m09-001",
+          "ordem": 1,
+          "titulo": "Mediunidade curadora",
+          "pagina_pdf": 332,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m09-002",
+          "ordem": 2,
+          "titulo": "Cura de uma fratura pela magnetização espiritual",
+          "pagina_pdf": 340,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m09-003",
+          "ordem": 3,
+          "titulo": "Alucinação nos animais nos sintomas da raiva",
+          "pagina_pdf": 347,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m09-004",
+          "ordem": 4,
+          "titulo": "Uma explicação",
+          "pagina_pdf": 354,
+          "secoes": [
+            "A propósito da revelação do Sr. Bach"
+          ]
+        },
+        {
+          "id": "RE1865-m09-005",
+          "ordem": 5,
+          "titulo": "Um egoísta",
+          "pagina_pdf": 361,
+          "secoes": [
+            "Estudo espírita moral"
+          ]
+        },
+        {
+          "id": "RE1865-m09-006",
+          "ordem": 6,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 364,
+          "secoes": [
+            "O céu e o inferno, ou a justiça",
+            "divina segundo o espiritismo",
+            "Conversas familiares sobre o Espiritismo",
+            "Pela Sra. Émilie Collignon (de Bordeaux)"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 370,
+      "artigos": [
+        {
+          "id": "RE1865-m10-001",
+          "ordem": 1,
+          "titulo": "Novos estudos sobre os espelhos mágicos ou psíquicos",
+          "pagina_pdf": 370,
+          "secoes": [
+            "O vidente da floresta de Zimmerwald",
+            "Consequências da explicação precedente"
+          ]
+        },
+        {
+          "id": "RE1865-m10-002",
+          "ordem": 2,
+          "titulo": "Partida de um adversário do Espiritismo para o mundo dos Espíritos",
+          "pagina_pdf": 380,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m10-003",
+          "ordem": 3,
+          "titulo": "Os irmãos Davenport",
+          "pagina_pdf": 397,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m10-004",
+          "ordem": 4,
+          "titulo": "Exéquias de um espírita",
+          "pagina_pdf": 409,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m10-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 412,
+          "secoes": [
+            "Vossos filhos e vossas filhas profetizarão"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 416,
+      "artigos": [
+        {
+          "id": "RE1865-m11-001",
+          "ordem": 1,
+          "titulo": "A Sociedade Espírita de Paris aos espíritas da França e do estrangeiro",
+          "pagina_pdf": 416,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m11-002",
+          "ordem": 2,
+          "titulo": "Alocução",
+          "pagina_pdf": 417,
+          "secoes": [
+            "Na reabertura das sessões da Socidade de Paris"
+          ]
+        },
+        {
+          "id": "RE1865-m11-003",
+          "ordem": 3,
+          "titulo": "Crítica a propósito dos irmãos Davenport",
+          "pagina_pdf": 422,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m11-004",
+          "ordem": 4,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 425,
+          "secoes": [
+            "Um fenômeno"
+          ]
+        },
+        {
+          "id": "RE1865-m11-005",
+          "ordem": 5,
+          "titulo": "O Espiritismo no Brasil",
+          "pagina_pdf": 427,
+          "secoes": [
+            "Extrato do Diário da Bahia"
+          ]
+        },
+        {
+          "id": "RE1865-m11-006",
+          "ordem": 6,
+          "titulo": "O Espiritismo e a cólera",
+          "pagina_pdf": 429,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m11-007",
+          "ordem": 7,
+          "titulo": "Um novo Nabucodonosor",
+          "pagina_pdf": 437,
+          "secoes": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "id": "RE1865-m11-008",
+          "ordem": 8,
+          "titulo": "O patriarca José e o vidente de Zimmerwald",
+          "pagina_pdf": 447,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m11-009",
+          "ordem": 9,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 450,
+          "secoes": [
+            "O repouso eterno"
+          ]
+        },
+        {
+          "id": "RE1865-m11-010",
+          "ordem": 10,
+          "titulo": "Notas bibliográficas",
+          "pagina_pdf": 452,
+          "secoes": [
+            "No prelo, para aparecer em alguns dias: O evangelho segundo o espiritismo",
+            "por Allan Kardec",
+            "A “Gazette du Midi” perante o Espiritismo",
+            "A propósito dos irmãos Davenport",
+            "Estudo filosófico",
+            "Por Ernest Altony",
+            "Aviso"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 454,
+      "artigos": [
+        {
+          "id": "RE1865-m12-001",
+          "ordem": 1,
+          "titulo": "Abri-me!",
+          "pagina_pdf": 454,
+          "secoes": [
+            "Apelo de Cárita"
+          ]
+        },
+        {
+          "id": "RE1865-m12-002",
+          "ordem": 2,
+          "titulo": "Subscrição em benefício dos pobres de Lyon e das vítimas da cólera",
+          "pagina_pdf": 457,
+          "secoes": [
+            "Aberta no escritório da Revista Espírita"
+          ]
+        },
+        {
+          "id": "RE1865-m12-003",
+          "ordem": 3,
+          "titulo": "Romances espíritas",
+          "pagina_pdf": 457,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m12-004",
+          "ordem": 4,
+          "titulo": "Modo de protesto de um espírita contra os ataques de certos jornais",
+          "pagina_pdf": 464,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m12-005",
+          "ordem": 5,
+          "titulo": "Como o Espiritismo vem sem ser procurado",
+          "pagina_pdf": 468,
+          "secoes": [
+            "Jovem camponesa médium inconsciente"
+          ]
+        },
+        {
+          "id": "RE1865-m12-006",
+          "ordem": 6,
+          "titulo": "Um camponês filósofo",
+          "pagina_pdf": 471,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m12-007",
+          "ordem": 7,
+          "titulo": "Espíritos de dois sábios incrédulos a seus antigos amigos da Terra",
+          "pagina_pdf": 480,
+          "secoes": []
+        },
+        {
+          "id": "RE1865-m12-008",
+          "ordem": 8,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 488,
+          "secoes": [
+            "Estado social da mulher"
+          ]
+        }
+      ]
+    }
+  ]
+}

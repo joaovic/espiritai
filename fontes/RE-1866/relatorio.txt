@@ -1,0 +1,10 @@
+Obra: RE-1866 — Revista Espírita — Ano IX (1866)
+PDF: RE_1866.pdf (521 páginas)  sha256=2d5c490b094dc89017d1f997cbd024e2954b4254f1be8d6efc8a73eb3763994f
+Tradução: Evandro Noleto Bezerra (FEB – Federação Espírita Brasileira)
+Meses detectados: 12
+Artigos/unidades principais (re_1866.jsonl): 77
+Textos auxiliares: 1 + 130 notas de rodapé
+Total de blocos literais: 2466
+Blocos por tipo (unidades principais): {'texto': 2159, 'citacao': 92, 'assinatura': 66}
+Tamanho gerado em disco: 2.14 MB
+Anomalias: nenhuma

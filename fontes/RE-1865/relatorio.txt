@@ -1,0 +1,10 @@
+Obra: RE-1865 — Revista Espírita — Ano VIII (1865)
+PDF: RE_1865.pdf (505 páginas)  sha256=94595aadbb5e9da09c4e53822113724dd7b07a226fb2625c8a74051c94090163
+Tradução: Evandro Noleto Bezerra (FEB – Federação Espírita Brasileira)
+Meses detectados: 12
+Artigos/unidades principais (re_1865.jsonl): 87
+Textos auxiliares: 1 + 131 notas de rodapé
+Total de blocos literais: 2016
+Blocos por tipo (unidades principais): {'texto': 1687, 'assinatura': 80, 'citacao': 99}
+Tamanho gerado em disco: 2.06 MB
+Anomalias: nenhuma

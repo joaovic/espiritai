@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1863",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano VI (1863)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année VI, 1863)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1863",
+  "edicao_base_original": "Coleção original francesa de 1863 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1863.pdf",
+  "pdf_sha256": "23fa187d3365d30de6b0f10c1b1b5e795873dd36ad5b870ecab9599d167634bf",
+  "paginas_pdf_total": 513,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1858",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano I (1858)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année I, 1858)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1858",
+  "edicao_base_original": "Coleção original francesa de 1858 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1858.pdf",
+  "pdf_sha256": "ac20a913090161527a670e31a6b00636ffaf2eb071fa5ad7b26f40f6206405d8",
+  "paginas_pdf_total": 544,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}

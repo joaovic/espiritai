@@ -1,0 +1,852 @@
+{
+  "obra": "RE-1861",
+  "ano": 1861,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 16,
+      "artigos": [
+        {
+          "id": "RE1861-m01-001",
+          "ordem": 1,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 16,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m01-002",
+          "ordem": 2,
+          "titulo": "O livro dos médiuns",
+          "pagina_pdf": 24,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m01-003",
+          "ordem": 3,
+          "titulo": "A Bibliographie catholique contra o Espiritismo",
+          "pagina_pdf": 26,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m01-004",
+          "ordem": 4,
+          "titulo": "Carta sobre a incredulidade",
+          "pagina_pdf": 38,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m01-005",
+          "ordem": 5,
+          "titulo": "O Espírito batedor do Aube",
+          "pagina_pdf": 48,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m01-006",
+          "ordem": 6,
+          "titulo": "Ensino espontâneo dos Espíritos",
+          "pagina_pdf": 56,
+          "secoes": [
+            "Ditados recebidos ou lidos na Sociedade por vários médiuns Os três tipos",
+            "Cazotte",
+            "A voz do anjo da guarda",
+            "Garridice"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 62,
+      "artigos": [
+        {
+          "id": "RE1861-m02-001",
+          "ordem": 1,
+          "titulo": "Boletim da Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 62,
+          "secoes": [
+            "Resumo das Atas",
+            "Sexta-feira, 21 de dezembro de 1860. (Sessão particular)"
+          ]
+        },
+        {
+          "id": "RE1861-m02-002",
+          "ordem": 2,
+          "titulo": "O Sr. Squire",
+          "pagina_pdf": 67,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m02-003",
+          "ordem": 3,
+          "titulo": "Escassez de médiuns",
+          "pagina_pdf": 74,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m02-004",
+          "ordem": 4,
+          "titulo": "Carta sobre a incredulidade",
+          "pagina_pdf": 80,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m02-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 88,
+          "secoes": [
+            "O suicídio de um ateu"
+          ]
+        },
+        {
+          "id": "RE1861-m02-006",
+          "ordem": 6,
+          "titulo": "Questões e problemas diversos",
+          "pagina_pdf": 95,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m02-007",
+          "ordem": 7,
+          "titulo": "Ensino dos Espíritos",
+          "pagina_pdf": 97,
+          "secoes": [
+            "Ditados espontâneos obtidos ou lidos na Sociedade por diversos médiuns Ano de 1860",
+            "Ano de 1861",
+            "Comentário sobre o ditado publicado sob o título de O despertar do Espírito",
+            "Os três tipos",
+            "I",
+            "II",
+            "III",
+            "A harmonia"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 106,
+      "artigos": [
+        {
+          "id": "RE1861-m03-001",
+          "ordem": 1,
+          "titulo": "O homenzinho ainda vive",
+          "pagina_pdf": 106,
+          "secoes": [
+            "A propósito do artigo do Sr. Deschanel, publicado no Journal des Débats"
+          ]
+        },
+        {
+          "id": "RE1861-m03-002",
+          "ordem": 2,
+          "titulo": "A cabeça de Garibaldi",
+          "pagina_pdf": 119,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m03-003",
+          "ordem": 3,
+          "titulo": "Assassinato do Sr. Poinsot",
+          "pagina_pdf": 123,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m03-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 126,
+          "secoes": [
+            "Sra. Bertrand (Haute-Saône)",
+            "Falecida em 7 de fevereiro de 1861. Evocada na Sociedade",
+            "Espírita de Paris a 15 do mesmo mês",
+            "Srta. Pauline M...",
+            "Henri Murger",
+            "O Espírito e as rosas"
+          ]
+        },
+        {
+          "id": "RE1861-m03-005",
+          "ordem": 5,
+          "titulo": "Ensinos e dissertações espíritas",
+          "pagina_pdf": 140,
+          "secoes": [
+            "A lei de Moisés e a lei do Cristo",
+            "Lições familiares de moral",
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "Os missionários",
+            "A França",
+            "A ingratidão"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 150,
+      "artigos": [
+        {
+          "id": "RE1861-m04-001",
+          "ordem": 1,
+          "titulo": "Mais uma palavra sobre o Sr. Deschanel",
+          "pagina_pdf": 150,
+          "secoes": [
+            "Do Journal des Débats"
+          ]
+        },
+        {
+          "id": "RE1861-m04-002",
+          "ordem": 2,
+          "titulo": "O Sr. Louis Jourdan e O livro dos espíritos",
+          "pagina_pdf": 153,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m04-003",
+          "ordem": 3,
+          "titulo": "Apreciação da história do maravilhoso",
+          "pagina_pdf": 164,
+          "secoes": [
+            "Do Sr. Louis Figuier, pelo Sr. Escande, redator da Mode Nouvelle"
+          ]
+        },
+        {
+          "id": "RE1861-m04-004",
+          "ordem": 4,
+          "titulo": "O mar – pelo Sr. Michelet",
+          "pagina_pdf": 176,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m04-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 178,
+          "secoes": [
+            "Alfred Leroy, suicida",
+            "Jules Michel"
+          ]
+        },
+        {
+          "id": "RE1861-m04-006",
+          "ordem": 6,
+          "titulo": "Correspondência",
+          "pagina_pdf": 185,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m04-007",
+          "ordem": 7,
+          "titulo": "Ensinos e dissertações espíritas",
+          "pagina_pdf": 188,
+          "secoes": [
+            "Vai nascer a verdade",
+            "Progresso de um Espírito perverso",
+            "Sobre a inveja nos médiuns"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 194,
+      "artigos": [
+        {
+          "id": "RE1861-m05-001",
+          "ordem": 1,
+          "titulo": "Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 194,
+          "secoes": [
+            "Discurso do Sr. Allan Kardec"
+          ]
+        },
+        {
+          "id": "RE1861-m05-002",
+          "ordem": 2,
+          "titulo": "O anjo da cólera",
+          "pagina_pdf": 203,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m05-003",
+          "ordem": 3,
+          "titulo": "Fenômenos de transporte",
+          "pagina_pdf": 207,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m05-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 217,
+          "secoes": [
+            "O Dr. Glas",
+            "Nascido em Lyon, morto em 21 de fevereiro de 1861 com 35 anos e meio"
+          ]
+        },
+        {
+          "id": "RE1861-m05-005",
+          "ordem": 5,
+          "titulo": "Questões e problemas diversos",
+          "pagina_pdf": 223,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m05-006",
+          "ordem": 6,
+          "titulo": "Ensinamentos e dissertações espíritas",
+          "pagina_pdf": 231,
+          "secoes": [
+            "Sra. de Girardin",
+            "A pintura e a música",
+            "Festa dos Espíritos bons",
+            "A chegada de um irmão",
+            "Vinde a nós",
+            "Progresso intelectual e moral",
+            "A inundação"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 238,
+      "artigos": [
+        {
+          "id": "RE1861-m06-001",
+          "ordem": 1,
+          "titulo": "Channing",
+          "pagina_pdf": 238,
+          "secoes": [
+            "Discurso sobre a vida futura",
+            "Pregado por Channing, no domingo da Páscoa de",
+            "1834, após a morte de um de seus amigos"
+          ]
+        },
+        {
+          "id": "RE1861-m06-002",
+          "ordem": 2,
+          "titulo": "Correspondência",
+          "pagina_pdf": 245,
+          "secoes": [
+            "Carta do Sr. Roustaing, de Bordeaux"
+          ]
+        },
+        {
+          "id": "RE1861-m06-003",
+          "ordem": 3,
+          "titulo": "A prece",
+          "pagina_pdf": 252,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m06-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 254,
+          "secoes": [
+            "O marquês de Saint-Paul",
+            "Henri Mondeux",
+            "Sra. Anaïs Gourdon"
+          ]
+        },
+        {
+          "id": "RE1861-m06-005",
+          "ordem": 5,
+          "titulo": "Efeitos do desespero",
+          "pagina_pdf": 266,
+          "secoes": [
+            "Morte do Sr. Laferrière, membro do Instituto",
+            "Suicídio do Sr. Léon L...",
+            "A viúva e o médico"
+          ]
+        },
+        {
+          "id": "RE1861-m06-006",
+          "ordem": 6,
+          "titulo": "Dissertações e ensinos espíritas",
+          "pagina_pdf": 270,
+          "secoes": [
+            "Por ditados espontâneos Muitos os chamados, poucos os escolhidos",
+            "Ocupação dos Espíritos",
+            "O deboche",
+            "Sobre o perispírito",
+            "Ditado espontâneo a propósito de uma discussão que acabava de",
+            "ocorrer na Sociedade quanto à natureza do Espírito e do perispírito",
+            "O anjo Gabriel",
+            "Despertai",
+            "O gênio e a miséria",
+            "Transformação",
+            "A separação do Espírito"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 282,
+      "artigos": [
+        {
+          "id": "RE1861-m07-001",
+          "ordem": 1,
+          "titulo": "Ensaio sobre a teoria da alucinação",
+          "pagina_pdf": 282,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m07-002",
+          "ordem": 2,
+          "titulo": "Uma aparição providencial",
+          "pagina_pdf": 289,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m07-003",
+          "ordem": 3,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 292,
+          "secoes": [
+            "Os amigos não nos esquecem no outro mundo"
+          ]
+        },
+        {
+          "id": "RE1861-m07-004",
+          "ordem": 4,
+          "titulo": "Correspondência",
+          "pagina_pdf": 296,
+          "secoes": [
+            "Carta do presidente da Sociedade Espírita do México"
+          ]
+        },
+        {
+          "id": "RE1861-m07-005",
+          "ordem": 5,
+          "titulo": "Desenhos misteriosos",
+          "pagina_pdf": 300,
+          "secoes": [
+            "Novo gênero de mediunidade"
+          ]
+        },
+        {
+          "id": "RE1861-m07-006",
+          "ordem": 6,
+          "titulo": "Exploração do Espiritismo",
+          "pagina_pdf": 304,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m07-007",
+          "ordem": 7,
+          "titulo": "Variedades",
+          "pagina_pdf": 308,
+          "secoes": [
+            "As visões do Sr. O.",
+            "Os Espíritos e a gramática"
+          ]
+        },
+        {
+          "id": "RE1861-m07-008",
+          "ordem": 8,
+          "titulo": "Dissertações e ensinos espíritas",
+          "pagina_pdf": 313,
+          "secoes": [
+            "Por ditados espontâneos O papel dos médiuns nas comunicações",
+            "Hospital público",
+            "A prece"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 324,
+      "artigos": [
+        {
+          "id": "RE1861-m08-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 324,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m08-002",
+          "ordem": 2,
+          "titulo": "Fenômenos psicofisiológicos das pessoas que falam de si mesmas na terceira pessoa",
+          "pagina_pdf": 324,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m08-003",
+          "ordem": 3,
+          "titulo": "Manifestações americanas",
+          "pagina_pdf": 330,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m08-004",
+          "ordem": 4,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 333,
+          "secoes": [
+            "Dom Peyra, prior de Amilly"
+          ]
+        },
+        {
+          "id": "RE1861-m08-005",
+          "ordem": 5,
+          "titulo": "Correspondência",
+          "pagina_pdf": 343,
+          "secoes": [
+            "Carta do Sr. Mathieu sobre os"
+          ]
+        },
+        {
+          "id": "RE1861-m08-006",
+          "ordem": 6,
+          "titulo": "Dissertações e ensinos espíritas",
+          "pagina_pdf": 346,
+          "secoes": [
+            "Da influência moral dos médiuns",
+            "Dos transportes e outros",
+            "Os animais médiuns126,",
+            "Povos, silêncio!",
+            "I",
+            "II",
+            "III",
+            "IV",
+            "Jean-Jacques Rousseau",
+            "A controvérsia",
+            "O pauperismo",
+            "A concórdia",
+            "A aurora dos novos dias"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 368,
+      "artigos": [
+        {
+          "id": "RE1861-m09-001",
+          "ordem": 1,
+          "titulo": "O estilo é o homem",
+          "pagina_pdf": 368,
+          "secoes": [
+            "Polêmica entre vários Espíritos",
+            "Dissertação de Lamennais",
+            "Réplica de Buffon",
+            "Defesa de Lamennais pelo visconde de Launay",
+            "Resposta de Buffon ao visconde de Launay",
+            "Resposta de Bernardin de Saint-Pierre",
+            "Lamennais a Buffon",
+            "Fantasia – por Gérard de Nerval"
+          ]
+        },
+        {
+          "id": "RE1861-m09-002",
+          "ordem": 2,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 385,
+          "secoes": [
+            "A pena de talião"
+          ]
+        },
+        {
+          "id": "RE1861-m09-003",
+          "ordem": 3,
+          "titulo": "Correspondência",
+          "pagina_pdf": 389,
+          "secoes": [
+            "Carta do Sr. Mathieu sobre a",
+            "mediunidade das aves",
+            "Carta do Sr. Jobard sobre os espíritas de Metz",
+            "Bruxelas, 18 de agosto de 1861"
+          ]
+        },
+        {
+          "id": "RE1861-m09-004",
+          "ordem": 4,
+          "titulo": "Dissertações e ensinos espíritas",
+          "pagina_pdf": 398,
+          "secoes": [
+            "Um Espírito israelita a seus correligionários",
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "id": "RE1861-m09-005",
+          "ordem": 5,
+          "titulo": "Variedades",
+          "pagina_pdf": 408,
+          "secoes": [
+            "Notícia falsa"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 410,
+      "artigos": [
+        {
+          "id": "RE1861-m10-001",
+          "ordem": 1,
+          "titulo": "O Espiritismo em Lyon",
+          "pagina_pdf": 410,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m10-002",
+          "ordem": 2,
+          "titulo": "Banquete oferecido ao Sr. Allan Kardec",
+          "pagina_pdf": 415,
+          "secoes": [
+            "Pelos vários grupos de espíritas lioneses, em 19 de setembro de 1861",
+            "Brinde do Sr. Courtet, negociante",
+            "Brinde do Sr. Bouillant, professor"
+          ]
+        },
+        {
+          "id": "RE1861-m10-003",
+          "ordem": 3,
+          "titulo": "Discurso do Sr. Allan Kardec",
+          "pagina_pdf": 419,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m10-004",
+          "ordem": 4,
+          "titulo": "Epístola de Erasto aos espíritas lioneses",
+          "pagina_pdf": 427,
+          "secoes": [
+            "Lida no banquete de 19 de setembro de 1861"
+          ]
+        },
+        {
+          "id": "RE1861-m10-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 434,
+          "secoes": [
+            "Eugène Scribe"
+          ]
+        },
+        {
+          "id": "RE1861-m10-006",
+          "ordem": 6,
+          "titulo": "Ensinamentos e dissertações espíritas",
+          "pagina_pdf": 438,
+          "secoes": [
+            "Os cretinos",
+            "Se fosse um homem de bem, teria morrido",
+            "Os pobres e os ricos",
+            "Diferentes maneiras de fazer a caridade",
+            "Roma",
+            "O Coliseu",
+            "A Terra Prometida",
+            "Egoísmo e orgulho"
+          ]
+        },
+        {
+          "id": "RE1861-m10-007",
+          "ordem": 7,
+          "titulo": "Sociedade Espírita de Metz",
+          "pagina_pdf": 449,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 450,
+      "artigos": [
+        {
+          "id": "RE1861-m11-001",
+          "ordem": 1,
+          "titulo": "Resquícios da Idade Média",
+          "pagina_pdf": 450,
+          "secoes": [
+            "Auto de fé das obras espíritas em Barcelona"
+          ]
+        },
+        {
+          "id": "RE1861-m11-002",
+          "ordem": 2,
+          "titulo": "Opinião de um jornalista sobre O livro dos espíritos",
+          "pagina_pdf": 455,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m11-003",
+          "ordem": 3,
+          "titulo": "O Espiritismo em Bordeaux",
+          "pagina_pdf": 458,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m11-004",
+          "ordem": 4,
+          "titulo": "Reunião geral dos espíritas bordeleses",
+          "pagina_pdf": 462,
+          "secoes": [
+            "Discurso do Sr. Sabò",
+            "Algumas considerações sobre o Espiritismo",
+            "Discurso do Sr. Allan Kardec",
+            "Primeira epístola aos espíritas de Bordeaux",
+            "Por Erasto, humilde servo de Deus"
+          ]
+        },
+        {
+          "id": "RE1861-m11-005",
+          "ordem": 5,
+          "titulo": "Banquete oferecido a Allan Kardec pelos espíritas bordeleses",
+          "pagina_pdf": 489,
+          "secoes": [
+            "Discurso e brinde do Sr. Lacoste, negociante",
+            "Brinde do Sr. Sabò",
+            "Discurso do Sr. Desqueyroux, mecânico",
+            "Discurso e brinde do Sr. Allan Kardec"
+          ]
+        },
+        {
+          "id": "RE1861-m11-006",
+          "ordem": 6,
+          "titulo": "Poesias do momento",
+          "pagina_pdf": 497,
+          "secoes": [
+            "Os camponeses e o carvalho",
+            "Fábula",
+            "Ao Sr. Allan Kardec",
+            "Os abusos têm campeões ocultos mais perigosos que os adversários",
+            "O ouriço, o coelho e a pega",
+            "Fábula",
+            "Aos membros da Sociedade Espírita de Bordeaux",
+            "A caridade, meus amigos, se faz de muitas maneiras. Podeis"
+          ]
+        },
+        {
+          "id": "RE1861-m11-007",
+          "ordem": 7,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 500,
+          "secoes": [
+            "O livro dos médiuns",
+            "2a edição",
+            "O Espiritismo ou Espiritualismo em Metz",
+            "Primeira série das publicações da Sociedade Espírita de Metz",
+            "O fluido universal",
+            "Efeitos da prece",
+            "O Espiritismo na América"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 510,
+      "artigos": [
+        {
+          "id": "RE1861-m12-001",
+          "ordem": 1,
+          "titulo": "Aviso",
+          "pagina_pdf": 510,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m12-002",
+          "ordem": 2,
+          "titulo": "Novas obras do Sr. Allan Kardec a serem publicadas brevemente",
+          "pagina_pdf": 511,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m12-003",
+          "ordem": 3,
+          "titulo": "Organização do Espiritismo",
+          "pagina_pdf": 511,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m12-004",
+          "ordem": 4,
+          "titulo": "Necrologia",
+          "pagina_pdf": 529,
+          "secoes": [
+            "Morte do Sr. Jobard, de Bruxelas"
+          ]
+        },
+        {
+          "id": "RE1861-m12-005",
+          "ordem": 5,
+          "titulo": "Auto de fé de Barcelona",
+          "pagina_pdf": 532,
+          "secoes": []
+        },
+        {
+          "id": "RE1861-m12-006",
+          "ordem": 6,
+          "titulo": "A toutinegra, o pombo e o peixinho",
+          "pagina_pdf": 536,
+          "secoes": [
+            "Fábula",
+            "À Sra. e Srta. C***, de Bordeaux",
+            "Amor e Caridade"
+          ]
+        },
+        {
+          "id": "RE1861-m12-007",
+          "ordem": 7,
+          "titulo": "O sobrenatural",
+          "pagina_pdf": 538,
+          "secoes": [
+            "Pelo Sr. Guizot"
+          ]
+        },
+        {
+          "id": "RE1861-m12-008",
+          "ordem": 8,
+          "titulo": "Meditações filosóficas e religiosas",
+          "pagina_pdf": 543,
+          "secoes": [
+            "Ditadas ao Sr. Alfred Didier, médium, pelo Espírito Lamennais",
+            "I",
+            "II",
+            "Sansão",
+            "III"
+          ]
+        }
+      ]
+    }
+  ]
+}

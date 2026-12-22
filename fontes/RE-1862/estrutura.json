@@ -1,0 +1,911 @@
+{
+  "obra": "RE-1862",
+  "ano": 1862,
+  "meses": [
+    {
+      "numero": 1,
+      "codigo": "m01",
+      "nome": "Janeiro",
+      "pagina_pdf": 16,
+      "artigos": [
+        {
+          "id": "RE1862-m01-001",
+          "ordem": 1,
+          "titulo": "Ensaio de interpretação sobre a doutrina dos anjos decaídos1,",
+          "pagina_pdf": 16,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m01-002",
+          "ordem": 2,
+          "titulo": "Publicidade das comunicações espíritas",
+          "pagina_pdf": 30,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m01-003",
+          "ordem": 3,
+          "titulo": "Controle do ensino espírita",
+          "pagina_pdf": 34,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m01-004",
+          "ordem": 4,
+          "titulo": "Questões e problemas propostos aos vários grupos espíritas9,",
+          "pagina_pdf": 37,
+          "secoes": [
+            "1o) Formação da Terra",
+            "2o) Alma da Terra",
+            "3o) Sede da alma humana",
+            "4o) Morada das almas",
+            "5o) Manifestação dos Espíritos",
+            "6o) Anjos rebeldes, anjos decaídos",
+            "e paraíso perdido"
+          ]
+        },
+        {
+          "id": "RE1862-m01-005",
+          "ordem": 5,
+          "titulo": "O sobrenatural pelo Sr. Guizot",
+          "pagina_pdf": 40,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m01-006",
+          "ordem": 6,
+          "titulo": "Poesias de Além-Túmulo",
+          "pagina_pdf": 47,
+          "secoes": [
+            "Queríamos versos de Béranger",
+            "Ensaio ainda uma de minhas canções"
+          ]
+        },
+        {
+          "id": "RE1862-m01-007",
+          "ordem": 7,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 50,
+          "secoes": [
+            "O Espiritismo na sua expressão mais simples ou A Doutrina Espírita popularizada",
+            "Revelações de Além-Túmulo"
+          ]
+        },
+        {
+          "id": "RE1862-m01-008",
+          "ordem": 8,
+          "titulo": "Testamento em favor do Espiritismo",
+          "pagina_pdf": 51,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m01-009",
+          "ordem": 9,
+          "titulo": "Carta ao Dr. Morhéry, a propósito da Srta. Godu",
+          "pagina_pdf": 53,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "codigo": "m02",
+      "nome": "Fevereiro",
+      "pagina_pdf": 56,
+      "artigos": [
+        {
+          "id": "RE1862-m02-001",
+          "ordem": 1,
+          "titulo": "Votos de boas-festas",
+          "pagina_pdf": 56,
+          "secoes": [
+            "Resposta dirigida aos espíritas lioneses por ocasião do Ano-Novo:"
+          ]
+        },
+        {
+          "id": "RE1862-m02-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo é provado por milagres?",
+          "pagina_pdf": 64,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m02-003",
+          "ordem": 3,
+          "titulo": "O vento",
+          "pagina_pdf": 75,
+          "secoes": [
+            "Fábula espírita",
+            "Quanto maior a repercussão da crítica, tanto maior bem poderá"
+          ]
+        },
+        {
+          "id": "RE1862-m02-004",
+          "ordem": 4,
+          "titulo": "A reencarnação na América",
+          "pagina_pdf": 76,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m02-005",
+          "ordem": 5,
+          "titulo": "Novos médiuns americanos em Paris",
+          "pagina_pdf": 78,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m02-006",
+          "ordem": 6,
+          "titulo": "Subscrição em favor dos operários lioneses",
+          "pagina_pdf": 82,
+          "secoes": [
+            "Aos espíritas parisienses que enviaram 500 francos para os pobres de Lyon, obrigada!"
+          ]
+        },
+        {
+          "id": "RE1862-m02-007",
+          "ordem": 7,
+          "titulo": "Ensinos e dissertações espíritas – A fé, a esperança e a caridade",
+          "pagina_pdf": 85,
+          "secoes": [
+            "A fé",
+            "A esperança",
+            "A caridade",
+            "Esquecimento das injúrias",
+            "Sobre os instintos"
+          ]
+        },
+        {
+          "id": "RE1862-m02-008",
+          "ordem": 8,
+          "titulo": "Meditações filosóficas e religiosas – Ditadas pelo Espírito Lamennais",
+          "pagina_pdf": 92,
+          "secoes": [
+            "A cruz",
+            "Bem-aventurados os pobres de espírito",
+            "A escravidão"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "codigo": "m03",
+      "nome": "Março",
+      "pagina_pdf": 96,
+      "artigos": [
+        {
+          "id": "RE1862-m03-001",
+          "ordem": 1,
+          "titulo": "Aos nossos correspondentes",
+          "pagina_pdf": 96,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m03-002",
+          "ordem": 2,
+          "titulo": "Genealogia espírita",
+          "pagina_pdf": 99,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m03-003",
+          "ordem": 3,
+          "titulo": "Conversas de Além-Túmulo",
+          "pagina_pdf": 104,
+          "secoes": [
+            "Sr. Jobard",
+            "Carrère – Constatação de identidade"
+          ]
+        },
+        {
+          "id": "RE1862-m03-004",
+          "ordem": 4,
+          "titulo": "Ensinos e dissertações espíritas",
+          "pagina_pdf": 122,
+          "secoes": [
+            "A reencarnação",
+            "O realismo e o idealismo na pintura",
+            "Os obreiros do Senhor19",
+            "Instrução moral",
+            "A vinha do Senhor",
+            "Caridade para com os criminosos",
+            "Problema moral"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "codigo": "m04",
+      "nome": "Abril",
+      "pagina_pdf": 138,
+      "artigos": [
+        {
+          "id": "RE1862-m04-001",
+          "ordem": 1,
+          "titulo": "Frenologia espiritualista e espírita – Perfectibilidade da raça negra23,24",
+          "pagina_pdf": 138,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m04-002",
+          "ordem": 2,
+          "titulo": "Consequências da doutrina da reencarnação sobre a propagação do Espiritismo",
+          "pagina_pdf": 148,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m04-003",
+          "ordem": 3,
+          "titulo": "Epidemia demoníaca na Saboia",
+          "pagina_pdf": 152,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m04-004",
+          "ordem": 4,
+          "titulo": "Respostas à questão dos anjos decaídos",
+          "pagina_pdf": 158,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m04-005",
+          "ordem": 5,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 162,
+          "secoes": [
+            "Girard de Codemberg",
+            "La Bruyère"
+          ]
+        },
+        {
+          "id": "RE1862-m04-006",
+          "ordem": 6,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 168,
+          "secoes": [
+            "Crede nos Espíritos do Senhor",
+            "As vozes do Céu"
+          ]
+        },
+        {
+          "id": "RE1862-m04-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 169,
+          "secoes": [
+            "Os mártires do Espiritismo",
+            "Ataques à ideia nova",
+            "Perseguição"
+          ]
+        },
+        {
+          "id": "RE1862-m04-008",
+          "ordem": 8,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 176,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "codigo": "m05",
+      "nome": "Maio",
+      "pagina_pdf": 178,
+      "artigos": [
+        {
+          "id": "RE1862-m05-001",
+          "ordem": 1,
+          "titulo": "Exéquias do Sr. Sanson",
+          "pagina_pdf": 178,
+          "secoes": [
+            "Discurso do sr. Allan Kardec no enterro do Sr. Sanson"
+          ]
+        },
+        {
+          "id": "RE1862-m05-002",
+          "ordem": 2,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 190,
+          "secoes": [
+            "O capitão Nivrac",
+            "Uma paixão de Além-Túmulo"
+          ]
+        },
+        {
+          "id": "RE1862-m05-003",
+          "ordem": 3,
+          "titulo": "Causas da incredulidade",
+          "pagina_pdf": 199,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m05-004",
+          "ordem": 4,
+          "titulo": "Resposta de uma senhora a um eclesiástico sobre o Espiritismo",
+          "pagina_pdf": 202,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m05-005",
+          "ordem": 5,
+          "titulo": "O padeiro desumano – Suicídio",
+          "pagina_pdf": 206,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m05-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 209,
+          "secoes": [
+            "Aos membros da Sociedade de Paris que partem para a Rússia",
+            "Relações simpáticas entre vivos e mortos",
+            "As duas lágrimas",
+            "Os dois Voltaires"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "codigo": "m06",
+      "nome": "Junho",
+      "pagina_pdf": 220,
+      "artigos": [
+        {
+          "id": "RE1862-m06-001",
+          "ordem": 1,
+          "titulo": "Sociedade Parisiense de Estudos Espíritas",
+          "pagina_pdf": 220,
+          "secoes": [
+            "Discurso do Sr. Allan Kardec na abertura do ano social, em 1o de abril de 1862"
+          ]
+        },
+        {
+          "id": "RE1862-m06-002",
+          "ordem": 2,
+          "titulo": "Conversas familiares de Além-Túmulo",
+          "pagina_pdf": 232,
+          "secoes": [
+            "Sr. Sanson"
+          ]
+        },
+        {
+          "id": "RE1862-m06-003",
+          "ordem": 3,
+          "titulo": "O menino Jesus entre os doutores Último quadro de Ingres",
+          "pagina_pdf": 239,
+          "secoes": [
+            "Sobre o quadro do Sr. Ingres",
+            "Assim se escreve a História!",
+            "Os milhões do Sr. Allan Kardec"
+          ]
+        },
+        {
+          "id": "RE1862-m06-004",
+          "ordem": 4,
+          "titulo": "Sociedade Espírita de Viena, Áustria",
+          "pagina_pdf": 247,
+          "secoes": [
+            "Sociedade Espírita, dita da Caridade, de Viena (Áustria)"
+          ]
+        },
+        {
+          "id": "RE1862-m06-005",
+          "ordem": 5,
+          "titulo": "Princípio vital das Sociedades Espíritas",
+          "pagina_pdf": 251,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m06-006",
+          "ordem": 6,
+          "titulo": "Ensinos e dissertações espíritas",
+          "pagina_pdf": 254,
+          "secoes": [
+            "O Espiritismo filosófico"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "codigo": "m07",
+      "nome": "Julho",
+      "pagina_pdf": 260,
+      "artigos": [
+        {
+          "id": "RE1862-m07-001",
+          "ordem": 1,
+          "titulo": "O ponto de vista",
+          "pagina_pdf": 260,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m07-002",
+          "ordem": 2,
+          "titulo": "Estatística de suicídios",
+          "pagina_pdf": 267,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m07-003",
+          "ordem": 3,
+          "titulo": "Hereditariedade moral",
+          "pagina_pdf": 274,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m07-004",
+          "ordem": 4,
+          "titulo": "Poesia espírita",
+          "pagina_pdf": 279,
+          "secoes": [
+            "A criança e a visão"
+          ]
+        },
+        {
+          "id": "RE1862-m07-005",
+          "ordem": 5,
+          "titulo": "Duplo suicídio por amor e dever",
+          "pagina_pdf": 281,
+          "secoes": [
+            "Estudo moral"
+          ]
+        },
+        {
+          "id": "RE1862-m07-006",
+          "ordem": 6,
+          "titulo": "Ensinos e dissertações espíritas",
+          "pagina_pdf": 288,
+          "secoes": [
+            "União simpática das almas",
+            "Uma telha",
+            "César, Clóvis e Carlos Magno",
+            "Mesmo assunto"
+          ]
+        },
+        {
+          "id": "RE1862-m07-007",
+          "ordem": 7,
+          "titulo": "Aviso",
+          "pagina_pdf": 298,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "codigo": "m08",
+      "nome": "Agosto",
+      "pagina_pdf": 300,
+      "artigos": [
+        {
+          "id": "RE1862-m08-001",
+          "ordem": 1,
+          "titulo": "Conferências do Sr. Trousseau, professor da Faculdade de Medicina",
+          "pagina_pdf": 300,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m08-002",
+          "ordem": 2,
+          "titulo": "Necrologia",
+          "pagina_pdf": 309,
+          "secoes": [
+            "Morte do bispo de Barcelona",
+            "Morte da Sra. Home"
+          ]
+        },
+        {
+          "id": "RE1862-m08-003",
+          "ordem": 3,
+          "titulo": "Sociedade Espírita de Constantina",
+          "pagina_pdf": 313,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m08-004",
+          "ordem": 4,
+          "titulo": "Carta do Sr. Jean Reynaud ao Journal des Débats",
+          "pagina_pdf": 318,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m08-005",
+          "ordem": 5,
+          "titulo": "Os pandus e os kurus",
+          "pagina_pdf": 320,
+          "secoes": [
+            "A reencarnação na Antiguidade"
+          ]
+        },
+        {
+          "id": "RE1862-m08-006",
+          "ordem": 6,
+          "titulo": "O planeta Vênus",
+          "pagina_pdf": 322,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m08-007",
+          "ordem": 7,
+          "titulo": "Carta ao Jornal de Saint-Jean d’Angely",
+          "pagina_pdf": 327,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m08-008",
+          "ordem": 8,
+          "titulo": "Castigo de um avarento",
+          "pagina_pdf": 330,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m08-009",
+          "ordem": 9,
+          "titulo": "Valor da prece",
+          "pagina_pdf": 332,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m08-010",
+          "ordem": 10,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 335,
+          "secoes": [
+            "A conquista do futuro",
+            "O pentecostes",
+            "O perdão",
+            "A vingança"
+          ]
+        },
+        {
+          "id": "RE1862-m08-011",
+          "ordem": 11,
+          "titulo": "Bibliografia",
+          "pagina_pdf": 339,
+          "secoes": [
+            "O Espiritsmo em Lyon"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "codigo": "m09",
+      "nome": "Setembro",
+      "pagina_pdf": 342,
+      "artigos": [
+        {
+          "id": "RE1862-m09-001",
+          "ordem": 1,
+          "titulo": "Inauguração de um grupo espírita em Bordeaux",
+          "pagina_pdf": 342,
+          "secoes": [
+            "Discurso de abertura"
+          ]
+        },
+        {
+          "id": "RE1862-m09-002",
+          "ordem": 2,
+          "titulo": "Carta do Sr. Dombre a um pregador",
+          "pagina_pdf": 349,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m09-003",
+          "ordem": 3,
+          "titulo": "O Espiritismo numa distribuição de prêmios",
+          "pagina_pdf": 355,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m09-004",
+          "ordem": 4,
+          "titulo": "Perseguições",
+          "pagina_pdf": 358,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m09-005",
+          "ordem": 5,
+          "titulo": "Reconciliação pelo Espiritismo",
+          "pagina_pdf": 365,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m09-006",
+          "ordem": 6,
+          "titulo": "Resposta ao convite dos espíritas de Lyon e de Bordeaux",
+          "pagina_pdf": 367,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m09-007",
+          "ordem": 7,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 371,
+          "secoes": [
+            "Peregrinações da alma",
+            "O anjo da guarda"
+          ]
+        },
+        {
+          "id": "RE1862-m09-008",
+          "ordem": 8,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 374,
+          "secoes": [
+            "Estudos uranográficos",
+            "Férias da Sociedade Espírita de Paris"
+          ]
+        },
+        {
+          "id": "RE1862-m09-009",
+          "ordem": 9,
+          "titulo": "Aos centros espíritas que devemos visitar",
+          "pagina_pdf": 381,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m09-010",
+          "ordem": 10,
+          "titulo": "Ao Sr. E. K.",
+          "pagina_pdf": 382,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "codigo": "m10",
+      "nome": "Outubro",
+      "pagina_pdf": 384,
+      "artigos": [
+        {
+          "id": "RE1862-m10-001",
+          "ordem": 1,
+          "titulo": "Apolônio de Tiana",
+          "pagina_pdf": 384,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m10-002",
+          "ordem": 2,
+          "titulo": "Resposta à “Abeille Agénaise” pelo Sr. Dombre",
+          "pagina_pdf": 399,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m10-003",
+          "ordem": 3,
+          "titulo": "Membros Honorários da Sociedade de Paris",
+          "pagina_pdf": 404,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m10-004",
+          "ordem": 4,
+          "titulo": "O que deve ser a História do Espiritismo",
+          "pagina_pdf": 407,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m10-005",
+          "ordem": 5,
+          "titulo": "Arsène Gautier",
+          "pagina_pdf": 408,
+          "secoes": [
+            "Lembrança de um Espírito"
+          ]
+        },
+        {
+          "id": "RE1862-m10-006",
+          "ordem": 6,
+          "titulo": "Pode o Espírito recuar diante da prova?",
+          "pagina_pdf": 410,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m10-007",
+          "ordem": 7,
+          "titulo": "Resposta a uma pergunta mental",
+          "pagina_pdf": 411,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m10-008",
+          "ordem": 8,
+          "titulo": "Poesias espíritas:",
+          "pagina_pdf": 413,
+          "secoes": [
+            "O menino e o ateu",
+            "A abóbora e a sensitiva – Fábula"
+          ]
+        },
+        {
+          "id": "RE1862-m10-009",
+          "ordem": 9,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 417,
+          "secoes": [
+            "Espiritismo e o Espírito maligno",
+            "O corvo e a raposa",
+            "Estilo das boas comunicações",
+            "A razão e o sobrenatural"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "codigo": "m11",
+      "nome": "Novembro",
+      "pagina_pdf": 426,
+      "artigos": [
+        {
+          "id": "RE1862-m11-001",
+          "ordem": 1,
+          "titulo": "Viagem espírita em 1862",
+          "pagina_pdf": 426,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m11-002",
+          "ordem": 2,
+          "titulo": "Aos nossos correspondentes",
+          "pagina_pdf": 428,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m11-003",
+          "ordem": 3,
+          "titulo": "Os mistérios da Torre de São Miguel, em Bordeaux",
+          "pagina_pdf": 428,
+          "secoes": [
+            "História de uma múmia",
+            "A esposa de Remone",
+            "Jacques Noulin"
+          ]
+        },
+        {
+          "id": "RE1862-m11-004",
+          "ordem": 4,
+          "titulo": "Remédio dado pelos Espíritos",
+          "pagina_pdf": 448,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m11-005",
+          "ordem": 5,
+          "titulo": "Poesias espíritas",
+          "pagina_pdf": 450,
+          "secoes": [
+            "Meu testamento"
+          ]
+        },
+        {
+          "id": "RE1862-m11-006",
+          "ordem": 6,
+          "titulo": "Fábulas e poesias diversas – Por um espírito batedor",
+          "pagina_pdf": 453,
+          "secoes": [
+            "Monólogo de um burro",
+            "Fábula",
+            "O médium e o Dr. Imbróglio"
+          ]
+        },
+        {
+          "id": "RE1862-m11-007",
+          "ordem": 7,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 456,
+          "secoes": [
+            "O duelo",
+            "Fundamentos da ordem social",
+            "Aqui jaz dezoito séculos de luzes",
+            "Papel da Sociedade de Paris",
+            "Origem da linguagem"
+          ]
+        },
+        {
+          "id": "RE1862-m11-008",
+          "ordem": 8,
+          "titulo": "Respostas",
+          "pagina_pdf": 470,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m11-009",
+          "ordem": 9,
+          "titulo": "Errata",
+          "pagina_pdf": 470,
+          "secoes": []
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "codigo": "m12",
+      "nome": "Dezembro",
+      "pagina_pdf": 472,
+      "artigos": [
+        {
+          "id": "RE1862-m12-001",
+          "ordem": 1,
+          "titulo": "Estudos sobre os possessos de Morzine",
+          "pagina_pdf": 472,
+          "secoes": [
+            "Causas da obsessão e meio de combatê-las"
+          ]
+        },
+        {
+          "id": "RE1862-m12-002",
+          "ordem": 2,
+          "titulo": "O Espiritismo em Rochefort",
+          "pagina_pdf": 485,
+          "secoes": [
+            "Episódio de viagem do Sr. Allan Kardec"
+          ]
+        },
+        {
+          "id": "RE1862-m12-003",
+          "ordem": 3,
+          "titulo": "O Espiritismo é possível?",
+          "pagina_pdf": 495,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m12-004",
+          "ordem": 4,
+          "titulo": "Charles Fourier, Louis Jourdan e a reencarnação",
+          "pagina_pdf": 499,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m12-005",
+          "ordem": 5,
+          "titulo": "A cabana e o salão",
+          "pagina_pdf": 503,
+          "secoes": [
+            "Estudos de costumes espíritas"
+          ]
+        },
+        {
+          "id": "RE1862-m12-006",
+          "ordem": 6,
+          "titulo": "Dissertações espíritas",
+          "pagina_pdf": 506,
+          "secoes": [
+            "Dia de Todos os Santos"
+          ]
+        },
+        {
+          "id": "RE1862-m12-007",
+          "ordem": 7,
+          "titulo": "Dispensário magnético",
+          "pagina_pdf": 512,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m12-008",
+          "ordem": 8,
+          "titulo": "Resposta a um senhor de Bordeaux",
+          "pagina_pdf": 512,
+          "secoes": []
+        },
+        {
+          "id": "RE1862-m12-009",
+          "ordem": 9,
+          "titulo": "Errata",
+          "pagina_pdf": 513,
+          "secoes": []
+        }
+      ]
+    }
+  ]
+}

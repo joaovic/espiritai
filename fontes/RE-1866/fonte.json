@@ -1,0 +1,15 @@
+{
+  "obra": "RE-1866",
+  "nivel": 1,
+  "titulo": "Revista Espírita — Ano IX (1866)",
+  "titulo_original": "Revue Spirite — Journal d'Études Psychologiques (Année IX, 1866)",
+  "autor": "Allan Kardec (dir.)",
+  "lancamento_original": "1866",
+  "edicao_base_original": "Coleção original francesa de 1866 (Paris)",
+  "editora": "FEB – Federação Espírita Brasileira",
+  "traducao": "Evandro Noleto Bezerra",
+  "pdf": "RE_1866.pdf",
+  "pdf_sha256": "2d5c490b094dc89017d1f997cbd024e2954b4254f1be8d6efc8a73eb3763994f",
+  "paginas_pdf_total": 521,
+  "observacao": "Páginas citadas são as do PDF oficial da FEB. Prefira sempre o ID canônico da unidade e do bloco (RE<ANO>-m<MM>-<NNN>-<P>) como chave estável entre edições."
+}
