@@ -31,3 +31,8 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 - Criado `ferramentas/extrair_le.py` e gerada a Camada 0 completa de *O Livro dos Espíritos* em `fontes/LE/` (1.018 itens numerados — 999 questões e 19 exposições — + Introdução, Prolegômenos, notas introdutórias, Conclusão, notas da editora e 8 notas de rodapé, em Markdown e JSONL, com 0 anomalias).
 - Registradas as decisões de cânone (Pentateuco de Kardec → Emmanuel e André Luiz), traduções FEB, arquitetura em camadas e direção para aplicativo web/mobile em `docs/decisoes.md`.
 - Nenhum nó de `conhecimento/` alterado nesta fase (migração prevista para as Fases 2–3 após o piloto de verificação).
+
+## 2026-12-22 (Fase 1 — Piloto de verificação)
+
+- Criado o piloto em `verificacoes/piloto/` com 8 casos reais (`V01`–`V08`, incluindo "Eu posso ser um alienígena?"), avaliados exclusivamente contra `fontes/LE/` com citações literais no nível de `bloco_id`.
+- Consolidados os 6 requisitos revelados pelo piloto em `verificacoes/piloto/README.md` para orientar a especificação do novo esquema na Fase 2.

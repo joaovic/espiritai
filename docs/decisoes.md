@@ -98,8 +98,8 @@ API / Backend (busca lexical + semântica, travessia de grafo, motor de checagem
 ## 5. Próximos passos
 
 - [x] **Fase 0:** versionar em git e extrair *O Livro dos Espíritos* integralmente (`fontes/LE/`).
-- [ ] **Fase 1 (próxima):** piloto de verificação com 5–8 afirmações reais de teste para validar na prática o esquema de Proposições, Conceitos, Princípios e Vereditos.
-- [ ] **Fase 2:** formalizar o novo esquema em `conhecimento/regras.md` e estender `ferramentas/verificar.py`.
+- [x] **Fase 1:** piloto de verificação com 8 afirmações reais em `verificacoes/piloto/` (validou a decomposição em afirmações atômicas, citação por `bloco_id`, glossário com termos populares e separação entre `NAO_ABORDADO` e `cobertura_completa: false`).
+- [ ] **Fase 2 (próxima):** formalizar o novo esquema em `conhecimento/regras.md` e estender `ferramentas/verificar.py`.
 - [ ] **Fase 3:** migrar os 46 nós atuais (restaurar proposições explícitas como eternidade/unicidade, corrigir `T8` usando a nota introdutória do Cap. IV, revisar `O2`/`E5`/`E6`).
 - [ ] **Fase 4:** pipeline assistido por LLM + revisão humana para cobrir *O Livro dos Espíritos* inteiro e, em seguida, as demais 4 obras do Pentateuco.
 - [ ] **Fase 5:** protótipo do compilador (`SQLite FTS5`) e primeira versão do aplicativo web (explorador + analisador crítico).
