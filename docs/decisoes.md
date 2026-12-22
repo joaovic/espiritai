@@ -39,7 +39,11 @@ mostra dois padrões oficiais:
 
 - **Chave canônica estável:** toda referência usa a numeração canônica da obra (ex.: `LE-q0013`, `LM-cap19-item223`, `ESE-cap19-item7`), que é independente de tradução ou paginação de PDF.
 - **Metadados obrigatórios em `fonte.json`:** cada obra extraída registra tradutor, editora, edição-base francesa e SHA-256 do PDF.
-- **Situação atual:** *O Livro dos Espíritos* foi extraído da edição digital da FEB na tradução clássica de **Guillon Ribeiro** (`fontes/LE/`). Caso decidamos uniformizar o Pentateuco na nova tradução da FEB (**Evandro Noleto Bezerra**) ou manter a clássica (Guillon Ribeiro + Manuel Quintão), a troca afeta apenas a Camada 0 sem quebrar IDs.
+- **Situação atual:** todo o acervo oficial de Allan Kardec disponibilizado gratuitamente pela **FEB** (`febnet.org.br`) foi baixado e catalogado via `python3 ferramentas/baixar_fontes.py` em `fontes/catalogo.json` (20 PDFs oficiais com texto nativo selecionável e SHA-256 verificado):
+  - **Pentateuco (Edições Históricas oficiais da FEB):** *O Livro dos Espíritos* (Guillon Ribeiro, 93ª ed.), *O Livro dos Médiuns* (Guillon Ribeiro, 81ª ed.), *O Evangelho segundo o Espiritismo* (Guillon Ribeiro, 131ª ed.), *O Céu e o Inferno* (Manuel Quintão, 61ª ed.) e *A Gênese* (Guillon Ribeiro, 53ª ed.).
+  - **Apoio do Codificador (FEB):** *Obras Póstumas* (Guillon Ribeiro, 41ª ed.) e *O que é o Espiritismo* (56ª ed.).
+  - **Revista Espírita (1858–1869 + Índice Geral, FEB):** 13 volumes oficiais na tradução de **Evandro Noleto Bezerra**.
+  - *(Nota: os links antigos de 2012 em `filosofiaespirita.org/downloads/` retornaram HTTP 404, por isso adotamos diretamente o portal oficial da FEB `febnet.org.br`.)*
 - **Atenção especial para *A Gênese*:** há controvérsia conhecida entre a 1ª–4ª edições francesas (1868) e a 5ª edição francesa (1872, póstuma, tradicionalmente usada pela FEB). Quando *A Gênese* entrar, registraremos explicitamente qual edição-base foi usada e eventuais trechos divergentes.
 - **Original em francês:** não será incorporado por enquanto; o esquema permitirá adicionar `citacao_fr` no futuro sem alterações estruturais.
 

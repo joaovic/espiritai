@@ -43,3 +43,7 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 - Formalizado o esquema v2 em `conhecimento/regras.md` cobrindo todas as camadas (`Proposicao`, `Conceito`, `Principio`, `Meta`, `Teorema`, `Axioma`, `Premissa`, `Definicao`, `Verificacao`), arestas tipadas, critérios `E*`/`O*`/`P*` e invariantes de fidelidade literal.
 - Criados os 5 meta-princípios fundacionais em `conhecimento/meta/`: `M-HIERARQUIA`, `M-CUEE`, `M-FE-RACIOCINADA`, `M-CIENCIA` e `M-ANTI-ALUCINACAO`.
 - Estendido `ferramentas/verificar.py` para validar Camadas 0 a 5 (incluindo trava anti-alucinação de `bloco_id`, checagem de citação literal, coerência de `contradiz`, flag `--estrito`, `--index` e `--dag` atualizados) e criada a suíte de testes `ferramentas/test_verificar.py`.
+
+## 2026-12-22 (Download oficial do acervo da FEB)
+
+- Criado `ferramentas/baixar_fontes.py` e gerado `fontes/catalogo.json` com 20 PDFs oficiais gratuitos do portal da FEB (`febnet.org.br`): Pentateuco completo (Edições Históricas FEB — Guillon Ribeiro / Manuel Quintão), *Obras Póstumas*, *O que é o Espiritismo* e coleção integral da *Revista Espírita* (1858–1869 + Índice Geral, trad. Evandro Noleto Bezerra). Todos verificados com texto selecionável e SHA-256 (armazenados em `fontes/pdf/`, ignorados pelo git).
