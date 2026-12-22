@@ -39,7 +39,7 @@ class TestCompiladorEBuscador(unittest.TestCase):
             self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
             self.assertEqual(self.info["totais"]["blocos"], 11675)
-            self.assertEqual(self.info["totais"]["nos"], 163)
+            self.assertEqual(self.info["totais"]["nos"], 261)
             self.assertEqual(self.info["totais"]["verificacoes"], 8)
             obras = {r[0] for r in con.execute("SELECT codigo FROM obras").fetchall()}
             self.assertEqual(obras, {"LE", "LM", "ESE", "CI", "AG"})
@@ -176,6 +176,61 @@ class TestCompiladorEBuscador(unittest.TestCase):
             self.assertIn("PR-SUICIDIO-E-RESPEITO-A-VIDA", nos_suic)
             self.assertIn("P-ESE-C05-0015-A", nos_suic)
             self.assertIn("P-CI-P2C01-0012-A", nos_suic)
+        finally:
+            con.close()
+
+    def test_busca_onda2_temas_espirituais_e_morais(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            res_obs = b.buscar_texto(con, "obsessão espiritual")
+            ids_obs = {n["id"] for n in res_obs["nos"]} | {
+                n["id"] for n in res_obs["nos_expandidos_por_conceito"]
+            }
+            self.assertIn("C-OBSESSAO", ids_obs)
+            self.assertIn("PR-OBSESSAO-E-LIVRE-ARBITRIO", ids_obs)
+            self.assertIn("P-LE-0474-A", ids_obs)
+
+            res_esq = b.buscar_texto(con, "esquecimento do passado vidas anteriores")
+            ids_esq = {n["id"] for n in res_esq["nos"]} | {
+                n["id"] for n in res_esq["nos_expandidos_por_conceito"]
+            }
+            self.assertIn("C-ANAMNESE", ids_esq)
+            self.assertIn("PR-ANAMNESE-E-ESQUECIMENTO", ids_esq)
+
+            res_prece = b.buscar_texto(con, "prece")
+            ids_prece = {n["id"] for n in res_prece["nos"]} | {
+                n["id"] for n in res_prece["nos_expandidos_por_conceito"]
+            }
+            self.assertIn("C-PRECE", ids_prece)
+            self.assertIn("PR-PRECE-E-COMUNICACAO", ids_prece)
+
+            res_aborto = b.buscar_texto(con, "aborto")
+            ids_aborto = {n["id"] for n in res_aborto["nos"]} | {
+                n["id"] for n in res_aborto["nos_expandidos_por_conceito"]
+            }
+            self.assertIn("C-ABORTO", ids_aborto)
+            self.assertIn("PR-ABORTO-E-RESPONSABILIDADE", ids_aborto)
+
+            res_mil = b.buscar_texto(con, "milagre")
+            ids_mil = {n["id"] for n in res_mil["nos"]} | {
+                n["id"] for n in res_mil["nos_expandidos_por_conceito"]
+            }
+            self.assertIn("C-MILAGRE", ids_mil)
+            self.assertIn("PR-MILAGRES-E-LEIS-NATURAIS", ids_mil)
+
+            res_escala = b.buscar_texto(con, "escala espírita")
+            ids_escala = {n["id"] for n in res_escala["nos"]} | {
+                n["id"] for n in res_escala["nos_expandidos_por_conceito"]
+            }
+            self.assertIn("C-ESCALA-ESPIRITA", ids_escala)
+            self.assertIn("PR-ESCALA-ESPIRITA", ids_escala)
+
+            res_prop = b.buscar_texto(con, "propriedade")
+            ids_prop = {n["id"] for n in res_prop["nos"]} | {
+                n["id"] for n in res_prop["nos_expandidos_por_conceito"]
+            }
+            self.assertIn("C-PROPRIEDADE", ids_prop)
+            self.assertIn("PR-PROPRIEDADE-E-JUSTICA-SOCIAL", ids_prop)
         finally:
             con.close()
 

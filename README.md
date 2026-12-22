@@ -153,9 +153,9 @@ Saída do verificador estrito:
 ```
 Crivarium — Relatório de verificação
 Camada 0 (fontes): obras=['AG', 'CI', 'ESE', 'LE', 'LM'] | blocos=11675
-Camadas 1–4 (conhecimento): 163 nós | arestas: 154 (depends_on=23, suporte=74, relacoes=57)
-  Por tipo: {'Axioma': 29, 'Conceito': 22, 'Definicao': 4, 'Meta': 7, 'Premissa': 3, 'Principio': 17, 'Proposicao': 73, 'Teorema': 8}
-  Por status: {'aceito': 132, 'conjectura': 1, 'provado': 7, 'revogado': 23}
+Camadas 1–4 (conhecimento): 261 nós | arestas: 250 (depends_on=23, suporte=145, relacoes=82)
+  Por tipo: {'Axioma': 29, 'Conceito': 35, 'Definicao': 4, 'Meta': 7, 'Premissa': 3, 'Principio': 27, 'Proposicao': 148, 'Teorema': 8}
+  Por status: {'aceito': 230, 'conjectura': 1, 'provado': 7, 'revogado': 23}
 Camada 5 (verificacoes): 8 caso(s)
 OK
 ```
@@ -163,9 +163,9 @@ OK
 Famílias de nós:
 
 - `M-*`, `T5`, `M2`: 7 meta-princípios e notas de limite (incluindo `M-CUEE`, `M-FE-RACIOCINADA` e `M-CIENCIA`, ancorados em `LE`, `ESE` e `AG`).
-- `C-*`: 22 conceitos controlados com `termos_populares`.
-- `P-*`: 73 proposições literais cobrindo as 5 obras do Pentateuco (`LE` P1–P4, `LM`, `ESE`, `CI` e `AG`).
-- `PR-*`: 17 princípios consolidados com `incompativel_com`.
+- `C-*`: 35 conceitos controlados com `termos_populares`.
+- `P-*`: 148 proposições literais cobrindo as 5 obras do Pentateuco (`LE` P1–P4, `LM`, `ESE`, `CI` e `AG`).
+- `PR-*`: 27 princípios consolidados com `incompativel_com`.
 - `E1–E6`: axiomas estruturais; `O1–O3`: premissas de ponte; `D1–D4`: definições.
 - `R*`: 23 axiomas de revelação legados (**revogados** com `substituido_por`).
 - `T1, T2, T3, T4, T6, T7, T8`: teoremas provados; `T4B`: conjectura ("Deus não tem fim").
@@ -245,4 +245,4 @@ Próximos passos sugeridos:
   independentemente da doutrina.
 - O repositório é versionado em git (`log.md` registra o histórico semântico das revisões do bundle).
 - A tradução do PDF pode conter erros de transcrição; o extrator `ferramentas/extrair_le.py` preserva o texto literal e registra qualquer correção de artefato de PDF em `fontes/LE/relatorio.txt`.
-- A Camada 0 cobre as 5 obras do Pentateuco (`fontes/LE/` ainda provém do PDF Guillon Ribeiro de 338 p.; `LM`, `ESE`, `CI` e `AG` provêm das edições FEB de 4/2026). As Camadas 1–3 já trazem o núcleo estruturante das 5 obras (**Onda 1**: 22 conceitos, 73 proposições, 17 princípios); o detalhamento fino por capítulo de `LE` P2–P4, `LM`, `ESE`, `CI` e `AG` continua nas próximas ondas da Fase 4b (ver `docs/decisoes.md`).
+- A Camada 0 cobre as 5 obras do Pentateuco (`fontes/LE/` ainda provém do PDF Guillon Ribeiro de 338 p.; `LM`, `ESE`, `CI` e `AG` provêm das edições FEB de 4/2026). As Camadas 1–3 já trazem o núcleo estruturante e temático das 5 obras (**Ondas 1–2**: 35 conceitos, 148 proposições, 27 princípios); o detalhamento fino por capítulo de `LE` P2–P4, `LM`, `ESE`, `CI` e `AG` continua nas próximas ondas da Fase 4b (ver `docs/decisoes.md`).
