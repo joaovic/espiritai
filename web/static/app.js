@@ -3,6 +3,7 @@
 const state = {
   tab: "crivo",
   resumo: null,
+  llmStatus: null,
   verificacoes: [],
   todosNos: [],
   activeCrivo: null,
@@ -183,7 +184,55 @@ function renderBasePopover() {
       <strong>Conceitos:</strong> ${esc(state.resumo.por_tipo.Conceito || 0)} ·
       <strong>Proposições:</strong> ${esc(state.resumo.por_tipo.Proposicao || 0)}
     </p>
+    <p class="muted-sm" style="margin-top:8px;font-size:11.5px;">
+      <strong>Motor:</strong> ${state.llmStatus?.disponivel ? `LLM (${esc(state.llmStatus.provedor)} · ${esc(state.llmStatus.modelo)})` : "Local (V01–V08 + FTS5/grafo)"}
+    </p>
   `;
+}
+
+function updateLlmStatusUI() {
+  const pill = document.getElementById("llm-status-pill");
+  if (!pill) return;
+  if (state.llmStatus?.disponivel) {
+    pill.textContent = `LLM ativo: ${state.llmStatus.modelo}`;
+    pill.style.color = "var(--compatible-ink)";
+  } else {
+    pill.textContent = "Motor local (sem LLM configurado)";
+    pill.style.color = "var(--ink-secondary)";
+  }
+}
+
+function openHelpGuide() {
+  const llm = state.llmStatus;
+  const html = `
+    <div class="help-guide">
+      <h4>O que é o Crivarium?</h4>
+      <p>É um crivo racional sobre as 5 obras básicas de Allan Kardec (Pentateuco Espírita). Ele não dá respostas dogmáticas: toda afirmação avaliada aponta para o texto literal exato, com a pergunta original.</p>
+
+      <h4>As 3 abas</h4>
+      <ul>
+        <li><strong>Passar pelo Crivo:</strong> cole uma frase, pergunta ou notícia e veja o veredito (ou triagem local) dividido em afirmações atômicas (<span class="mono-inline">A1</span>, <span class="mono-inline">A2</span>…).</li>
+        <li><strong>Explorar &amp; Buscar:</strong> pesquise diretamente por palavras, termos populares (ex.: <em>alienígena</em>, <em>panteísmo</em>) ou filtre por obra, voz e camada.</li>
+        <li><strong>Grafo de Princípios:</strong> navegue pelas relações entre meta-princípios, princípios, conceitos e proposições — e rode a <strong>Análise de impacto</strong> para ver o que depende de cada nó.</li>
+      </ul>
+
+      <h4>O que significam os selos de veredito</h4>
+      <ul class="badge-list">
+        <li>${badgeVeredito("COMPATIVEL")}<span>Harmoniza-se diretamente com a Codificação.</span></li>
+        <li>${badgeVeredito("INCOMPATIVEL_DIRETO")}<span>Contradiz proposição categórica (com citação literal).</span></li>
+        <li>${badgeVeredito("TENSAO")}<span>Depende de nuance, contexto ou interpretação.</span></li>
+        <li>${badgeVeredito("TRIAGEM_LOCAL")}<span>Evidências encontradas via busca/grafo (revise a fonte antes de concluir).</span></li>
+        <li>${badgeVeredito("NAO_ABORDADO")}<span>Sem base suficiente no acervo compilado atual.</span></li>
+      </ul>
+
+      <h4>Motor atual e LLM opcional (Fase 5b)</h4>
+      <p>${esc(llm?.mensagem || "Modo local ativo.")}</p>
+      <p>Para abrir o app sempre com um único comando no terminal:</p>
+      <code class="help-code">./crivarium.sh</code>
+      <p>Para habilitar análise profunda de textos livres via OpenAI, Anthropic, Gemini ou Ollama local, copie <span class="mono-inline">.env.example</span> para <span class="mono-inline">.env</span> e preencha apenas um provedor. A trava anti-alucinação (<span class="mono-inline">M-ANTI-ALUCINACAO</span>) valida todo <span class="mono-inline">bloco_id</span> contra o SQLite.</p>
+    </div>
+  `;
+  openDrawer("Guia rápido do Crivarium", html);
 }
 
 /* ==================== INSPEÇÃO LITERAL (PAINEL + DRAWER) ==================== */
@@ -424,21 +473,34 @@ function renderCrivoResult(res) {
        </div>`
     : "";
 
+  const alertas = res.alertas_auditoria || [];
+  const alertasHtml = alertas.length
+    ? `<div class="audit-alert-box">
+         <strong>Auditoria automática (M-ANTI-ALUCINACAO)</strong>
+         <ul>${alertas.map((msg) => `<li>${esc(msg)}</li>`).join("")}</ul>
+       </div>`
+    : "";
+
+  const isLlm = res.modo_analise === "llm_aterrado";
+  const badgeModoCls = isLlm ? "badge-compatible" : (isTriage ? "badge-tension" : "badge-primary-soft");
+
   wrap.innerHTML = `
     <div class="card">
       <div class="verdict-meta-row">
         ${badgeVeredito(res.veredito_geral)}
         <span class="badge badge-soft">Confiança: <strong>${esc(res.confianca)}</strong></span>
         <span class="badge badge-soft">Base consultada: ${esc(baseStr)} · Nível 1 — ${esc(cobLabel)}</span>
-        <span class="badge ${isTriage ? "badge-tension" : "badge-primary-soft"}">${esc(res.rotulo_modo)}</span>
+        <span class="badge ${badgeModoCls}">${esc(res.rotulo_modo)}</span>
       </div>
 
       <h2 class="verdict-headline">${esc(res.titulo)}</h2>
 
-      <div class="transparency-box ${isTriage ? "is-triage" : ""}">
-        <span aria-hidden="true">${isTriage ? "⚠" : "ⓘ"}</span>
+      <div class="transparency-box ${isTriage && !isLlm ? "is-triage" : ""}">
+        <span aria-hidden="true">${isTriage && !isLlm ? "⚠" : "ⓘ"}</span>
         <span>${esc(res.nota_transparencia)}</span>
       </div>
+
+      ${alertasHtml}
 
       ${res.formulacao_caridosa ? `
         <p class="muted-sm" style="margin:-6px 0 14px">
@@ -475,13 +537,14 @@ function renderCrivoResult(res) {
       </div>
 
       <div class="result-actions-row">
+        <button type="button" class="btn btn-ghost btn-sm" id="search-from-crivo-btn">Buscar nos livros</button>
         ${res.bloco_destaque ? `<button type="button" class="btn btn-ghost btn-sm" data-inspect-ref="${esc(res.bloco_destaque)}">Abrir citação principal</button>` : ""}
         <button type="button" class="btn btn-ghost btn-sm" id="copy-report-btn">Copiar parecer (Markdown)</button>
       </div>
     </div>
   `;
 
-  if (res.bloco_destaque && !isMobile()) {
+  if (res.bloco_destaque && !isMobile() && state.tab === "crivo") {
     inspectRef(res.bloco_destaque, { drawer: false });
   }
 }
@@ -496,9 +559,10 @@ async function runCrivo(texto) {
   }
   input.value = limpo;
   const wrap = document.getElementById("crivo-result");
+  const modo = document.getElementById("crivo-mode")?.value || "auto";
   wrap.innerHTML = `<div class="card"><div class="loading-state">Analisando coerência na base compilada…</div></div>`;
   try {
-    const res = await apiPost("/api/crivo", { texto: limpo });
+    const res = await apiPost("/api/crivo", { texto: limpo, modo });
     renderCrivoResult(res);
   } catch (err) {
     wrap.innerHTML = `<div class="card"><div class="empty-state">Erro na análise: ${esc(err.message)}</div></div>`;
@@ -750,26 +814,46 @@ function layoutGraph(data) {
     });
   }
 
-  const nodeW = 206;
-  const nodeH = 60;
-  const gapX = 28;
-  const gapY = 128;
-  const padX = 150;
-  const padY = 66;
+  const nodeW = 212;
+  const nodeH = 62;
+  const gapX = 24;
+  const subRowGap = 24;
+  const layerGap = 86;
+  const padX = 136;
+  const padY = 44;
+  const maxPerRow = 5;
 
-  const maxRowCount = Math.max(1, ...Object.values(buckets).map((arr) => arr.length));
-  const canvasW = Math.max(920, padX * 2 + maxRowCount * (nodeW + gapX));
-  const canvasH = padY * 2 + 4 * nodeH + 3 * gapY;
-
-  const pos = new Map();
+  // Quebra camadas grandes em sub-linhas de até 5 nós para manter legibilidade excelente
+  const layerRows = [];
+  const layerLabelPos = [];
+  let cursorY = padY;
+  const names = ["META-PRINCÍPIO", "PRINCÍPIOS", "TEOREMA & CONCEITO", "PROPOSIÇÕES"];
   for (const r of [0, 1, 2, 3]) {
     const arr = buckets[r];
     if (!arr.length) continue;
-    const rowW = arr.length * nodeW + (arr.length - 1) * gapX;
-    let startX = (canvasW - rowW) / 2;
-    const y = padY + r * (nodeH + gapY);
-    for (const n of arr) {
-      pos.set(n.id, { x: startX, y, cx: startX + nodeW / 2, cy: y + nodeH / 2, w: nodeW, h: nodeH });
+    const startY = cursorY;
+    const chunks = [];
+    for (let i = 0; i < arr.length; i += maxPerRow) {
+      chunks.push(arr.slice(i, i + maxPerRow));
+    }
+    chunks.forEach((ch, idx) => {
+      layerRows.push({ nodes: ch, y: cursorY });
+      cursorY += nodeH + (idx < chunks.length - 1 ? subRowGap : 0);
+    });
+    layerLabelPos.push({ y: startY + (cursorY - startY) / 2 + 4, text: names[r] });
+    cursorY += layerGap;
+  }
+
+  const maxRowLen = Math.max(1, ...layerRows.map((lr) => lr.nodes.length));
+  const canvasW = Math.max(980, padX * 2 + maxRowLen * nodeW + (maxRowLen - 1) * gapX + 180);
+  const canvasH = Math.max(580, cursorY - layerGap + padY + 20);
+
+  const pos = new Map();
+  for (const lr of layerRows) {
+    const rowW = lr.nodes.length * nodeW + (lr.nodes.length - 1) * gapX;
+    let startX = (canvasW - rowW) / 2 - 40;
+    for (const n of lr.nodes) {
+      pos.set(n.id, { x: startX, y: lr.y, cx: startX + nodeW / 2, cy: lr.y + nodeH / 2, w: nodeW, h: nodeH });
       startX += nodeW + gapX;
     }
   }
@@ -786,13 +870,13 @@ function layoutGraph(data) {
         tese: ic.tese,
         x: pFocus.x + nodeW + 52,
         y: pFocus.y,
-        w: 196,
+        w: 204,
         h: nodeH,
       });
     }
   }
 
-  return { pos, satellites, canvasW, canvasH, nodeW, nodeH };
+  return { pos, satellites, layerLabelPos, canvasW, canvasH, nodeW, nodeH };
 }
 
 function renderGraphSvg() {
@@ -800,13 +884,8 @@ function renderGraphSvg() {
   const svg = document.getElementById("graph-svg");
   if (!data || !svg) return;
 
-  const { pos, satellites, canvasW, canvasH } = layoutGraph(data);
-  const layerLabels = [
-    { y: 66 + 30, text: "META-PRINCÍPIO" },
-    { y: 66 + 188 + 30, text: "PRINCÍPIOS" },
-    { y: 66 + 376 + 30, text: "TEOREMA & CONCEITO" },
-    { y: 66 + 564 + 30, text: "PROPOSIÇÕES" },
-  ];
+  const { pos, satellites, layerLabelPos, canvasW, canvasH } = layoutGraph(data);
+  const layerLabels = layerLabelPos;
 
   const edgesSvg = data.arestas.map((a) => {
     const s = pos.get(a.origem);
@@ -1102,6 +1181,13 @@ function bindEvents() {
       return;
     }
 
+    if (ev.target.id === "search-from-crivo-btn" && state.activeCrivo) {
+      const q = state.activeCrivo.afirmacao_original;
+      switchTab("explorar");
+      runSearch(q);
+      return;
+    }
+
     if (ev.target.id === "copy-report-btn" && state.activeCrivo) {
       const md = buildMarkdownReport(state.activeCrivo);
       navigator.clipboard?.writeText(md).then(
@@ -1117,6 +1203,13 @@ function bindEvents() {
       pop.hidden = true;
       document.getElementById("base-pill-btn").setAttribute("aria-expanded", "false");
     }
+  });
+
+  // Help guide & onboarding
+  document.getElementById("help-btn").addEventListener("click", openHelpGuide);
+  document.getElementById("onboarding-dismiss-btn").addEventListener("click", () => {
+    document.getElementById("onboarding-card").hidden = true;
+    try { localStorage.setItem("crivarium_onboarding_hidden", "1"); } catch (_) {}
   });
 
   // Base popover
@@ -1202,6 +1295,12 @@ function bindEvents() {
   });
 
   // Zoom & Pan SVG
+  document.getElementById("zoom-reset-btn").addEventListener("click", () => {
+    state.graph.zoom = 1;
+    state.graph.panX = 0;
+    state.graph.panY = 0;
+    renderGraphSvg();
+  });
   document.getElementById("zoom-in-btn").addEventListener("click", () => {
     state.graph.zoom = Math.min(2.2, +(state.graph.zoom + 0.15).toFixed(2));
     renderGraphSvg();
@@ -1252,12 +1351,18 @@ async function init() {
       apiGet("/api/nos?limite=400"),
     ]);
     state.resumo = resumo;
+    state.llmStatus = resumo.llm || null;
     state.verificacoes = verifs.verificacoes || [];
     state.todosNos = nos.nos || [];
     renderBasePopover();
+    updateLlmStatusUI();
   } catch (err) {
     showToast(`Erro ao conectar à API: ${err.message}`);
   }
+
+  let hideOnboarding = false;
+  try { hideOnboarding = localStorage.getItem("crivarium_onboarding_hidden") === "1"; } catch (_) {}
+  document.getElementById("onboarding-card").hidden = hideOnboarding;
 
   const hashTab = window.location.hash.replace("#", "");
   if (["crivo", "explorar", "grafo"].includes(hashTab)) {

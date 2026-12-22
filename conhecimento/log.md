@@ -106,3 +106,15 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 - Criado `web/servidor.py`: servidor HTTP com `ThreadingHTTPServer` (zero dependências externas) expondo `/api/saude`, `/api/obras`, `/api/buscar`, `/api/nos`, `/api/nos/<id>`, `/api/nos/<id>/impacto`, `/api/blocos/<id>`, `/api/grafo`, `/api/verificacoes`, `/api/verificacoes/<id>` e `POST /api/crivo`, além dos arquivos estáticos com proteção contra *path traversal*.
 - Criada interface editorial responsiva em `web/static/` (`index.html`, `styles.css`, `app.js`, `manifest.json`) fiel ao Design System `design/stitch/`: abas **Passar pelo Crivo** (painel direito sticky de inspeção literal com pergunta original), **Explorar & Buscar** (filtros por obra/voz/camada e alerta de teses incompatíveis), **Grafo de Princípios** (SVG interativo com zoom/pan, foco por saltos, teses satélite e análise de impacto via CTE recursiva) e bottom-sheet mobile.
 - Criada suíte `web/test_api.py` (`6/6` testes passando; `24/24` no total com `ferramentas/`). Recompilado `build/crivarium.db` (`19,4 MB`) e atualizados `README.md` e `docs/decisoes.md`.
+
+## 2026-12-22 (Fase 5b — Motor LLM opcional, trava M-ANTI-ALUCINACAO e UX guiada)
+
+- Criado `web/llm.py` (zero dependências externas) com suporte opcional a endpoints OpenAI-compatíveis (incl. Ollama local), Anthropic e Gemini via `.env`, e trava estrita `M-ANTI-ALUCINACAO`: descarta qualquer `bloco_id`/`no_id` inexistente no SQLite e rebaixa vereditos categóricos sem lastro literal para `NAO_ABORDADO`.
+- Integrado `GET /api/llm/status` e seletor de motor (`auto` / `local` / `llm`) em `POST /api/crivo` com fallback transparente para triagem determinística local.
+- Criados `./crivarium.sh` (lançador em 1 comando), `.env.example` e ignorado `.env` no `.gitignore`.
+- Melhorias de usabilidade e correções encontradas em auditoria visual com `agent-browser`:
+  - Corrigido bug crítico onde `[hidden]` era sobrescrito por `display: flex` no `#drawer-sheet` (cobrindo o lado direito da tela).
+  - Impedida a autoabertura do drawer de inspeção literal quando o app inicia nas abas `#explorar` ou `#grafo`.
+  - Adicionado `Cache-Control: no-store` aos arquivos estáticos no MVP.
+  - Adicionados card de onboarding de 3 passos (dispensável), botão `?` com **Guia rápido do Crivarium**, botão **Buscar nos livros** nos resultados do Crivo, botão **Centralizar** no grafo e quebra de camadas grandes do grafo em sub-linhas de até 5 nós.
+- Criada suíte `web/test_llm.py` (`4/4` passando; **`28/28` testes no total**). Validado visualmente nas 3 abas, guia rápido e mobile (390×844) sem erros de console.

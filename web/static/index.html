@@ -55,6 +55,7 @@
       </nav>
 
       <div class="base-pill-wrap">
+        <button type="button" class="icon-help-btn" id="help-btn" aria-label="Como usar o Crivarium" title="Como usar">?</button>
         <button type="button" class="base-pill" id="base-pill-btn" aria-expanded="false" aria-controls="base-popover">
           <span class="status-dot" aria-hidden="true"></span>
           <span class="base-pill-label">Base atual:</span>
@@ -71,10 +72,31 @@
     <section id="view-crivo" class="view active" aria-labelledby="tab-btn-crivo">
       <div class="workspace-grid">
         <div class="workspace-main">
+          <div class="onboarding-card" id="onboarding-card" hidden>
+            <div class="onboarding-top">
+              <strong>Como usar o Crivarium em 3 passos</strong>
+              <button type="button" class="onboarding-dismiss" id="onboarding-dismiss-btn" aria-label="Ocultar guia rápido">Entendi ✕</button>
+            </div>
+            <div class="onboarding-steps">
+              <div class="onboarding-step">
+                <span class="step-num">1</span>
+                <span><strong>Escreva ou escolha um exemplo</strong><br>Digite uma frase, notícia ou clique em um chip abaixo.</span>
+              </div>
+              <div class="onboarding-step">
+                <span class="step-num">2</span>
+                <span><strong>Confira o veredito e as partes</strong><br>Veja se é caso auditado (V01–V08), LLM aterrado ou triagem local.</span>
+              </div>
+              <div class="onboarding-step">
+                <span class="step-num">3</span>
+                <span><strong>Audite na fonte literal</strong><br>Clique nos códigos (<span class="mono-inline">LE-q0176-2</span>) para ler o trecho com a pergunta original.</span>
+              </div>
+            </div>
+          </div>
+
           <div class="card card-input">
             <div class="card-header-row">
               <label for="crivo-input" class="card-label-title">Proposição, notícia ou trecho para avaliação</label>
-              <span class="meta-hint">Entrada livre · PT-BR</span>
+              <span class="meta-hint" id="llm-status-pill">Motor: Local</span>
             </div>
             <textarea
               id="crivo-input"
@@ -83,7 +105,15 @@
             ></textarea>
             <div class="examples-strip" id="crivo-examples" aria-label="Exemplos rápidos"></div>
             <div class="card-footer-row">
-              <span class="helper-note">O trecho é decomposto em afirmações verificáveis contra o Pentateuco compilado.</span>
+              <div class="motor-row">
+                <label for="crivo-mode" class="helper-note">Motor:</label>
+                <select id="crivo-mode" class="graph-select select-compact" aria-label="Motor de análise">
+                  <option value="auto" selected>Automático (recomendado)</option>
+                  <option value="local">Apenas local (sem LLM)</option>
+                  <option value="llm">Forçar LLM aterrado</option>
+                </select>
+                <span class="helper-note helper-hide-sm">Atalho: Ctrl+Enter</span>
+              </div>
               <div class="btn-group">
                 <button type="button" class="btn btn-ghost" id="crivo-clear-btn">Limpar</button>
                 <button type="button" class="btn btn-primary" id="crivo-submit-btn">
@@ -203,6 +233,7 @@
             </div>
 
             <div class="graph-zoom-controls">
+              <button type="button" id="zoom-reset-btn" class="zoom-text-btn" aria-label="Centralizar grafo" title="Centralizar">⌖</button>
               <button type="button" id="zoom-out-btn" aria-label="Reduzir zoom">−</button>
               <span id="zoom-readout">100%</span>
               <button type="button" id="zoom-in-btn" aria-label="Ampliar zoom">+</button>

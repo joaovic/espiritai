@@ -24,6 +24,7 @@ if str(FERRAMENTAS_DIR) not in sys.path:
     sys.path.insert(0, str(FERRAMENTAS_DIR))
 
 import buscar as b  # noqa: E402
+from web import llm as llm_mod  # noqa: E402
 
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?;])\s+|\n+")
 NODE_REF_RE = re.compile(r"\b(?:PR|P|C|T|M|E|O|D|R)-[A-Z0-9-]+|\b(?:T[0-9]+[A-Z]?|M[0-9]+|E[0-9]+|O[0-9]+|D[0-9]+|R[0-9]+[A-Z]?)\b")
@@ -657,40 +658,103 @@ def _fatiar_afirmacoes(texto: str) -> list[str]:
     return limpas[:6]
 
 
-def passar_pelo_crivo(con: sqlite3.Connection, texto: str, obra: str | None = None) -> dict[str, Any]:
+def passar_pelo_crivo(
+    con: sqlite3.Connection,
+    texto: str,
+    obra: str | None = None,
+    modo: str = "auto",
+) -> dict[str, Any]:
     entrada = (texto or "").strip()
     if not entrada:
         raise ValueError("Informe uma afirmação, notícia ou trecho para avaliação.")
 
-    # 1. Tenta encontrar correspondência forte com caso auditado da Camada 5
-    caso = _casar_verificacao_existente(con, entrada)
-    if caso and (not obra or obra.upper() in ("TODAS", *(caso["base_consultada"] or []))):
-        return {
-            "modo_analise": "verificacao_auditada",
-            "rotulo_modo": "Caso auditado (Camada 5)",
-            "nota_transparencia": (
-                f"Corresponde ao caso de verificação auditado {caso['id']} ({caso['arquivo']}). "
-                "Avalia coerência relativamente aos princípios da Doutrina Espírita registrados na base."
-            ),
-            "verificacao_id": caso["id"],
-            "titulo": caso["titulo"],
-            "afirmacao_original": entrada,
-            "formulacao_caridosa": caso.get("formulacao_caridosa"),
-            "veredito_geral": caso["veredito_geral"],
-            "confianca": caso["confianca"],
-            "cobertura_completa": caso["cobertura_completa"],
-            "base_consultada": caso["base_consultada"],
-            "afirmacoes_atomicas": caso["afirmacoes_atomicas"],
-            "incompativeis_conhecidas": [],
-            "fronteira_fontes": caso["fronteira_fontes"],
-            "bloco_destaque": caso["bloco_destaque"],
-            "blocos_resumo": caso["blocos_resumo"],
-            "nos_relacionados": [],
-            "corpo_md": caso["corpo_md"],
-        }
+    modo_norm = (modo or "auto").strip().lower()
+    if modo_norm not in ("auto", "local", "llm"):
+        modo_norm = "auto"
 
-    # 2. Triagem determinística local (lexical FTS5 + grafo + teses incompatíveis)
-    busca_global = buscar_avancada(con, entrada, obra=obra, limite=8)
+    # 1. Em modo auto/local, prioriza correspondência forte com caso auditado da Camada 5
+    if modo_norm != "llm":
+        caso = _casar_verificacao_existente(con, entrada)
+        if caso and (not obra or obra.upper() in ("TODAS", *(caso["base_consultada"] or []))):
+            return {
+                "modo_analise": "verificacao_auditada",
+                "rotulo_modo": "Caso auditado (Camada 5)",
+                "nota_transparencia": (
+                    f"Corresponde ao caso de verificação auditado {caso['id']} ({caso['arquivo']}). "
+                    "Avalia coerência relativamente aos princípios da Doutrina Espírita registrados na base."
+                ),
+                "verificacao_id": caso["id"],
+                "titulo": caso["titulo"],
+                "afirmacao_original": entrada,
+                "formulacao_caridosa": caso.get("formulacao_caridosa"),
+                "veredito_geral": caso["veredito_geral"],
+                "confianca": caso["confianca"],
+                "cobertura_completa": caso["cobertura_completa"],
+                "base_consultada": caso["base_consultada"],
+                "afirmacoes_atomicas": caso["afirmacoes_atomicas"],
+                "incompativeis_conhecidas": [],
+                "fronteira_fontes": caso["fronteira_fontes"],
+                "bloco_destaque": caso["bloco_destaque"],
+                "blocos_resumo": caso["blocos_resumo"],
+                "nos_relacionados": [],
+                "alertas_auditoria": [],
+                "corpo_md": caso["corpo_md"],
+            }
+
+    # 2. Recuperação aterrada (FTS5 + grafo + teses incompatíveis)
+    busca_global = buscar_avancada(con, entrada, obra=obra, limite=10)
+    base_cons = [obra.upper()] if obra and obra.upper() != "TODAS" else ["LE", "LM", "ESE", "CI", "AG"]
+    alertas_llm: list[str] = []
+
+    # 3. Se LLM estiver configurado e solicitado/auto, roda análise aterrada com trava M-ANTI-ALUCINACAO
+    if modo_norm in ("auto", "llm"):
+        cfg_llm = llm_mod.detectar_config_llm()
+        if cfg_llm:
+            try:
+                res_llm = llm_mod.analisar_com_llm(con, cfg_llm, entrada, busca_global)
+                mapa_obras = _carregar_mapa_obras(con)
+                blocos_resumo_llm = []
+                for bid in res_llm["blocos_validos"][:10]:
+                    br = con.execute(
+                        "SELECT id, unidade_id, obra, ordem, tipo, texto FROM blocos WHERE id = ?",
+                        (bid,),
+                    ).fetchone()
+                    if br:
+                        blocos_resumo_llm.append(_enriquecer_bloco_resumo(con, mapa_obras, dict(br)))
+                fronteira = _fronteira_padrao(base_cons)
+                if res_llm.get("ressalva_geral"):
+                    fronteira["nota_caso_md"] = res_llm["ressalva_geral"]
+                return {
+                    "modo_analise": "llm_aterrado",
+                    "rotulo_modo": f"LLM aterrado ({res_llm['provedor']} · {res_llm['modelo']})",
+                    "nota_transparencia": (
+                        "Análise gerada por LLM restrito exclusivamente aos trechos literais recuperados "
+                        "de build/crivarium.db. Todos os IDs de bloco e nó foram verificados pela trava "
+                        "anti-alucinação (M-ANTI-ALUCINACAO)."
+                    ),
+                    "verificacao_id": None,
+                    "titulo": res_llm["titulo"],
+                    "afirmacao_original": entrada,
+                    "formulacao_caridosa": res_llm.get("formulacao_caridosa"),
+                    "veredito_geral": res_llm["veredito_geral"],
+                    "confianca": res_llm["confianca"],
+                    "cobertura_completa": res_llm["cobertura_completa"],
+                    "base_consultada": base_cons,
+                    "afirmacoes_atomicas": res_llm["afirmacoes_atomicas"],
+                    "incompativeis_conhecidas": busca_global["incompativeis_conhecidas"],
+                    "fronteira_fontes": fronteira,
+                    "bloco_destaque": res_llm["blocos_validos"][0] if res_llm["blocos_validos"] else None,
+                    "blocos_resumo": blocos_resumo_llm,
+                    "nos_relacionados": (busca_global["nos"] + busca_global["nos_expandidos_por_grafo"])[:10],
+                    "verificacoes_sugeridas": busca_global["verificacoes"],
+                    "alertas_auditoria": res_llm["alertas_auditoria"],
+                }
+            except Exception as exc:  # noqa: BLE001
+                alertas_llm.append(f"LLM indisponível ({exc}); executada triagem local determinística.")
+        elif modo_norm == "llm":
+            alertas_llm.append("Nenhum LLM configurado em .env; executada triagem local determinística.")
+
+    # 4. Triagem determinística local (lexical FTS5 + grafo + teses incompatíveis)
     sentencas = _fatiar_afirmacoes(entrada)
     atomicas: list[dict[str, Any]] = []
     blocos_ids_vistos: list[str] = []
@@ -792,7 +856,6 @@ def passar_pelo_crivo(con: sqlite3.Connection, texto: str, obra: str | None = No
         titulo = "Sem correspondência lexical direta na base atual"
         cobertura = False
 
-    base_cons = [obra.upper()] if obra and obra.upper() != "TODAS" else ["LE", "LM", "ESE", "CI", "AG"]
     return {
         "modo_analise": "triagem_local",
         "rotulo_modo": "Triagem local (FTS5 + grafo)",
@@ -816,4 +879,5 @@ def passar_pelo_crivo(con: sqlite3.Connection, texto: str, obra: str | None = No
         "blocos_resumo": blocos_resumo[:10],
         "nos_relacionados": list(nos_vistos.values())[:10],
         "verificacoes_sugeridas": busca_global["verificacoes"],
+        "alertas_auditoria": alertas_llm,
     }

@@ -30,6 +30,7 @@ if str(RAIZ) not in sys.path:
 
 from ferramentas import buscar as b  # noqa: E402
 from web import crivo as c  # noqa: E402
+from web import llm as llm_mod  # noqa: E402
 
 mimetypes.add_type("application/javascript; charset=utf-8", ".js")
 mimetypes.add_type("application/javascript; charset=utf-8", ".mjs")
@@ -104,6 +105,7 @@ class CrivariumHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(dados)))
+        self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(dados)
@@ -125,7 +127,13 @@ class CrivariumHandler(BaseHTTPRequestHandler):
 
         try:
             if path == "/api/saude":
-                self._send_json(c.obter_resumo_base(con))
+                resumo = c.obter_resumo_base(con)
+                resumo["llm"] = llm_mod.obter_status_llm()
+                self._send_json(resumo)
+                return
+
+            if path == "/api/llm/status":
+                self._send_json(llm_mod.obter_status_llm())
                 return
 
             if path == "/api/obras":
@@ -258,9 +266,12 @@ class CrivariumHandler(BaseHTTPRequestHandler):
         try:
             texto = payload.get("texto") or ""
             obra = payload.get("obra")
+            modo = payload.get("modo") or "auto"
             if obra is not None and not isinstance(obra, str):
                 raise ValueError("Campo 'obra' deve ser string.")
-            res = c.passar_pelo_crivo(con, str(texto), obra=obra)
+            if not isinstance(modo, str):
+                raise ValueError("Campo 'modo' deve ser string.")
+            res = c.passar_pelo_crivo(con, str(texto), obra=obra, modo=modo)
             self._send_json(res)
         except ValueError as exc:
             self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
@@ -301,9 +312,12 @@ def main() -> int:
         )
         return 1
 
+    llm_mod.carregar_env_arquivo(RAIZ / ".env")
     srv = criar_servidor(args.host, args.port, args.db)
+    llm_st = llm_mod.obter_status_llm()
     print(f"Crivarium MVP rodando em http://{args.host}:{args.port}")
     print(f"  Banco: {args.db}")
+    print(f"  Motor: {'LLM aterrado (' + str(llm_st['provedor']) + ' · ' + str(llm_st['modelo']) + ')' if llm_st['disponivel'] else 'Local (V01–V08 + triagem FTS5/grafo)'}")
     print("  Pressione Ctrl+C para encerrar.")
     try:
         srv.serve_forever()
