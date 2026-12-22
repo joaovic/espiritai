@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Consultas ao índice compilado do Crivarium (build/crivarium.db).
 
-Oferece busca lexical (FTS5 + BM25) com expansão automática pelo grafo de
-conceitos, inspeção de nós/blocos e análise de impacto via CTE recursiva SQL.
+IMPORTANTE: esta ferramenta faz busca lexical (FTS5 + BM25) e navegação no
+grafo de conhecimento; ela NÃO substitui a análise crítica completa de veredito.
+Para evitar interpretações equivocadas (como um "Sim..." de outra questão
+parecer resposta à consulta do usuário), todo bloco de resposta exibe a
+pergunta original da sua questão e qualquer tese incompatível conhecida é
+destacada explicitamente.
 
 Exemplos:
     python3 ferramentas/buscar.py "alienígena"
+    python3 ferramentas/buscar.py "Deus deixará de existir"
     python3 ferramentas/buscar.py "panteísmo" --so-nos
-    python3 ferramentas/buscar.py "reencarnar em animal" --so-blocos --voz resposta
     python3 ferramentas/buscar.py --no PR-DEUS-CAUSA-ATRIBUTOS
     python3 ferramentas/buscar.py --impacto P-LE-0001-B
     python3 ferramentas/buscar.py --bloco LE-q0176-2
-    python3 ferramentas/buscar.py "inferno eterno" --json
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ import json
 import re
 import sqlite3
 import sys
+import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -40,6 +44,11 @@ STOPWORDS_PT = {
 TOKEN_RE = re.compile(r"[0-9A-Za-zÀ-ÿ]+")
 
 
+def sem_acento(texto: str) -> str:
+    s = unicodedata.normalize("NFKD", texto)
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
 def abrir_db(db_path: Path = DB_PADRAO) -> sqlite3.Connection:
     if not db_path.exists():
         raise FileNotFoundError(
@@ -53,7 +62,7 @@ def abrir_db(db_path: Path = DB_PADRAO) -> sqlite3.Connection:
 
 def extrair_termos(consulta: str) -> list[str]:
     brutos = TOKEN_RE.findall(consulta)
-    filtrados = [t for t in brutos if t.lower() not in STOPWORDS_PT and len(t) >= 2]
+    filtrados = [t for t in brutos if sem_acento(t) not in STOPWORDS_PT and len(t) >= 2]
     return filtrados or brutos
 
 
@@ -68,19 +77,60 @@ def montar_fts(termos: list[str], operador: str = "AND", prefixo: bool = True) -
     return f" {operador} ".join(pecas)
 
 
-def consultar_fts(con: sqlite3.Connection, sql_template: str, consulta: str, params_extra: tuple, limite: int):
+def contar_termos_presentes(texto: str, termos: list[str]) -> int:
+    alvo = sem_acento(texto)
+    hits = 0
+    for t in termos:
+        nt = sem_acento(t)
+        if nt in alvo:
+            hits += 1
+    return hits
+
+
+def consultar_fts(
+    con: sqlite3.Connection,
+    sql_template: str,
+    consulta: str,
+    params_extra: tuple,
+    limite: int,
+    permitir_or: bool = True,
+) -> tuple[list[sqlite3.Row], str]:
+    """Executa busca FTS5; tenta AND primeiro e só usa OR se permitido. Retorna (linhas, modo)."""
     termos = extrair_termos(consulta)
     if not termos:
-        return []
-    for op in ("AND", "OR"):
-        expr = montar_fts(termos, operador=op, prefixo=True)
-        try:
-            rows = con.execute(sql_template, (expr, *params_extra, limite)).fetchall()
-        except sqlite3.OperationalError:
-            rows = []
-        if rows or len(termos) == 1:
-            return rows
-    return []
+        return [], "vazio"
+    expr_and = montar_fts(termos, operador="AND", prefixo=True)
+    try:
+        rows = con.execute(sql_template, (expr_and, *params_extra, limite)).fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    if rows or len(termos) == 1 or not permitir_or:
+        return rows, "AND"
+    expr_or = montar_fts(termos, operador="OR", prefixo=True)
+    try:
+        rows = con.execute(sql_template, (expr_or, *params_extra, limite)).fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    return rows, "OR"
+
+
+def pergunta_do_bloco(con: sqlite3.Connection, unidade_id: str, ordem: int) -> str | None:
+    """Retorna a pergunta ou subpergunta imediatamente anterior ao bloco na mesma questão."""
+    row = con.execute(
+        """
+        SELECT texto FROM blocos
+        WHERE unidade_id = ? AND tipo IN ('pergunta', 'subpergunta') AND ordem < ?
+        ORDER BY ordem DESC LIMIT 1
+        """,
+        (unidade_id, ordem),
+    ).fetchone()
+    if row:
+        return row["texto"]
+    row = con.execute(
+        "SELECT texto FROM blocos WHERE unidade_id = ? AND tipo = 'pergunta' ORDER BY ordem LIMIT 1",
+        (unidade_id,),
+    ).fetchone()
+    return row["texto"] if row else None
 
 
 def buscar_texto(
@@ -92,7 +142,30 @@ def buscar_texto(
     voz: str | None = None,
     incluir_revogados: bool = False,
 ) -> dict:
-    # 1. Busca em nós (Camadas 1–4)
+    termos = extrair_termos(consulta)
+
+    # 1. Busca em teses incompatíveis conhecidas (match direto de contradição!)
+    incomp_rows = con.execute(
+        """
+        SELECT pi.principio_id, n.titulo AS principio_titulo, n.enunciado AS principio_enunciado,
+               pi.tese, pi.tipo_incompatibilidade, pi.nota
+        FROM principios_incompativeis pi
+        JOIN nos n ON n.id = pi.principio_id
+        WHERE n.status = 'aceito'
+        """
+    ).fetchall()
+    incompativeis_match: list[dict] = []
+    min_termos_ic = 2 if len(termos) >= 2 else 1
+    for r in incomp_rows:
+        qtd = contar_termos_presentes(r["tese"], termos)
+        if qtd >= min_termos_ic:
+            item = dict(r)
+            item["termos_casados"] = qtd
+            item["total_termos"] = len(termos)
+            incompativeis_match.append(item)
+    incompativeis_match.sort(key=lambda x: (-x["termos_casados"], x["principio_id"]))
+
+    # 2. Busca em nós (Camadas 1–4)
     filtro_status = "" if incluir_revogados else "AND n.status != 'revogado'"
     sql_nos = f"""
         SELECT n.id, n.tipo, n.status, n.nivel_autoridade, n.titulo, n.enunciado, n.citacao,
@@ -103,23 +176,35 @@ def buscar_texto(
         ORDER BY score
         LIMIT ?
     """
-    nos_rows = consultar_fts(con, sql_nos, consulta, (), limite_nos)
+    nos_rows, modo_nos = consultar_fts(con, sql_nos, consulta, (), limite_nos, permitir_or=True)
     nos = [dict(r) for r in nos_rows]
+    # Se caiu em OR com >= 3 termos, filtra nós fracos que não casem ao menos 2 termos em nenhum campo indexado
+    if modo_nos == "OR" and len(termos) >= 3:
+        filtrados = []
+        for n in nos:
+            bloco_txt = f"{n['titulo']} {n['enunciado'] or ''} {n['citacao'] or ''}"
+            if contar_termos_presentes(bloco_txt, termos) >= 2:
+                filtrados.append(n)
+        if filtrados:
+            nos = filtrados
     ids_encontrados = {n["id"] for n in nos}
 
-    # 2. Expansão pelo grafo a partir de Conceitos encontrados (sinônimos -> Princípios/Proposições/Blocos)
+    # 3. Expansão pelo grafo:
+    #    (a) a partir de Conceitos encontrados -> Princípios, Proposições e blocos
+    #    (b) a partir de teses incompatíveis / Princípios encontrados -> Proposições de suporte e blocos
     expandidos_nos: list[dict] = []
-    blocos_por_conceito: list[str] = []
+    blocos_relacionados_ids: list[str] = []
+
     conceitos_hit = [n["id"] for n in nos if n["tipo"] == "Conceito"]
     if conceitos_hit:
-        placeholders = ",".join("?" * len(conceitos_hit))
+        ph = ",".join("?" * len(conceitos_hit))
         rel_rows = con.execute(
             f"""
             SELECT DISTINCT n.id, n.tipo, n.status, n.nivel_autoridade, n.titulo, n.enunciado,
-                   a.destino AS via_conceito
+                   a.destino AS via_no
             FROM arestas a
             JOIN nos n ON n.id = a.origem
-            WHERE a.tipo = 'usa_conceito' AND a.destino IN ({placeholders})
+            WHERE a.tipo = 'usa_conceito' AND a.destino IN ({ph})
               AND n.status != 'revogado'
             ORDER BY CASE n.tipo WHEN 'Principio' THEN 1 WHEN 'Proposicao' THEN 2 ELSE 3 END, n.id
             """,
@@ -129,29 +214,66 @@ def buscar_texto(
             if r["id"] not in ids_encontrados:
                 expandidos_nos.append(dict(r))
                 ids_encontrados.add(r["id"])
-
-        bref_rows = con.execute(
-            f"""
-            SELECT DISTINCT destino FROM arestas
-            WHERE tipo = 'cita_bloco' AND origem IN ({placeholders})
-            """,
+        for r in con.execute(
+            f"SELECT DISTINCT destino FROM arestas WHERE tipo = 'cita_bloco' AND origem IN ({ph})",
             conceitos_hit,
-        ).fetchall()
-        blocos_por_conceito = [r["destino"] for r in bref_rows]
+        ).fetchall():
+            if r["destino"] not in blocos_relacionados_ids:
+                blocos_relacionados_ids.append(r["destino"])
 
-    # 3. Busca em verificações (Camada 5)
+    # Expansão de Princípios (em especial os que tiveram match em incompativel_com!) -> Proposições de suporte relevantes
+    princ_ids = list(dict.fromkeys(
+        [ic["principio_id"] for ic in incompativeis_match]
+        + [n["id"] for n in nos if n["tipo"] == "Principio"]
+    ))
+    if princ_ids:
+        ph = ",".join("?" * len(princ_ids))
+        # Primeiro, proposições citadas explicitamente na nota da tese incompatível (ex.: "Contradiz P-LE-0013-A")
+        notas_refs: list[str] = []
+        for ic in incompativeis_match:
+            notas_refs.extend(re.findall(r"\bP-[A-Z0-9-]+\b", ic.get("nota") or ""))
+        if notas_refs:
+            ph_nr = ",".join("?" * len(notas_refs))
+            for r in con.execute(
+                f"""
+                SELECT id, tipo, status, nivel_autoridade, titulo, enunciado, citacao
+                FROM nos WHERE id IN ({ph_nr}) AND status != 'revogado'
+                """,
+                notas_refs,
+            ).fetchall():
+                if r["id"] not in ids_encontrados:
+                    d = dict(r)
+                    d["via_no"] = "tese_incompativel"
+                    expandidos_nos.insert(0, d)
+                    ids_encontrados.add(r["id"])
+            for r in con.execute(
+                f"SELECT DISTINCT destino FROM arestas WHERE tipo = 'cita_bloco' AND origem IN ({ph_nr})",
+                notas_refs,
+            ).fetchall():
+                if r["destino"] not in blocos_relacionados_ids:
+                    blocos_relacionados_ids.insert(0, r["destino"])
+
+    # 4. Busca em verificações (Camada 5) — só mantém se casar AND, ou se em OR casar >= 2 termos no título/afirmação!
     sql_verif = """
-        SELECT v.id, v.titulo, v.veredito_geral, v.confianca, v.cobertura_completa,
-               bm25(fts_verificacoes) AS score
+        SELECT v.id, v.titulo, v.afirmacao_original, v.veredito_geral, v.confianca, v.cobertura_completa,
+               bm25(fts_verificacoes, 0, 0, 4.0, 4.0, 1.0) AS score
         FROM fts_verificacoes
         JOIN verificacoes v ON v.id = fts_verificacoes.verificacao_id
         WHERE fts_verificacoes MATCH ?
         ORDER BY score
         LIMIT ?
     """
-    verifs = [dict(r) for r in consultar_fts(con, sql_verif, consulta, (), 5)]
+    verif_rows, modo_verif = consultar_fts(con, sql_verif, consulta, (), 5, permitir_or=(len(termos) <= 2))
+    verifs = []
+    for r in verif_rows:
+        d = dict(r)
+        if modo_verif == "OR" and len(termos) >= 2:
+            if contar_termos_presentes(f"{d['titulo']} {d['afirmacao_original']}", termos) < 2:
+                continue
+        d["modo_busca"] = modo_verif
+        verifs.append(d)
 
-    # 4. Busca em blocos literais (Camada 0)
+    # 5. Busca em blocos literais (Camada 0) — sempre acompanhados da pergunta original da questão!
     filtros_b = []
     extra_b: list = []
     if obra:
@@ -162,7 +284,7 @@ def buscar_texto(
         extra_b.append(voz)
     where_extra = ("AND " + " AND ".join(filtros_b)) if filtros_b else ""
     sql_blocos = f"""
-        SELECT b.id, b.unidade_id, b.obra, b.tipo, u.questao, u.parte, u.capitulo, u.secao,
+        SELECT b.id, b.unidade_id, b.obra, b.ordem, b.tipo, u.questao, u.parte, u.capitulo, u.secao,
                snippet(fts_blocos, 5, '«', '»', '…', 24) AS trecho,
                b.texto,
                bm25(fts_blocos, 0, 0, 0, 0, 2.0, 1.0) AS score
@@ -173,35 +295,49 @@ def buscar_texto(
         ORDER BY score
         LIMIT ?
     """
-    blocos_rows = [dict(r) for r in consultar_fts(con, sql_blocos, consulta, tuple(extra_b), limite_blocos)]
+    blocos_raw, modo_blocos = consultar_fts(con, sql_blocos, consulta, tuple(extra_b), limite_blocos, permitir_or=False)
+    blocos_rows = []
+    for r in blocos_raw:
+        d = dict(r)
+        d["pergunta_questao"] = pergunta_do_bloco(con, d["unidade_id"], d["ordem"])
+        d["modo_busca"] = modo_blocos
+        blocos_rows.append(d)
 
-    # Se não houve match lexical direto nos blocos (ex.: termo popular como "alienígena"),
-    # traz os blocos referenciados pelos Conceitos encontrados.
+    # Blocos expandidos via grafo (Conceitos e Proposições de suporte às teses incompatíveis)
     blocos_expandidos: list[dict] = []
     ids_b = {b["id"] for b in blocos_rows}
-    if blocos_por_conceito and len(blocos_rows) < limite_blocos:
-        faltam = [bid for bid in blocos_por_conceito if bid not in ids_b][: limite_blocos - len(blocos_rows)]
-        if faltam:
-            ph = ",".join("?" * len(faltam))
+    if blocos_relacionados_ids:
+        alvos_ex = [bid for bid in blocos_relacionados_ids if bid not in ids_b][:limite_blocos]
+        if alvos_ex:
+            ph = ",".join("?" * len(alvos_ex))
             rows_ex = con.execute(
                 f"""
-                SELECT b.id, b.unidade_id, b.obra, b.tipo, u.questao, u.parte, u.capitulo, u.secao,
+                SELECT b.id, b.unidade_id, b.obra, b.ordem, b.tipo, u.questao, u.parte, u.capitulo, u.secao,
                        b.texto
                 FROM blocos b
                 JOIN unidades u ON u.id = b.unidade_id
                 WHERE b.id IN ({ph})
                 ORDER BY b.id
                 """,
-                faltam,
+                alvos_ex,
             ).fetchall()
-            blocos_expandidos = [dict(r) for r in rows_ex]
+            for r in rows_ex:
+                d = dict(r)
+                d["pergunta_questao"] = pergunta_do_bloco(con, d["unidade_id"], d["ordem"])
+                blocos_expandidos.append(d)
 
     return {
+        "aviso_ferramenta": "Busca lexical e por grafo (não substitui análise crítica completa de veredito).",
         "consulta": consulta,
-        "termos": extrair_termos(consulta),
+        "termos": termos,
+        "incompativeis_conhecidas": incompativeis_match,
         "nos": nos,
-        "nos_expandidos_por_conceito": expandidos_nos,
+        "nos_expandidos_por_grafo": expandidos_nos,
         "verificacoes": verifs,
+        "blocos_relacionados_grafo": blocos_expandidos,
+        "blocos_busca_direta": blocos_rows,
+        # Aliases de compatibilidade
+        "nos_expandidos_por_conceito": expandidos_nos,
         "blocos": blocos_rows,
         "blocos_expandidos_por_conceito": blocos_expandidos,
     }
@@ -251,7 +387,6 @@ def analisar_impacto(con: sqlite3.Connection, no_id: str) -> dict | None:
     raiz = con.execute("SELECT id, tipo, status, titulo FROM nos WHERE id = ?", (no_id,)).fetchone()
     if not raiz:
         return None
-    # CTE recursiva: quem depende de `no_id` (via depends_on ou suporte), em qualquer profundidade
     rows = con.execute(
         """
         WITH RECURSIVE imp(id, via_tipo, de_no, profundidade) AS (
@@ -326,36 +461,60 @@ def inspecionar_bloco(con: sqlite3.Connection, bloco_id: str) -> dict | None:
 
 
 # ---------------------------------------------------------------------------
-# Impressão legível para terminal
+# Impressão segura para terminal (sem trechos fora de contexto!)
 # ---------------------------------------------------------------------------
+
+def imprimir_bloco_com_contexto(b: dict, texto_campo: str = "trecho"):
+    loc = f"q.{b['questao']}" if b.get("questao") else b["unidade_id"]
+    secao = f" — {b['secao']}" if b.get("secao") else ""
+    print(f"  {b['id']} ({b['obra']} {loc}, {b['tipo']}{secao})")
+    if b.get("pergunta_questao") and b["tipo"] != "pergunta":
+        print(f"    Pergunta original ({loc}): {b['pergunta_questao']}")
+    txt = b.get(texto_campo) or b["texto"]
+    if len(txt) > 220 and texto_campo == "texto":
+        txt = txt[:220] + "…"
+    print(f"    Trecho: {txt}")
+
 
 def imprimir_busca(res: dict, so_nos: bool = False, so_blocos: bool = False):
     print(f"Consulta: {res['consulta']!r}  (termos: {res['termos']})")
+    print(f"Nota: {res['aviso_ferramenta']}")
+
     if not so_blocos:
+        if res["incompativeis_conhecidas"]:
+            print(f"\n=== ⚠ Teses incompatíveis conhecidas ({len(res['incompativeis_conhecidas'])}) ===")
+            for ic in res["incompativeis_conhecidas"]:
+                nota = f" ({ic['nota']})" if ic.get("nota") else ""
+                print(
+                    f"  [{ic['tipo_incompatibilidade']}] {ic['principio_id']}: "
+                    f"“{ic['tese']}”{nota}"
+                )
+
         print(f"\n=== Nós de conhecimento ({len(res['nos'])}) ===")
         for n in res["nos"]:
             nv = f" N{n['nivel_autoridade']}" if n.get("nivel_autoridade") else ""
             print(f"  [{n['tipo']}{nv}] {n['id']} ({n['status']}) — {n['enunciado'] or n['titulo']}")
-        if res["nos_expandidos_por_conceito"]:
-            print(f"\n=== Expandidos via grafo de Conceitos ({len(res['nos_expandidos_por_conceito'])}) ===")
-            for n in res["nos_expandidos_por_conceito"]:
-                print(f"  [{n['tipo']}] {n['id']} (via {n['via_conceito']}) — {n['enunciado'] or n['titulo']}")
+
+        if res["nos_expandidos_por_grafo"]:
+            print(f"\n=== Expandidos pelo grafo ({len(res['nos_expandidos_por_grafo'])}) ===")
+            for n in res["nos_expandidos_por_grafo"]:
+                print(f"  [{n['tipo']}] {n['id']} (via {n['via_no']}) — {n['enunciado'] or n['titulo']}")
+
         if res["verificacoes"]:
             print(f"\n=== Casos de verificação ({len(res['verificacoes'])}) ===")
             for v in res["verificacoes"]:
                 cob = "completa" if v["cobertura_completa"] else "parcial"
                 print(f"  [{v['veredito_geral']}] {v['id']} ({cob}) — {v['titulo']}")
+
     if not so_nos:
-        print(f"\n=== Blocos literais — busca direta ({len(res['blocos'])}) ===")
-        for b in res["blocos"]:
-            loc = f"q.{b['questao']}" if b["questao"] else b["unidade_id"]
-            print(f"  {b['id']} ({b['obra']} {loc}, {b['tipo']}): {b['trecho']}")
-        if res["blocos_expandidos_por_conceito"]:
-            print(f"\n=== Blocos literais — via Conceitos ({len(res['blocos_expandidos_por_conceito'])}) ===")
-            for b in res["blocos_expandidos_por_conceito"]:
-                loc = f"q.{b['questao']}" if b["questao"] else b["unidade_id"]
-                trecho = b["texto"][:180] + ("…" if len(b["texto"]) > 180 else "")
-                print(f"  {b['id']} ({b['obra']} {loc}, {b['tipo']}): {trecho}")
+        if res["blocos_relacionados_grafo"]:
+            print(f"\n=== Blocos literais ligados aos princípios/conceitos ({len(res['blocos_relacionados_grafo'])}) ===")
+            for b in res["blocos_relacionados_grafo"]:
+                imprimir_bloco_com_contexto(b, texto_campo="texto")
+
+        print(f"\n=== Ocorrências textuais nos livros — busca por palavras ({len(res['blocos_busca_direta'])}) ===")
+        for b in res["blocos_busca_direta"]:
+            imprimir_bloco_com_contexto(b, texto_campo="trecho")
 
 
 def main():

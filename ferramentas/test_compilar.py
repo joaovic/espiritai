@@ -80,6 +80,21 @@ class TestCompiladorEBuscador(unittest.TestCase):
 
             res2 = b.buscar_texto(con, "Deus deixara de existir")
             self.assertIn("PR-DEUS-CAUSA-ATRIBUTOS", {n["id"] for n in res2["nos"]})
+            # Regressão UX: deve destacar tese incompatível, puxar P-LE-0013-A/LE-q0013-3,
+            # não poluir verificações irrelevantes e sempre anexar pergunta_questao aos blocos
+            self.assertTrue(
+                any(ic["principio_id"] == "PR-DEUS-CAUSA-ATRIBUTOS" for ic in res2["incompativeis_conhecidas"])
+            )
+            self.assertIn("P-LE-0013-A", {n["id"] for n in res2["nos_expandidos_por_grafo"]})
+            self.assertIn("LE-q0013-3", {bl["id"] for bl in res2["blocos_relacionados_grafo"]})
+            self.assertEqual(res2["verificacoes"], [])
+            for bl in res2["blocos_busca_direta"]:
+                self.assertTrue(bl["pergunta_questao"])
+
+            # Regressão subpergunta: LE-q0176-6 deve trazer a subpergunta b) e não a pergunta principal
+            res3 = b.buscar_texto(con, "alienígena")
+            b176_6 = next(bl for bl in res3["blocos_relacionados_grafo"] if bl["id"] == "LE-q0176-6")
+            self.assertIn("indício", b176_6["pergunta_questao"])
         finally:
             con.close()
 

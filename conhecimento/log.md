@@ -62,3 +62,8 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 - Implementado `ferramentas/buscar.py`: busca BM25 com expansão automática via grafo de Conceitos (`termos_populares`), inspeção de nós (`--no`) e blocos (`--bloco`), análise de impacto via CTE recursiva (`--impacto`) e saída `--json`.
 - Adicionada suíte `ferramentas/test_compilar.py` (`16/16` testes passando junto com `test_verificar.py`).
 - Documentada em `docs/decisoes.md` a estratégia open source em dois tempos (SQLite FTS5 agora / mobile offline → PostgreSQL + `JSONB` + `pgvector` na produção web).
+
+## 2026-12-22 (UX segura em buscar.py)
+
+- Corrigido o risco de trechos descontextualizados em `ferramentas/buscar.py`: todo bloco de resposta agora exibe a pergunta/subpergunta original imediatamente anterior (`pergunta_do_bloco`), teses incompatíveis conhecidas aparecem destacadas no topo expandindo proposição e bloco literal de suporte, e foi eliminado o ruído de verificações irrelevantes em fallback `OR`.
+- Adicionados testes de regressão em `ferramentas/test_compilar.py` e registradas as regras permanentes de UX segura em `docs/decisoes.md` para o futuro app web/mobile.

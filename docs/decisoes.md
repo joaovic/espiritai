@@ -101,7 +101,12 @@ API / Backend (busca lexical + semântica, travessia de grafo, motor de checagem
    - **Agora + App Mobile offline:** **`SQLite + FTS5`** (`build/crivarium.db`) e `build/grafo.json`, gerados deterministicamente por `python3 ferramentas/compilar.py` após validação estrita.
    - **Produção Web (usuários, histórico e busca semântica):** o mesmo modelo SQL sobe para **PostgreSQL + FTS português + `JSONB` + `pgvector`**, mantendo o pacote SQLite como base offline do mobile.
 4. **Transparência total no veredito:** toda análise exibida na interface aponta frase analisada → princípio/proposição → citação literal da obra (com `bloco_id` e voz) → passo lógico.
-5. **JSONL desde a Camada 0:** cada obra já gera `*.jsonl`, eliminando retrabalho na hora de indexar no banco do aplicativo.
+5. **Regras de UX segura na apresentação de resultados (CLI, Web e Mobile):**
+   - **Nunca exibir uma `resposta` sem a sua `pergunta` (ou `subpergunta`) original:** em obras de perguntas e respostas como o LE, um recorte iniciado por *"Sim..."* ou *"Não..."* de outra questão pode parecer resposta à frase digitada pelo usuário.
+   - **Separar visualmente busca lexical de análise de veredito:** resultados de busca por palavras-chave devem ser rotulados como ocorrências textuais, não como veredito.
+   - **Destacar explicitamente o motivo do casamento:** quando a consulta casar com uma tese registrada em `incompativel_com`, exibi-la no topo com alerta claro e expandir a proposição/bloco literal de suporte.
+   - **Evitar ruído de fallback `OR` fraco:** não listar casos de verificação não relacionados só porque compartilham uma palavra genérica (como "Deus").
+6. **JSONL desde a Camada 0:** cada obra já gera `*.jsonl`, eliminando retrabalho na hora de indexar no banco do aplicativo.
 
 ---
 
