@@ -60,8 +60,14 @@ fontes/
   pdf/                        # PDFs originais (ignorados pelo git)
   LE/                         # Camada 0: texto literal extraído de O Livro dos Espíritos
 ferramentas/
+  baixar_fontes.py            # baixa os 20 PDFs oficiais da FEB (febnet.org.br)
   extrair_le.py               # extrator determinístico do PDF de O Livro dos Espíritos
-  verificar.py                # verificador do bundle (Python + PyYAML)
+  verificar.py                # verificador completo (Camadas 0 a 5, fidelidade literal)
+  compilar.py                 # compila o git em build/crivarium.db (SQLite FTS5) + build/grafo.json
+  buscar.py                   # CLI de busca FTS5 + expansão por conceitos + impacto (CTE recursiva)
+  test_verificar.py           # testes unitários do verificador
+  test_compilar.py            # testes unitários do compilador e buscador
+build/                        # artefatos compilados (ignorados pelo git)
 conhecimento/
   index.md                    # gerado: python3 ferramentas/verificar.py --index
   log.md                      # histórico cronológico das revisões
@@ -165,9 +171,12 @@ Teoremas provados, em resumo:
 
 ```bash
 cd <raiz do projeto>
-python3 ferramentas/verificar.py          # valida
-python3 ferramentas/verificar.py --index  # regenera conhecimento/index.md
-python3 ferramentas/verificar.py --dag    # exporta o DAG em Mermaid
+python3 ferramentas/verificar.py --estrito          # valida todas as camadas (0 erros, 0 avisos)
+python3 ferramentas/verificar.py --index            # regenera conhecimento/index.md
+python3 ferramentas/compilar.py                     # gera build/crivarium.db (SQLite FTS5) + build/grafo.json
+python3 ferramentas/buscar.py "alienígena"          # busca com expansão pelo grafo de conceitos
+python3 ferramentas/buscar.py --impacto P-LE-0001-B # análise de impacto via CTE recursiva SQL
+python3 -m unittest discover ferramentas            # executa toda a suíte de testes
 ```
 
 Fluxo para adicionar conhecimento:

@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Testes unitários do compilador (compilar.py) e do buscador (buscar.py) do Crivarium.
+
+Uso:
+    python3 -m unittest ferramentas/test_compilar.py -v
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import buscar as b  # noqa: E402
+import compilar as c  # noqa: E402
+import test_verificar as tv  # noqa: E402
+
+
+class TestCompiladorEBuscador(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmpdir = tempfile.TemporaryDirectory()
+        cls.saida = Path(cls._tmpdir.name)
+        cls.info = c.compilar(c.RAIZ, cls.saida, estrito=True)
+        cls.db_path = cls.info["db"]
+        cls.grafo_path = cls.info["grafo"]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmpdir.cleanup()
+
+    def test_integridade_sqlite_e_chaves_estrangeiras(self):
+        con = sqlite3.connect(str(self.db_path))
+        try:
+            self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertEqual(self.info["totais"]["blocos"], 3172)
+            self.assertEqual(self.info["totais"]["nos"], 94)
+            self.assertEqual(self.info["totais"]["verificacoes"], 8)
+        finally:
+            con.close()
+
+    def test_grafo_json_consistente_com_sqlite(self):
+        grafo = json.loads(self.grafo_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(grafo["nos"]), self.info["totais"]["nos"])
+        self.assertGreater(len(grafo["arestas"]), 50)
+        ids_nos = {n["id"] for n in grafo["nos"]}
+        for a in grafo["arestas"]:
+            self.assertIn(a["origem"], ids_nos)
+            self.assertIn(a["destino"], ids_nos)
+
+    def test_busca_termo_popular_expande_grafo_de_conceitos(self):
+        # "alienígena" não existe no texto de Kardec, mas está em C-PLURALIDADE-MUNDOS.termos_populares
+        con = b.abrir_db(self.db_path)
+        try:
+            res = b.buscar_texto(con, "Eu posso ser um alienígena?")
+            ids_nos = {n["id"] for n in res["nos"]}
+            ids_exp = {n["id"] for n in res["nos_expandidos_por_conceito"]}
+            ids_verif = {v["id"] for v in res["verificacoes"]}
+            ids_blocos_exp = {bl["id"] for bl in res["blocos_expandidos_por_conceito"]}
+
+            self.assertIn("C-PLURALIDADE-MUNDOS", ids_nos)
+            self.assertIn("PR-PLURALIDADE-MUNDOS", ids_exp | ids_nos)
+            self.assertIn("P-LE-0055-A", ids_exp | ids_nos)
+            self.assertIn("V03", ids_verif)
+            self.assertIn("LE-q0176-2", ids_blocos_exp)
+        finally:
+            con.close()
+
+    def test_busca_sem_acento_e_por_tese_incompativel(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            res1 = b.buscar_texto(con, "panteismo")
+            self.assertIn("C-PANTEISMO", {n["id"] for n in res1["nos"]})
+            self.assertIn("PR-DEUS-CAUSA-ATRIBUTOS", {n["id"] for n in res1["nos"]} | {n["id"] for n in res1["nos_expandidos_por_conceito"]})
+
+            res2 = b.buscar_texto(con, "Deus deixara de existir")
+            self.assertIn("PR-DEUS-CAUSA-ATRIBUTOS", {n["id"] for n in res2["nos"]})
+        finally:
+            con.close()
+
+    def test_analise_de_impacto_cte_recursiva(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            imp = b.analisar_impacto(con, "P-LE-0001-B")
+            self.assertIsNotNone(imp)
+            impactados = {x["id"] for x in imp["impactados"]}
+            self.assertIn("T1", impactados)
+            self.assertIn("T4", impactados)
+            self.assertIn("PR-DEUS-CAUSA-ATRIBUTOS", impactados)
+        finally:
+            con.close()
+
+    def test_inspecionar_bloco_e_no(self):
+        con = b.abrir_db(self.db_path)
+        try:
+            bl = b.inspecionar_bloco(con, "LE-q0176-2")
+            self.assertIsNotNone(bl)
+            self.assertIn("C-PLURALIDADE-MUNDOS", {n["id"] for n in bl["nos_que_citam"]})
+            self.assertIn("V03", {v["id"] for v in bl["verificacoes_que_citam"]})
+
+            no = b.inspecionar_no(con, "PR-DEUS-CAUSA-ATRIBUTOS")
+            self.assertIsNotNone(no)
+            self.assertGreaterEqual(len(no["incompativel_com"]), 5)
+        finally:
+            con.close()
+
+    def test_compilacao_aborta_se_validacao_falhar(self):
+        with tempfile.TemporaryDirectory() as td:
+            raiz = Path(td) / "repo"
+            saida = Path(td) / "build"
+            tv.montar_workspace_valido(raiz)
+            # Quebra propositalmente um bloco_id
+            p = raiz / "conhecimento/proposicoes/P-LE-0013-A.md"
+            p.write_text(p.read_text(encoding="utf-8").replace("LE-q0013-3", "LE-q9999-1"), encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                c.compilar(raiz, saida, estrito=True)
+            self.assertFalse((saida / "crivarium.db").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

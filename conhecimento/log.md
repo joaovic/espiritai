@@ -55,3 +55,10 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 - Criados 6 Princípios consolidados com teses incompatíveis em `conhecimento/principios/` (`PR-DEUS-CAUSA-ATRIBUTOS`, `PR-TRINDADE-UNIVERSAL`, `PR-CRIACAO-LEIS-NATURAIS`, `PR-PLURALIDADE-MUNDOS`, `PR-PRINCIPIO-VITAL-E-INTELIGENCIA`, `PR-LIMITES-CONHECIMENTO`).
 - Revogados os 20 axiomas `R*` legados (com `substituido_por`), adicionados `enunciado` em todos os nós legados, reclassificados `E5`/`E6` (`scope: operacional`) e `O1`/`O2` (`scope: metafisica`), atualizados `M2` e `T5`, e atualizados os 8 teoremas (`T1`–`T8`) com `esquema` explícito e correção lógica de `T8` via `P-LE-P1C04-A`.
 - `python3 ferramentas/verificar.py --estrito` passou com **0 erros e 0 avisos** (`94` nós, `73` arestas, `8` verificações, `9/9` testes).
+
+## 2026-12-22 (Compilador SQLite FTS5 + buscador de grafo)
+
+- Implementado `ferramentas/compilar.py`: valida com `--estrito` e compila todo o repositório em `build/crivarium.db` (SQLite relacional + JSON + índices FTS5 com `remove_diacritics 2`) e `build/grafo.json` (pasta `build/` adicionada ao `.gitignore`).
+- Implementado `ferramentas/buscar.py`: busca BM25 com expansão automática via grafo de Conceitos (`termos_populares`), inspeção de nós (`--no`) e blocos (`--bloco`), análise de impacto via CTE recursiva (`--impacto`) e saída `--json`.
+- Adicionada suíte `ferramentas/test_compilar.py` (`16/16` testes passando junto com `test_verificar.py`).
+- Documentada em `docs/decisoes.md` a estratégia open source em dois tempos (SQLite FTS5 agora / mobile offline → PostgreSQL + `JSONB` + `pgvector` na produção web).

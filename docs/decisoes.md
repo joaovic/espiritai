@@ -93,11 +93,15 @@ API / Backend (busca lexical + semântica, travessia de grafo, motor de checagem
         └──► App Mobile futuro (compartilha a mesma API e os mesmos contratos de dados)
 ```
 
-### Princípios para o aplicativo
+### Princípios para o aplicativo e estratégia de banco de dados (Open Source)
 
 1. **Separação entre curadoria e produto:** o conhecimento continua editável e revisável em git (Markdown/YAML); o app lê apenas o índice compilado.
-2. **Transparência total no veredito:** toda análise exibida na interface aponta frase analisada → princípio/proposição → citação literal da obra (com questão e voz) → passo lógico.
-3. **JSONL desde a Camada 0:** cada obra já gera `le.jsonl` e `textos.jsonl`, eliminando retrabalho na hora de indexar no banco do aplicativo.
+2. **Modelo relacional híbrido (Relacional + JSON/JSONB):** colunas tipadas para filtros, chaves estrangeiras e grafo (`obras`, `unidades`, `blocos`, `nos`, `arestas`, `verificacoes`) + coluna `dados_json` para os campos específicos de cada tipo de nó.
+3. **Banco em dois tempos (100% Open Source):**
+   - **Agora + App Mobile offline:** **`SQLite + FTS5`** (`build/crivarium.db`) e `build/grafo.json`, gerados deterministicamente por `python3 ferramentas/compilar.py` após validação estrita.
+   - **Produção Web (usuários, histórico e busca semântica):** o mesmo modelo SQL sobe para **PostgreSQL + FTS português + `JSONB` + `pgvector`**, mantendo o pacote SQLite como base offline do mobile.
+4. **Transparência total no veredito:** toda análise exibida na interface aponta frase analisada → princípio/proposição → citação literal da obra (com `bloco_id` e voz) → passo lógico.
+5. **JSONL desde a Camada 0:** cada obra já gera `*.jsonl`, eliminando retrabalho na hora de indexar no banco do aplicativo.
 
 ---
 
@@ -107,5 +111,6 @@ API / Backend (busca lexical + semântica, travessia de grafo, motor de checagem
 - [x] **Fase 1:** piloto de verificação com 8 afirmações reais em `verificacoes/piloto/` (validou a decomposição em afirmações atômicas, citação por `bloco_id`, glossário com termos populares e separação entre `NAO_ABORDADO` e `cobertura_completa: false`).
 - [x] **Fase 2:** formalizado o esquema v2 em `conhecimento/regras.md`, criados os 5 meta-princípios fundacionais (`M-HIERARQUIA`, `M-CUEE`, `M-FE-RACIOCINADA`, `M-CIENCIA`, `M-ANTI-ALUCINACAO`) e estendido `ferramentas/verificar.py` (com suíte de testes em `ferramentas/test_verificar.py`) para validar todas as camadas, fidelidade literal e trava anti-alucinação.
 - [x] **Fase 3:** migrados todos os 46 nós legados da Parte 1 para o esquema v2 (`27` Proposições literais, `10` Conceitos, `6` Princípios consolidados, `20` axiomas `R*` legados revogados com rastreabilidade, `M2` desdobrado, `T8` corrigido com `P-LE-P1C04-A`, `O1`/`O2`/`E5`/`E6` reclassificados) — `verificar.py --estrito` passa com **0 erros e 0 avisos**.
-- [ ] **Fase 4 (próxima):** extrair a Camada 0 das demais 4 obras do Pentateuco (`LM`, `ESE`, `CI`, `AG`) já baixadas em `fontes/pdf/kardec/` e criar pipeline assistido por LLM + revisão humana para expandir Proposições, Conceitos e Princípios para o Pentateuco inteiro.
-- [ ] **Fase 5:** protótipo do compilador (`SQLite FTS5`) e primeira versão do aplicativo web (explorador + analisador crítico).
+- [x] **Fase 3.5 (Compilador e motor de busca):** implementado `ferramentas/compilar.py` (`build/crivarium.db` em SQLite FTS5 + `build/grafo.json`), `ferramentas/buscar.py` (busca BM25 com expansão por grafo de conceitos, inspeção de nós/blocos e análise de impacto via CTE recursiva SQL) e testes em `ferramentas/test_compilar.py` (`16/16` testes passando).
+- [ ] **Fase 4 (próxima):** extrair a Camada 0 das demais 4 obras do Pentateuco (`LM`, `ESE`, `CI`, `AG`) já baixadas em `fontes/pdf/kardec/` e expandir Proposições, Conceitos e Princípios para o Pentateuco inteiro.
+- [ ] **Fase 5:** primeira versão do aplicativo web (API sobre o índice compilado + explorador de obras/princípios/grafo + analisador crítico de textos) e, na sequência, evolução para produção em PostgreSQL + `pgvector` e app mobile offline.

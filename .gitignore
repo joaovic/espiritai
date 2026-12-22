@@ -2,6 +2,8 @@
 # O texto extraído em fontes/<OBRA>/ é a referência versionada.
 fontes/pdf/
 *.pdf
+# Artefatos compilados (reproduzíveis via: python3 ferramentas/compilar.py)
+build/
 __pycache__/
 *.pyc
 .venv/
