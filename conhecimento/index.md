@@ -149,6 +149,7 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [P-AG-C03-0021-A](proposicoes/P-AG-C03-0021-A.md) | Tanto no animal quanto no homem, a verdadeira vida não está no invólucro corporal, mas no princípio inteligente que preexiste e sobrevive ao corpo | aceito |
 | [P-AG-C04-0003-A](proposicoes/P-AG-C04-0003-A.md) | A Ciência é chamada a constituir a verdadeira Gênese segundo as leis da natureza | aceito |
 | [P-AG-C04-0007-A](proposicoes/P-AG-C04-0007-A.md) | A Ciência demonstrou a impossibilidade material da Gênese moisaica tomada ao pé da letra | aceito |
+| [P-AG-C06-0015-A](proposicoes/P-AG-C06-0015-A.md) | O começo absoluto das coisas remonta a Deus e o espaço é teatro de inimaginável sucessão e simultaneidade de criações, abrangendo nebulosas em formação e vias lácteas de mundos habitados | aceito |
 | [P-AG-C06-0054-A](proposicoes/P-AG-C06-0054-A.md) | Os mundos são moradas de seres inteligentes capazes de contemplar a sabedoria divina nas obras da Criação | aceito |
 | [P-AG-C06-0056-A](proposicoes/P-AG-C06-0056-A.md) | Uma mesma família humana solidária habita a universalidade dos mundos, ligada por fraternidade e pelo mesmo destino de perfeição espiritual | aceito |
 | [P-AG-C06-0061-A](proposicoes/P-AG-C06-0061-A.md) | Os milhões de mundos que povoam o espaço apresentam diversidade portentosa de condições físicas e orgânicas, não repetindo necessariamente as condições terrestres | aceito |
@@ -156,6 +157,7 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [P-AG-C11-0022-A](proposicoes/P-AG-C11-0022-A.md) | Não há solução de continuidade na vida espiritual apesar do esquecimento do passado: o Espírito é sempre o mesmo eu antes, durante e depois da encarnação | aceito |
 | [P-AG-C11-0023-A](proposicoes/P-AG-C11-0023-A.md) | O sistema da elaboração do princípio inteligente na animalidade dá finalidade futura aos animais, mantendo a distinção do homem pelos atributos morais ao entrar na humanidade | aceito |
 | [P-AG-C11-0023-B](proposicoes/P-AG-C11-0023-B.md) | Sem pretender resolver as fieiras pré-humanas do Espírito, o Espiritismo toma-o ao entrar na humanidade com senso moral, livre-arbítrio e responsabilidade | aceito |
+| [P-AG-C11-0043-A](proposicoes/P-AG-C11-0043-A.md) | Nas transformações planetárias para ascensão hierárquica ocorrem emigrações e imigrações coletivas de Espíritos entre mundos, renovando a população encarnada e desencarnada | aceito |
 | [P-AG-C13-0001-A](proposicoes/P-AG-C13-0001-A.md) | Na acepção usual e teológica, milagre implica fato extranatural ou derrogação das leis da natureza para manifestar o poder divino | aceito |
 | [P-AG-C13-0001-B](proposicoes/P-AG-C13-0001-B.md) | Um dos caracteres do milagre propriamente dito é ser inexplicável, por realizar-se com exclusão das leis naturais | aceito |
 | [P-AG-C13-0012-A](proposicoes/P-AG-C13-0012-A.md) | Os médiuns nada produzem de sobrenatural nem fazem milagres; as curas instantâneas resultam da ação de um agente fluídico de propriedades naturais | aceito |
@@ -183,6 +185,7 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [P-ESE-C03-0004-A](proposicoes/P-ESE-C03-0004-A.md) | Os mundos podem ser divididos em primitivos, de expiação e provas, de regeneração, ditosos e celestes; a Terra pertence aos mundos de expiação e provas | aceito |
 | [P-ESE-C03-0005-A](proposicoes/P-ESE-C03-0005-A.md) | Os Espíritos não ficam presos indefinidamente a um único mundo; alcançado o grau que ele comporta, passam a mundos mais adiantados até o estado de puros Espíritos | aceito |
 | [P-ESE-C03-0009-A](proposicoes/P-ESE-C03-0009-A.md) | Nos mundos superiores a forma corpórea permanece humana, porém purificada, sem a materialidade grosseira, doenças ou sofrimentos terrestres | aceito |
+| [P-ESE-C03-0019-A](proposicoes/P-ESE-C03-0019-A.md) | Os mundos progridem materialmente ao mesmo tempo que seus habitantes progridem moralmente, percorrendo escala incessantemente progressiva | aceito |
 | [P-ESE-C04-0017-A](proposicoes/P-ESE-C04-0017-A.md) | A reencarnação é Lei da Natureza que explica a origem, o destino e as aparentes injustiças da vida | aceito |
 | [P-ESE-C05-0004-A](proposicoes/P-ESE-C05-0004-A.md) | As vicissitudes da vida provêm de duas fontes diferentes: umas têm causa na vida presente, outras fora desta vida | aceito |
 | [P-ESE-C05-0004-B](proposicoes/P-ESE-C05-0004-B.md) | Em grande número de casos o homem é o causador de seus próprios infortúnios, mas prefere acusar a sorte e a Providência | aceito |
@@ -259,6 +262,7 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [P-LE-0065-A](proposicoes/P-LE-0065-A.md) | O princípio vital tem por fonte o fluido universal e atua como intermediário entre o Espírito e a matéria | aceito |
 | [P-LE-0068-A](proposicoes/P-LE-0068-A.md) | A morte resulta do esgotamento dos órgãos; a matéria inerte se decompõe e o princípio vital volta à massa donde saiu | aceito |
 | [P-LE-0071-A](proposicoes/P-LE-0071-A.md) | A inteligência não é atributo do princípio vital; inteligência e matéria são independentes, embora a inteligência necessite de órgãos materiais para manifestar-se | aceito |
+| [P-LE-0080-A](proposicoes/P-LE-0080-A.md) | A criação dos Espíritos é permanente; Deus jamais deixou de criar | aceito |
 | [P-LE-0093-A](proposicoes/P-LE-0093-A.md) | O Espírito é envolvido por uma substância vaporosa e semimaterial que lhe permite transportar-se pelo espaço | aceito |
 | [P-LE-0100-A](proposicoes/P-LE-0100-A.md) | Os Espíritos admitem três categorias principais: imperfeitos, caracterizados pela predominância da matéria e propensão ao mal; bons, pelo desejo do bem; e puros, que atingiram a perfeição suprema | aceito |
 | [P-LE-0100-B](proposicoes/P-LE-0100-B.md) | A escala permite determinar o grau de superioridade dos Espíritos e é a chave da ciência espírita, explicando as anomalias das comunicações e as desigualdades intelectuais e morais | aceito |
@@ -282,8 +286,10 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [P-LE-0167-A](proposicoes/P-LE-0167-A.md) | O fim da reencarnação é a expiação e o melhoramento progressivo da Humanidade, exigência da justiça divina | aceito |
 | [P-LE-0172-A](proposicoes/P-LE-0172-A.md) | As existências corporais não ocorrem todas na Terra; os Espíritos vivem-nas em diferentes mundos | aceito |
 | [P-LE-0176-A](proposicoes/P-LE-0176-A.md) | Espíritos que evoluíram em outros mundos podem vir à Terra, assim como os daqui vão a outros; todos os mundos são solidários | aceito |
+| [P-LE-0178-A](proposicoes/P-LE-0178-A.md) | Espíritos podem encarnar em um mundo relativamente inferior em missão para auxiliar o progresso, aceitando com alegria as tribulações como meio de adiantamento | aceito |
 | [P-LE-0187-A](proposicoes/P-LE-0187-A.md) | Ao passar de um mundo para outro, o Espírito reveste-se sempre da matéria própria desse outro mundo | aceito |
 | [P-LE-0218-A](proposicoes/P-LE-0218-A.md) | Os conhecimentos adquiridos em cada existência não se perdem; na encarnação o Espírito os esquece em parte, mas a intuição conservada auxilia o progresso | aceito |
+| [P-LE-0233-A](proposicoes/P-LE-0233-A.md) | Espíritos já purificados descem frequentemente aos mundos inferiores para auxiliar-lhes o progresso e servir-lhes de guias | aceito |
 | [P-LE-0357-A](proposicoes/P-LE-0357-A.md) | O aborto nulifica uma existência, que o Espírito terá de recomeçar | aceito |
 | [P-LE-0358-A](proposicoes/P-LE-0358-A.md) | Há crime sempre que se tira a vida de uma criança antes do nascimento, pois impede a alma de passar pelas provas que o corpo em formação serviria de instrumento | aceito |
 | [P-LE-0359-A](proposicoes/P-LE-0359-A.md) | Em caso de perigo para a vida da mãe, é preferível sacrificar o ser que ainda não existe a sacrificar o que já existe | aceito |

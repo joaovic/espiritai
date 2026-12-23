@@ -127,5 +127,40 @@ API / Backend (busca lexical + semântica, travessia de grafo, motor de checagem
 - [x] **Fase 5b — Motor LLM opcional, trava anti-alucinação e UX guiada:** implementado `web/llm.py` (suporte opcional a OpenAI-compatível/Ollama, Anthropic e Gemini com validação estrita de `bloco_id`/`no_id` contra o SQLite segundo `M-ANTI-ALUCINACAO`), endpoint `GET /api/llm/status`, `.env.example`, script de inicialização em 1 comando (`./espiritai.sh`), guia rápido/onboarding de 3 passos dentro do app, correção de `[hidden]` e autoabertura indevida do drawer, layout em sub-linhas no grafo SVG e validação visual em navegador real.
 - [x] **Camada 5 (`V01`–`V20`), robustez LLM, polimento (`REV-001`–`REV-010`) e integração multi-obra:** revisados `V01–V08` com cruzamento multi-obra (`LE`, `LM`, `ESE`, `CI`, `AG`, `OP`, `QEE`) e criados `V09–V20` (`20` casos auditados cobrindo obsessão/possessão, aborto, eutanásia, anjos/demônios, pena de morte, casamento/divórcio, fatalidade, superstições/talismãs, adivinhação/futuro, prece, passe/magnetismo e desigualdade/propriedade); endurecido `web/llm.py` (envio de chave Gemini no header `x-goog-api-key`, normalização de prefixos `google/` e `models/`, diagnóstico sanitizado de HTTP 401/403/404/429, hierarquia explícita Pentateuco vs. apoio no prompt, trava contextual `LE`/`QEE`/`OP` e testes adversariais offline) e integrados `OP`, `QEE` e `RE-*` em `web/crivo.py` e `web/static/`, com `36/36` testes passando (`21/21` em `ferramentas/` + `15/15` em `web/test_api.py` e `web/test_llm.py`) e `node --check web/static/app.js` OK.
 - [x] **Bateria LLM live (validada em 2026-12-22):** confirmada autenticação com `HTTP 200` em `generativelanguage.googleapis.com` (`50` modelos disponíveis) usando chave `AQ.` vinculada a conta de serviço (novo padrão obrigatório do Google Cloud/AI Studio) via header `x-goog-api-key`. `gemini-2.5-flash` retornou `HTTP 404` (*"no longer available to new users"*) recomendando `gemini-3.5-flash-lite`. Bateria real em `passar_pelo_crivo(..., modo="llm")` contra `build/crivarium.db` validou 3 afirmações inéditas (perdão/vingança → `INCOMPATIVEL_DIRETO` `1,76s`; animais → `INCOMPATIVEL_DIRETO` `1,74s`; previsão de IA 2030 → `NAO_ABORDADO` `1,44s` sem alucinação), além de `gemini-4-hydrogen` validado em `8,01s` (sem versionar ou expor segredos de `.env`).
+- [x] **Ingestão de Nível 2 — *A Caminho da Luz* (`ACL`) e expansão cosmológica (`S1`):** extraída `fontes/ACL/` (`608` blocos, `nivel: 2`, voz `mensagem_mediunica`, `2` conceitos, `13` proposições e teoremas `T9`–`T11`) e formalizadas `6` proposições cosmológicas de Nível 1 (`P-LE-0080-A`, `P-LE-0178-A`, `P-LE-0233-A`, `P-AG-C06-0015-A`, `P-AG-C11-0043-A`, `P-ESE-C03-0019-A`), consolidando `20` obras, `46.133` blocos e `442` nós (`462` arestas de conhecimento, `0` erros / `0` avisos).
+- [x] **A Sinfonia das Moradas (`#cosmos` e pipeline MP4 — `ADR-001`):** entregue motor WebGL2 `#version 300 es` zero-dependência (`web/static/cosmos_engine.js`), áudio orquestral/espacial `CC0-1.0` + narração `pt-BR` offline (`libespeak-ng`), aba interativa `#cosmos` com os 4 toggles, endpoints `/api/cosmos/*` e renderizador determinístico `video/renderizar.py` com descoberta EGL/SwiftShader e correção `tkhd` para legendas `mov_text` (ver Seção 6).
 - [ ] **Fase 4b — Ondas seguintes e migração controlada de `LE`:** aprofundar Proposições/Conceitos por capítulo em `LE` P2–P4, `LM`, `ESE`, `CI`, `AG` e obras de apoio (`OP`, `QEE`, `RE-*`), e executar migração controlada futura de `fontes/LE/` (Guillon Ribeiro, 338 p.) para a edição FEB 2026 (528 p.) com verificação completa de todas as citações.
 - [ ] **Fase 5c — Produção e escala (próxima etapa):** migrar índice para PostgreSQL + `JSONB` + `pgvector` para busca semântica e empacotar o app mobile offline com `build/espiritai.db`.
+
+---
+
+## 6. ADR-001 — Motor WebGL2 determinístico zero-dependência e entrega dupla (Web `#cosmos` + MP4 multi-faixa)
+
+Registrada em **2026-12-23** para a iniciativa *A Sinfonia das Moradas* (`270s`, `7` atos, `8` escalas astronômicas):
+
+### Decisão arquitetural
+
+1. **Fonte única de verdade visual e doutrinária:** o manifesto `video/roteiro_canone.json` alimenta simultaneamente a aba interativa `#cosmos` (via `GET /api/cosmos/roteiro`), a síntese de áudio/legendas (`video/gerar_audio.py`) e o renderizador offline (`video/renderizar.py`). Todas as referências `N1` e `N2` são segregadas explicitamente (`M-HIERARQUIA`) e o Ato VI sinaliza a hierarquia cósmica fractal como *Síntese Cosmológica (`M-CIENCIA`)*.
+2. **Motor WebGL2 `#version 300 es` zero-dependência (`web/static/cosmos_engine.js`):** ES Module puro com HDR Bloom em ping-pong FBO, nebulosas volumétricas FBM 3D, atmosfera planetária evolutiva, partículas graduadas pela Escala Espírita, fluxos migratórios e missionários em curvas contínuas, zoom exponencial em 8 escalas até Laniakea/Teia Cósmica, fallback automático Canvas 2D na Web e modo determinístico `?cosmos_render=1` (`window.__cosmosRenderFrame(t)`).
+3. **Síntese sonora `CC0-1.0` 100% offline e sem amostras de terceiros:**
+   - Offline (`video/gerar_audio.py`): Python stdlib (`math`, `array`, `struct`, `wave`) sintetizando trilha orquestral/espacial em `48 kHz` estéreo (Ré Lídio / Ré Maior com modulação expressiva no Ato III e reverb catedralício FDN), narração `pt-BR` offline via `espeak-ng` / `libespeak-ng` (`ctypes`, com *ducking* `-7 dB`), exportação `.m4a` (`aac 192k`) e 3 arquivos `.srt` (`poética`, `n1`, `completa`).
+   - Web (`web/static/cosmos_audio.js`): prioriza as faixas pré-renderizadas servidas por `/api/cosmos/midia/<recurso>` com fallback procedural via `Web Audio API` e `speechSynthesis` (`pt-BR`), mantendo **Narração desligada por padrão** (`false`).
+4. **Renderização determinística Chromium CDP → FFmpeg sem pacotes npm/pip:** `video/renderizar.py` dirige o Chromium headless via `WebSocket` nativo do Node.js v24 e transmite quadros JPEG diretamente via pipe (`image2pipe`) ao `FFmpeg 8.0.1`, gravando atomicamente em `<stem>.part.mp4` → `os.replace` e validando as 6 streams resultantes com `ffprobe`.
+   - **Aceleração GPU e fallback (`--gl-backend auto|egl|swiftshader`):** no modo `auto`, verifica `/dev/dri/renderD*` e tenta primeiro `--use-gl=angle --use-angle=gl-egl` (aceleração hardware via Intel ADL-N EGL); caso indisponível ou falhe, recua automaticamente para `--use-gl=angle --use-angle=swiftshader`.
+   - **Correção `tkhd` `track_enabled` no FFmpeg 8.0.1:** o muxer MP4 (`movenc`) do FFmpeg 8.0.1 força o bit `MOV_TRACK_ENABLED` (`0x01`) na primeira trilha `mov_text` mesmo com `-disposition:s:0 0`. `_desativar_default_legendas_mp4()` limpa esse bit *in-place* (preservando `0x02` `in_movie`) nas trilhas `sbtl`/`text` sem reencodar nem realocar o arquivo, garantindo `disposition.default == 0` em todas as 3 trilhas de legenda *soft* (enquanto apenas o áudio 0 orquestral permanece `default == 1`).
+
+### Alternativas descartadas
+
+- **Blender headless (`bpy`):** não instalado no host; volumetria e milhares de partículas emissivas em 16.200 quadros seriam inviáveis sem CUDA/OptiX e não seriam reutilizáveis na aba web `#cosmos`.
+- **Remotion + React + Three.js com bundler:** exigiria centenas de pacotes npm e quebraria o princípio zero-build de `web/static/`.
+
+### Medições reais em `S5` (filme completo `270s`)
+
+- **Host:** 4 CPUs, 14 GB RAM, GPU integrada Intel Alder Lake-N UHD Graphics (`/dev/dri/renderD128`), `FFmpeg 8.0.1`, `Node.js v24.14.0`, `Python 3.14.4`.
+- **`preview` (`1280x720 @ 30fps`, `8.100` quadros, `231 MB`):** concluído em **`442,68s` (`7m22s`)** via Intel ADL-N EGL a **`18,3 fps` (`~54,6 ms/frame`)**.
+- **`master` (`1920x1080 @ 60fps`, `16.200` quadros):** tempo estimado em **`~22 min`** via EGL / **`~3h07m`** via SwiftShader CPU.
+
+### Governança e segurança
+
+- Artefatos gerados (`*.wav`, `*.m4a`, `*.mp4`, `*.srt`) ficam exclusivamente em `build/video/` (coberto pelo `.gitignore`).
+- `/api/cosmos/midia/<recurso>` aceita apenas lista fechada (`trilha_orquestral`, `trilha_narrada`, `video`) com suporte a `Range: bytes=...` (`206 Partial Content`) e zero travessia de diretório.

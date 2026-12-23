@@ -34,9 +34,9 @@ são **axiomas estruturais** (`E*`).
 
 ---
 
-## 2. Fontes (Camada 0 — Pentateuco e Apoio do Codificador)
+## 2. Fontes (Camada 0 — Pentateuco, Apoio do Codificador e Nível 2)
 
-As cinco obras básicas do Pentateuco e as 14 obras de apoio histórico de Allan Kardec já estão extraídas deterministicamente em `fontes/<OBRA>/` (**19 obras**, **6.282 unidades**, **45.525 blocos literais**), com IDs canônicos estáveis, JSONL, Markdown e relatórios de auditoria (**0 anomalias**):
+As cinco obras básicas do Pentateuco, as 14 obras de apoio histórico de Allan Kardec e a obra complementar de Nível 2 *A Caminho da Luz* (Emmanuel) já estão extraídas deterministicamente em `fontes/<OBRA>/` (**20 obras**, **6.453 unidades**, **46.133 blocos literais**), com IDs canônicos estáveis, JSONL, Markdown e relatórios de auditoria (**0 anomalias**):
 
 ### Núcleo normativo — Pentateuco Espírita (`11.675 blocos`)
 
@@ -69,7 +69,13 @@ As cinco obras básicas do Pentateuco e as 14 obras de apoio histórico de Allan
   - PDFs oficiais FEB (`RE_1858.pdf` a `RE_1869.pdf`, tradução de Evandro Noleto Bezerra).
   - Extraída em granularidade enxuta por artigo/fascículo: **1.060 artigos/unidades principais** e 1.567 textos auxiliares/rodapés (**2.627 unidades**, **30.819 blocos**, **0 anomalias** nos 12 volumes).
 
-- **Atenção:** páginas citadas são do PDF, não do livro impresso. Prefira sempre o ID canônico (`LE-q0004-2`, `LM-i0305-1`, `ESE-c26-i0007-1`, `CI-p1c11-i0004-1`, `AG-c01-i0055-1`, `OP-p1c01-i0001-1`, `QEE-c01-i0001-1`, `RE1858-m01-002-1`).
+### Obras complementares — Nível 2 (`608 blocos`)
+
+- **`fontes/ACL/` — *A Caminho da Luz*** (`python3 ferramentas/extrair_acl.py`):
+  - Obra complementar atribuída a Emmanuel, psicografada por Francisco Cândido Xavier (FEB 22ª ed., `nivel: 2`, voz `mensagem_mediunica`).
+  - 25 capítulos, 167 seções, 4 textos auxiliares e 4 rodapés (**608 blocos**, **0 anomalias**). Nunca revoga silenciosamente princípios do Nível 1 (`M-HIERARQUIA`).
+
+- **Atenção:** páginas citadas são do PDF, não do livro impresso. Prefira sempre o ID canônico (`LE-q0004-2`, `LM-i0305-1`, `ESE-c26-i0007-1`, `CI-p1c11-i0004-1`, `AG-c01-i0055-1`, `OP-p1c01-i0001-1`, `QEE-c01-i0001-1`, `RE1858-m01-002-1`, `ACL-c03-s03-2`).
 
 ---
 
@@ -90,25 +96,36 @@ fontes/
   OP/                         # Camada 0 (apoio): Obras Póstumas (1.660 blocos)
   QEE/                        # Camada 0 (apoio): O que é o Espiritismo (1.371 blocos)
   RE-1858/ … RE-1869/         # Camada 0 (apoio): Revista Espírita 1858–1869 (30.819 blocos)
+  ACL/                        # Camada 0 (Nível 2): A Caminho da Luz — Emmanuel (608 blocos)
 ferramentas/
   baixar_fontes.py            # baixa os 20 PDFs oficiais da FEB (febnet.org.br)
   extrair_le.py               # extrator determinístico do PDF de O Livro dos Espíritos
   extrair_pentateuco.py       # extrator determinístico baseado em bbox para LM, ESE, CI e AG
   extrair_apoio.py            # extrator determinístico para OP e QEE
   extrair_re.py               # extrator determinístico para Revista Espírita (RE-1858–RE-1869)
+  extrair_acl.py              # extrator determinístico para A Caminho da Luz (Nível 2)
   verificar.py                # verificador completo (Camadas 0 a 5, fidelidade literal)
   compilar.py                 # compila o git em build/espiritai.db (SQLite FTS5) + build/grafo.json
   buscar.py                   # CLI de busca FTS5 + expansão por conceitos + impacto (CTE recursiva)
   test_verificar.py           # testes unitários do verificador
   test_compilar.py            # testes unitários do compilador e buscador
-build/                        # artefatos compilados (ignorados pelo git)
+  test_cosmos_conhecimento.py # testes das 6 proposições cosmológicas N1 de Cosmos 3D
+build/                        # artefatos compilados e build/video/ (ignorados pelo git)
+video/
+  roteiro_canone.json         # manifesto único dos 7 atos, 8 escalas e referências N1/N2 (270s)
+  gerar_audio.py              # síntese orquestral/espacial CC0-1.0 + narração pt-BR (libespeak-ng) + 3 SRTs
+  renderizar.py               # renderizador determinístico Chromium CDP → FFmpeg MP4 multi-faixa
+  test_audio_roteiro.py       # testes do roteiro, síntese de áudio, ducking e SRTs
+  test_renderizar.py          # testes unitários e integração ffprobe do renderizador MP4
 web/
-  servidor.py                   # servidor HTTP + API REST local (zero dependências externas)
+  servidor.py                   # servidor HTTP + API REST local incl. /api/cosmos/* (zero dependências externas)
   crivo.py                      # motor de triagem multi-obra, consultas enriquecidas e subgrafo focado
   llm.py                        # integração LLM BYOK/.env (Gemini/OpenAI/Anthropic/OpenRouter/Groq/DeepSeek/Ollama) + anti-SSRF + M-ANTI-ALUCINACAO
   test_api.py                   # testes de integração da API REST, BYOK e estáticos
+  test_cosmos_api.py            # testes de API, Range/whitelist e E2E Chromium da aba #cosmos
+  test_cosmos_engine.mjs        # testes unitários Node.js do motor 3D e áudio
   test_llm.py                   # testes do motor LLM, precedência, anti-SSRF e trava M-ANTI-ALUCINACAO
-  static/                       # interface editorial PWA com tema claro/escuro e Configurações BYOK (index.html, styles.css, app.js, manifest.json)
+  static/                       # interface editorial PWA incl. #cosmos (cosmos_engine.js, cosmos_audio.js, cosmos_prefs.js)
 espiritai.sh                    # lançador em 1 comando (compila se faltar e abre o navegador)
 .env.example                    # modelo opcional para LLM de servidor e flag ESPIRITAI_ALLOW_LOCAL_LLM_URL
 version.txt                     # versão atual do aplicativo (fonte única lida pelo backend)
@@ -120,8 +137,8 @@ conhecimento/
   index.md                    # gerado: python3 ferramentas/verificar.py --estrito --index
   log.md                      # histórico cronológico das revisões
   regras.md                   # convenções detalhadas do formato
-  conceitos/                  # C-* (56 conceitos controlados com termos_populares)
-  proposicoes/                # P-* (266 proposições literais ancoradas na Camada 0)
+  conceitos/                  # C-* (58 conceitos controlados com termos_populares)
+  proposicoes/                # P-* (285 proposições literais ancoradas na Camada 0)
   principios/                 # PR-* (45 princípios consolidados com incompativel_com)
   axiomas/                    # E* (estruturais), R* (revelação legados revogados)
   premissas/                  # O* (ponte empírica)
@@ -189,30 +206,36 @@ Saída do verificador estrito (`python3 ferramentas/verificar.py --estrito --ind
 
 ```
 EspiritAI — Relatório de verificação
-Camada 0 (fontes): obras=['AG', 'CI', 'ESE', 'LE', 'LM', 'OP', 'QEE', 'RE-1858', 'RE-1859', 'RE-1860', 'RE-1861', 'RE-1862', 'RE-1863', 'RE-1864', 'RE-1865', 'RE-1866', 'RE-1867', 'RE-1868', 'RE-1869'] | blocos=45525
-Camadas 1–4 (conhecimento): 418 nós | arestas: 421 (depends_on=23, suporte=264, relacoes=134)
-  Por tipo: {'Axioma': 29, 'Conceito': 56, 'Definicao': 4, 'Meta': 7, 'Premissa': 3, 'Principio': 45, 'Proposicao': 266, 'Teorema': 8}
-  Por status: {'aceito': 387, 'conjectura': 1, 'provado': 7, 'revogado': 23}
+Camada 0 (fontes): obras=['ACL', 'AG', 'CI', 'ESE', 'LE', 'LM', 'OP', 'QEE', 'RE-1858', 'RE-1859', 'RE-1860', 'RE-1861', 'RE-1862', 'RE-1863', 'RE-1864', 'RE-1865', 'RE-1866', 'RE-1867', 'RE-1868', 'RE-1869'] | blocos=46133
+Camadas 1–4 (conhecimento): 442 nós | arestas: 462 (depends_on=35, suporte=270, relacoes=157)
+  Por tipo: {'Axioma': 29, 'Conceito': 58, 'Definicao': 4, 'Meta': 7, 'Premissa': 3, 'Principio': 45, 'Proposicao': 285, 'Teorema': 11}
+  Por status: {'aceito': 408, 'conjectura': 1, 'provado': 10, 'revogado': 23}
 Camada 5 (verificacoes): 20 caso(s)
 OK
 ```
 
 Artefatos compilados (`python3 ferramentas/compilar.py`):
 
-- `build/espiritai.db`: `68.044,0 KB` (SQLite FTS5 + grafo, `PRAGMA integrity_check = ok`, `PRAGMA foreign_key_check = []`)
-- `build/grafo.json`: `311,7 KB` (`19` obras, `6.282` unidades, `45.525` blocos | `418` nós, `1.657` arestas | `20` verificações)
-- Suíte automatizada: **40/40 testes passando** (`21/21` em `ferramentas/`, `19/19` em `web/test_api.py` + `web/test_llm.py`) e `node --check web/static/app.js` **OK**.
+- `build/espiritai.db`: `69.096,0 KB` (SQLite FTS5 + grafo, `PRAGMA integrity_check = ok`, `PRAGMA foreign_key_check = []`)
+- `build/grafo.json`: `336,4 KB` (`20` obras, `6.453` unidades, `46.133` blocos | `442` nós, `1.780` arestas | `20` verificações)
+- Suíte automatizada: **59/59 testes Python passando** (`23/23` em `ferramentas/`, `25/25` em `web/`, `11/11` em `video/`), **8/8 testes Node.js** (`web/test_cosmos_engine.mjs`) e `node --check` **OK** nos 4 módulos em `web/static/`.
 
 Famílias de nós e destaques da expansão:
 
 - `M-*`, `T5`, `M2`: 7 meta-princípios e notas de limite (incluindo `M-HIERARQUIA`, `M-CUEE`, `M-FE-RACIOCINADA`, `M-CIENCIA` e `M-ANTI-ALUCINACAO`).
-- `C-*`: 56 conceitos controlados com `termos_populares` (Onda 4 adicionou 8 conceitos: perdão/reconciliação, indulgência, amor aos inimigos, orgulho/humildade, egoísmo, caridade moral e animais/princípio inteligente).
-- `P-*`: 266 proposições literais cobrindo as 5 obras do Pentateuco (`LE` P1–P4, `LM`, `ESE`, `CI` e `AG`; Onda 4 acrescentou 58 proposições, incluindo pluralidade dos mundos habitados em `ESE`/`AG`).
-- `PR-*`: 45 princípios consolidados com `incompativel_com` (Onda 4 adicionou 7 princípios e ampliou `PR-PLURALIDADE-MUNDOS`).
+- `C-*`: 58 conceitos controlados com `termos_populares` (incluindo `C-EXILIO-PLANETARIO` e `C-GOVERNADOR-PLANETARIO` em Nível 2).
+- `P-*`: 285 proposições literais cobrindo as 5 obras do Pentateuco (`LE`, `LM`, `ESE`, `CI`, `AG` — incluindo as 6 proposições cosmológicas `P-LE-0080-A`, `P-LE-0178-A`, `P-LE-0233-A`, `P-AG-C06-0015-A`, `P-AG-C11-0043-A` e `P-ESE-C03-0019-A`) e `ACL` em Nível 2 (`13` proposições).
+- `PR-*`: 45 princípios consolidados com `incompativel_com` (`PR-CRIACAO-LEIS-NATURAIS` e `PR-PLURALIDADE-MUNDOS` ampliados com as 6 proposições cosmológicas N1).
 - `E1–E6`: axiomas estruturais; `O1–O3`: premissas de ponte; `D1–D4`: definições.
 - `R*`: 23 axiomas de revelação legados (**revogados** com `substituido_por`).
-- `T1, T2, T3, T4, T6, T7, T8`: teoremas provados; `T4B`: conjectura ("Deus não tem fim").
+- `T1, T2, T3, T4, T6, T7, T8`: teoremas provados (N1); `T9–T11`: teoremas condicionais (N1 + N2); `T4B`: conjectura ("Deus não tem fim").
 - `V01–V20`: 20 casos de verificação em `verificacoes/piloto/` (`V01–V08` revisados com cruzamento multi-obra; `V09–V20` cobrindo obsessão/possessão, aborto, eutanásia, anjos/demônios, pena de morte, casamento/divórcio, fatalidade, superstições/talismãs, adivinhação/futuro, prece, passe/magnetismo e desigualdade social/propriedade).
+- **Aba `Cosmos 3D` (`#cosmos`) — *A Sinfonia das Moradas*:** experiência audiovisual procedural em 7 atos (`270s`) e 8 escalas astronômicas compartilhando um único manifesto (`video/roteiro_canone.json`) e um único motor WebGL2 `#version 300 es` zero-dependência (`web/static/cosmos_engine.js`, com fallback Canvas 2D), integrada aos endpoints `GET /api/cosmos/roteiro`, `GET /api/cosmos/status` e `GET /api/cosmos/midia/<recurso>` (whitelist fechada + `Range` `206`). Oferece transporte por ato, tela cheia, inspeção literal no `#drawer-sheet` ao clicar nos chips canônicos e **4 controles de toggle persistentes** (`localStorage`):
+  - `Rótulos & Legendas` (`ON` padrão / `OFF` modo contemplativo limpo);
+  - `Narração` (`OFF` padrão / `ON`, com síntese `pt-BR` offline via `libespeak-ng` no MP4/mídia pré-renderizada ou `speechSynthesis` na Web);
+  - `Referências` (`Nível 1 + 2 + Cosmologia` / `Apenas Nível 1 (Kardec)` / `Sem chips canônicos`);
+  - `Câmera Guiada` / `Câmera Livre 3D` (órbita e zoom interativos).
+- **Trilha sonora `CC0-1.0` e exportação MP4 multi-faixa:** `video/gerar_audio.py` sintetiza localmente (Python stdlib, sem amostras de terceiros) a trilha orquestral/espacial em `48 kHz` estéreo (`CC0-1.0`), a faixa opcional com narração `pt-BR` offline (`espeak-ng` / `libespeak-ng` com *ducking* `-7 dB`), as versões `.m4a` (`aac 192k`) e os 3 arquivos `.srt` (`poética`, `n1`, `completa`). `video/renderizar.py` gera o vídeo `.mp4` `H.264` determinístico sem texto queimado (2 faixas de áudio com a orquestral como padrão + 3 trilhas de legenda *soft* `mov_text` desligadas por padrão). Ver detalhes arquiteturais e medições de `S5` em [`docs/decisoes.md`](docs/decisoes.md).
 - **Motor LLM (`web/llm.py`):** diagnóstico claro e sanitizado de erros HTTP 401/403/404/429 (sem expor chaves/tokens), envio de credencial Gemini via header `x-goog-api-key` com normalização de prefixos `google/` e `models/`, hierarquia explícita entre Pentateuco (primário) e obras de apoio (`OP`, `QEE`, `RE-*`) no prompt, trava contextual `LE`/`QEE`/`OP` e bateria de testes offline + **validação live Gemini em `2026-12-22`**: chave `AQ.` vinculada a conta de serviço (novo padrão obrigatório do Google Cloud/AI Studio) autenticou com `HTTP 200` em `generativelanguage.googleapis.com` (`50` modelos disponíveis); `gemini-2.5-flash` retornou `HTTP 404` (*"no longer available to new users"*) recomendando **`gemini-3.5-flash-lite`**; bateria real em `passar_pelo_crivo(..., modo="llm")` contra `build/espiritai.db` validou 3 afirmações inéditas (perdão/vingança → `INCOMPATIVEL_DIRETO` `1,76s`, animais → `INCOMPATIVEL_DIRETO` `1,74s`, previsão de IA 2030 → `NAO_ABORDADO` `1,44s` sem alucinação) e `gemini-4-hydrogen` também validado em `8,01s`. *(Nota: nunca exponha ou versione `.env` ou `Dados.txt`.)*
 - **Configuração de LLM por usuário (BYOK no `localStorage`):** página de **Configurações** (`#config`) permitindo que cada visitante informe seu próprio provedor, API Key e modelo — persistidos apenas no navegador (`espiritai_llm_config`), com precedência estrita **`localStorage` > `.env` > modo local** (sem fallback silencioso para `.env` em caso de erro). Inclui catálogo com 7 opções (`Gemini`, `OpenAI`, `Anthropic`, `OpenRouter`, `Groq`, `DeepSeek` e `Personalizado / Ollama`), instruções por provedor, listagem dinâmica de modelos e teste de conexão usando exclusivamente a chave do usuário, além de alerta inicial dispensável (`espiritai_llm_banner_dismissed`, suprimido se `.env` estiver ativo) e proteção **anti-SSRF** (endpoints locais `localhost`/IPs privados bloqueados em servidores públicos).
 - **Tema claro/escuro e UX:** toggle de tema na toolbar com persistência em `localStorage` (`espiritai_theme`), aplicação antes da primeira pintura (anti-FOUC) e paleta adaptada para o grafo SVG; popover **“Sobre o EspiritAI”** exibindo a versão do app (`version.txt`) e link para as notas da release.
@@ -229,6 +252,9 @@ Teoremas provados, em resumo:
 | T6 | O Universo não é composto apenas de matéria |
 | T7 | O homem não provém de um único casal |
 | T8 | A inteligência não é atributo do princípio vital |
+| T9 | A transferência coletiva de Espíritos rebeldes de um mundo adiantado para um mundo menos adiantado não implica retrogradação espiritual *(condicional N1 + N2)* |
+| T10 | Espíritos exilados de um mundo mais adiantado para um orbe inferior conservam o saber adquirido e podem impulsionar o avanço intelectual e técnico do mundo receptor *(condicional N1 + N2)* |
+| T11 | Na transição de um mundo para categoria superior, a migração seletiva de Espíritos refratários preserva o progresso coletivo do orbe e mantém a oportunidade educativa em outro mundo compatível *(condicional N1 + N2)* |
 
 ---
 
@@ -240,11 +266,16 @@ python3 ferramentas/verificar.py --estrito --index # valida todas as camadas (0 
 python3 ferramentas/compilar.py                     # gera build/espiritai.db (SQLite FTS5) + build/grafo.json
 python3 ferramentas/buscar.py "alienígena"          # busca com expansão pelo grafo de conceitos
 python3 ferramentas/buscar.py --impacto P-LE-0001-B # análise de impacto via CTE recursiva SQL
+python3 video/gerar_audio.py                        # sintetiza trilha CC0-1.0, narração pt-BR (libespeak-ng), M4A e 3 SRTs em build/video/
+python3 video/renderizar.py --preset preview --gl-backend auto # renderiza preview 720p30 (auto tenta EGL antes de SwiftShader)
+python3 video/renderizar.py --preset master --gl-backend auto  # renderiza master 1080p60 multi-faixa em build/video/
 ./espiritai.sh                                      # inicia o app web (compila se faltar e abre http://127.0.0.1:8080)
 python3 web/servidor.py --port 8080                 # alternativa direta (sem abrir navegador)
-python3 -m unittest discover ferramentas -v         # executa a suíte do verificador, compilador e buscador (21 testes)
-python3 -m unittest web/test_api.py web/test_llm.py -v # executa testes de API, LLM, BYOK e trava anti-alucinação (19 testes)
-node --check web/static/app.js                      # valida sintaxe do frontend
+python3 -m unittest discover ferramentas -v         # executa a suíte do verificador, compilador e conhecimento Cosmos (23 testes)
+python3 -m unittest discover web -p "test_*.py" -v  # executa testes de API, LLM, BYOK e E2E Chromium #cosmos (25 testes)
+python3 -m unittest discover video -p "test_*.py" -v # executa testes de roteiro, áudio e render MP4/ffprobe (11 testes)
+node --check web/static/app.js && node --check web/static/cosmos_engine.js && node --check web/static/cosmos_audio.js && node --check web/static/cosmos_prefs.js
+node --test web/test_cosmos_engine.mjs              # executa testes unitários do motor 3D e controlador de áudio (8 testes)
 ```
 
 Fluxo para adicionar conhecimento:
@@ -284,5 +315,5 @@ Próximos passos sugeridos:
   independentemente da doutrina.
 - O repositório é versionado em git (`log.md` registra o histórico semântico das revisões do bundle).
 - A tradução do PDF pode conter erros de transcrição; o extrator `ferramentas/extrair_le.py` preserva o texto literal e registra qualquer correção de artefato de PDF em `fontes/LE/relatorio.txt`.
-- A Camada 0 cobre as 5 obras do Pentateuco (`11.675` blocos; `fontes/LE/` preservado intencionalmente na edição Guillon Ribeiro de 338 p. para manter integridade das referências auditadas; `LM`, `ESE`, `CI` e `AG` provêm das edições FEB de 4/2026) e as 14 obras de apoio histórico de Allan Kardec (`OP`, `QEE` e `RE-1858`–`RE-1869`: `33.850` blocos), totalizando `45.525` blocos em `19` obras. As Camadas 1–3 trazem Ondas 1–4 (`56` conceitos, `266` proposições, `45` princípios) e a Camada 5 traz `20` casos auditados (`V01–V20`). O detalhamento fino por capítulo e a eventual reextração controlada do `LE` FEB 2026 (528 p.) ficam para etapas futuras (ver `docs/decisoes.md`).
+- A Camada 0 cobre as 5 obras do Pentateuco (`11.675` blocos; `fontes/LE/` preservado intencionalmente na edição Guillon Ribeiro de 338 p. para manter integridade das referências auditadas; `LM`, `ESE`, `CI` e `AG` provêm das edições FEB de 4/2026), as 14 obras de apoio histórico de Allan Kardec (`OP`, `QEE` e `RE-1858`–`RE-1869`: `33.850` blocos) e a obra complementar de Nível 2 *A Caminho da Luz* (`ACL`: `608` blocos), totalizando `46.133` blocos em `20` obras. As Camadas 1–4 reúnem `442` nós (`58` conceitos, `285` proposições, `45` princípios, `11` teoremas) e a Camada 5 traz `20` casos auditados (`V01–V20`). O detalhamento fino por capítulo e a eventual reextração controlada do `LE` FEB 2026 (528 p.) ficam para etapas futuras (ver `docs/decisoes.md`).
 - A bateria de LLM (`web/test_llm.py`) valida offline o comportamento de prompt multi-obra, header `x-goog-api-key`, diagnósticos HTTP e trava `M-ANTI-ALUCINACAO`; a integração live contra `generativelanguage.googleapis.com` foi validada em `2026-12-22` com `gemini-3.5-flash-lite` e `gemini-4-hydrogen` usando chave `AQ.` vinculada a conta de serviço (`gemini-2.5-flash` deixou de estar disponível para novos usuários).
