@@ -195,7 +195,7 @@ Artefatos compilados (`python3 ferramentas/compilar.py`):
 
 - `build/espiritai.db`: `68.044,0 KB` (SQLite FTS5 + grafo, `PRAGMA integrity_check = ok`, `PRAGMA foreign_key_check = []`)
 - `build/grafo.json`: `311,7 KB` (`19` obras, `6.282` unidades, `45.525` blocos | `418` nós, `1.657` arestas | `20` verificações)
-- Suíte automatizada: **36/36 testes passando** (`21/21` em `ferramentas/`, `15/15` em `web/test_api.py` + `web/test_llm.py`) e `node --check web/static/app.js` **OK**.
+- Suíte automatizada: **40/40 testes passando** (`21/21` em `ferramentas/`, `19/19` em `web/test_api.py` + `web/test_llm.py`) e `node --check web/static/app.js` **OK**.
 
 Famílias de nós e destaques da expansão:
 
@@ -234,7 +234,7 @@ python3 ferramentas/buscar.py --impacto P-LE-0001-B # análise de impacto via CT
 ./espiritai.sh                                      # inicia o app web (compila se faltar e abre http://127.0.0.1:8080)
 python3 web/servidor.py --port 8080                 # alternativa direta (sem abrir navegador)
 python3 -m unittest discover ferramentas -v         # executa a suíte do verificador, compilador e buscador (21 testes)
-python3 -m unittest web/test_api.py web/test_llm.py -v # executa testes de API, LLM e trava anti-alucinação (15 testes)
+python3 -m unittest web/test_api.py web/test_llm.py -v # executa testes de API, LLM, BYOK e trava anti-alucinação (19 testes)
 node --check web/static/app.js                      # valida sintaxe do frontend
 ```
 

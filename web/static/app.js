@@ -1,9 +1,16 @@
 /* EspiritAI MVP (Fase 5) — Interface Editorial em ES Modules sem dependências externas */
 
+const STORAGE_KEY_LLM_CONFIG = "espiritai_llm_config";
+const STORAGE_KEY_LLM_BANNER_DISMISSED = "espiritai_llm_banner_dismissed";
+const CUSTOM_MODEL_VALUE = "__custom__";
+
 const state = {
   tab: "crivo",
   resumo: null,
   llmStatus: null,
+  llmProviders: [],
+  permiteUrlLocal: false,
+  fetchedModelsByProvider: {},
   verificacoes: [],
   todosNos: [],
   activeCrivo: null,
@@ -135,6 +142,120 @@ function formatLocation(unidade) {
   return partes.filter(Boolean).join(" · ");
 }
 
+/* ==================== CONFIGURAÇÃO LLM (LOCALSTORAGE) ==================== */
+function loadUserLlmConfig() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_LLM_CONFIG);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (!obj || typeof obj !== "object") return null;
+    const provider = String(obj.provider || "").trim().toLowerCase();
+    const model = String(obj.model || "").trim();
+    const api_key = String(obj.api_key || "").trim();
+    const base_url = String(obj.base_url || "").trim();
+    if (!provider || !model) return null;
+    return { provider, model, api_key, base_url };
+  } catch (_) {
+    return null;
+  }
+}
+
+function hasValidUserLlmConfig() {
+  const cfg = loadUserLlmConfig();
+  if (!cfg) return false;
+  if (cfg.provider === "custom") {
+    if (!cfg.base_url) return false;
+    try {
+      const u = new URL(cfg.base_url);
+      const isLocal = ["localhost", "127.0.0.1", "[::1]", "::1"].includes(u.hostname.toLowerCase());
+      return Boolean(cfg.api_key || (isLocal && state.permiteUrlLocal));
+    } catch (_) {
+      return false;
+    }
+  }
+  return Boolean(cfg.api_key);
+}
+
+function saveUserLlmConfig(cfg) {
+  const clean = {
+    provider: String(cfg.provider || "").trim().toLowerCase(),
+    model: String(cfg.model || "").trim(),
+    api_key: String(cfg.api_key || "").trim(),
+    base_url: String(cfg.base_url || "").trim(),
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY_LLM_CONFIG, JSON.stringify(clean));
+  } catch (_) {
+    throw new Error("Não foi possível salvar no localStorage deste navegador.");
+  }
+  return clean;
+}
+
+function clearUserLlmConfig() {
+  try {
+    localStorage.removeItem(STORAGE_KEY_LLM_CONFIG);
+  } catch (_) {}
+}
+
+function isLlmBannerDismissed() {
+  try {
+    return localStorage.getItem(STORAGE_KEY_LLM_BANNER_DISMISSED) === "1";
+  } catch (_) {
+    return false;
+  }
+}
+
+function dismissLlmBanner() {
+  try {
+    localStorage.setItem(STORAGE_KEY_LLM_BANNER_DISMISSED, "1");
+  } catch (_) {}
+  updateLlmBannerVisibility();
+}
+
+function getEffectiveLlmInfo() {
+  const userCfg = loadUserLlmConfig();
+  if (userCfg && hasValidUserLlmConfig()) {
+    const meta = getProviderMeta(userCfg.provider);
+    return {
+      disponivel: true,
+      origem: "usuario",
+      provedor: meta?.nome || userCfg.provider,
+      provedor_id: userCfg.provider,
+      modelo: userCfg.model,
+    };
+  }
+  if (state.llmStatus?.disponivel) {
+    return {
+      disponivel: true,
+      origem: "env",
+      provedor: state.llmStatus.provedor,
+      provedor_id: state.llmStatus.provedor,
+      modelo: state.llmStatus.modelo,
+    };
+  }
+  return {
+    disponivel: false,
+    origem: null,
+    provedor: null,
+    provedor_id: null,
+    modelo: null,
+  };
+}
+
+function getProviderMeta(providerId) {
+  return state.llmProviders.find((p) => p.id === providerId) || state.llmProviders[0] || null;
+}
+
+function updateLlmBannerVisibility() {
+  const banner = document.getElementById("llm-setup-banner");
+  if (!banner) return;
+  const deveExibir =
+    !hasValidUserLlmConfig() &&
+    !state.llmStatus?.disponivel &&
+    !isLlmBannerDismissed();
+  banner.hidden = !deveExibir;
+}
+
 /* ==================== NAVEGAÇÃO ==================== */
 function switchTab(tab, opts = {}) {
   state.tab = tab;
@@ -143,7 +264,7 @@ function switchTab(tab, opts = {}) {
     el.hidden = !active;
     el.classList.toggle("active", active);
   });
-  document.querySelectorAll(".nav-tab, .mobile-nav-btn").forEach((btn) => {
+  document.querySelectorAll(".nav-tab, .mobile-nav-btn, #settings-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tab);
   });
   if (!opts.skipHash) {
@@ -154,6 +275,9 @@ function switchTab(tab, opts = {}) {
   }
   if (tab === "grafo" && !state.graph.data) {
     loadGraph(state.graph.foco, state.graph.profundidade);
+  }
+  if (tab === "config") {
+    renderConfigView();
   }
 }
 
@@ -187,35 +311,58 @@ function renderBasePopover() {
       <strong>Proposições:</strong> ${esc(state.resumo.por_tipo.Proposicao || 0)}
     </p>
     <p class="muted-sm" style="margin-top:8px;font-size:11.5px;">
-      <strong>Motor:</strong> ${state.llmStatus?.disponivel ? `LLM (${esc(state.llmStatus.provedor)} · ${esc(state.llmStatus.modelo)})` : "Local (V01–V20 + FTS5/grafo)"}
+      <strong>Motor:</strong> ${(() => {
+        const eff = getEffectiveLlmInfo();
+        if (!eff.disponivel) return "Local (V01–V20 + FTS5/grafo)";
+        return eff.origem === "usuario"
+          ? `LLM · sua chave (${esc(eff.provedor)} · ${esc(eff.modelo)})`
+          : `LLM · servidor (${esc(eff.provedor)} · ${esc(eff.modelo)})`;
+      })()}
     </p>
   `;
 }
 
 function updateLlmStatusUI() {
   const pill = document.getElementById("llm-status-pill");
-  if (!pill) return;
-  if (state.llmStatus?.disponivel) {
-    pill.textContent = `LLM ativo: ${state.llmStatus.modelo}`;
-    pill.style.color = "var(--compatible-ink)";
-  } else {
-    pill.textContent = "Motor local (sem LLM configurado)";
-    pill.style.color = "var(--ink-secondary)";
+  const dot = document.getElementById("settings-dot");
+  const mobileDot = document.getElementById("mobile-settings-dot");
+  const eff = getEffectiveLlmInfo();
+  if (dot) dot.hidden = eff.origem !== "usuario";
+  if (mobileDot) mobileDot.hidden = eff.origem !== "usuario";
+  if (pill) {
+    if (eff.origem === "usuario") {
+      pill.textContent = `LLM ativo (sua chave): ${eff.modelo}`;
+      pill.style.color = "var(--compatible-ink)";
+    } else if (eff.origem === "env") {
+      pill.textContent = `LLM ativo (servidor): ${eff.modelo}`;
+      pill.style.color = "var(--compatible-ink)";
+    } else {
+      pill.textContent = "Motor local · Configurar API Key";
+      pill.style.color = "var(--ink-secondary)";
+    }
   }
+  updateLlmBannerVisibility();
+  updateConfigStatusUI();
 }
 
 function openHelpGuide() {
-  const llm = state.llmStatus;
+  const eff = getEffectiveLlmInfo();
+  const motorTexto = eff.origem === "usuario"
+    ? `LLM ativo com sua chave própria (${eff.provedor} · ${eff.modelo}) salva neste navegador.`
+    : (eff.origem === "env"
+      ? `LLM ativo pela configuração do servidor (${eff.provedor} · ${eff.modelo}).`
+      : "Nenhum LLM configurado. O EspiritAI funciona normalmente em modo local (casos V01–V20 + busca FTS5/grafo).");
   const html = `
     <div class="help-guide">
       <h4>O que é o EspiritAI?</h4>
       <p>É um crivo racional sobre o Pentateuco Espírita (LE, LM, ESE, CI, AG) e obras de apoio de Allan Kardec (OP, QEE e Revista Espírita 1858–1869). Ele não dá respostas dogmáticas: toda afirmação avaliada aponta para o texto literal exato, com a pergunta original.</p>
 
-      <h4>As 3 abas</h4>
+      <h4>As abas</h4>
       <ul>
         <li><strong>Passar pelo Crivo:</strong> cole uma frase, pergunta ou notícia e veja o veredito (ou triagem local) dividido em afirmações atômicas (<span class="mono-inline">A1</span>, <span class="mono-inline">A2</span>…).</li>
         <li><strong>Explorar &amp; Buscar:</strong> pesquise diretamente por palavras, termos populares (ex.: <em>alienígena</em>, <em>panteísmo</em>) ou filtre por obra, voz e camada.</li>
         <li><strong>Grafo de Princípios:</strong> navegue pelas relações entre meta-princípios, princípios, conceitos e proposições — e rode a <strong>Análise de impacto</strong> para ver o que depende de cada nó.</li>
+        <li><strong>Configurações (ícone ⚙):</strong> registre sua própria chave de API e modelo (salvos apenas no <span class="mono-inline">localStorage</span> do navegador), com instruções para cada provedor.</li>
       </ul>
 
       <h4>O que significam os selos de veredito</h4>
@@ -227,11 +374,11 @@ function openHelpGuide() {
         <li>${badgeVeredito("NAO_ABORDADO")}<span>Sem base suficiente no acervo compilado atual.</span></li>
       </ul>
 
-      <h4>Motor atual e LLM opcional (Fase 5b)</h4>
-      <p>${esc(llm?.mensagem || "Modo local ativo.")}</p>
-      <p>Para abrir o app sempre com um único comando no terminal:</p>
+      <h4>Motor atual e LLM opcional (BYOK)</h4>
+      <p>${esc(motorTexto)}</p>
+      <p>Para habilitar análise profunda de textos livres sem usar créditos do servidor, clique no ícone de engrenagem e informe sua própria chave (Gemini, OpenAI, Anthropic, OpenRouter, Groq, DeepSeek ou endpoint compatível). A trava anti-alucinação (<span class="mono-inline">M-ANTI-ALUCINACAO</span>) valida todo <span class="mono-inline">bloco_id</span> contra o SQLite.</p>
+      <p>Para executar o app localmente com um único comando no terminal:</p>
       <code class="help-code">./espiritai.sh</code>
-      <p>Para habilitar análise profunda de textos livres via OpenAI, Anthropic, Gemini ou Ollama local, copie <span class="mono-inline">.env.example</span> para <span class="mono-inline">.env</span> e preencha apenas um provedor. A trava anti-alucinação (<span class="mono-inline">M-ANTI-ALUCINACAO</span>) valida todo <span class="mono-inline">bloco_id</span> contra o SQLite.</p>
     </div>
   `;
   openDrawer("Guia rápido do EspiritAI", html);
@@ -575,7 +722,11 @@ async function runCrivo(texto) {
   const modo = document.getElementById("crivo-mode")?.value || "auto";
   wrap.innerHTML = `<div class="card"><div class="loading-state">Analisando coerência na base compilada…</div></div>`;
   try {
-    const res = await apiPost("/api/crivo", { texto: limpo, modo });
+    const payload = { texto: limpo, modo };
+    if (modo !== "local" && hasValidUserLlmConfig()) {
+      payload.llm_config = loadUserLlmConfig();
+    }
+    const res = await apiPost("/api/crivo", payload);
     renderCrivoResult(res);
   } catch (err) {
     wrap.innerHTML = `<div class="card"><div class="empty-state">Erro na análise: ${esc(err.message)}</div></div>`;
@@ -1114,6 +1265,283 @@ async function loadGraph(foco, profundidade = "1") {
   }
 }
 
+/* ==================== ABA 4: CONFIGURAÇÕES DE LLM ==================== */
+function setConfigFeedback(msg, kind = "info") {
+  const box = document.getElementById("cfg-feedback");
+  if (!box) return;
+  if (!msg) {
+    box.hidden = true;
+    box.textContent = "";
+    box.className = "cfg-feedback";
+    return;
+  }
+  box.hidden = false;
+  box.textContent = msg;
+  box.className = `cfg-feedback ${kind === "ok" ? "is-ok" : kind === "err" ? "is-err" : kind === "warn" ? "is-warn" : ""}`;
+}
+
+function updateConfigStatusUI() {
+  const box = document.getElementById("cfg-status-box");
+  const badge = document.getElementById("cfg-active-badge");
+  const eff = getEffectiveLlmInfo();
+  if (badge) {
+    if (eff.origem === "usuario") {
+      badge.className = "badge badge-compatible";
+      badge.textContent = `Ativo (sua chave): ${eff.modelo}`;
+    } else if (eff.origem === "env") {
+      badge.className = "badge badge-primary-soft";
+      badge.textContent = `Ativo (servidor): ${eff.modelo}`;
+    } else {
+      badge.className = "badge badge-soft";
+      badge.textContent = "Sem LLM (modo local)";
+    }
+  }
+  if (!box) return;
+  if (eff.origem === "usuario") {
+    box.className = "config-status-box is-user";
+    box.innerHTML = `<strong>Usando sua chave (localStorage):</strong> ${esc(eff.provedor)} · <span class="mono-inline">${esc(eff.modelo)}</span>. Esta configuração tem prioridade sobre o <span class="mono-inline">.env</span> do servidor.`;
+  } else if (eff.origem === "env") {
+    box.className = "config-status-box is-env";
+    box.innerHTML = `<strong>Usando configuração do servidor (.env):</strong> ${esc(eff.provedor)} · <span class="mono-inline">${esc(eff.modelo)}</span>. Se você salvar uma chave própria abaixo, ela terá prioridade.`;
+  } else {
+    box.className = "config-status-box";
+    box.innerHTML = `<strong>Nenhum LLM ativo:</strong> o EspiritAI opera em modo local (casos auditados V01–V20 + triagem FTS5 e grafo). Configure sua chave abaixo para habilitar análise livre com IA.`;
+  }
+}
+
+function renderProviderGuide(providerId) {
+  const guide = document.getElementById("cfg-provider-guide");
+  if (!guide) return;
+  const meta = getProviderMeta(providerId);
+  if (!meta) {
+    guide.innerHTML = `<p class="muted-sm">Não foi possível carregar o catálogo de provedores.</p>`;
+    return;
+  }
+  const linkBtn = meta.url_chaves
+    ? `<a href="${esc(meta.url_chaves)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Obter API Key ↗</a>`
+    : "";
+  const passosHtml = (meta.passos || []).map((p) => `<li>${esc(p)}</li>`).join("");
+  guide.innerHTML = `
+    <div class="guide-provider-head">
+      <div>
+        <span class="badge badge-gold">Guia do provedor</span>
+        <h3 class="serif-title" style="font-size:21px;margin:6px 0 2px">${esc(meta.nome)}</h3>
+        <p class="muted-sm" style="margin:0">Formato esperado: <span class="mono-inline">${esc(meta.prefixo_chave)}</span></p>
+      </div>
+      ${linkBtn}
+    </div>
+    <ol class="guide-steps">${passosHtml}</ol>
+    <div class="guide-cost-note"><strong>Custo / acesso:</strong> ${esc(meta.nota_custo)}</div>
+  `;
+}
+
+function populateModelSelect(providerId, selectedModel = "") {
+  const select = document.getElementById("cfg-model-select");
+  const customGroup = document.getElementById("cfg-custom-model-group");
+  const customInput = document.getElementById("cfg-custom-model");
+  if (!select) return;
+
+  const meta = getProviderMeta(providerId);
+  const fetched = state.fetchedModelsByProvider[providerId] || [];
+  const merged = [];
+  const seen = new Set();
+
+  for (const m of [...(meta?.modelos || []), ...fetched]) {
+    if (!m?.id || seen.has(m.id)) continue;
+    seen.add(m.id);
+    merged.push(m);
+  }
+
+  const targetModel = selectedModel || meta?.modelo_padrao || "";
+  const inList = merged.some((m) => m.id === targetModel);
+
+  select.innerHTML =
+    merged.map((m) => `<option value="${esc(m.id)}">${esc(m.label || m.id)}</option>`).join("") +
+    `<option value="${CUSTOM_MODEL_VALUE}">Outro modelo (digitar manualmente)…</option>`;
+
+  if (targetModel && inList) {
+    select.value = targetModel;
+    customGroup.hidden = true;
+  } else if (targetModel) {
+    select.value = CUSTOM_MODEL_VALUE;
+    customInput.value = targetModel;
+    customGroup.hidden = false;
+  } else if (merged.length) {
+    select.value = merged[0].id;
+    customGroup.hidden = true;
+  } else {
+    select.value = CUSTOM_MODEL_VALUE;
+    customGroup.hidden = false;
+  }
+}
+
+function syncProviderFields(providerId, opts = {}) {
+  const meta = getProviderMeta(providerId);
+  const baseUrlGroup = document.getElementById("cfg-base-url-group");
+  const baseUrlHint = document.getElementById("cfg-base-url-hint");
+  const keyHint = document.getElementById("cfg-key-hint");
+  if (!meta) return;
+
+  baseUrlGroup.hidden = !meta.usa_base_url;
+  if (meta.usa_base_url) {
+    baseUrlHint.textContent = state.permiteUrlLocal
+      ? "Este servidor está em ambiente local: aceita Ollama (http://localhost:11434/v1) sem chave ou endpoints HTTPS externos."
+      : "Servidor público: por segurança (anti-SSRF), apenas endpoints HTTPS públicos são permitidos (localhost e IPs privados são bloqueados).";
+  }
+  keyHint.textContent = meta.prefixo_chave ? `(${meta.prefixo_chave})` : "";
+
+  populateModelSelect(providerId, opts.model || "");
+  renderProviderGuide(providerId);
+}
+
+function renderConfigView() {
+  const provSelect = document.getElementById("cfg-provider");
+  const keyInput = document.getElementById("cfg-api-key");
+  const urlInput = document.getElementById("cfg-base-url");
+  const clearBtn = document.getElementById("cfg-clear-btn");
+  if (!provSelect) return;
+
+  if (!state.llmProviders.length) {
+    setConfigFeedback("Catálogo de provedores ainda não carregado. Verifique a conexão com a API.", "warn");
+    updateConfigStatusUI();
+    return;
+  }
+
+  provSelect.innerHTML = state.llmProviders
+    .map((p) => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`)
+    .join("");
+
+  const saved = loadUserLlmConfig();
+  const initialProvider = saved && getProviderMeta(saved.provider) ? saved.provider : state.llmProviders[0].id;
+  provSelect.value = initialProvider;
+  keyInput.value = saved?.api_key || "";
+  urlInput.value = saved?.base_url || "";
+  if (clearBtn) clearBtn.disabled = !saved;
+
+  syncProviderFields(initialProvider, { model: saved?.model || "" });
+  updateConfigStatusUI();
+}
+
+function readConfigFormValues({ requireModel = true } = {}) {
+  const provider = document.getElementById("cfg-provider").value;
+  const api_key = document.getElementById("cfg-api-key").value.trim();
+  const base_url = document.getElementById("cfg-base-url").value.trim();
+  const modelSel = document.getElementById("cfg-model-select").value;
+  const customModel = document.getElementById("cfg-custom-model").value.trim();
+  const model = modelSel === CUSTOM_MODEL_VALUE ? customModel : modelSel;
+  const meta = getProviderMeta(provider);
+
+  if (!provider || !meta) throw new Error("Selecione um provedor válido.");
+  if (provider === "custom") {
+    if (!base_url) throw new Error("Informe a URL base do endpoint personalizado.");
+    try {
+      const u = new URL(base_url);
+      const isLocal = ["localhost", "127.0.0.1", "[::1]", "::1"].includes(u.hostname.toLowerCase());
+      if (isLocal && !state.permiteUrlLocal) {
+        throw new Error("Endereços locais (localhost) estão bloqueados neste servidor público.");
+      }
+      if (!isLocal && !api_key) {
+        throw new Error("Informe a API Key para endpoints personalizados externos.");
+      }
+    } catch (err) {
+      if (err.message.includes("localhost") || err.message.includes("API Key")) throw err;
+      throw new Error("URL base inválida. Informe um endereço completo (ex.: https://api.exemplo.com/v1).");
+    }
+  } else if (!api_key) {
+    throw new Error(`Informe sua API Key para ${meta.nome}.`);
+  }
+
+  if (requireModel && !model) {
+    throw new Error("Selecione ou digite um nome de modelo.");
+  }
+
+  return { provider, api_key, base_url: provider === "custom" ? base_url : "", model };
+}
+
+async function handleFetchModels() {
+  const btn = document.getElementById("cfg-fetch-models-btn");
+  let cfg;
+  try {
+    cfg = readConfigFormValues({ requireModel: false });
+  } catch (err) {
+    setConfigFeedback(err.message, "err");
+    return;
+  }
+  const prevModel = document.getElementById("cfg-model-select").value === CUSTOM_MODEL_VALUE
+    ? document.getElementById("cfg-custom-model").value.trim()
+    : document.getElementById("cfg-model-select").value;
+
+  btn.disabled = true;
+  btn.textContent = "Buscando modelos…";
+  setConfigFeedback("Consultando lista de modelos com sua chave (operação gratuita)…", "info");
+  try {
+    const res = await apiPost("/api/llm/modelos", cfg);
+    state.fetchedModelsByProvider[cfg.provider] = res.modelos || [];
+    populateModelSelect(cfg.provider, prevModel);
+    setConfigFeedback(
+      `${res.modelos.length} modelo(s) carregado(s) diretamente da sua conta${res.total > res.modelos.length ? ` (de ${res.total})` : ""}. Escolha um na lista acima e salve.`,
+      "ok"
+    );
+  } catch (err) {
+    setConfigFeedback(`Não foi possível listar modelos: ${err.message}`, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Buscar modelos da minha chave";
+  }
+}
+
+async function handleTestConnection() {
+  const btn = document.getElementById("cfg-test-btn");
+  let cfg;
+  try {
+    cfg = readConfigFormValues({ requireModel: true });
+  } catch (err) {
+    setConfigFeedback(err.message, "err");
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Testando…";
+  setConfigFeedback("Verificando autenticação e disponibilidade do modelo…", "info");
+  try {
+    const res = await apiPost("/api/llm/testar", cfg);
+    setConfigFeedback(res.mensagem || "Conexão validada.", res.ok ? "ok" : "warn");
+  } catch (err) {
+    setConfigFeedback(`Falha no teste: ${err.message}`, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Testar conexão";
+  }
+}
+
+function handleSaveConfig(ev) {
+  ev.preventDefault();
+  try {
+    const cfg = readConfigFormValues({ requireModel: true });
+    saveUserLlmConfig(cfg);
+    document.getElementById("cfg-clear-btn").disabled = false;
+    updateLlmStatusUI();
+    renderBasePopover();
+    setConfigFeedback(
+      `Configuração salva neste navegador: ${getProviderMeta(cfg.provider)?.nome || cfg.provider} · ${cfg.model}. Ela já tem prioridade sobre o .env do servidor.`,
+      "ok"
+    );
+    showToast("Configuração de LLM salva no navegador.");
+  } catch (err) {
+    setConfigFeedback(err.message, "err");
+  }
+}
+
+function handleClearConfig() {
+  clearUserLlmConfig();
+  document.getElementById("cfg-api-key").value = "";
+  document.getElementById("cfg-base-url").value = "";
+  document.getElementById("cfg-clear-btn").disabled = true;
+  updateLlmStatusUI();
+  renderBasePopover();
+  setConfigFeedback("Configuração removida deste navegador. O app voltou para o padrão do servidor (.env ou modo local).", "info");
+  showToast("Chave removida deste navegador.");
+}
+
 /* ==================== EVENTOS & PAN/ZOOM ==================== */
 function bindEvents() {
   // Troca de abas (desktop + mobile)
@@ -1215,12 +1643,32 @@ function bindEvents() {
     }
   });
 
-  // Help guide & onboarding
+  // Help guide, onboarding & LLM banner
   document.getElementById("help-btn").addEventListener("click", openHelpGuide);
   document.getElementById("onboarding-dismiss-btn").addEventListener("click", () => {
     document.getElementById("onboarding-card").hidden = true;
     try { localStorage.setItem("espiritai_onboarding_hidden", "1"); } catch (_) {}
   });
+  document.getElementById("llm-banner-dismiss-btn")?.addEventListener("click", dismissLlmBanner);
+
+  // Configurações de LLM (BYOK)
+  document.getElementById("cfg-provider")?.addEventListener("change", (ev) => {
+    setConfigFeedback("");
+    syncProviderFields(ev.target.value, { model: "" });
+  });
+  document.getElementById("cfg-model-select")?.addEventListener("change", (ev) => {
+    document.getElementById("cfg-custom-model-group").hidden = ev.target.value !== CUSTOM_MODEL_VALUE;
+  });
+  document.getElementById("cfg-toggle-key-btn")?.addEventListener("click", (ev) => {
+    const inp = document.getElementById("cfg-api-key");
+    const showing = inp.type === "text";
+    inp.type = showing ? "password" : "text";
+    ev.target.textContent = showing ? "Mostrar" : "Ocultar";
+  });
+  document.getElementById("cfg-fetch-models-btn")?.addEventListener("click", handleFetchModels);
+  document.getElementById("cfg-test-btn")?.addEventListener("click", handleTestConnection);
+  document.getElementById("cfg-form")?.addEventListener("submit", handleSaveConfig);
+  document.getElementById("cfg-clear-btn")?.addEventListener("click", handleClearConfig);
 
   // Base popover
   document.getElementById("base-pill-btn").addEventListener("click", () => {
@@ -1380,19 +1828,23 @@ async function init() {
   renderCrivoExamples();
   bindEvents();
   try {
-    const [resumo, verifs, nos] = await Promise.all([
+    const [resumo, verifs, nos, catalogo] = await Promise.all([
       apiGet("/api/saude"),
       apiGet("/api/verificacoes"),
       apiGet("/api/nos?limite=500"),
+      apiGet("/api/llm/provedores"),
     ]);
     state.resumo = resumo;
     state.llmStatus = resumo.llm || null;
+    state.llmProviders = catalogo.provedores || [];
+    state.permiteUrlLocal = Boolean(catalogo.permite_url_local ?? resumo.llm?.permite_url_local);
     state.verificacoes = verifs.verificacoes || [];
     state.todosNos = nos.nos || [];
     renderBasePopover();
     updateLlmStatusUI();
   } catch (err) {
     showToast(`Erro ao conectar à API: ${err.message}`);
+    updateLlmStatusUI();
   }
 
   let hideOnboarding = false;
@@ -1404,7 +1856,7 @@ async function init() {
   document.getElementById("onboarding-card").hidden = hideOnboarding;
 
   const hashTab = window.location.hash.replace("#", "");
-  if (["crivo", "explorar", "grafo"].includes(hashTab)) {
+  if (["crivo", "explorar", "grafo", "config"].includes(hashTab)) {
     switchTab(hashTab, { skipHash: true });
   }
   // Abre o caso V03 como demonstração inicial auditada (igual ao protótipo Stitch)

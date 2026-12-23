@@ -55,6 +55,13 @@
       </nav>
 
       <div class="base-pill-wrap">
+        <button type="button" class="icon-help-btn icon-settings-btn" id="settings-btn" data-tab="config" aria-label="Configurações de LLM e API Key" title="Configurações de IA">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="settings-dot" id="settings-dot" hidden aria-hidden="true"></span>
+        </button>
         <button type="button" class="icon-help-btn" id="help-btn" aria-label="Como usar o EspiritAI" title="Como usar">?</button>
         <button type="button" class="base-pill" id="base-pill-btn" aria-expanded="false" aria-controls="base-popover">
           <span class="status-dot" aria-hidden="true"></span>
@@ -93,10 +100,28 @@
             </div>
           </div>
 
+          <div class="llm-banner" id="llm-setup-banner" role="alert" hidden>
+            <div class="llm-banner-content">
+              <span class="llm-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                </svg>
+              </span>
+              <div class="llm-banner-text">
+                <strong>Ative a análise livre com sua própria chave de API</strong>
+                <span>O EspiritAI já funciona offline com casos auditados (V01–V20) e busca nos livros. Para análises profundas de textos livres com IA, informe sua chave de API — ela fica salva apenas no seu navegador.</span>
+              </div>
+            </div>
+            <div class="llm-banner-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="llm-banner-config-btn" data-tab="config">Configurar API Key</button>
+              <button type="button" class="onboarding-dismiss" id="llm-banner-dismiss-btn" aria-label="Dispensar aviso de API Key">Agora não ✕</button>
+            </div>
+          </div>
+
           <div class="card card-input">
             <div class="card-header-row">
               <label for="crivo-input" class="card-label-title">Proposição, notícia ou trecho para avaliação</label>
-              <span class="meta-hint" id="llm-status-pill">Motor: Local</span>
+              <button type="button" class="meta-hint llm-status-btn" id="llm-status-pill" data-tab="config" title="Abrir configurações de IA">Motor: Local</button>
             </div>
             <textarea
               id="crivo-input"
@@ -264,6 +289,81 @@
         </aside>
       </div>
     </section>
+    <!-- ==================== ABA 4: CONFIGURAÇÕES DE LLM ==================== -->
+    <section id="view-config" class="view" aria-label="Configurações de IA e API Key" hidden>
+      <div class="config-shell">
+        <div class="config-head">
+          <div>
+            <h1 class="serif-title config-title">Configurações de IA (LLM)</h1>
+            <p class="muted-sm">Use sua própria chave de API e escolha o provedor e modelo desejados. Tudo é salvo localmente no seu navegador (<span class="mono-inline">localStorage</span>).</p>
+          </div>
+          <span class="badge badge-soft" id="cfg-active-badge">Motor: Local</span>
+        </div>
+
+        <div class="config-grid">
+          <form class="card config-form-card" id="cfg-form" autocomplete="off" novalidate>
+            <div class="config-status-box" id="cfg-status-box"></div>
+
+            <div class="form-field">
+              <label for="cfg-provider" class="form-label">Provedor</label>
+              <select id="cfg-provider" class="form-control"></select>
+            </div>
+
+            <div class="form-field" id="cfg-base-url-group" hidden>
+              <label for="cfg-base-url" class="form-label">URL base (compatível com OpenAI)</label>
+              <input id="cfg-base-url" type="url" class="form-control mono-input" placeholder="https://api.exemplo.com/v1" spellcheck="false" autocomplete="off">
+              <p class="form-hint" id="cfg-base-url-hint"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="cfg-api-key" class="form-label">
+                API Key
+                <span class="form-label-note" id="cfg-key-hint"></span>
+              </label>
+              <div class="input-with-action">
+                <input id="cfg-api-key" type="password" class="form-control mono-input" placeholder="Cole sua chave de API aqui..." spellcheck="false" autocomplete="new-password">
+                <button type="button" class="btn btn-ghost btn-sm" id="cfg-toggle-key-btn" aria-label="Mostrar ou ocultar chave">Mostrar</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <div class="form-label-row">
+                <label for="cfg-model-select" class="form-label">Modelo</label>
+                <button type="button" class="link-btn" id="cfg-fetch-models-btn">Buscar modelos da minha chave</button>
+              </div>
+              <select id="cfg-model-select" class="form-control"></select>
+            </div>
+
+            <div class="form-field" id="cfg-custom-model-group" hidden>
+              <label for="cfg-custom-model" class="form-label">Nome do modelo personalizado</label>
+              <input id="cfg-custom-model" type="text" class="form-control mono-input" placeholder="ex.: gemini-3.5-flash-lite ou llama3.1" spellcheck="false" autocomplete="off">
+            </div>
+
+            <div class="cfg-feedback" id="cfg-feedback" role="status" aria-live="polite" hidden></div>
+
+            <div class="config-actions">
+              <button type="submit" class="btn btn-primary" id="cfg-save-btn">Salvar no navegador</button>
+              <button type="button" class="btn btn-ghost" id="cfg-test-btn">Testar conexão</button>
+              <button type="button" class="btn btn-ghost btn-danger-ghost" id="cfg-clear-btn">Remover configuração</button>
+            </div>
+          </form>
+
+          <aside class="config-aside">
+            <div class="card config-guide-card" id="cfg-provider-guide"></div>
+
+            <div class="card config-privacy-card">
+              <h3 class="serif-title" style="font-size:18px;margin:0 0 8px">Privacidade e ordem de prioridade</h3>
+              <ul class="config-privacy-list">
+                <li><strong>Somente no seu navegador:</strong> sua chave fica salva no <span class="mono-inline">localStorage</span> deste dispositivo e nunca é gravada no banco de dados ou em logs do servidor.</li>
+                <li><strong>Envio seguro por requisição:</strong> ao analisar um texto livre, a chave é repassada em memória para o provedor escolhido (via HTTPS em produção) para executar a trava anti-alucinação (<span class="mono-inline">M-ANTI-ALUCINACAO</span>).</li>
+                <li><strong>Precedência:</strong> se houver chave salva no navegador, ela tem prioridade sobre o <span class="mono-inline">.env</span> do servidor. Sem nenhuma das duas, o app funciona normalmente em modo local.</li>
+                <li><strong>Computadores compartilhados:</strong> evite salvar sua chave em navegadores públicos; use o botão <em>Remover configuração</em> ao terminar.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Navegação inferior Mobile -->
@@ -286,6 +386,14 @@
         <path d="M10.4 7l-4 8.5"/><path d="M13.6 7l4 8.5"/><path d="M7.5 18h9"/>
       </svg>
       <span>Grafo</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="config" id="mobile-config-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Config</span>
+      <span class="settings-dot" id="mobile-settings-dot" hidden aria-hidden="true"></span>
     </button>
   </nav>
 

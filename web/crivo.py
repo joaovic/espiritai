@@ -719,6 +719,8 @@ def passar_pelo_crivo(
     texto: str,
     obra: str | None = None,
     modo: str = "auto",
+    llm_config_usuario: dict[str, Any] | None = None,
+    permitir_url_local: bool = False,
 ) -> dict[str, Any]:
     entrada = (texto or "").strip()
     if not entrada:
@@ -776,9 +778,12 @@ def passar_pelo_crivo(
         base_cons = obras_disp
     alertas_llm: list[str] = []
 
-    # 3. Se LLM estiver configurado e solicitado/auto, roda análise aterrada com trava M-ANTI-ALUCINACAO
+    # 3. Se LLM estiver configurado (localStorage > .env) e solicitado/auto, roda análise aterrada com trava M-ANTI-ALUCINACAO
     if modo_norm in ("auto", "llm"):
-        cfg_llm = llm_mod.detectar_config_llm()
+        cfg_llm = llm_mod.resolver_config_llm(
+            llm_config_usuario,
+            permitir_local=permitir_url_local,
+        )
         if cfg_llm:
             try:
                 res_llm = llm_mod.analisar_com_llm(con, cfg_llm, entrada, busca_global)
@@ -794,9 +799,13 @@ def passar_pelo_crivo(
                 fronteira = _fronteira_padrao(base_cons, con=con)
                 if res_llm.get("ressalva_geral"):
                     fronteira["nota_caso_md"] = res_llm["ressalva_geral"]
+                origem_llm = res_llm.get("origem_llm") or cfg_llm.origem
+                sufixo_origem = " · sua chave" if origem_llm == "usuario" else ""
                 return {
                     "modo_analise": "llm_aterrado",
-                    "rotulo_modo": f"LLM aterrado ({res_llm['provedor']} · {res_llm['modelo']})",
+                    "origem_llm": origem_llm,
+                    "provedor_llm": res_llm.get("provedor_id") or cfg_llm.provedor_id or cfg_llm.provedor,
+                    "rotulo_modo": f"LLM aterrado ({res_llm['provedor']} · {res_llm['modelo']}{sufixo_origem})",
                     "nota_transparencia": (
                         "Análise gerada por LLM restrito exclusivamente aos trechos literais recuperados "
                         "(top-N enviado ao prompt a partir da busca FTS5 sobre o universo listado em "
@@ -824,7 +833,9 @@ def passar_pelo_crivo(
                 msg_limpa = llm_mod._sanitizar_segredos(str(exc), cfg_llm.api_key)
                 alertas_llm.append(f"LLM indisponível ({msg_limpa}); executada triagem local determinística.")
         elif modo_norm == "llm":
-            alertas_llm.append("Nenhum LLM configurado em .env; executada triagem local determinística.")
+            alertas_llm.append(
+                "Nenhum LLM configurado (página de Configurações ou .env); executada triagem local determinística."
+            )
 
     # 4. Triagem determinística local (lexical FTS5 + grafo + teses incompatíveis)
     sentencas = _fatiar_afirmacoes(entrada)

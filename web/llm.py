@@ -20,11 +20,14 @@ Invariantes de segurança epistêmica (M-ANTI-ALUCINACAO):
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import os
 import re
+import socket
 import sqlite3
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -65,7 +68,7 @@ def _sanitizar_segredos(texto: str, api_key: str = "") -> str:
         limpo = limpo.replace(api_key.strip(), "[oculto]")
     limpo = re.sub(r"([?&](?:key|api_key)=)[^&\s\"']+", r"\1[oculto]", limpo, flags=re.IGNORECASE)
     limpo = re.sub(r"(Bearer\s+)[A-Za-z0-9._-]+", r"\1[oculto]", limpo, flags=re.IGNORECASE)
-    limpo = re.sub(r"\b(?:AIza|sk-ant-|sk-|AQ\.)[A-Za-z0-9._-]{6,}", "[chave-oculta]", limpo)
+    limpo = re.sub(r"\b(?:AIza|sk-ant-|sk-or-|sk-|gsk_|AQ\.)[A-Za-z0-9._-]{6,}", "[chave-oculta]", limpo)
     return limpo
 
 
@@ -94,6 +97,191 @@ def carregar_env_arquivo(env_path: Path) -> None:
             os.environ[chave] = valor
 
 
+MAX_API_KEY_LEN = 512
+MAX_MODEL_LEN = 128
+MAX_BASE_URL_LEN = 512
+
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+PROVEDORES_CATALOGO: tuple[dict[str, Any], ...] = (
+    {
+        "id": "gemini",
+        "nome": "Google Gemini",
+        "driver": "gemini",
+        "base_url": "https://generativelanguage.googleapis.com",
+        "requer_chave": True,
+        "modelo_padrao": "gemini-3.5-flash-lite",
+        "modelos": [
+            {"id": "gemini-3.5-flash-lite", "label": "gemini-3.5-flash-lite (rápido e econômico · recomendado)"},
+            {"id": "gemini-4-hydrogen", "label": "gemini-4-hydrogen (mais capaz)"},
+        ],
+        "prefixo_chave": "AIza... ou AQ.",
+        "url_chaves": "https://aistudio.google.com/apikey",
+        "nota_custo": "Possui cota gratuita para uso moderado no Google AI Studio.",
+        "passos": [
+            "Acesse o Google AI Studio (link oficial ao lado) e entre com sua conta Google.",
+            "Clique em “Create API key” / “Criar chave de API” e copie a chave gerada.",
+            "Se a chave começar com “AQ.” (vinculada a conta de serviço), verifique no Google Cloud Console se a Gemini API (generativelanguage.googleapis.com) está ativada.",
+            "Cole a chave abaixo, selecione o modelo (ou clique em “Buscar modelos da minha chave”) e salve.",
+        ],
+    },
+    {
+        "id": "openai",
+        "nome": "OpenAI",
+        "driver": "openai_compat",
+        "base_url": "https://api.openai.com/v1",
+        "requer_chave": True,
+        "modelo_padrao": "gpt-4o-mini",
+        "modelos": [
+            {"id": "gpt-4o-mini", "label": "gpt-4o-mini (equilibrado e econômico)"},
+            {"id": "gpt-4.1-mini", "label": "gpt-4.1-mini (mais recente · compacto)"},
+            {"id": "gpt-4o", "label": "gpt-4o (mais capaz)"},
+        ],
+        "prefixo_chave": "sk-...",
+        "url_chaves": "https://platform.openai.com/api-keys",
+        "nota_custo": "Cobrança por uso na OpenAI Platform (separada do plano ChatGPT Plus).",
+        "passos": [
+            "Acesse a OpenAI Platform (platform.openai.com/api-keys) e faça login.",
+            "Em “Billing”, confirme se há créditos disponíveis na conta de API.",
+            "Clique em “Create new secret key”, dê um nome (ex.: EspiritAI) e copie a chave (ela só aparece uma vez).",
+            "Cole a chave abaixo, escolha o modelo desejado e salve.",
+        ],
+    },
+    {
+        "id": "anthropic",
+        "nome": "Anthropic Claude",
+        "driver": "anthropic",
+        "base_url": "https://api.anthropic.com",
+        "requer_chave": True,
+        "modelo_padrao": "claude-3-5-sonnet-latest",
+        "modelos": [
+            {"id": "claude-3-5-haiku-latest", "label": "claude-3-5-haiku-latest (rápido e econômico)"},
+            {"id": "claude-3-5-sonnet-latest", "label": "claude-3-5-sonnet-latest (mais equilibrado)"},
+        ],
+        "prefixo_chave": "sk-ant-...",
+        "url_chaves": "https://console.anthropic.com/settings/keys",
+        "nota_custo": "Cobrança por uso no Anthropic Console (separada da assinatura Claude Pro).",
+        "passos": [
+            "Acesse o Anthropic Console (console.anthropic.com/settings/keys) e faça login.",
+            "Em “Plans & Billing”, adicione créditos de API se ainda não possuir saldo.",
+            "Clique em “Create Key”, defina um nome e copie a chave iniciada em “sk-ant-”.",
+            "Cole a chave abaixo, escolha o modelo e clique em salvar.",
+        ],
+    },
+    {
+        "id": "openrouter",
+        "nome": "OpenRouter",
+        "driver": "openai_compat",
+        "base_url": "https://openrouter.ai/api/v1",
+        "requer_chave": True,
+        "modelo_padrao": "google/gemini-2.0-flash-exp:free",
+        "modelos": [
+            {"id": "openai/gpt-4o-mini", "label": "openai/gpt-4o-mini"},
+            {"id": "anthropic/claude-3.5-haiku", "label": "anthropic/claude-3.5-haiku"},
+            {"id": "meta-llama/llama-3.3-70b-instruct:free", "label": "meta-llama/llama-3.3-70b-instruct:free"},
+            {"id": "google/gemini-2.0-flash-exp:free", "label": "google/gemini-2.0-flash-exp:free"},
+        ],
+        "prefixo_chave": "sk-or-...",
+        "url_chaves": "https://openrouter.ai/keys",
+        "nota_custo": "Agregador único com modelos gratuitos (:free) e pagos por uso.",
+        "passos": [
+            "Crie ou acesse sua conta em openrouter.ai/keys.",
+            "Clique em “Create Key”, escolha um nome e opcionalmente defina um limite de gasto.",
+            "Copie a chave iniciada em “sk-or-” e cole no campo abaixo.",
+            "Use “Buscar modelos da minha chave” para ver a lista completa atualizada (incluindo opções :free).",
+        ],
+    },
+    {
+        "id": "groq",
+        "nome": "Groq",
+        "driver": "openai_compat",
+        "base_url": "https://api.groq.com/openai/v1",
+        "requer_chave": True,
+        "modelo_padrao": "llama-3.3-70b-versatile",
+        "modelos": [
+            {"id": "llama-3.3-70b-versatile", "label": "llama-3.3-70b-versatile (recomendado)"},
+            {"id": "llama-3.1-8b-instant", "label": "llama-3.1-8b-instant (ultrarrápido)"},
+        ],
+        "prefixo_chave": "gsk_...",
+        "url_chaves": "https://console.groq.com/keys",
+        "nota_custo": "Possui cota gratuita generosa e respostas muito rápidas.",
+        "passos": [
+            "Acesse console.groq.com/keys e entre com sua conta.",
+            "Clique em “Create API Key”, informe um nome e confirme.",
+            "Copie a chave iniciada em “gsk_” e cole no campo abaixo.",
+            "Selecione um modelo Llama (ou busque os disponíveis na sua conta) e salve.",
+        ],
+    },
+    {
+        "id": "deepseek",
+        "nome": "DeepSeek",
+        "driver": "openai_compat",
+        "base_url": "https://api.deepseek.com/v1",
+        "requer_chave": True,
+        "modelo_padrao": "deepseek-chat",
+        "modelos": [
+            {"id": "deepseek-chat", "label": "deepseek-chat (geral e econômico)"},
+            {"id": "deepseek-reasoner", "label": "deepseek-reasoner (raciocínio)"},
+        ],
+        "prefixo_chave": "sk-...",
+        "url_chaves": "https://platform.deepseek.com/api_keys",
+        "nota_custo": "Cobrança pré-paga de baixo custo via API DeepSeek.",
+        "passos": [
+            "Acesse platform.deepseek.com/api_keys e faça login.",
+            "Confirme se há saldo em “Top up” na sua conta de desenvolvedor.",
+            "Clique em “Create new API key”, copie a chave gerada e cole abaixo.",
+            "Escolha entre deepseek-chat ou deepseek-reasoner e salve.",
+        ],
+    },
+    {
+        "id": "custom",
+        "nome": "Personalizado (Compatível com OpenAI / Ollama)",
+        "driver": "openai_compat",
+        "base_url": "",
+        "requer_chave": False,
+        "modelo_padrao": "llama3.1",
+        "modelos": [
+            {"id": "llama3.1", "label": "llama3.1 (Ollama local)"},
+            {"id": "qwen2.5", "label": "qwen2.5 (Ollama local)"},
+        ],
+        "prefixo_chave": "Opcional para Ollama local; obrigatória em HTTPS público",
+        "url_chaves": "",
+        "nota_custo": "Depende do seu endpoint. Em servidor público, URLs locais (localhost) são bloqueadas por segurança.",
+        "passos": [
+            "Informe a URL base compatível com OpenAI (terminando em /v1, ex.: https://meu-endpoint.com/v1).",
+            "Se estiver rodando o EspiritAI localmente no seu computador, você pode usar Ollama em http://localhost:11434/v1 sem chave.",
+            "Por segurança contra SSRF, endereços localhost e IPs privados são bloqueados quando o servidor está exposto publicamente.",
+            "Digite ou busque o nome exato do modelo oferecido pelo seu endpoint e salve.",
+        ],
+    },
+)
+
+PROVEDORES_POR_ID: dict[str, dict[str, Any]] = {p["id"]: p for p in PROVEDORES_CATALOGO}
+
+
+def obter_catalogo_provedores(permitir_url_local: bool = False) -> dict[str, Any]:
+    """Retorna metadados públicos dos provedores suportados (sem nenhum segredo)."""
+    return {
+        "provedores": [
+            {
+                "id": p["id"],
+                "nome": p["nome"],
+                "driver": p["driver"],
+                "requer_chave": p["requer_chave"],
+                "usa_base_url": p["id"] == "custom",
+                "modelo_padrao": p["modelo_padrao"],
+                "modelos": list(p["modelos"]),
+                "prefixo_chave": p["prefixo_chave"],
+                "url_chaves": p["url_chaves"],
+                "nota_custo": p["nota_custo"],
+                "passos": list(p["passos"]),
+            }
+            for p in PROVEDORES_CATALOGO
+        ],
+        "permite_url_local": bool(permitir_url_local),
+    }
+
+
 @dataclass(frozen=True)
 class ConfigLLM:
     provedor: str  # "openai_compat" | "anthropic" | "gemini"
@@ -101,6 +289,194 @@ class ConfigLLM:
     base_url: str
     api_key: str
     timeout_s: int = 45
+    origem: str = "env"  # "env" | "usuario"
+    provedor_id: str | None = None
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Bloqueia redirecionamentos HTTP para impedir bypass de validação anti-SSRF."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            "Redirecionamento não permitido para endpoint personalizado.",
+            headers,
+            fp,
+        )
+
+
+def _eh_host_local(hostname: str) -> bool:
+    h = (hostname or "").strip().lower().strip("[]")
+    return h in LOCAL_HOSTS
+
+
+def _ip_eh_publico(ip_str: str) -> bool:
+    ip = ipaddress.ip_address(ip_str)
+    return bool(
+        ip.is_global
+        and not ip.is_private
+        and not ip.is_loopback
+        and not ip.is_link_local
+        and not ip.is_multicast
+        and not ip.is_reserved
+        and not ip.is_unspecified
+    )
+
+
+def _validar_url_personalizada(url_bruta: str, permitir_local: bool = False) -> str:
+    """Valida URL base personalizada com proteção anti-SSRF para uso em servidor público."""
+    url = (url_bruta or "").strip()
+    if not url:
+        raise ValueError("Informe a URL base do provedor personalizado (ex.: https://api.exemplo.com/v1).")
+    if len(url) > MAX_BASE_URL_LEN:
+        raise ValueError(f"URL base excede o limite de {MAX_BASE_URL_LEN} caracteres.")
+
+    parsed = urllib.parse.urlparse(url)
+    scheme = (parsed.scheme or "").lower()
+    host = (parsed.hostname or "").strip().lower()
+    if scheme not in ("http", "https") or not host:
+        raise ValueError("URL base inválida. Use um endereço http:// ou https:// completo.")
+    if parsed.username or parsed.password:
+        raise ValueError("URL base não deve conter usuário ou senha embutidos.")
+    if parsed.query or parsed.fragment:
+        raise ValueError("URL base não deve conter query string ou fragmento.")
+
+    if _eh_host_local(host):
+        if not permitir_local:
+            raise ValueError(
+                "Endereços locais (localhost / 127.0.0.1) estão bloqueados neste servidor público por segurança. "
+                "Use um provedor em nuvem ou execute o EspiritAI localmente."
+            )
+        return url.rstrip("/")
+
+    if scheme != "https":
+        raise ValueError("URL base personalizada deve usar HTTPS em servidores públicos.")
+
+    if host.endswith((".localhost", ".local", ".internal")):
+        raise ValueError("Endereços de rede interna não são permitidos na URL base.")
+
+    port = parsed.port or 443
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except OSError:
+        raise ValueError("Não foi possível resolver o host informado na URL base.") from None
+
+    if not infos:
+        raise ValueError("Host da URL base não retornou endereços IP válidos.")
+
+    for info in infos:
+        ip_str = info[4][0]
+        try:
+            if not _ip_eh_publico(ip_str):
+                raise ValueError(
+                    "URL base aponta para um endereço IP privado, reservado ou local (bloqueado por segurança)."
+                )
+        except ValueError as exc:
+            if "bloqueado" in str(exc):
+                raise
+            raise ValueError("Endereço IP inválido retornado para a URL base.") from None
+
+    return url.rstrip("/")
+
+
+def _ler_timeout_env(env: dict[str, str]) -> int:
+    timeout_raw = _env_llm(env, "TIMEOUT", "45")
+    try:
+        return max(5, min(120, int(timeout_raw)))
+    except ValueError:
+        return 45
+
+
+def _normalizar_modelo_gemini(modelo: str) -> str:
+    return (modelo or "").strip().removeprefix("google/").removeprefix("models/")
+
+
+def _normalizar_credenciais_usuario(
+    user_cfg: Any,
+    *,
+    exigir_modelo: bool = True,
+    permitir_local: bool = False,
+    env: dict[str, str] | None = None,
+) -> ConfigLLM:
+    if not isinstance(user_cfg, dict):
+        raise ValueError("Campo 'llm_config' deve ser um objeto JSON.")
+
+    provider_id = str(user_cfg.get("provider") or user_cfg.get("provedor") or "").strip().lower()
+    if provider_id not in PROVEDORES_POR_ID:
+        raise ValueError(
+            "Provedor de LLM inválido. Escolha um dos provedores disponíveis na página de Configurações."
+        )
+
+    meta = PROVEDORES_POR_ID[provider_id]
+    api_key = str(user_cfg.get("api_key") or "").strip()
+    modelo = str(user_cfg.get("model") or user_cfg.get("modelo") or "").strip()
+    base_url_raw = str(user_cfg.get("base_url") or "").strip()
+
+    if len(api_key) > MAX_API_KEY_LEN:
+        raise ValueError(f"Chave de API excede o limite de {MAX_API_KEY_LEN} caracteres.")
+    if len(modelo) > MAX_MODEL_LEN:
+        raise ValueError(f"Nome do modelo excede o limite de {MAX_MODEL_LEN} caracteres.")
+    if any(ch in api_key for ch in ("\r", "\n", "\x00")):
+        raise ValueError("Chave de API contém caracteres inválidos.")
+    if any(ch in modelo for ch in ("\r", "\n", "\x00")):
+        raise ValueError("Nome do modelo contém caracteres inválidos.")
+
+    if provider_id == "custom":
+        base_url = _validar_url_personalizada(base_url_raw, permitir_local=permitir_local)
+        parsed = urllib.parse.urlparse(base_url)
+        eh_local = _eh_host_local(parsed.hostname or "")
+        if not eh_local and not api_key:
+            raise ValueError("Informe a API Key para endpoints personalizados externos.")
+    else:
+        # Ignora qualquer base_url enviada pelo cliente para provedores catalogados (anti-SSRF)
+        base_url = meta["base_url"].rstrip("/")
+        if not api_key:
+            raise ValueError(
+                f"Informe sua API Key para o provedor {meta['nome']} na página de Configurações."
+            )
+
+    if exigir_modelo and not modelo:
+        raise ValueError(
+            f"Selecione ou informe um modelo para o provedor {meta['nome']} na página de Configurações."
+        )
+
+    driver = meta["driver"]
+    if driver == "gemini" and modelo:
+        modelo = _normalizar_modelo_gemini(modelo)
+
+    e = env if env is not None else os.environ
+    return ConfigLLM(
+        provedor=driver,
+        modelo=modelo,
+        base_url=base_url,
+        api_key=api_key,
+        timeout_s=_ler_timeout_env(e),
+        origem="usuario",
+        provedor_id=provider_id,
+    )
+
+
+def resolver_config_llm(
+    user_cfg: dict[str, Any] | None = None,
+    env: dict[str, str] | None = None,
+    permitir_local: bool = False,
+) -> ConfigLLM | None:
+    """Resolve configuração LLM com precedência estrita:
+
+    1. Configuração do usuário enviada pelo navegador (localStorage);
+       se presente mas inválida/incompleta, lança ValueError (nunca cai para .env).
+    2. Configuração de ambiente / .env.
+    3. None (sem LLM; modo local).
+    """
+    if user_cfg is not None:
+        return _normalizar_credenciais_usuario(
+            user_cfg,
+            exigir_modelo=True,
+            permitir_local=permitir_local,
+            env=env,
+        )
+    return detectar_config_llm(env)
 
 
 def _env_llm(env: dict[str, str], sufixo: str, padrao: str = "") -> str:
@@ -171,17 +547,19 @@ def obter_status_llm(env: dict[str, str] | None = None) -> dict[str, Any]:
             "disponivel": False,
             "provedor": None,
             "modelo": None,
+            "origem": None,
             "modo_padrao": "local",
             "mensagem": (
                 "Nenhum LLM configurado. O EspiritAI funciona normalmente em modo local "
                 "(casos auditados V01–V20 + triagem FTS5 e grafo). Para habilitar análise "
-                "profunda de textos livres, configure .env a partir de .env.example."
+                "profunda de textos livres, configure sua própria chave na página de Configurações."
             ),
         }
     return {
         "disponivel": True,
         "provedor": cfg.provedor,
         "modelo": cfg.modelo,
+        "origem": cfg.origem,
         "modo_padrao": "llm",
         "mensagem": f"LLM aterrado ativo ({cfg.provedor} · {cfg.modelo}) com trava anti-alucinação.",
     }
@@ -332,6 +710,9 @@ def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
     code = int(getattr(err, "code", 0) or 0)
     detalhe = _ler_detalhe_http_error(err, cfg.api_key)
     detalhe_up = detalhe.upper()
+    eh_usuario = cfg.origem == "usuario"
+    local_cfg = "na página de Configurações" if eh_usuario else "no .env"
+    local_cfg_em = "na página de Configurações" if eh_usuario else "em .env"
 
     if code == 401:
         if cfg.provedor == "gemini" and "ACCESS_TOKEN_TYPE_UNSUPPORTED" in detalhe_up:
@@ -339,7 +720,7 @@ def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
                 "Credencial recusada pelo Gemini (HTTP 401 · ACCESS_TOKEN_TYPE_UNSUPPORTED): "
                 "o Google AI Studio agora gera chaves `AQ.` vinculadas a conta de serviço (além de `AIza...`). "
                 "Verifique no Google Cloud Console a ativação/restrição da Gemini API "
-                "(`generativelanguage.googleapis.com`), confira a chave sem aspas no .env e "
+                f"(`generativelanguage.googleapis.com`), confira a chave sem aspas {local_cfg} e "
                 "use um modelo válido como `gemini-3.5-flash-lite` ou `gemini-4-hydrogen` "
                 "(ou configure outro provedor, ex.: Ollama local ou OpenAI)."
             )
@@ -349,24 +730,25 @@ def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
                 f"Falha de autenticação no provedor gemini (HTTP 401{sufixo}). "
                 "O Google AI Studio agora gera chaves `AQ.` vinculadas a conta de serviço: "
                 "verifique a ativação e eventuais restrições da Gemini API (`generativelanguage.googleapis.com`) "
-                "no Google Cloud Console, confira a chave sem aspas no .env e utilize um modelo válido como "
+                f"no Google Cloud Console, confira a chave sem aspas {local_cfg} e utilize um modelo válido como "
                 "`gemini-3.5-flash-lite` ou `gemini-4-hydrogen` (ou modo local / Ollama)."
             )
         return (
             f"Falha de autenticação no provedor {cfg.provedor} (HTTP 401). "
-            "Verifique a chave configurada em .env ou utilize o modo local / Ollama."
+            f"Verifique a chave configurada {local_cfg_em} ou utilize o modo local."
         )
 
     if code == 403:
         return (
             f"Acesso negado pelo provedor {cfg.provedor} (HTTP 403 para o modelo `{cfg.modelo}`). "
-            "Verifique permissões da conta/chave ou alterne para `gemini-3.5-flash-lite` / Ollama local."
+            "Verifique permissões da conta/chave ou alterne para `gemini-3.5-flash-lite` / modo local."
         )
 
     if code == 404:
+        modelo_hint = "o modelo selecionado" if eh_usuario else "`ESPIRITAI_LLM_MODEL`"
         return (
             f"Modelo ou endpoint não encontrado no provedor {cfg.provedor} "
-            f"(HTTP 404 para `{cfg.modelo}`). Verifique `ESPIRITAI_LLM_MODEL` "
+            f"(HTTP 404 para `{cfg.modelo}`). Verifique {modelo_hint} "
             "(ex.: `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gpt-4o-mini` ou `llama3.1` no Ollama) e a URL base."
         )
 
@@ -383,18 +765,32 @@ def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
     )
 
 
+def _abrir_requisicao_http(
+    req: urllib.request.Request,
+    timeout_s: int,
+    *,
+    bloquear_redirect: bool = False,
+):
+    if bloquear_redirect:
+        opener = urllib.request.build_opener(_NoRedirectHandler())
+        return opener.open(req, timeout=timeout_s)
+    return urllib.request.urlopen(req, timeout=timeout_s)
+
+
 def _chamar_http_json(
     url: str,
-    payload: dict[str, Any],
+    payload: dict[str, Any] | None,
     headers: dict[str, str],
     timeout_s: int,
     cfg: ConfigLLM | None = None,
+    method: str = "POST",
 ) -> dict[str, Any]:
-    dados = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=dados, headers=headers, method="POST")
+    dados = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=dados, headers=headers, method=method)
     api_key = cfg.api_key if cfg else ""
+    bloquear_redirect = bool(cfg is not None and cfg.provedor_id == "custom")
     try:
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        with _abrir_requisicao_http(req, timeout_s, bloquear_redirect=bloquear_redirect) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as err:
         try:
@@ -407,14 +803,201 @@ def _chamar_http_json(
         raise ErroLLM(_sanitizar_segredos(msg, api_key)) from None
     except urllib.error.URLError as err:
         razao = _sanitizar_segredos(str(getattr(err, "reason", err)), api_key)
-        alvo = f"{cfg.provedor} ({cfg.modelo})" if cfg else "LLM"
+        alvo = f"{cfg.provedor} ({cfg.modelo})" if cfg and cfg.modelo else (cfg.provedor if cfg else "LLM")
         raise ErroLLM(f"Falha de conexão com {alvo}: {razao}") from None
     except (TimeoutError, OSError) as err:
         det = _sanitizar_segredos(str(err), api_key)
-        alvo = f"{cfg.provedor} ({cfg.modelo})" if cfg else "LLM"
+        alvo = f"{cfg.provedor} ({cfg.modelo})" if cfg and cfg.modelo else (cfg.provedor if cfg else "LLM")
         raise ErroLLM(f"Tempo esgotado ou erro de rede ao consultar {alvo}: {det}") from None
     except json.JSONDecodeError as err:
         raise ErroLLM(f"Resposta HTTP inválida do provedor LLM ({err.msg}).") from None
+
+
+_MODELOS_EXCLUIDOS_OPENAI = (
+    "whisper",
+    "tts-",
+    "dall-e",
+    "embedding",
+    "moderation",
+    "realtime",
+    "audio",
+    "transcribe",
+    "babbage",
+    "davinci",
+    "curie",
+    "ada-",
+    "sora",
+    "omni-moderation",
+)
+
+
+def _headers_provedor(cfg: ConfigLLM) -> dict[str, str]:
+    if cfg.provedor == "anthropic":
+        return {
+            "Content-Type": "application/json",
+            "x-api-key": cfg.api_key,
+            "anthropic-version": "2023-06-01",
+        }
+    if cfg.provedor == "gemini":
+        return {
+            "Content-Type": "application/json",
+            "x-goog-api-key": cfg.api_key,
+        }
+    headers = {"Content-Type": "application/json"}
+    if cfg.api_key:
+        headers["Authorization"] = f"Bearer {cfg.api_key}"
+    return headers
+
+
+def listar_modelos_provedor(
+    user_cfg: dict[str, Any],
+    *,
+    permitir_local: bool = False,
+    env: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Consulta a lista de modelos usando exclusivamente a chave do próprio usuário."""
+    cfg = _normalizar_credenciais_usuario(
+        user_cfg,
+        exigir_modelo=False,
+        permitir_local=permitir_local,
+        env=env,
+    )
+    timeout_s = min(cfg.timeout_s, 20)
+    headers = _headers_provedor(cfg)
+    modelos: list[dict[str, str]] = []
+    vistos: set[str] = set()
+
+    if cfg.provedor == "gemini":
+        res = _chamar_http_json(
+            f"{cfg.base_url}/v1beta/models?pageSize=200",
+            None,
+            headers,
+            timeout_s,
+            cfg=cfg,
+            method="GET",
+        )
+        for item in res.get("models") or []:
+            if not isinstance(item, dict):
+                continue
+            metodos = item.get("supportedGenerationMethods") or []
+            if metodos and "generateContent" not in metodos:
+                continue
+            raw_id = str(item.get("name") or "").strip()
+            mid = _normalizar_modelo_gemini(raw_id)
+            if not mid or mid in vistos:
+                continue
+            vistos.add(mid)
+            disp = str(item.get("displayName") or "").strip()
+            label = f"{mid} ({disp})" if disp and disp.lower() != mid.lower() else mid
+            modelos.append({"id": mid, "label": label})
+    elif cfg.provedor == "anthropic":
+        res = _chamar_http_json(
+            f"{cfg.base_url}/v1/models?limit=100",
+            None,
+            headers,
+            timeout_s,
+            cfg=cfg,
+            method="GET",
+        )
+        for item in res.get("data") or []:
+            if not isinstance(item, dict):
+                continue
+            mid = str(item.get("id") or "").strip()
+            if not mid or mid in vistos:
+                continue
+            vistos.add(mid)
+            disp = str(item.get("display_name") or "").strip()
+            label = f"{mid} ({disp})" if disp and disp.lower() != mid.lower() else mid
+            modelos.append({"id": mid, "label": label})
+    else:
+        res = _chamar_http_json(
+            f"{cfg.base_url}/models",
+            None,
+            headers,
+            timeout_s,
+            cfg=cfg,
+            method="GET",
+        )
+        filtrar_openai = cfg.provedor_id == "openai"
+        for item in res.get("data") or []:
+            if not isinstance(item, dict):
+                continue
+            mid = str(item.get("id") or "").strip()
+            if not mid or mid in vistos:
+                continue
+            if filtrar_openai and any(tok in mid.lower() for tok in _MODELOS_EXCLUIDOS_OPENAI):
+                continue
+            vistos.add(mid)
+            disp = str(item.get("name") or "").strip()
+            label = f"{mid} ({disp})" if disp and disp.lower() != mid.lower() else mid
+            modelos.append({"id": mid, "label": label})
+
+    modelos.sort(key=lambda m: m["id"].lower())
+    return {
+        "provedor_id": cfg.provedor_id,
+        "provedor": cfg.provedor,
+        "modelos": modelos[:250],
+        "total": len(modelos),
+    }
+
+
+def testar_conexao_llm(
+    user_cfg: dict[str, Any],
+    *,
+    permitir_local: bool = False,
+    env: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Valida autenticação e disponibilidade do modelo sem consumir créditos do servidor."""
+    cfg = _normalizar_credenciais_usuario(
+        user_cfg,
+        exigir_modelo=True,
+        permitir_local=permitir_local,
+        env=env,
+    )
+    timeout_s = min(cfg.timeout_s, 20)
+    headers = _headers_provedor(cfg)
+
+    if cfg.provedor == "gemini":
+        modelo_norm = _normalizar_modelo_gemini(cfg.modelo)
+        url = f"{cfg.base_url}/v1beta/models/{urllib.parse.quote(modelo_norm, safe='.-_:')}"
+        res = _chamar_http_json(url, None, headers, timeout_s, cfg=cfg, method="GET")
+        nome_disp = str(res.get("displayName") or modelo_norm).strip()
+        return {
+            "ok": True,
+            "provedor_id": cfg.provedor_id,
+            "provedor": cfg.provedor,
+            "modelo": modelo_norm,
+            "modelo_encontrado": True,
+            "mensagem": f"Conexão confirmada com {nome_disp} ({modelo_norm}). Sua chave está válida e pronta para uso.",
+        }
+
+    # Anthropic e OpenAI-compat: consulta /models (gratuito) e checa presença do modelo selecionado
+    lista = listar_modelos_provedor(user_cfg, permitir_local=permitir_local, env=env)
+    ids = {m["id"] for m in lista["modelos"]}
+    encontrado = (cfg.modelo in ids) if ids else None
+    if encontrado is False:
+        return {
+            "ok": False,
+            "provedor_id": cfg.provedor_id,
+            "provedor": cfg.provedor,
+            "modelo": cfg.modelo,
+            "modelo_encontrado": False,
+            "total_modelos": lista["total"],
+            "mensagem": (
+                f"Autenticação OK, mas o modelo `{cfg.modelo}` não apareceu na lista retornada pela sua conta "
+                f"({lista['total']} modelos). Clique em “Buscar modelos da minha chave” para escolher um modelo disponível."
+            ),
+        }
+
+    return {
+        "ok": True,
+        "provedor_id": cfg.provedor_id,
+        "provedor": cfg.provedor,
+        "modelo": cfg.modelo,
+        "modelo_encontrado": encontrado,
+        "total_modelos": lista["total"],
+        "mensagem": f"Conexão confirmada com {cfg.provedor_id or cfg.provedor} · {cfg.modelo}. Sua chave está pronta para uso.",
+    }
 
 
 def chamar_llm(cfg: ConfigLLM, sistema: str, usuario: str) -> str:
@@ -665,5 +1248,7 @@ def analisar_com_llm(
         raise ErroLLM(_sanitizar_segredos(str(exc), cfg.api_key)) from None
     validado = validar_resposta_llm(con, bruto)
     validado["provedor"] = cfg.provedor
+    validado["provedor_id"] = cfg.provedor_id or cfg.provedor
     validado["modelo"] = cfg.modelo
+    validado["origem_llm"] = cfg.origem
     return validado

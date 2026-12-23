@@ -16,12 +16,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 RAIZ = Path(__file__).resolve().parent.parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
 from ferramentas import compilar as comp_mod  # noqa: E402
+from web import llm as llm_mod  # noqa: E402
 from web import servidor as srv_mod  # noqa: E402
 
 
@@ -275,6 +277,98 @@ class TestEspiritAIAPI(unittest.TestCase):
             self.assertEqual(res["verificacao_id"], vid_esp)
             self.assertEqual(res["veredito_geral"], veredito_esp)
             self.assertTrue(res["bloco_destaque"])
+
+    def test_endpoints_byok_provedores_modelos_teste_e_crivo(self):
+        # 1) HTML inclui view de configurações e banner dispensável
+        st_html, _, html = self._get("/")
+        self.assertEqual(st_html, 200)
+        self.assertIn('id="view-config"', html)
+        self.assertIn('id="llm-setup-banner"', html)
+
+        # 2) Catálogo público de provedores
+        st_p, prov_data = self._get_json("/api/llm/provedores")
+        self.assertEqual(st_p, 200)
+        ids = {p["id"] for p in prov_data["provedores"]}
+        self.assertIn("gemini", ids)
+        self.assertIn("openai", ids)
+        self.assertIn("anthropic", ids)
+        self.assertIn("custom", ids)
+        self.assertIn("permite_url_local", prov_data)
+
+        # 3) /api/crivo aceita llm_config do usuário e retorna origem_llm = "usuario"
+        fake_resp = json.dumps({
+            "titulo": "Teste BYOK",
+            "veredito_geral": "COMPATIVEL",
+            "confianca": "media",
+            "cobertura_completa": False,
+            "afirmacoes_atomicas": [
+                {
+                    "id": "A1",
+                    "enunciado": "A obsessão envolve influência espiritual.",
+                    "veredito": "COMPATIVEL",
+                    "confianca": "alta",
+                    "explicacao": "Respaldo em LM.",
+                    "blocos_citados": ["LM-i0237-1"],
+                    "nos_citados": ["C-OBSESSAO"],
+                }
+            ],
+        })
+        user_key = "AQ.UserApiKeyNeverExpose123"
+        with mock.patch.object(llm_mod, "chamar_llm", return_value=fake_resp) as m_call:
+            st_c, res_c = self._post_json(
+                "/api/crivo",
+                {
+                    "texto": "Como a obsessão influencia o pensamento?",
+                    "modo": "llm",
+                    "llm_config": {
+                        "provider": "gemini",
+                        "api_key": user_key,
+                        "model": "gemini-3.5-flash-lite",
+                    },
+                },
+            )
+        self.assertEqual(st_c, 200)
+        self.assertEqual(res_c["modo_analise"], "llm_aterrado")
+        self.assertEqual(res_c["origem_llm"], "usuario")
+        self.assertIn("sua chave", res_c["rotulo_modo"])
+        self.assertNotIn(user_key, json.dumps(res_c))
+        self.assertEqual(m_call.call_args[0][0].api_key, user_key)
+
+        # 4) llm_config inválido retorna 400 sem acionar .env
+        with mock.patch.object(llm_mod, "chamar_llm") as m_call_bad:
+            st_bad, err_bad = self._post_json(
+                "/api/crivo",
+                {
+                    "texto": "Como funciona a obsessão?",
+                    "modo": "auto",
+                    "llm_config": {"provider": "openai", "api_key": "", "model": "gpt-4o-mini"},
+                },
+            )
+        self.assertEqual(st_bad, 400)
+        self.assertIn("erro", err_bad)
+        m_call_bad.assert_not_called()
+
+        # 5) /api/llm/modelos e /api/llm/testar
+        with mock.patch.object(
+            llm_mod,
+            "listar_modelos_provedor",
+            return_value={"provedor_id": "gemini", "provedor": "gemini", "modelos": [{"id": "gemini-3.5-flash-lite", "label": "gemini-3.5-flash-lite"}], "total": 1},
+        ):
+            st_m, res_m = self._post_json("/api/llm/modelos", {"provider": "gemini", "api_key": user_key})
+        self.assertEqual(st_m, 200)
+        self.assertEqual(res_m["total"], 1)
+
+        with mock.patch.object(
+            llm_mod,
+            "testar_conexao_llm",
+            return_value={"ok": True, "provedor_id": "gemini", "provedor": "gemini", "modelo": "gemini-3.5-flash-lite", "mensagem": "OK"},
+        ):
+            st_t, res_t = self._post_json(
+                "/api/llm/testar",
+                {"provider": "gemini", "api_key": user_key, "model": "gemini-3.5-flash-lite"},
+            )
+        self.assertEqual(st_t, 200)
+        self.assertTrue(res_t["ok"])
 
 
 if __name__ == "__main__":

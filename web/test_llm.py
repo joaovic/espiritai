@@ -461,6 +461,161 @@ class TestLLMGuardrails(unittest.TestCase):
             self.assertNotIn("?key=", url)
             self.assertEqual(headers.get("x-goog-api-key"), chave_teste)
 
+    def test_precedencia_usuario_sobre_env_e_sem_fallback_silencioso(self):
+        env_com_chave = {
+            "OPENAI_API_KEY": "sk-env-secret-111",
+            "ESPIRITAI_LLM_MODEL": "gpt-4o-mini",
+        }
+        # Sem user_cfg -> usa .env
+        cfg_env = llm_mod.resolver_config_llm(None, env=env_com_chave)
+        self.assertIsNotNone(cfg_env)
+        self.assertEqual(cfg_env.origem, "env")
+        self.assertEqual(cfg_env.api_key, "sk-env-secret-111")
+
+        # Com user_cfg válido -> user_cfg vence .env e ignora base_url do cliente para provedor fixo
+        cfg_usr = llm_mod.resolver_config_llm(
+            {
+                "provider": "gemini",
+                "api_key": "AQ.UserKeyOverride999",
+                "model": "google/gemini-3.5-flash-lite",
+                "base_url": "https://malicioso.exemplo.com",
+            },
+            env=env_com_chave,
+        )
+        self.assertIsNotNone(cfg_usr)
+        self.assertEqual(cfg_usr.origem, "usuario")
+        self.assertEqual(cfg_usr.provedor, "gemini")
+        self.assertEqual(cfg_usr.provedor_id, "gemini")
+        self.assertEqual(cfg_usr.modelo, "gemini-3.5-flash-lite")
+        self.assertEqual(cfg_usr.api_key, "AQ.UserKeyOverride999")
+        self.assertEqual(cfg_usr.base_url, "https://generativelanguage.googleapis.com")
+
+        # Sem user_cfg e sem .env -> None
+        self.assertIsNone(llm_mod.resolver_config_llm(None, env={}))
+
+        # user_cfg inválido -> ValueError (NUNCA faz fallback silencioso para .env!)
+        with self.assertRaises(ValueError):
+            llm_mod.resolver_config_llm({"provider": "openai", "api_key": "", "model": "gpt-4o-mini"}, env=env_com_chave)
+        with self.assertRaises(ValueError):
+            llm_mod.resolver_config_llm({"provider": "invalido", "api_key": "sk-123", "model": "m"}, env=env_com_chave)
+
+    def test_ssrf_url_personalizada_e_origem_mensagens_erro(self):
+        # Bloqueia localhost quando permitir_local=False
+        with self.assertRaises(ValueError) as ctx_local:
+            llm_mod.resolver_config_llm(
+                {"provider": "custom", "base_url": "http://localhost:11434/v1", "model": "llama3.1"},
+                permitir_local=False,
+            )
+        self.assertIn("localhost", str(ctx_local.exception).lower())
+
+        # Permite localhost (sem chave) quando permitir_local=True
+        cfg_ol = llm_mod.resolver_config_llm(
+            {"provider": "custom", "base_url": "http://127.0.0.1:11434/v1/", "model": "llama3.1"},
+            permitir_local=True,
+        )
+        self.assertEqual(cfg_ol.base_url, "http://127.0.0.1:11434/v1")
+        self.assertEqual(cfg_ol.api_key, "")
+
+        # Bloqueia HTTP público, file:// e IP privado/metadata mesmo com permitir_local=True
+        for bad_url in (
+            "http://api.exemplo.com/v1",
+            "file:///etc/passwd",
+            "https://user:pass@api.exemplo.com/v1",
+            "https://api.exemplo.com/v1?x=1",
+        ):
+            with self.assertRaises(ValueError):
+                llm_mod._validar_url_personalizada(bad_url, permitir_local=True)
+
+        with mock.patch("socket.getaddrinfo", return_value=[(2, 1, 6, "", ("169.254.169.254", 443))]):
+            with self.assertRaises(ValueError):
+                llm_mod._validar_url_personalizada("https://metadata.exemplo.com/v1", permitir_local=False)
+
+        with mock.patch("socket.getaddrinfo", return_value=[(2, 1, 6, "", ("10.0.0.5", 443))]):
+            with self.assertRaises(ValueError):
+                llm_mod._validar_url_personalizada("https://interno.exemplo.com/v1", permitir_local=True)
+
+        # Erro 401 com origem="usuario" aponta para Configurações, não .env
+        fake_key = "sk-user-never-leak-777"
+        cfg_usr = llm_mod.ConfigLLM(
+            provedor="openai_compat",
+            provedor_id="openai",
+            modelo="gpt-4o-mini",
+            base_url="https://api.openai.com/v1",
+            api_key=fake_key,
+            origem="usuario",
+        )
+        err = urllib.error.HTTPError(
+            url="https://api.openai.com/v1/chat/completions",
+            code=401,
+            msg="Unauthorized",
+            hdrs={},
+            fp=io.BytesIO(json.dumps({"error": {"message": f"Invalid key {fake_key}"}}).encode("utf-8")),
+        )
+        with mock.patch("urllib.request.urlopen", side_effect=err):
+            with self.assertRaises(llm_mod.ErroLLM) as ctx:
+                llm_mod.chamar_llm(cfg_usr, "sys", "usr")
+        self.assertIn("Configurações", str(ctx.exception))
+        self.assertNotIn(".env", str(ctx.exception))
+        self.assertNotIn(fake_key, str(ctx.exception))
+
+    def test_listar_modelos_e_testar_conexao_sem_expor_chave(self):
+        class _FakeResp:
+            def __init__(self, payload: dict):
+                self._raw = json.dumps(payload).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        # Gemini
+        gem_payload = {
+            "models": [
+                {
+                    "name": "models/gemini-3.5-flash-lite",
+                    "displayName": "Gemini 3.5 Flash Lite",
+                    "supportedGenerationMethods": ["generateContent"],
+                },
+                {
+                    "name": "models/text-embedding-004",
+                    "displayName": "Embedding",
+                    "supportedGenerationMethods": ["embedContent"],
+                },
+            ]
+        }
+        with mock.patch("urllib.request.urlopen", return_value=_FakeResp(gem_payload)):
+            res_gem = llm_mod.listar_modelos_provedor({"provider": "gemini", "api_key": "AQ.TestListKey123"})
+        self.assertEqual([m["id"] for m in res_gem["modelos"]], ["gemini-3.5-flash-lite"])
+
+        # OpenAI (filtra embeddings/tts)
+        oai_payload = {
+            "data": [
+                {"id": "gpt-4o-mini"},
+                {"id": "text-embedding-3-small"},
+                {"id": "whisper-1"},
+            ]
+        }
+        with mock.patch("urllib.request.urlopen", return_value=_FakeResp(oai_payload)):
+            res_oai = llm_mod.listar_modelos_provedor({"provider": "openai", "api_key": "sk-test-list-456"})
+        self.assertEqual([m["id"] for m in res_oai["modelos"]], ["gpt-4o-mini"])
+
+        # Teste de conexão OpenAI detecta modelo ausente
+        with mock.patch("urllib.request.urlopen", return_value=_FakeResp({"data": [{"id": "gpt-4o-mini"}]})):
+            ok_res = llm_mod.testar_conexao_llm(
+                {"provider": "openai", "api_key": "sk-test-789", "model": "gpt-4o-mini"}
+            )
+            self.assertTrue(ok_res["ok"])
+        with mock.patch("urllib.request.urlopen", return_value=_FakeResp({"data": [{"id": "gpt-4o-mini"}]})):
+            miss_res = llm_mod.testar_conexao_llm(
+                {"provider": "openai", "api_key": "sk-test-789", "model": "modelo-que-nao-existe"}
+            )
+            self.assertFalse(miss_res["ok"])
+            self.assertFalse(miss_res["modelo_encontrado"])
+
 
 if __name__ == "__main__":
     unittest.main()

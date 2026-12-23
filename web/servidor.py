@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 import sys
 import urllib.parse
 from http import HTTPStatus
@@ -59,6 +60,7 @@ def _parse_bool(qs: dict[str, list[str]], chave: str, padrao: bool = False) -> b
 class EspiritAIHandler(BaseHTTPRequestHandler):
     db_path: Path = DB_PADRAO
     static_dir: Path = STATIC_DIR
+    permitir_url_local: bool = True
 
     server_version = "EspiritAIMVP/0.5"
 
@@ -110,6 +112,33 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(dados)
 
+    def _ler_json_body(self) -> dict[str, Any] | None:
+        tamanho_str = self.headers.get("Content-Length") or "0"
+        try:
+            tamanho = int(tamanho_str)
+        except ValueError:
+            self._send_error_json(HTTPStatus.BAD_REQUEST, "Content-Length inválido.")
+            return None
+        if tamanho > 64 * 1024:
+            self._send_error_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Texto excede o limite de 64 KB.")
+            return None
+
+        bruto = self.rfile.read(tamanho) if tamanho > 0 else b"{}"
+        try:
+            payload = json.loads(bruto.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._send_error_json(HTTPStatus.BAD_REQUEST, "JSON inválido.")
+            return None
+        if not isinstance(payload, dict):
+            self._send_error_json(HTTPStatus.BAD_REQUEST, "Corpo deve ser um objeto JSON.")
+            return None
+        return payload
+
+    def _status_llm_payload(self) -> dict[str, Any]:
+        st = llm_mod.obter_status_llm()
+        st["permite_url_local"] = bool(self.permitir_url_local)
+        return st
+
     def do_GET(self) -> None:  # noqa: N802
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
@@ -117,6 +146,14 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
 
         if not path.startswith("/api/"):
             self._send_static(path)
+            return
+
+        if path == "/api/llm/provedores":
+            self._send_json(llm_mod.obter_catalogo_provedores(self.permitir_url_local))
+            return
+
+        if path == "/api/llm/status":
+            self._send_json(self._status_llm_payload())
             return
 
         try:
@@ -128,12 +165,8 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         try:
             if path == "/api/saude":
                 resumo = c.obter_resumo_base(con)
-                resumo["llm"] = llm_mod.obter_status_llm()
+                resumo["llm"] = self._status_llm_payload()
                 self._send_json(resumo)
-                return
-
-            if path == "/api/llm/status":
-                self._send_json(llm_mod.obter_status_llm())
                 return
 
             if path == "/api/obras":
@@ -233,28 +266,44 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path != "/api/crivo":
+        if parsed.path not in ("/api/crivo", "/api/llm/modelos", "/api/llm/testar"):
             self._send_error_json(HTTPStatus.NOT_FOUND, f"Endpoint não encontrado: {parsed.path}")
             return
 
-        tamanho_str = self.headers.get("Content-Length") or "0"
-        try:
-            tamanho = int(tamanho_str)
-        except ValueError:
-            self._send_error_json(HTTPStatus.BAD_REQUEST, "Content-Length inválido.")
-            return
-        if tamanho > 64 * 1024:
-            self._send_error_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Texto excede o limite de 64 KB.")
+        payload = self._ler_json_body()
+        if payload is None:
             return
 
-        bruto = self.rfile.read(tamanho) if tamanho > 0 else b"{}"
-        try:
-            payload = json.loads(bruto.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            self._send_error_json(HTTPStatus.BAD_REQUEST, "JSON inválido.")
+        if parsed.path == "/api/llm/modelos":
+            try:
+                res = llm_mod.listar_modelos_provedor(
+                    payload,
+                    permitir_local=self.permitir_url_local,
+                )
+                self._send_json(res)
+            except ValueError as exc:
+                self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+            except llm_mod.ErroLLM as exc:
+                self._send_error_json(HTTPStatus.BAD_GATEWAY, str(exc))
+            except Exception as exc:  # noqa: BLE001
+                msg = llm_mod._sanitizar_segredos(str(exc), str(payload.get("api_key") or ""))
+                self._send_error_json(HTTPStatus.INTERNAL_SERVER_ERROR, f"Erro ao listar modelos: {msg}")
             return
-        if not isinstance(payload, dict):
-            self._send_error_json(HTTPStatus.BAD_REQUEST, "Corpo deve ser um objeto JSON.")
+
+        if parsed.path == "/api/llm/testar":
+            try:
+                res = llm_mod.testar_conexao_llm(
+                    payload,
+                    permitir_local=self.permitir_url_local,
+                )
+                self._send_json(res)
+            except ValueError as exc:
+                self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+            except llm_mod.ErroLLM as exc:
+                self._send_error_json(HTTPStatus.BAD_GATEWAY, str(exc))
+            except Exception as exc:  # noqa: BLE001
+                msg = llm_mod._sanitizar_segredos(str(exc), str(payload.get("api_key") or ""))
+                self._send_error_json(HTTPStatus.INTERNAL_SERVER_ERROR, f"Erro ao testar conexão: {msg}")
             return
 
         try:
@@ -267,11 +316,21 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
             texto = payload.get("texto") or ""
             obra = payload.get("obra")
             modo = payload.get("modo") or "auto"
+            llm_config = payload.get("llm_config")
             if obra is not None and not isinstance(obra, str):
                 raise ValueError("Campo 'obra' deve ser string.")
             if not isinstance(modo, str):
                 raise ValueError("Campo 'modo' deve ser string.")
-            res = c.passar_pelo_crivo(con, str(texto), obra=obra, modo=modo)
+            if llm_config is not None and not isinstance(llm_config, dict):
+                raise ValueError("Campo 'llm_config' deve ser um objeto JSON.")
+            res = c.passar_pelo_crivo(
+                con,
+                str(texto),
+                obra=obra,
+                modo=modo,
+                llm_config_usuario=llm_config,
+                permitir_url_local=self.permitir_url_local,
+            )
             self._send_json(res)
         except ValueError as exc:
             self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
@@ -281,16 +340,33 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
             con.close()
 
 
+def _resolver_permitir_url_local(host: str, explicito: bool | None = None) -> bool:
+    if explicito is not None:
+        return bool(explicito)
+    env_flag = (os.environ.get("ESPIRITAI_ALLOW_LOCAL_LLM_URL") or "").strip().lower()
+    if env_flag in ("1", "true", "sim", "yes"):
+        return True
+    if env_flag in ("0", "false", "nao", "no"):
+        return False
+    return host.strip().lower() in ("127.0.0.1", "localhost", "::1")
+
+
 def criar_servidor(
     host: str = "127.0.0.1",
     port: int = 8080,
     db_path: Path = DB_PADRAO,
     silencioso: bool = False,
+    permitir_url_local: bool | None = None,
 ) -> ThreadingHTTPServer:
+    allow_local = _resolver_permitir_url_local(host, permitir_url_local)
     handler_cls = type(
         "BoundEspiritAIHandler",
         (EspiritAIHandler,),
-        {"db_path": Path(db_path), "static_dir": STATIC_DIR},
+        {
+            "db_path": Path(db_path),
+            "static_dir": STATIC_DIR,
+            "permitir_url_local": allow_local,
+        },
     )
     srv = ThreadingHTTPServer((host, port), handler_cls)
     srv.silencioso = silencioso  # type: ignore[attr-defined]
