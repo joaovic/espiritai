@@ -604,15 +604,36 @@ try {
   const step3 = await cdp.eval(`({
     actPill: document.getElementById("cosmos-act-pill").textContent,
     chipIds: Array.from(document.querySelectorAll("#cosmos-refs .ref-chip")).map((el) => el.dataset.inspectRef),
+    epistemicText: document.getElementById("cosmos-epistemic-note").textContent,
+    epistemicHidden: document.getElementById("cosmos-epistemic-note").hidden,
   })`);
   assert.ok(step3.actPill.includes("Ato III"), `Ato esperado III, veio: ${step3.actPill}`);
   assert.ok(step3.chipIds.includes("P-AG-C11-0043-A"));
   assert.ok(!step3.chipIds.includes("ACL-c03-s03-2"));
   assert.ok(!step3.chipIds.includes("T9"));
+  assert.equal(step3.epistemicHidden, false);
+  for (const forbiddenN2 of ["A Caminho da Luz", "ACL-", "T9", "T10", "T11", "C-GOVERNADOR-PLANETARIO", "C-EXILIO-PLANETARIO"]) {
+    assert.ok(!step3.epistemicText.includes(forbiddenN2), `Nota N1 não pode conter ${forbiddenN2}: ${step3.epistemicText}`);
+  }
+
+  // REV-003: Espaço em botão focado não deve iniciar reprodução
+  await cdp.eval(`
+    const btn = document.getElementById("cosmos-toggle-labels");
+    btn.focus();
+    btn.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }));
+  `);
+  assert.equal(await cdp.eval(`document.getElementById("cosmos-play-btn").getAttribute("aria-pressed")`), "false");
 
   // Passo 4: clicar no chip P-AG-C11-0043-A abre #drawer-sheet com texto de A Gênese
   await cdp.eval(`document.querySelector('#cosmos-refs [data-inspect-ref="P-AG-C11-0043-A"]').click()`);
   await waitFor(cdp, `!document.getElementById("drawer-sheet").hidden && document.getElementById("drawer-body").textContent.includes("A Gênese")`);
+  // REV-003: atalhos de #cosmos devem ser ignorados enquanto #drawer-sheet estiver aberto
+  await cdp.eval(`
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "l", bubbles: true, cancelable: true }));
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }));
+  `);
+  assert.equal(await cdp.eval(`document.getElementById("cosmos-toggle-labels").getAttribute("aria-pressed")`), "true");
+  assert.equal(await cdp.eval(`document.getElementById("cosmos-play-btn").getAttribute("aria-pressed")`), "false");
   const drawerText = await cdp.eval(`document.getElementById("drawer-body").textContent`);
   assert.ok(drawerText.includes("P-AG-C11-0043-A"));
   assert.ok(drawerText.includes("A Gênese"));

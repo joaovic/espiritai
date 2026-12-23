@@ -2187,10 +2187,13 @@ function renderCosmosActOverlay(timeSeconds, { forceRefs = false } = {}) {
   }
 
   if (epistemicEl) {
-    const showNote = p.rotulos_ativos && p.filtro_referencias !== "oculto" && Boolean(act.nota_epistemologica);
+    const noteText = p.filtro_referencias === "n1"
+      ? (act.nota_epistemologica_n1 || "")
+      : (act.nota_epistemologica || "");
+    const showNote = p.rotulos_ativos && p.filtro_referencias !== "oculto" && Boolean(noteText);
     epistemicEl.hidden = !showNote;
     if (showNote) {
-      epistemicEl.textContent = act.nota_epistemologica;
+      epistemicEl.textContent = noteText;
     }
   }
 
@@ -2454,9 +2457,12 @@ function bindCosmosEvents() {
   window.addEventListener("keydown", (ev) => {
     if (state.cosmos.headless || state.tab !== "cosmos") return;
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const drawer = document.getElementById("drawer-sheet");
+    if (drawer && !drawer.hidden) return;
     if (ev.target && ev.target.closest?.("input, textarea, select, [contenteditable]")) return;
 
     if (ev.key === " ") {
+      if (ev.target && ev.target.closest?.("button, a, [role='button']")) return;
       ev.preventDefault();
       if (state.cosmos.playing) pauseCosmos();
       else playCosmos();

@@ -150,6 +150,28 @@ class TestRenderizarUnit(unittest.TestCase):
         self.assertIs(payload.get("ok"), False)
         self.assertIn("erro", payload)
 
+    def test_cli_roteiro_inexistente_nao_reporta_chromium_ausente(self) -> None:
+        """REV-005: --roteiro inexistente não deve retornar código 3 nem CHROMIUM_NAO_ENCONTRADO."""
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(RAIZ / "video" / "renderizar.py"),
+                "--preset",
+                "preview",
+                "--roteiro",
+                "/caminho/inexistente.json",
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertIn(proc.returncode, (1, 2), msg=f"stdout={proc.stdout}\nstderr={proc.stderr}")
+        payload = json.loads(proc.stdout)
+        self.assertIs(payload.get("ok"), False)
+        self.assertNotEqual(payload.get("codigo"), "CHROMIUM_NAO_ENCONTRADO")
+        self.assertTrue(payload.get("erro"))
+
 
 class TestRenderizarIntegration(unittest.TestCase):
     """IT-005: render real 4s preview (1280x720 @ 30fps) validado via ffprobe."""

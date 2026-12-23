@@ -48,6 +48,10 @@ DB_PADRAO = RAIZ / "build" / "espiritai.db"
 ROTEIRO_PADRAO = RAIZ / "video" / "roteiro_canone.json"
 AUDIO_DIR_PADRAO = RAIZ / "build" / "video"
 
+
+class ChromiumNaoEncontradoError(FileNotFoundError):
+    """Lançada exclusivamente quando nenhum binário Chromium/Chrome headless é localizado."""
+
 PRESETS: dict[str, dict[str, Any]] = {
     "preview": {
         "width": 1280,
@@ -907,13 +911,16 @@ def _executar_pipeline_cdp_ffmpeg(
 
     ffmpeg_stderr = ffmpeg_stderr_bytes.decode("utf-8", errors="replace").strip()
 
+    if node_rc != 0:
+        detalhe = "; ".join(node_errors[-3:]) if node_errors else f"código {node_rc}"
+        if ffmpeg_rc != 0:
+            ff_det = f" | ffmpeg código {ffmpeg_rc}: {ffmpeg_stderr or 'sem detalhes'}"
+            raise RuntimeError(f"Captura Chromium/CDP falhou ({detalhe}){ff_det}")
+        raise RuntimeError(f"Captura Chromium/CDP falhou: {detalhe}")
     if ffmpeg_rc != 0:
         raise RuntimeError(
             f"ffmpeg falhou com código {ffmpeg_rc}: {ffmpeg_stderr or 'sem detalhes'}"
         )
-    if node_rc != 0:
-        detalhe = "; ".join(node_errors[-3:]) if node_errors else f"código {node_rc}"
-        raise RuntimeError(f"Captura Chromium/CDP falhou: {detalhe}")
 
     return meta
 
@@ -961,7 +968,7 @@ def renderizar_video(
     if chromium_bin is None:
         chromium_bin, erro_chrome = descobrir_chromium()
         if not chromium_bin:
-            raise FileNotFoundError(erro_chrome or "Chromium não encontrado.")
+            raise ChromiumNaoEncontradoError(erro_chrome or "Chromium não encontrado.")
 
     ffmpeg_exec = ffmpeg_bin or shutil.which("ffmpeg")
     if not ffmpeg_exec:
@@ -1187,9 +1194,12 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as exc:
         _emitir_erro(str(exc), args.json)
         return 2
-    except FileNotFoundError as exc:
+    except ChromiumNaoEncontradoError as exc:
         _emitir_erro(str(exc), args.json, codigo="CHROMIUM_NAO_ENCONTRADO")
         return 3
+    except FileNotFoundError as exc:
+        _emitir_erro(str(exc), args.json)
+        return 2
     except KeyboardInterrupt:
         _emitir_erro("Renderização interrompida pelo usuário.", args.json)
         return 130

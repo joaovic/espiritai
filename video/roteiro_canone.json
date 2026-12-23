@@ -70,9 +70,9 @@
       "legenda_poetica": "Atrás de nós, como à nossa frente, está a eternidade: o Espaço é teatro de incessante criação.",
       "narracao_ptbr": "Nos primórdios luminosos de um universo em contínua expansão, a criação divina jamais cessa. Nebulosas serenas condensam-se em novos sóis e berçários de mundos, sem reduzir o começo absoluto das coisas a um instante compreensível pela mente humana.",
       "rotulos_cena": [
-        {"texto": "Berçários Estelares em Expansão", "posicao": [0.0, 0.28, 0.0]},
-        {"texto": "Nebulosa Primordial", "posicao": [-0.42, 0.08, -0.18]},
-        {"texto": "Sóis em Formação", "posicao": [0.36, -0.12, 0.14]}
+        {"texto": "Berçários Estelares em Expansão", "posicao": [-3.2, 1.8, -2.5]},
+        {"texto": "Nebulosa Primordial", "posicao": [0.0, 2.8, -3.0]},
+        {"texto": "Sóis em Formação", "posicao": [3.6, -1.1, -3.5]}
       ],
       "referencias_n1": [
         "P-AG-C06-0015-A",
@@ -88,6 +88,7 @@
       "referencias_n2": [],
       "eh_sintese_cosmologica": false,
       "nota_epistemologica": "Nível 1 (Codificação): A Gênese, Cap. VI, itens 15–16 e O Livro dos Espíritos, q. 17 e q. 39. Afasta-se propositalmente a representação da singularidade t=0 / Big Bang (M-CIENCIA e PR-LIMITES-CONHECIMENTO).",
+      "nota_epistemologica_n1": "Nível 1 (Codificação): A Gênese, Cap. VI, itens 15–16 e O Livro dos Espíritos, q. 17 e q. 39. Afasta-se propositalmente a representação da singularidade t=0 / Big Bang (M-CIENCIA e PR-LIMITES-CONHECIMENTO).",
       "camera_keyframes": [
         {"t": 0.0, "pos": [0.0, 2.2, 18.0], "alvo": [0.0, 0.0, 0.0], "fov": 52},
         {"t": 20.0, "pos": [4.5, 1.4, 14.0], "alvo": [0.0, 0.0, 0.0], "fov": 50},
@@ -114,9 +115,9 @@
       "legenda_poetica": "A criação dos Espíritos é permanente: Deus jamais deixou de criar mundos e almas.",
       "narracao_ptbr": "Sob leis naturais invariáveis, o disco protoplanetário esculpe um novo lar. Enquanto a atmosfera amadurece em paralelo ao progresso dos seres, incontáveis centelhas espirituais continuam a desabrochar na criação permanente do Pai.",
       "rotulos_cena": [
-        {"texto": "Jovem Terra", "posicao": [0.0, 0.0, 0.0]},
-        {"texto": "Disco Protoplanetário", "posicao": [0.46, -0.1, 0.08]},
-        {"texto": "Novas Centelhas Espirituais", "posicao": [-0.35, 0.32, 0.2]}
+        {"texto": "Jovem Terra", "posicao": [0.0, 1.55, 0.0]},
+        {"texto": "Disco Protoplanetário", "posicao": [3.6, -0.6, 0.6]},
+        {"texto": "Novas Centelhas Espirituais", "posicao": [-2.6, 1.3, 0.8]}
       ],
       "referencias_n1": [
         "P-LE-0080-A",
@@ -137,6 +138,7 @@
       ],
       "eh_sintese_cosmologica": false,
       "nota_epistemologica": "Nível 1 (Codificação): LE q. 80 e ESE Cap. III, itens 4 e 19. Nível 2 (Complementar): A Caminho da Luz, Cap. I (atuação espiritual da Comunidade de Espíritos Puros na organização da Terra).",
+      "nota_epistemologica_n1": "Nível 1 (Codificação): O Livro dos Espíritos, q. 80 (criação permanente dos Espíritos) e O Evangelho segundo o Espiritismo, Cap. III, itens 4 e 19 (progresso paralelo dos mundos e dos seres).",
       "camera_keyframes": [
         {"t": 40.0, "pos": [-3.0, 0.9, 10.5], "alvo": [0.0, 0.0, 0.0], "fov": 48},
         {"t": 60.0, "pos": [2.8, 1.8, 6.8], "alvo": [0.0, 0.0, 0.0], "fov": 46},
@@ -163,9 +165,9 @@
       "legenda_poetica": "Nenhum exílio é retrocesso: sob o amparo do Cristo, a dor transforma-se em escola de redenção.",
       "narracao_ptbr": "Quando um mundo ascende de categoria, operam-se migrações coletivas por afinidade moral. Na narrativa complementar de Capela, Espíritos rebeldes conservam o brilho intelectual adquirido e são acolhidos no halo de misericórdia do Cristo da Terra, para reeducar o coração e impulsionar o progresso.",
       "rotulos_cena": [
-        {"texto": "Sistema de Capela (~42 anos-luz)", "posicao": [-0.55, 0.25, -0.15]},
-        {"texto": "Corrente Migratória (Âmbar)", "posicao": [-0.08, 0.1, 0.05]},
-        {"texto": "Halo de Acolhimento do Cristo", "posicao": [0.42, -0.05, 0.0]}
+        {"texto": "Sistema de Capela (~42 anos-luz)", "posicao": [-9.2, 3.2, -12.8]},
+        {"texto": "Corrente Migratória (Âmbar)", "posicao": [-4.0, 1.7, -5.2]},
+        {"texto": "Halo de Acolhimento do Cristo", "posicao": [0.0, 1.95, 0.0]}
       ],
       "referencias_n1": [
         "P-AG-C11-0043-A",
@@ -195,6 +197,7 @@
       ],
       "eh_sintese_cosmologica": false,
       "nota_epistemologica": "Nível 1 (Codificação): migrações coletivas, solidariedade entre mundos e não retrogradação (AG Cap. XI, LE q. 118, 172, 176 e ESE Cap. III). Nível 2 (Complementar): episódio específico de Capela em A Caminho da Luz, Cap. III, e teoremas condicionais T9–T11. Ressalva M-CIENCIA: não rotular povos ou indivíduos quanto à origem planetária (LE-q0176-6).",
+      "nota_epistemologica_n1": "Nível 1 (Codificação): migrações coletivas, solidariedade entre mundos e não retrogradação (A Gênese, Cap. XI, itens 37 e 43; O Livro dos Espíritos, q. 118, 172 e 176; O Evangelho segundo o Espiritismo, Cap. III). Ressalva M-CIENCIA: não rotular povos ou indivíduos quanto à origem planetária (LE-q0176-6).",
       "camera_keyframes": [
         {"t": 80.0, "pos": [5.2, 1.2, 8.2], "alvo": [0.0, 0.0, 0.0], "fov": 48},
         {"t": 100.0, "pos": [-6.5, 2.4, 11.0], "alvo": [-1.2, 0.3, 0.0], "fov": 52},
@@ -222,9 +225,9 @@
       "legenda_poetica": "Espíritos purificados descem frequentemente aos mundos jovens, para que nenhum orbe fique sem guias.",
       "narracao_ptbr": "Nenhum mundo caminha sozinho no Espaço. Caravanas de Espíritos superiores e purificados aceitam alegres a missão de descer a planetas menos adiantados, irradiando ondas de inteligência e de elevação moral para acelerar o progresso coletivo.",
       "rotulos_cena": [
-        {"texto": "Pontes Missionárias (Intelecto & Moral)", "posicao": [0.0, 0.36, 0.0]},
-        {"texto": "Orbe Emissor Superior", "posicao": [-0.48, 0.2, -0.1]},
-        {"texto": "Mundo em Evolução", "posicao": [0.44, -0.18, 0.08]}
+        {"texto": "Pontes Missionárias (Intelecto & Moral)", "posicao": [2.8, 2.7, -1.2]},
+        {"texto": "Orbe Emissor Superior", "posicao": [4.1, 0.4, -1.5]},
+        {"texto": "Mundo em Evolução", "posicao": [-4.2, -1.1, 1.2]}
       ],
       "referencias_n1": [
         "P-LE-0178-A",
@@ -244,6 +247,7 @@
       ],
       "eh_sintese_cosmologica": false,
       "nota_epistemologica": "Nível 1 (Codificação): encarnação missionária e descida frequente de Espíritos purificados (LE q. 178 e q. 233; AG Cap. VI, itens 54 e 56). Nível 2 (Complementar): cooperação civilizatória relatada em A Caminho da Luz.",
+      "nota_epistemologica_n1": "Nível 1 (Codificação): encarnação missionária e descida frequente de Espíritos purificados aos mundos inferiores (O Livro dos Espíritos, q. 178 e q. 233; A Gênese, Cap. VI, itens 54 e 56).",
       "camera_keyframes": [
         {"t": 130.0, "pos": [3.8, 2.0, 9.2], "alvo": [0.0, 0.0, 0.0], "fov": 48},
         {"t": 150.0, "pos": [-2.2, 4.2, 11.8], "alvo": [0.0, 0.2, 0.0], "fov": 50},
@@ -262,7 +266,7 @@
     {
       "id": "ATO_5",
       "ordem": 5,
-      "titulo": "O Cristo, os Arcanjos e o Rebanho Inperdível",
+      "titulo": "O Cristo, os Arcanjos e o Rebanho Imperdível",
       "inicio_s": 170,
       "fim_s": 205,
       "escala_indice": 0,
@@ -270,9 +274,9 @@
       "legenda_poetica": "Nenhuma ovelha confiada pelo Pai se perderá: laços de luz unem cada consciência ao Pastor do orbe.",
       "narracao_ptbr": "Ao redor do Cristo Planetário, uma coroa harmônica de Espíritos puros coopera desde a gênese do mundo. Delicados filamentos dourados recordam que cada consciência, ainda em luta, permanece amparada pela providência e pela lei de amor.",
       "rotulos_cena": [
-        {"texto": "Cristo Planetário & Coroa de Arcanjos", "posicao": [0.0, 0.3, 0.0]},
-        {"texto": "Malha de Filamentos Dourados", "posicao": [0.38, -0.06, 0.15]},
-        {"texto": "Esfera de Regeneração", "posicao": [-0.36, -0.18, -0.1]}
+        {"texto": "Cristo Planetário & Coroa de Arcanjos", "posicao": [0.0, 2.1, 0.0]},
+        {"texto": "Malha de Filamentos Dourados", "posicao": [3.2, 1.15, 0.0]},
+        {"texto": "Esfera de Regeneração", "posicao": [-2.8, -0.8, 0.6]}
       ],
       "referencias_n1": [
         "P-ESE-C03-0002-A",
@@ -292,6 +296,7 @@
       ],
       "eh_sintese_cosmologica": false,
       "nota_epistemologica": "Nível 1 (Codificação): anjos como Espíritos puros em evolução (PR-ANJOS-E-DEMONIOS, PR-ESCALA-ESPIRITA) e muitas moradas da casa do Pai (ESE Cap. III). Nível 2 (Complementar): Comunidade das Potências Angélicas e direção crística do orbe em A Caminho da Luz (Cap. I, III e XXIV).",
+      "nota_epistemologica_n1": "Nível 1 (Codificação): anjos como Espíritos puros em evolução (PR-ANJOS-E-DEMONIOS, PR-ESCALA-ESPIRITA), caridade e salvação universal (PR-CARIDADE-E-SALVACAO-UNIVERSAL) e muitas moradas da casa do Pai (O Evangelho segundo o Espiritismo, Cap. III, itens 2 e 9).",
       "camera_keyframes": [
         {"t": 170.0, "pos": [0.6, 2.6, 7.2], "alvo": [0.0, 0.0, 0.0], "fov": 45},
         {"t": 188.0, "pos": [4.2, 3.0, 5.8], "alvo": [0.0, 0.0, 0.0], "fov": 44},
@@ -318,10 +323,10 @@
       "legenda_poetica": "De um orbe ao Sistema Solar, da Via Láctea a Laniakea, a harmonia cósmica desdobra-se em escala infinita.",
       "narracao_ptbr": "Afastando o olhar em progressão exponencial, atravessamos o Sistema Solar, o aglomerado estelar, a Via Láctea, o Grupo Local, o Aglomerado de Virgem e a imensa bacia de Laniakea. Como síntese cosmológica contemplativa, imaginamos faróis de coordenação luminosa pulsando em sintonia por toda a arquitetura das galáxias.",
       "rotulos_cena": [
-        {"texto": "Via Láctea", "posicao": [-0.46, -0.14, 0.0]},
-        {"texto": "Grupo Local (M31 · Via Láctea · M33)", "posicao": [-0.12, 0.18, 0.0]},
-        {"texto": "Aglomerado de Virgem", "posicao": [0.24, -0.1, 0.0]},
-        {"texto": "Superaglomerado Laniakea", "posicao": [0.52, 0.24, 0.0]}
+        {"texto": "Via Láctea", "posicao": [0.0, 2.0, 0.0]},
+        {"texto": "Grupo Local (M31 · Via Láctea · M33)", "posicao": [15.0, 2.8, -10.0]},
+        {"texto": "Aglomerado de Virgem", "posicao": [-16.0, 6.0, -14.0]},
+        {"texto": "Superaglomerado Laniakea", "posicao": [0.0, -8.5, 0.0]}
       ],
       "referencias_n1": [
         "P-AG-C06-0015-A",
@@ -342,6 +347,7 @@
       ],
       "eh_sintese_cosmologica": true,
       "nota_epistemologica": "Síntese Cosmológica & Astrofísica (M-CIENCIA): a analogia visual de uma hierarquia fractal de Faróis Crísticos em escalas de galáxias, Grupo Local, Aglomerado de Virgem e Superaglomerado Laniakea é uma extrapolação artística e contemplativa inspirada em N1 (AG Cap. VI, ESE Cap. III, LE q. 55) e N2 (C-GOVERNADOR-PLANETARIO), jamais uma citação literal de Kardec ou Emmanuel.",
+      "nota_epistemologica_n1": "Nível 1 (Codificação): A Gênese, Cap. VI, itens 15–16; O Evangelho segundo o Espiritismo, Cap. III, itens 2–3; e O Livro dos Espíritos, q. 55. A escala cósmica em Laniakea é uma contemplação artística (M-CIENCIA), não uma citação literal de Kardec.",
       "camera_keyframes": [
         {"t": 205.0, "pos": [-2.8, 3.6, 8.6], "alvo": [0.0, 0.0, 0.0], "fov": 48},
         {"t": 220.0, "pos": [0.0, 9.5, 22.0], "alvo": [0.0, 0.0, 0.0], "fov": 54},
@@ -369,8 +375,8 @@
       "legenda_poetica": "O Universo não é Deus: é o poema vivo da Inteligência Suprema, causa primária de todas as coisas.",
       "narracao_ptbr": "Na vastidão da Teia Cósmica, bilhões de mundos e humanidades pulsam em uníssono. Não como um ser finito no espaço, mas como Inteligência Suprema e causa primária de tudo o que existe, Deus sustenta a eterna sinfonia das moradas.",
       "rotulos_cena": [
-        {"texto": "Teia Cósmica em Harmonia", "posicao": [0.0, 0.26, 0.0]},
-        {"texto": "Causa Primária (Não-Antropomórfica)", "posicao": [0.0, -0.26, 0.0]}
+        {"texto": "Teia Cósmica em Harmonia", "posicao": [0.0, 12.0, 0.0]},
+        {"texto": "Causa Primária (Não-Antropomórfica)", "posicao": [-16.0, -6.0, 0.0]}
       ],
       "referencias_n1": [
         "P-LE-0001-A",
@@ -387,6 +393,7 @@
       ],
       "eh_sintese_cosmologica": false,
       "nota_epistemologica": "Nível 1 (Codificação): LE q. 1 (Deus como inteligência suprema e causa primária), LE q. 80 e teorema T1 ('O Universo não é Deus' — representação estritamente não-antropomórfica e não-localizada).",
+      "nota_epistemologica_n1": "Nível 1 (Codificação): O Livro dos Espíritos, q. 1 (Deus como inteligência suprema e causa primária), q. 80 e teorema T1 ('O Universo não é Deus' — representação estritamente não-antropomórfica e não-localizada).",
       "camera_keyframes": [
         {"t": 245.0, "pos": [-6.0, 26.0, 56.0], "alvo": [0.0, 0.0, 0.0], "fov": 60},
         {"t": 258.0, "pos": [0.0, 32.0, 68.0], "alvo": [0.0, 0.0, 0.0], "fov": 62},

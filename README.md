@@ -218,7 +218,7 @@ Artefatos compilados (`python3 ferramentas/compilar.py`):
 
 - `build/espiritai.db`: `69.096,0 KB` (SQLite FTS5 + grafo, `PRAGMA integrity_check = ok`, `PRAGMA foreign_key_check = []`)
 - `build/grafo.json`: `336,4 KB` (`20` obras, `6.453` unidades, `46.133` blocos | `442` nós, `1.780` arestas | `20` verificações)
-- Suíte automatizada: **59/59 testes Python passando** (`23/23` em `ferramentas/`, `25/25` em `web/`, `11/11` em `video/`), **8/8 testes Node.js** (`web/test_cosmos_engine.mjs`) e `node --check` **OK** nos 4 módulos em `web/static/`.
+- Suíte automatizada: **60/60 testes Python passando** (`23/23` em `ferramentas/`, `25/25` em `web/`, `12/12` em `video/`), **8/8 testes Node.js** (`web/test_cosmos_engine.mjs`) e `node --check` **OK** nos 4 módulos em `web/static/`.
 
 Famílias de nós e destaques da expansão:
 
@@ -273,7 +273,7 @@ python3 video/renderizar.py --preset master --gl-backend auto  # renderiza maste
 python3 web/servidor.py --port 8080                 # alternativa direta (sem abrir navegador)
 python3 -m unittest discover ferramentas -v         # executa a suíte do verificador, compilador e conhecimento Cosmos (23 testes)
 python3 -m unittest discover web -p "test_*.py" -v  # executa testes de API, LLM, BYOK e E2E Chromium #cosmos (25 testes)
-python3 -m unittest discover video -p "test_*.py" -v # executa testes de roteiro, áudio e render MP4/ffprobe (11 testes)
+python3 -m unittest discover video -p "test_*.py" -v # executa testes de roteiro, áudio e render MP4/ffprobe (12 testes)
 node --check web/static/app.js && node --check web/static/cosmos_engine.js && node --check web/static/cosmos_audio.js && node --check web/static/cosmos_prefs.js
 node --test web/test_cosmos_engine.mjs              # executa testes unitários do motor 3D e controlador de áudio (8 testes)
 ```

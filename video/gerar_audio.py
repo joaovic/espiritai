@@ -1084,7 +1084,11 @@ def exportar_legendas_srt(
         if refs_n2:
             linhas_comp.append(f"N2: {', '.join(refs_n2)}")
         if ato.get("eh_sintese_cosmologica"):
-            linhas_comp.append(f"Síntese Cosmológica (M-CIENCIA): {ato['nota_epistemologica']}")
+            nota = ato["nota_epistemologica"]
+            if nota.startswith("Síntese Cosmológica"):
+                linhas_comp.append(nota)
+            else:
+                linhas_comp.append(f"Síntese Cosmológica (M-CIENCIA): {nota}")
         else:
             linhas_comp.append(ato["nota_epistemologica"])
         blocos_completa.append(f"{cab}\n" + "\n".join(linhas_comp) + "\n")

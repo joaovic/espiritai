@@ -98,7 +98,7 @@ export const DEFAULT_ACTS = [
   {
     id: "ATO_5",
     ordem: 5,
-    titulo: "O Cristo, os Arcanjos e o Rebanho Inperdível",
+    titulo: "O Cristo, os Arcanjos e o Rebanho Imperdível",
     inicio_s: 170,
     fim_s: 205,
     escala_indice: 0,
@@ -1828,10 +1828,12 @@ export class CosmosEngine {
     const initialW = finiteOr(this.options.width, this.canvas?.clientWidth || this.canvas?.width || 1280);
     const initialH = finiteOr(this.options.height, this.canvas?.clientHeight || this.canvas?.height || 720);
     const initialDpr = finiteOr(this.options.dpr, typeof globalThis.devicePixelRatio === "number" ? globalThis.devicePixelRatio : 1);
-    this.resize(initialW, initialH, initialDpr);
+    const rendered = this.resize(initialW, initialH, initialDpr);
 
     // Renderiza quadro inicial (t=0) imediatamente sem iniciar áudio nem RAF automático se determinístico
-    this.renderAt(0);
+    if (!rendered) {
+      this.renderAt(0);
+    }
   }
 
   _initBackend() {
@@ -2149,7 +2151,7 @@ export class CosmosEngine {
     const backingH = Math.floor(safeH * safeDpr);
 
     if (backingW === this.width && backingH === this.height && this.gpu?.sceneFbo) {
-      return;
+      return false;
     }
     this.width = backingW;
     this.height = backingH;
@@ -2164,7 +2166,9 @@ export class CosmosEngine {
     }
     if (!this.playing && this.gpu) {
       this.renderAt(this.currentTime);
+      return true;
     }
+    return false;
   }
 
   _ensureRafForTransition() {

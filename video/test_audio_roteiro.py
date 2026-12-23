@@ -196,12 +196,16 @@ class TestRoteiroCanoneEAudio(unittest.TestCase):
                 self.assertNotIn(proibido, n1)
             self.assertIn("P-AG-C11-0043-A", n1)
 
-            # legendas_completa.srt deve incluir N1, N2 e nota de síntese cosmológica
+            # legendas_completa.srt deve incluir N1, N2 e nota de síntese cosmológica sem duplicação
             self.assertIn("N1:", completa)
             self.assertIn("N2:", completa)
             self.assertIn("ACL-c03-s03-2", completa)
             self.assertIn("T9", completa)
             self.assertIn("Síntese Cosmológica", completa)
+            self.assertNotIn("Síntese Cosmológica (M-CIENCIA): Síntese Cosmológica", completa)
+            # Verifica ortografia corrigida do Ato V (REV-007)
+            self.assertNotIn("Inperdível", completa)
+            self.assertIn("Imperdível", completa)
 
     def test_ut007_cli_duracao_invalida(self) -> None:
         """UT-007: --duracao -5 --json deve sair com código 2 e {"ok": false, "erro": ...}."""

@@ -133,6 +133,7 @@ export class CosmosAudioController {
     this.elNarrada = null;
     this.crossfadeTimer = null;
     this.noticeShownNoVoice = false;
+    this._lastDriftCheckTs = 0;
   }
 
   _emitState() {
@@ -552,6 +553,32 @@ export class CosmosAudioController {
     const prevAct = getActAtTime(this.currentTime, this.roteiro).id;
     this.currentTime = t;
     const nextAct = getActAtTime(t, this.roteiro).id;
+
+    if (this.playing && this.elOrquestral && this.elNarrada) {
+      const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+      if (now - this._lastDriftCheckTs >= 1500) {
+        this._lastDriftCheckTs = now;
+        const orq = this.elOrquestral;
+        const nar = this.elNarrada;
+        const ready =
+          Number(orq.readyState) >= 2 &&
+          Number(nar.readyState) >= 2 &&
+          !orq.seeking &&
+          !nar.seeking;
+        if (ready && Number.isFinite(orq.currentTime) && Number.isFinite(nar.currentTime)) {
+          if (Math.abs(orq.currentTime - nar.currentTime) > 0.18) {
+            const useNarration = this.narrationEnabled && Boolean(this.mediaUrls.trilhaNarradaUrl);
+            const active = useNarration ? nar : orq;
+            const inactive = useNarration ? orq : nar;
+            try {
+              inactive.currentTime = active.currentTime;
+            } catch {
+              // Ignora erro transitório de seek em buffering
+            }
+          }
+        }
+      }
+    }
 
     if (this.playing && prevAct !== nextAct) {
       this._updateProceduralHarmony(t);
