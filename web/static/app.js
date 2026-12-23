@@ -1784,8 +1784,21 @@ function bindEvents() {
   // Crivo submit/clear
   document.getElementById("crivo-submit-btn").addEventListener("click", () => runCrivo());
   document.getElementById("crivo-clear-btn").addEventListener("click", () => {
-    document.getElementById("crivo-input").value = "";
-    document.getElementById("crivo-input").focus();
+    const input = document.getElementById("crivo-input");
+    input.value = "";
+    state.activeCrivo = null;
+    state.activeInspectorRef = null;
+    document.getElementById("crivo-result").innerHTML = "";
+    const inspector = document.getElementById("source-inspector");
+    if (inspector) {
+      inspector.innerHTML = `
+        <div class="inspector-empty">
+          <p class="serif-title">Inspeção da Fonte Literal</p>
+          <p class="muted-sm">Clique em qualquer código de referência (<span class="mono-inline">LE-q0176-2</span>, <span class="mono-inline">PR-PLURALIDADE-MUNDOS</span>) para ler o texto literal com pergunta e contexto completo.</p>
+        </div>
+      `;
+    }
+    input.focus();
   });
   document.getElementById("crivo-input").addEventListener("keydown", (ev) => {
     if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
@@ -1957,8 +1970,6 @@ async function init() {
   if (["crivo", "explorar", "grafo", "config"].includes(hashTab)) {
     switchTab(hashTab, { skipHash: true });
   }
-  // Abre o caso V03 como demonstração inicial auditada (igual ao protótipo Stitch)
-  await runCrivo(EXAMPLES[0].texto);
 }
 
 init();
