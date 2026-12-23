@@ -68,6 +68,8 @@ const state = {
     fsIdleTimer: null,
     eventsBound: false,
     lastLabelsRenderTs: 0,
+    cinemaOpen: false,
+    lastFocusBeforeCinema: null,
   },
 };
 
@@ -382,6 +384,7 @@ function switchTab(tab, opts = {}) {
   // Segurança de ciclo de vida (US-002.EC-2): pausa render e áudio sincronamente ao sair de #cosmos
   if (prevTab === "cosmos" && tab !== "cosmos") {
     pauseCosmos();
+    closeCosmosCinema();
   }
   state.tab = tab;
   document.querySelectorAll(".view").forEach((el) => {
@@ -2022,27 +2025,110 @@ function showCosmosNotice(message, timeoutMs = 6000) {
   }
 }
 
+const COSMOS_SUBTITLE_TRACKS = [
+  { id: "poetica", label: "Português — Contemplativo (Poético)" },
+  { id: "n1", label: "Português — Estudo Nível 1 (Kardec)" },
+  { id: "completa", label: "Português — Estudo Completo (Nível 1 + 2 + Cosmologia)" },
+];
+
+function openCosmosCinema() {
+  const cinema = document.getElementById("cosmos-cinema");
+  const player = document.getElementById("cosmos-video-player");
+  if (!cinema || !player) return;
+
+  const status = state.cosmos.status;
+  const hasVideo = Boolean(
+    status?.video_disponivel || status?.video_master_disponivel || status?.video_preview_disponivel
+  );
+  if (!hasVideo) {
+    showToast("O vídeo ainda não foi gerado. Execute: python3 video/renderizar.py --preset preview");
+    return;
+  }
+  if (state.cosmos.playing) pauseCosmos();
+
+  const videoUrl = status?.urls?.video_mp4 || "/api/cosmos/midia/video";
+  const legendas = status?.legendas || {};
+  if (!player.dataset.tracksReady) {
+    player.querySelectorAll("track").forEach((t) => t.remove());
+    COSMOS_SUBTITLE_TRACKS.forEach(({ id, label }) => {
+      const url = legendas[id];
+      if (!url) return;
+      const track = document.createElement("track");
+      track.kind = "subtitles";
+      track.srclang = "pt-BR";
+      track.label = label;
+      track.src = url;
+      if (id === "poetica") track.default = true;
+      player.appendChild(track);
+    });
+    player.dataset.tracksReady = "1";
+  }
+  if (player.dataset.src !== videoUrl) {
+    player.src = videoUrl;
+    player.dataset.src = videoUrl;
+  }
+  const dl = document.getElementById("cosmos-cinema-download");
+  if (dl) dl.setAttribute("href", videoUrl);
+
+  state.cosmos.lastFocusBeforeCinema = document.activeElement;
+  state.cosmos.cinemaOpen = true;
+  cinema.hidden = false;
+  document.body.classList.add("cosmos-cinema-open");
+  const closeBtn = document.getElementById("cosmos-cinema-close");
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
+  const playPromise = player.play();
+  if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
+}
+
+function closeCosmosCinema() {
+  const cinema = document.getElementById("cosmos-cinema");
+  const player = document.getElementById("cosmos-video-player");
+  if (!cinema || cinema.hidden) return;
+  cinema.hidden = true;
+  state.cosmos.cinemaOpen = false;
+  document.body.classList.remove("cosmos-cinema-open");
+  if (player) {
+    player.pause();
+    if (player.dataset.src) {
+      player.removeAttribute("src");
+      delete player.dataset.src;
+      player.load();
+    }
+  }
+  const prev = state.cosmos.lastFocusBeforeCinema;
+  state.cosmos.lastFocusBeforeCinema = null;
+  if (prev && typeof prev.focus === "function") {
+    prev.focus({ preventScroll: true });
+  }
+}
+
 function updateCosmosVideoAvailabilityUI(status) {
+  const streamBtn = document.getElementById("cosmos-stream-open");
   const dlBtn = document.getElementById("cosmos-download-mp4");
+  const cinemaDl = document.getElementById("cosmos-cinema-download");
   const badge = document.getElementById("cosmos-video-badge");
   const hasMaster = Boolean(status?.video_master_disponivel);
   const hasPreview = Boolean(status?.video_preview_disponivel);
   const hasVideo = hasMaster || hasPreview || Boolean(status?.video_disponivel);
+  const videoUrl = status?.urls?.video_mp4 || "/api/cosmos/midia/video";
 
+  if (streamBtn) streamBtn.hidden = !hasVideo;
   if (dlBtn) {
     dlBtn.hidden = !hasVideo;
     if (hasVideo) {
       const label = hasMaster ? "Baixar MP4 (1080p60)" : "Baixar MP4 (Preview)";
       const span = dlBtn.querySelector("span");
       if (span) span.textContent = label;
-      dlBtn.setAttribute("href", status?.urls?.video_mp4 || "/api/cosmos/midia/video");
+      dlBtn.setAttribute("href", videoUrl);
     }
   }
+  if (cinemaDl) cinemaDl.setAttribute("href", videoUrl);
   if (badge) {
     badge.hidden = hasVideo;
     const cmd = status?.comando_gerar_video || "python3 video/renderizar.py --preset master";
     badge.innerHTML = `CLI: <span class="mono-inline">${esc(cmd)}</span>`;
   }
+  if (!hasVideo) closeCosmosCinema();
 }
 
 function renderCosmosTimeline() {
@@ -2344,6 +2430,10 @@ function bindCosmosEvents() {
 
   document.getElementById("cosmos-fullscreen-btn")?.addEventListener("click", toggleCosmosFullscreen);
 
+  document.getElementById("cosmos-stream-open")?.addEventListener("click", openCosmosCinema);
+  document.getElementById("cosmos-cinema-close")?.addEventListener("click", closeCosmosCinema);
+  document.querySelector("[data-cosmos-cinema-close]")?.addEventListener("click", closeCosmosCinema);
+
   document.getElementById("cosmos-toggle-labels")?.addEventListener("click", () => {
     setCosmosLabelsEnabled(!state.cosmos.prefs.rotulos_ativos);
   });
@@ -2457,6 +2547,14 @@ function bindCosmosEvents() {
   window.addEventListener("keydown", (ev) => {
     if (state.cosmos.headless || state.tab !== "cosmos") return;
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const cinema = document.getElementById("cosmos-cinema");
+    if (cinema && !cinema.hidden) {
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeCosmosCinema();
+      }
+      return;
+    }
     const drawer = document.getElementById("drawer-sheet");
     if (drawer && !drawer.hidden) return;
     if (ev.target && ev.target.closest?.("input, textarea, select, [contenteditable]")) return;

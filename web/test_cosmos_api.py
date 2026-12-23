@@ -317,6 +317,8 @@ class TestCosmosAPIIntegration(unittest.TestCase):
         self.assertFalse(status["video_master_disponivel"])
         self.assertFalse(status["video_preview_disponivel"])
         self.assertFalse(status["video_disponivel"])
+        self.assertFalse(status["legendas_disponiveis"])
+        self.assertEqual(status["legendas"], {})
         self.assertEqual(status["urls"]["video_mp4"], "/api/cosmos/midia/video")
 
         # Mídia ausente -> 404 JSON explicativo
@@ -411,6 +413,74 @@ class TestCosmosAPIIntegration(unittest.TestCase):
             self.assertEqual(st_j, 200)
             self.assertIn("javascript", hdrs_j.get("content-type", ""))
 
+    def test_it006_legendas_srt_para_vtt_streaming(self):
+        """IT-006: serve as 3 legendas convertidas para WebVTT (UTF-8, Range não necessário) e valida whitelist."""
+        self._limpar_video_dir()
+
+        # Ausente -> 404 JSON explicativo com comando de geração
+        st_404, hdrs_404, raw_404 = _http_request(self.base, "/api/cosmos/legendas/poetica.vtt")
+        self.assertEqual(st_404, 404)
+        self.assertIn("application/json", hdrs_404.get("content-type", ""))
+        body_404 = json.loads(raw_404.decode("utf-8"))
+        self.assertIn("Legenda ainda não gerada: poetica", body_404["erro"])
+
+        # Whitelist fechada / path traversal -> 404 JSON
+        for ataque in (
+            "/api/cosmos/legendas/..%2F.env",
+            "/api/cosmos/legendas/desconhecida.vtt",
+            "/api/cosmos/legendas/poetica/extra.vtt",
+        ):
+            st_a, hdrs_a, raw_a = _http_request(self.base, ataque)
+            self.assertEqual(st_a, 404, f"Esperava 404 para {ataque}")
+            self.assertIn("application/json", hdrs_a.get("content-type", ""))
+            body_a = json.loads(raw_a.decode("utf-8"))
+            self.assertIn("Legenda desconhecida", body_a["erro"])
+
+        # SRT real (BOM + CRLF + timestamps com vírgula) convertido para WebVTT
+        srt = (
+            "\ufeff1\r\n"
+            "00:00:00,000 --> 00:03:25,000\r\n"
+            "Ato 6 — Da Esfera Planetária a Laniakea\r\n"
+            "Escala: Terra → Sistema Solar → Braço de Órion\r\n"
+        )
+        (self.video_dir / "legendas_poetica.srt").write_text(srt, encoding="utf-8")
+        (self.video_dir / "legendas_n1.srt").write_text(srt, encoding="utf-8")
+        (self.video_dir / "legendas_completa.srt").write_text(srt, encoding="utf-8")
+
+        st_vtt, hdrs_vtt, raw_vtt = _http_request(self.base, "/api/cosmos/legendas/poetica.vtt")
+        self.assertEqual(st_vtt, 200)
+        self.assertEqual(hdrs_vtt.get("content-type"), "text/vtt; charset=utf-8")
+        vtt = raw_vtt.decode("utf-8")
+        self.assertTrue(vtt.startswith("WEBVTT\n\n"))
+        self.assertIn("00:00:00.000 --> 00:03:25.000", vtt)
+        self.assertNotIn("00:00:00,000", vtt)
+        self.assertIn("Terra → Sistema Solar → Braço de Órion", vtt)
+        self.assertNotIn("\ufeff", vtt)
+
+        # HEAD retorna cabeçalhos sem corpo
+        st_h, hdrs_h, raw_h = _http_request(self.base, "/api/cosmos/legendas/poetica.vtt", method="HEAD")
+        self.assertEqual(st_h, 200)
+        self.assertEqual(hdrs_h.get("content-type"), "text/vtt; charset=utf-8")
+        self.assertEqual(int(hdrs_h.get("content-length", "0")), len(raw_vtt))
+        self.assertEqual(raw_h, b"")
+
+        # Sem extensão .vtt também é aceito pela whitelist
+        st_sem, hdrs_sem, raw_sem = _http_request(self.base, "/api/cosmos/legendas/n1")
+        self.assertEqual(st_sem, 200)
+        self.assertEqual(hdrs_sem.get("content-type"), "text/vtt; charset=utf-8")
+        self.assertEqual(raw_sem, raw_vtt)
+
+        # Status expõe as URLs das legendas disponíveis
+        st_s, _, raw_s = _http_request(self.base, "/api/cosmos/status")
+        self.assertEqual(st_s, 200)
+        status = json.loads(raw_s.decode("utf-8"))
+        self.assertTrue(status["legendas_disponiveis"])
+        self.assertEqual(status["legendas"], {
+            "poetica": "/api/cosmos/legendas/poetica.vtt",
+            "n1": "/api/cosmos/legendas/n1.vtt",
+            "completa": "/api/cosmos/legendas/completa.vtt",
+        })
+
 
 class TestCosmosE2EChromium(unittest.TestCase):
     """E2E-001 (6 passos) + smoke determinístico ?cosmos_render=1 em Chromium headless real."""
@@ -453,6 +523,7 @@ import path from "node:path";
 
 const BASE = process.env.COSMOS_TEST_BASE;
 const CHROME = process.env.COSMOS_TEST_CHROME;
+const VIDEO_DIR = process.env.COSMOS_TEST_VIDEO_DIR;
 
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "espiritai-e2e-"));
 const chromeArgs = [
@@ -670,6 +741,46 @@ try {
   assert.equal(step6.cosmosHidden, true);
   assert.equal(step6.playPressed, "false");
 
+  // ----- Player de streaming local (cinema) + legenda WebVTT -----
+  fs.writeFileSync(
+    path.join(VIDEO_DIR, "sinfonia_das_moradas_preview_720p30.mp4"),
+    Buffer.from("00000018667479706d70343200000000", "hex")
+  );
+  fs.writeFileSync(
+    path.join(VIDEO_DIR, "legendas_poetica.srt"),
+    "1\n00:00:00,000 --> 00:00:40,000\nAto 1 — Teste de legenda\n"
+  );
+  await cdp.send("Page.navigate", { url: `${BASE}/?e2e=stream#cosmos` });
+  await waitFor(cdp, `Boolean(window.__cosmosEngineInfo && !document.getElementById("cosmos-stream-open").hidden && !document.getElementById("cosmos-download-mp4").hidden)`);
+  await cdp.eval(`document.getElementById("cosmos-stream-open").click()`);
+  await waitFor(cdp, `!document.getElementById("cosmos-cinema").hidden && document.getElementById("cosmos-video-player").getAttribute("src") === "/api/cosmos/midia/video"`);
+  const playerState = await cdp.eval(`({
+    cinemaOpen: !document.getElementById("cosmos-cinema").hidden,
+    bodyLocked: document.body.classList.contains("cosmos-cinema-open"),
+    videoSrc: document.getElementById("cosmos-video-player").getAttribute("src"),
+    trackCount: document.querySelectorAll("#cosmos-video-player track").length,
+    trackSrc: document.querySelector("#cosmos-video-player track")?.getAttribute("src"),
+    trackDefault: document.querySelector("#cosmos-video-player track")?.default,
+    downloadHref: document.getElementById("cosmos-cinema-download").getAttribute("href"),
+  })`);
+  assert.equal(playerState.cinemaOpen, true);
+  assert.equal(playerState.bodyLocked, true);
+  assert.equal(playerState.videoSrc, "/api/cosmos/midia/video");
+  assert.equal(playerState.trackCount, 1);
+  assert.equal(playerState.trackSrc, "/api/cosmos/legendas/poetica.vtt");
+  assert.equal(playerState.trackDefault, true);
+  assert.equal(playerState.downloadHref, "/api/cosmos/midia/video");
+
+  // ESC fecha o player, pausa e libera o atributo src
+  await cdp.eval(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
+  await waitFor(cdp, `document.getElementById("cosmos-cinema").hidden === true`);
+  const closedState = await cdp.eval(`({
+    bodyLocked: document.body.classList.contains("cosmos-cinema-open"),
+    hasSrc: document.getElementById("cosmos-video-player").hasAttribute("src"),
+  })`);
+  assert.equal(closedState.bodyLocked, false);
+  assert.equal(closedState.hasSrc, false);
+
   // ----- Smoke modo determinístico ?cosmos_render=1 -----
   await cdp.send("Page.navigate", { url: `${BASE}/?cosmos_render=1&width=640&height=360` });
   await waitFor(cdp, `Boolean(window.__cosmosEngineReady)`);
@@ -722,6 +833,7 @@ try {
         env = dict(os.environ)
         env["COSMOS_TEST_BASE"] = self.base
         env["COSMOS_TEST_CHROME"] = self.chromium
+        env["COSMOS_TEST_VIDEO_DIR"] = self._video_tmp.name
         proc = subprocess.run(
             ["node", "--input-type=module", "-e", node_script],
             cwd=RAIZ,

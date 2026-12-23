@@ -51,6 +51,12 @@ COSMOS_MEDIA_COMMANDS: dict[str, str] = {
     "video": "python3 video/renderizar.py --preset master",
 }
 
+COSMOS_LEGENDAS_WHITELIST: dict[str, str] = {
+    "poetica": "legendas_poetica.srt",
+    "n1": "legendas_n1.srt",
+    "completa": "legendas_completa.srt",
+}
+
 COSMOS_COMANDO_GERAR_VIDEO = "python3 video/renderizar.py --preset master"
 STREAM_CHUNK_SIZE = 64 * 1024
 
@@ -101,12 +107,44 @@ def _resolver_midia_cosmos(video_dir: Path, recurso: str) -> tuple[Path, str] | 
     return None
 
 
+def _resolver_legenda_cosmos(video_dir: Path, variante: str) -> Path | None:
+    nome = COSMOS_LEGENDAS_WHITELIST.get(variante)
+    if not nome:
+        return None
+    base = video_dir.resolve()
+    alvo = (base / nome).resolve()
+    if base not in alvo.parents or not alvo.is_file():
+        return None
+    return alvo
+
+
+def _converter_srt_para_vtt(conteudo_srt: str) -> str:
+    """Converte SRT (UTF-8, timestamps com vírgula) em WebVTT para `<track>` no navegador."""
+    texto = (
+        conteudo_srt.lstrip("\ufeff")
+        .replace("\r\n", "\n")
+        .replace("\r", "\n")
+        .strip("\n")
+    )
+    linhas: list[str] = []
+    for linha in texto.split("\n"):
+        if "-->" in linha and "," in linha:
+            linha = linha.replace(",", ".")
+        linhas.append(linha)
+    return "WEBVTT\n\n" + "\n".join(linhas) + "\n"
+
+
 def _cosmos_status_payload(roteiro_path: Path, video_dir: Path) -> dict[str, Any]:
     base = video_dir.resolve()
     master = (base / "sinfonia_das_moradas_1080p60.mp4").resolve()
     preview = (base / "sinfonia_das_moradas_preview_720p30.mp4").resolve()
     master_ok = base in master.parents and master.is_file()
     preview_ok = base in preview.parents and preview.is_file()
+    legendas = {
+        variante: f"/api/cosmos/legendas/{variante}.vtt"
+        for variante in COSMOS_LEGENDAS_WHITELIST
+        if _resolver_legenda_cosmos(video_dir, variante) is not None
+    }
     return {
         "roteiro_disponivel": roteiro_path.is_file(),
         "trilha_orquestral_disponivel": _resolver_midia_cosmos(video_dir, "trilha_orquestral") is not None,
@@ -114,6 +152,8 @@ def _cosmos_status_payload(roteiro_path: Path, video_dir: Path) -> dict[str, Any
         "video_master_disponivel": master_ok,
         "video_preview_disponivel": preview_ok,
         "video_disponivel": master_ok or preview_ok,
+        "legendas_disponiveis": bool(legendas),
+        "legendas": legendas,
         "urls": {
             "trilha_orquestral": "/api/cosmos/midia/trilha_orquestral",
             "trilha_narrada": "/api/cosmos/midia/trilha_narrada",
@@ -280,6 +320,46 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             return
 
+    def _send_cosmos_legenda(self, recurso_bruto: str, *, head_only: bool = False) -> None:
+        variante = recurso_bruto[:-4] if recurso_bruto.endswith(".vtt") else recurso_bruto
+        if variante not in COSMOS_LEGENDAS_WHITELIST:
+            nome = _sanitizar_nome_recurso(recurso_bruto) or "(vazio)"
+            self._send_error_json(
+                HTTPStatus.NOT_FOUND,
+                f"Legenda desconhecida: {nome}",
+                head_only=head_only,
+            )
+            return
+
+        alvo = _resolver_legenda_cosmos(self.video_dir, variante)
+        if alvo is None:
+            self._send_error_json(
+                HTTPStatus.NOT_FOUND,
+                f"Legenda ainda não gerada: {variante}. Execute 'python3 video/gerar_audio.py'.",
+                head_only=head_only,
+            )
+            return
+
+        try:
+            conteudo_srt = alvo.read_text(encoding="utf-8")
+        except OSError as exc:
+            self._send_error_json(
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+                f"Erro ao ler legenda {variante}: {exc}",
+                head_only=head_only,
+            )
+            return
+
+        vtt = _converter_srt_para_vtt(conteudo_srt).encode("utf-8")
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "text/vtt; charset=utf-8")
+        self.send_header("Content-Length", str(len(vtt)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        if not head_only:
+            self.wfile.write(vtt)
+
     def _send_static(self, rel_path: str, *, head_only: bool = False) -> None:
         base = self.static_dir.resolve()
         limpo = urllib.parse.unquote(rel_path).lstrip("/")
@@ -388,6 +468,11 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         if path.startswith("/api/cosmos/midia/"):
             recurso_bruto = path[len("/api/cosmos/midia/"):]
             self._send_cosmos_midia(recurso_bruto, head_only=head_only)
+            return
+
+        if path.startswith("/api/cosmos/legendas/"):
+            recurso_bruto = path[len("/api/cosmos/legendas/"):]
+            self._send_cosmos_legenda(recurso_bruto, head_only=head_only)
             return
 
         if path == "/api/llm/provedores":

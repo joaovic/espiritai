@@ -2822,6 +2822,127 @@ mark.hl {
   line-height: 1.45;
 }
 
+/* ==================== PLAYER DE STREAMING LOCAL (CINEMA) ==================== */
+body.cosmos-cinema-open {
+  overflow: hidden;
+}
+
+.cosmos-cinema {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.cosmos-cinema[hidden] {
+  display: none !important;
+}
+
+.cosmos-cinema-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 6, 14, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.cosmos-cinema-panel {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(232, 185, 84, 0.38);
+  background: #060A14;
+  color: #F8FAFC;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.cosmos-cinema-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cosmos-cinema-kicker {
+  margin: 0 0 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E8B954;
+  font-family: var(--font-mono);
+}
+
+.cosmos-cinema-title {
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.cosmos-cinema-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cosmos-cinema-actions .btn-ghost {
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.28);
+}
+
+.cosmos-cinema-actions .btn-ghost:hover {
+  background: rgba(226, 232, 240, 0.12);
+  color: #FFFFFF;
+}
+
+.cosmos-cinema-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.cosmos-video-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  outline: none;
+}
+
+.cosmos-video-player::cue {
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1.55vw, 19px);
+  line-height: 1.42;
+  color: #FFFFFF;
+  background-color: rgba(5, 8, 17, 0.78);
+}
+
+.cosmos-cinema-note {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cosmos-cinema-note .mono-inline {
+  color: #F6DFB0;
+}
+
 /* ==================== MODO DETERMINÍSTICO HEADLESS (?cosmos_render=1) ==================== */
 html.cosmos-render-mode,
 html.cosmos-render-mode body,
@@ -2845,6 +2966,7 @@ html.cosmos-render-mode #view-grafo,
 html.cosmos-render-mode #view-config,
 html.cosmos-render-mode .cosmos-head,
 html.cosmos-render-mode .cosmos-controls-card,
+html.cosmos-render-mode .cosmos-cinema,
 html.cosmos-render-mode #cosmos-overlay,
 html.cosmos-render-mode #cosmos-refs,
 html.cosmos-render-mode #cosmos-webgl-warning,
@@ -2856,6 +2978,7 @@ body.cosmos-render-mode .drawer-backdrop,
 body.cosmos-render-mode .toast,
 body.cosmos-render-mode .cosmos-head,
 body.cosmos-render-mode .cosmos-controls-card,
+body.cosmos-render-mode .cosmos-cinema,
 body.cosmos-render-mode #cosmos-overlay,
 body.cosmos-render-mode #cosmos-refs,
 body.cosmos-render-mode #cosmos-webgl-warning,
@@ -2915,5 +3038,14 @@ body.cosmos-render-mode #cosmos-canvas {
   .cosmos-timeline {
     order: 3;
     flex-basis: 100%;
+  }
+
+  .cosmos-cinema {
+    padding: 10px;
+  }
+
+  .cosmos-cinema-panel {
+    max-height: calc(100vh - 20px);
+    padding: 12px;
   }
 }

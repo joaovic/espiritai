@@ -334,7 +334,13 @@
             <span class="badge badge-soft cosmos-cli-badge" id="cosmos-video-badge" title="Gere o vídeo MP4 localmente via CLI">
               CLI: <span class="mono-inline">python3 video/renderizar.py --preset master</span>
             </span>
-            <a id="cosmos-download-mp4" class="btn btn-primary btn-sm" href="/api/cosmos/midia/video" download hidden>
+            <button type="button" class="btn btn-primary btn-sm" id="cosmos-stream-open" hidden title="Assistir em streaming no navegador, sem baixar o arquivo inteiro">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <span>Assistir agora</span>
+            </button>
+            <a id="cosmos-download-mp4" class="btn btn-ghost btn-sm" href="/api/cosmos/midia/video" download hidden>
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
@@ -423,6 +429,30 @@
           </div>
 
           <p class="cosmos-epistemic-note muted-sm" id="cosmos-epistemic-note"></p>
+        </div>
+
+        <div class="cosmos-cinema" id="cosmos-cinema" role="dialog" aria-modal="true" aria-labelledby="cosmos-cinema-title" hidden>
+          <div class="cosmos-cinema-backdrop" data-cosmos-cinema-close></div>
+          <div class="cosmos-cinema-panel">
+            <header class="cosmos-cinema-head">
+              <div>
+                <p class="cosmos-cinema-kicker">Transmissão progressiva local · HTTP Range (206)</p>
+                <h2 class="serif-title cosmos-cinema-title" id="cosmos-cinema-title">A Sinfonia das Moradas</h2>
+              </div>
+              <div class="cosmos-cinema-actions">
+                <a id="cosmos-cinema-download" class="btn btn-ghost btn-sm" href="/api/cosmos/midia/video" download>Baixar MP4</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="cosmos-cinema-close" aria-label="Fechar player">✕ Fechar</button>
+              </div>
+            </header>
+            <div class="cosmos-cinema-frame">
+              <video id="cosmos-video-player" class="cosmos-video-player" controls playsinline preload="metadata">
+                Seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+            </div>
+            <p class="cosmos-cinema-note muted-sm">
+              O navegador baixa apenas os trechos necessários conforme você assiste ou avança na linha do tempo — o arquivo não precisa ser baixado por inteiro antes de começar. Escolha a faixa de legenda desejada no botão <span class="mono-inline">CC</span> do player.
+            </p>
+          </div>
         </div>
       </div>
     </section>
