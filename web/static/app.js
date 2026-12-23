@@ -405,11 +405,19 @@ function renderBasePopover() {
 
 function updateLlmStatusUI() {
   const pill = document.getElementById("llm-status-pill");
-  const dot = document.getElementById("settings-dot");
-  const mobileDot = document.getElementById("mobile-settings-dot");
+  const settingsBtn = document.getElementById("settings-btn");
+  const mobileConfigBtn = document.getElementById("mobile-config-btn");
   const eff = getEffectiveLlmInfo();
-  if (dot) dot.hidden = eff.origem !== "usuario";
-  if (mobileDot) mobileDot.hidden = eff.origem !== "usuario";
+  const tooltip = eff.origem === "usuario"
+    ? `Configurações de IA — sua chave ativa (${eff.provedor} · ${eff.modelo})`
+    : (eff.origem === "env"
+      ? `Configurações de IA — usando servidor (${eff.provedor} · ${eff.modelo})`
+      : "Configurações de IA — nenhuma chave própria configurada");
+  for (const btn of [settingsBtn, mobileConfigBtn]) {
+    if (!btn) continue;
+    btn.setAttribute("title", tooltip);
+    btn.setAttribute("aria-label", tooltip);
+  }
   if (pill) {
     if (eff.origem === "usuario") {
       pill.textContent = `LLM ativo (sua chave): ${eff.modelo}`;

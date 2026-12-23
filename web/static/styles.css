@@ -349,26 +349,10 @@ a {
   position: relative;
 }
 
-.mobile-nav-btn .settings-dot {
-  top: 8px;
-  right: calc(50% - 16px);
-}
-
 .icon-settings-btn.active {
   border-color: var(--primary-ink);
   color: var(--primary-ink);
   background: var(--primary-soft);
-}
-
-.settings-dot {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: var(--compatible-ink);
-  box-shadow: 0 0 0 2px var(--surface);
 }
 
 .llm-banner {
