@@ -7,7 +7,8 @@ Usa exclusivamente Python 3 stdlib + Node.js v24 (WebSocket nativo para CDP)
 Saída MP4 (escrita atômica `<saida>.part.mp4` → `os.replace`):
 - Vídeo: H.264 (`libx264`, `yuv420p`, `+faststart`), limpo sem texto queimado
 - Áudio 0 (`default`): Trilha Orquestral Espacial (Padrao) — AAC 192 kbps
-- Áudio 1 (`default=0`): Trilha Orquestral + Narracao pt-BR — AAC 192 kbps
+- (Narração pt-BR temporariamente desabilitada — a trilha narrada só é incluída se
+  `INCLUIR_TRILHA_NARRADA = True`, aguardando uma voz de melhor qualidade)
 - Legenda 0 (`mov_text`, `default=0`): Portugues - Contemplativo (Poetico)
 - Legenda 1 (`mov_text`, `default=0`): Portugues - Estudo Nivel 1 (Kardec)
 - Legenda 2 (`mov_text`, `default=0`): Portugues - Estudo Completo (Nivel 1 + 2 + Cosmologia)
@@ -73,8 +74,15 @@ PRESETS: dict[str, dict[str, Any]] = {
 
 FAIXAS_AUDIO_META = [
     {"indice": 0, "titulo": "Trilha Orquestral Espacial (Padrao)", "padrao": True},
-    {"indice": 1, "titulo": "Trilha Orquestral + Narracao pt-BR", "padrao": False},
 ]
+
+# Narração pt-BR desabilitada temporariamente (qualidade da voz sintética em avaliação).
+# Para reativar, alterar para True (o WAV narrado pode ser gerado por `gerar_audio.py --com-narracao`).
+INCLUIR_TRILHA_NARRADA = False
+if INCLUIR_TRILHA_NARRADA:
+    FAIXAS_AUDIO_META.append(
+        {"indice": 1, "titulo": "Trilha Orquestral + Narracao pt-BR", "padrao": False}
+    )
 
 FAIXAS_LEGENDA_META = [
     {"indice": 0, "titulo": "Portugues - Contemplativo (Poetico)"},
@@ -84,11 +92,10 @@ FAIXAS_LEGENDA_META = [
 
 ARQUIVOS_AUDIO_NECESSARIOS = (
     "trilha_orquestral.wav",
-    "trilha_narrada.wav",
     "legendas_poetica.srt",
     "legendas_n1.srt",
     "legendas_completa.srt",
-)
+) + (("trilha_narrada.wav",) if INCLUIR_TRILHA_NARRADA else ())
 
 # Script Node.js v24 (zero dependências npm, usa WebSocket nativo global).
 # Captura quadros JPEG binários e envia direto ao stdout (pipe para ffmpeg).
@@ -560,8 +567,10 @@ def preparar_insumos_audio_e_legendas(
     if todos_existem:
         try:
             d_orq = _duracao_wav(audio_dir / "trilha_orquestral.wav")
-            d_nar = _duracao_wav(audio_dir / "trilha_narrada.wav")
-            wav_dur = min(d_orq, d_nar)
+            wav_dur = d_orq
+            if INCLUIR_TRILHA_NARRADA:
+                d_nar = _duracao_wav(audio_dir / "trilha_narrada.wav")
+                wav_dur = min(d_orq, d_nar)
             if wav_dur + 0.05 >= necessario:
                 reutilizar = True
         except Exception:
@@ -569,7 +578,6 @@ def preparar_insumos_audio_e_legendas(
 
     if reutilizar:
         orq_wav = audio_dir / "trilha_orquestral.wav"
-        nar_wav = audio_dir / "trilha_narrada.wav"
         precisa_recortar_srt = (inicio_s > 0.001) or (duracao_s < wav_dur - 0.1)
         if precisa_recortar_srt:
             srt_poet = recortar_srt(audio_dir / "legendas_poetica.srt", tmp_dir / "legendas_poetica.srt", inicio_s, duracao_s)
@@ -579,16 +587,15 @@ def preparar_insumos_audio_e_legendas(
             srt_poet = audio_dir / "legendas_poetica.srt"
             srt_n1 = audio_dir / "legendas_n1.srt"
             srt_comp = audio_dir / "legendas_completa.srt"
-        return (
-            {
-                "trilha_orquestral_wav": orq_wav,
-                "trilha_narrada_wav": nar_wav,
-                "legendas_poetica_srt": srt_poet,
-                "legendas_n1_srt": srt_n1,
-                "legendas_completa_srt": srt_comp,
-            },
-            inicio_s,
-        )
+        insumos = {
+            "trilha_orquestral_wav": orq_wav,
+            "legendas_poetica_srt": srt_poet,
+            "legendas_n1_srt": srt_n1,
+            "legendas_completa_srt": srt_comp,
+        }
+        if INCLUIR_TRILHA_NARRADA:
+            insumos["trilha_narrada_wav"] = audio_dir / "trilha_narrada.wav"
+        return (insumos, inicio_s)
 
     # Gera artefatos completos em diretório temporário (suporta mesmo trechos < 5s)
     dur_gerar = max(5.0, necessario)
@@ -596,20 +603,21 @@ def preparar_insumos_audio_e_legendas(
         dur_gerar = duracao_roteiro
 
     orq_wav = tmp_dir / "trilha_orquestral.wav"
-    nar_wav = tmp_dir / "trilha_narrada.wav"
     cues_json = tmp_dir / "narracao_cues.json"
 
     esq, dir_ = gerar_audio.sintetizar_buffers_orquestrais(duracao_segundos=dur_gerar, sample_rate=gerar_audio.SAMPLE_RATE)
     gerar_audio._escrever_wav_atomico(orq_wav, esq, dir_, sample_rate=gerar_audio.SAMPLE_RATE)
-    gerar_audio.sintetizar_trilha_narrada(
-        roteiro=roteiro,
-        orquestral_esq=esq,
-        orquestral_dir=dir_,
-        caminho_wav=nar_wav,
-        caminho_cues=cues_json,
-        duracao_segundos=dur_gerar,
-        sample_rate=gerar_audio.SAMPLE_RATE,
-    )
+    if INCLUIR_TRILHA_NARRADA:
+        nar_wav = tmp_dir / "trilha_narrada.wav"
+        gerar_audio.sintetizar_trilha_narrada(
+            roteiro=roteiro,
+            orquestral_esq=esq,
+            orquestral_dir=dir_,
+            caminho_wav=nar_wav,
+            caminho_cues=cues_json,
+            duracao_segundos=dur_gerar,
+            sample_rate=gerar_audio.SAMPLE_RATE,
+        )
     srts_full = gerar_audio.exportar_legendas_srt(roteiro, tmp_dir, duracao_segundos=dur_gerar)
 
     if inicio_s > 0.001 or duracao_s < dur_gerar - 0.05:
@@ -621,16 +629,15 @@ def preparar_insumos_audio_e_legendas(
         srt_n1 = srts_full["legendas_n1_srt"]
         srt_comp = srts_full["legendas_completa_srt"]
 
-    return (
-        {
-            "trilha_orquestral_wav": orq_wav,
-            "trilha_narrada_wav": nar_wav,
-            "legendas_poetica_srt": srt_poet,
-            "legendas_n1_srt": srt_n1,
-            "legendas_completa_srt": srt_comp,
-        },
-        inicio_s,
-    )
+    insumos = {
+        "trilha_orquestral_wav": orq_wav,
+        "legendas_poetica_srt": srt_poet,
+        "legendas_n1_srt": srt_n1,
+        "legendas_completa_srt": srt_comp,
+    }
+    if INCLUIR_TRILHA_NARRADA:
+        insumos["trilha_narrada_wav"] = nar_wav
+    return (insumos, inicio_s)
 
 
 def montar_comando_ffmpeg(
@@ -645,7 +652,7 @@ def montar_comando_ffmpeg(
     x264_preset: str,
     crf: int,
 ) -> list[str]:
-    """Constrói o comando FFmpeg de muxing em passada única (6 streams)."""
+    """Constrói o comando FFmpeg de muxing em passada única (1 áudio + 3 legendas; narração opcional)."""
     cmd = [
         ffmpeg_bin,
         "-y",
@@ -660,21 +667,31 @@ def montar_comando_ffmpeg(
         "-i",
         "pipe:0",
     ]
-    for chave_wav in ("trilha_orquestral_wav", "trilha_narrada_wav"):
+    chaves_wav = ["trilha_orquestral_wav"]
+    if INCLUIR_TRILHA_NARRADA:
+        chaves_wav.append("trilha_narrada_wav")
+    for chave_wav in chaves_wav:
         if offset_audio_s > 0.0:
             cmd.extend(["-ss", f"{offset_audio_s:.6f}"])
         cmd.extend(["-t", f"{duracao_s:.6f}", "-i", str(insumos[chave_wav])])
 
-    for chave_srt in ("legendas_poetica_srt", "legendas_n1_srt", "legendas_completa_srt"):
+    chaves_srt = ("legendas_poetica_srt", "legendas_n1_srt", "legendas_completa_srt")
+    for chave_srt in chaves_srt:
         cmd.extend(["-i", str(insumos[chave_srt])])
+
+    idx_primeira_legenda = 1 + len(chaves_wav)
 
     cmd.extend([
         "-map", "0:v:0",
         "-map", "1:a:0",
-        "-map", "2:a:0",
-        "-map", "3:s:0",
-        "-map", "4:s:0",
-        "-map", "5:s:0",
+    ])
+    if INCLUIR_TRILHA_NARRADA:
+        cmd.append("-map")
+        cmd.append(f"{idx_primeira_legenda - 1}:a:0")
+    for i in range(len(chaves_srt)):
+        cmd.extend(["-map", f"{idx_primeira_legenda + i}:s:0"])
+
+    cmd.extend([
         "-c:v", "libx264",
         "-preset", x264_preset,
         "-crf", str(crf),
@@ -686,16 +703,24 @@ def montar_comando_ffmpeg(
         "-b:a", "192k",
         "-c:s", "mov_text",
         "-disposition:a:0", "default",
-        "-disposition:a:1", "0",
+    ])
+    if INCLUIR_TRILHA_NARRADA:
+        cmd.extend(["-disposition:a:1", "0"])
+    cmd.extend([
         "-disposition:s:0", "0",
         "-disposition:s:1", "0",
         "-disposition:s:2", "0",
         "-metadata:s:a:0", "language=por",
         "-metadata:s:a:0", "title=Trilha Orquestral Espacial (Padrao)",
         "-metadata:s:a:0", "handler_name=Trilha Orquestral Espacial (Padrao)",
-        "-metadata:s:a:1", "language=por",
-        "-metadata:s:a:1", "title=Trilha Orquestral + Narracao pt-BR",
-        "-metadata:s:a:1", "handler_name=Trilha Orquestral + Narracao pt-BR",
+    ])
+    if INCLUIR_TRILHA_NARRADA:
+        cmd.extend([
+            "-metadata:s:a:1", "language=por",
+            "-metadata:s:a:1", "title=Trilha Orquestral + Narracao pt-BR",
+            "-metadata:s:a:1", "handler_name=Trilha Orquestral + Narracao pt-BR",
+        ])
+    cmd.extend([
         "-metadata:s:s:0", "language=por",
         "-metadata:s:s:0", "title=Portugues - Contemplativo (Poetico)",
         "-metadata:s:s:0", "handler_name=Portugues - Contemplativo (Poetico)",
@@ -800,10 +825,11 @@ def _validar_saida_ffprobe(mp4_path: Path, expected_frames: int) -> None:
     videos = [s for s in streams if s.get("codec_type") == "video"]
     audios = [s for s in streams if s.get("codec_type") == "audio"]
     subs = [s for s in streams if s.get("codec_type") == "subtitle"]
-    if len(videos) != 1 or len(audios) != 2 or len(subs) != 3:
+    audios_esperados = 2 if INCLUIR_TRILHA_NARRADA else 1
+    if len(videos) != 1 or len(audios) != audios_esperados or len(subs) != 3:
         raise RuntimeError(
             f"Contagem inesperada de streams em {mp4_path.name}: "
-            f"video={len(videos)} audio={len(audios)} subtitle={len(subs)}"
+            f"video={len(videos)} audio={len(audios)} (esperado {audios_esperados}) subtitle={len(subs)}"
         )
     nb_frames_raw = videos[0].get("nb_frames")
     if nb_frames_raw is not None:

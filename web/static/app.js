@@ -10,6 +10,7 @@ import {
 } from "./cosmos_engine.js";
 import { CosmosAudioController } from "./cosmos_audio.js";
 import {
+  COSMOS_NARRATION_ENABLED,
   loadCosmosPrefs,
   saveCosmosPrefs,
   filterActReferences,
@@ -2175,8 +2176,9 @@ function syncCosmosControlsUI() {
     labelsBtn.classList.toggle("active", p.rotulos_ativos);
   }
   if (narrationBtn) {
-    narrationBtn.setAttribute("aria-pressed", String(p.narracao_ativa));
-    narrationBtn.classList.toggle("active", p.narracao_ativa);
+    narrationBtn.hidden = !COSMOS_NARRATION_ENABLED;
+    narrationBtn.setAttribute("aria-pressed", String(COSMOS_NARRATION_ENABLED && p.narracao_ativa));
+    narrationBtn.classList.toggle("active", COSMOS_NARRATION_ENABLED && p.narracao_ativa);
   }
   if (refsSelect && refsSelect.value !== p.filtro_referencias) {
     refsSelect.value = p.filtro_referencias;
@@ -2377,6 +2379,12 @@ function setCosmosLabelsEnabled(enabled) {
 }
 
 function setCosmosNarrationEnabled(enabled) {
+  if (!COSMOS_NARRATION_ENABLED) {
+    state.cosmos.prefs.narracao_ativa = false;
+    if (state.cosmos.audio) state.cosmos.audio.setNarrationEnabled(false);
+    syncCosmosControlsUI();
+    return;
+  }
   state.cosmos.prefs.narracao_ativa = Boolean(enabled);
   persistCosmosPrefs();
   if (state.cosmos.audio) {
@@ -2571,6 +2579,7 @@ function bindCosmosEvents() {
       ev.preventDefault();
       setCosmosLabelsEnabled(!state.cosmos.prefs.rotulos_ativos);
     } else if (lower === "n") {
+      if (!COSMOS_NARRATION_ENABLED) return;
       ev.preventDefault();
       setCosmosNarrationEnabled(!state.cosmos.prefs.narracao_ativa);
     } else if (lower === "f") {
@@ -2644,10 +2653,13 @@ async function ensureCosmosInitialized() {
     const audio = new CosmosAudioController({
       roteiro,
       trilhaOrquestralUrl: status?.trilha_orquestral_disponivel ? (status.urls?.trilha_orquestral || "/api/cosmos/midia/trilha_orquestral") : null,
-      trilhaNarradaUrl: status?.trilha_narrada_disponivel ? (status.urls?.trilha_narrada || "/api/cosmos/midia/trilha_narrada") : null,
+      trilhaNarradaUrl:
+        COSMOS_NARRATION_ENABLED && status?.trilha_narrada_disponivel
+          ? (status.urls?.trilha_narrada || "/api/cosmos/midia/trilha_narrada")
+          : null,
       onNotice: ({ message }) => showCosmosNotice(message),
     });
-    audio.setNarrationEnabled(state.cosmos.prefs.narracao_ativa);
+    audio.setNarrationEnabled(COSMOS_NARRATION_ENABLED && state.cosmos.prefs.narracao_ativa);
     state.cosmos.audio = audio;
 
     // Permite acesso de diagnóstico seguro pelo runner E2E

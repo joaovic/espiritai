@@ -4,12 +4,13 @@
 Produz de forma determinística e 100% original (licença CC0-1.0, sem amostras de terceiros):
 - build/video/trilha_orquestral.wav   (48 kHz, 16-bit PCM estéreo, Ré Lídio / Ré Maior)
 - build/video/trilha_orquestral.m4a   (AAC 192 kbps via ffmpeg)
-- build/video/trilha_narrada.wav      (mixagem com narração pt-BR e ducking suave -7 dB)
-- build/video/trilha_narrada.m4a      (AAC 192 kbps via ffmpeg)
-- build/video/narracao_cues.json      (tempos de fala e metadados do sintetizador)
 - build/video/legendas_poetica.srt    (legendas contemplativas poéticas)
 - build/video/legendas_n1.srt         (estudo estrito Nível 1 / Kardec — sem ACL/T9–T11)
 - build/video/legendas_completa.srt   (estudo completo N1 + N2 + síntese cosmológica)
+
+Narração pt-BR (temporariamente desabilitada — aguardando voz de melhor qualidade):
+- Use `--com-narracao` para gerar `trilha_narrada.wav`, `trilha_narrada.m4a` e
+  `narracao_cues.json` (mixagem com ducking suave -7 dB via `libespeak-ng`).
 """
 
 from __future__ import annotations
@@ -1159,8 +1160,9 @@ def gerar_todos_artefatos(
     duracao_segundos: float = 270.0,
     caminho_roteiro: Path | str = ROTEIRO_PADRAO,
     strict_refs: bool = True,
+    com_narracao: bool = False,
 ) -> tuple[dict[str, Any], list[str]]:
-    """Executa validação, síntese orquestral, narração com ducking, AAC/M4A e SRTs."""
+    """Executa validação, síntese orquestral, AAC/M4A e SRTs (narração opcional via `com_narracao`)."""
     roteiro = carregar_roteiro(caminho_roteiro)
     avisos = validar_roteiro(roteiro, base_dir=RAIZ, strict=strict_refs)
 
@@ -1169,55 +1171,69 @@ def gerar_todos_artefatos(
 
     orq_wav = saida / "trilha_orquestral.wav"
     orq_m4a = saida / "trilha_orquestral.m4a"
-    nar_wav = saida / "trilha_narrada.wav"
-    nar_m4a = saida / "trilha_narrada.m4a"
-    cues_json = saida / "narracao_cues.json"
 
     esq, dir_ = sintetizar_buffers_orquestrais(duracao_segundos=duracao_segundos, sample_rate=SAMPLE_RATE)
     _escrever_wav_atomico(orq_wav, esq, dir_, sample_rate=SAMPLE_RATE)
-
-    modo_tts, _cues = sintetizar_trilha_narrada(
-        roteiro=roteiro,
-        orquestral_esq=esq,
-        orquestral_dir=dir_,
-        caminho_wav=nar_wav,
-        caminho_cues=cues_json,
-        duracao_segundos=duracao_segundos,
-        sample_rate=SAMPLE_RATE,
-    )
-
     converter_wav_para_m4a(orq_wav, orq_m4a)
-    converter_wav_para_m4a(nar_wav, nar_m4a)
+
+    arquivos = {
+        "trilha_orquestral_wav": str(orq_wav),
+        "trilha_orquestral_m4a": str(orq_m4a),
+    }
+    modo_tts: str | None = None
+    if com_narracao:
+        nar_wav = saida / "trilha_narrada.wav"
+        nar_m4a = saida / "trilha_narrada.m4a"
+        cues_json = saida / "narracao_cues.json"
+        modo_tts, _cues = sintetizar_trilha_narrada(
+            roteiro=roteiro,
+            orquestral_esq=esq,
+            orquestral_dir=dir_,
+            caminho_wav=nar_wav,
+            caminho_cues=cues_json,
+            duracao_segundos=duracao_segundos,
+            sample_rate=SAMPLE_RATE,
+        )
+        converter_wav_para_m4a(nar_wav, nar_m4a)
+        arquivos.update({
+            "trilha_narrada_wav": str(nar_wav),
+            "trilha_narrada_m4a": str(nar_m4a),
+            "narracao_tempos_json": str(cues_json),
+        })
+
     srts = exportar_legendas_srt(roteiro, saida, duracao_segundos=duracao_segundos)
+    arquivos.update({
+        "legendas_poetica_srt": str(srts["legendas_poetica_srt"]),
+        "legendas_n1_srt": str(srts["legendas_n1_srt"]),
+        "legendas_completa_srt": str(srts["legendas_completa_srt"]),
+    })
 
     resultado = {
         "ok": True,
         "duracao_segundos": float(duracao_segundos),
         "sample_rate": SAMPLE_RATE,
-        "arquivos": {
-            "trilha_orquestral_wav": str(orq_wav),
-            "trilha_orquestral_m4a": str(orq_m4a),
-            "trilha_narrada_wav": str(nar_wav),
-            "trilha_narrada_m4a": str(nar_m4a),
-            "narracao_tempos_json": str(cues_json),
-            "legendas_poetica_srt": str(srts["legendas_poetica_srt"]),
-            "legendas_n1_srt": str(srts["legendas_n1_srt"]),
-            "legendas_completa_srt": str(srts["legendas_completa_srt"]),
-        },
-        "narracao_sintetizador": modo_tts,
+        "narracao_habilitada": bool(com_narracao),
+        "arquivos": arquivos,
         "licenca": LICENCA_AUDIO,
     }
+    if com_narracao and modo_tts:
+        resultado["narracao_sintetizador"] = modo_tts
     if avisos:
         resultado["avisos"] = avisos
     return resultado, avisos
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Gera trilha orquestral/espacial, narração e legendas do Cosmos 3D.")
+    parser = argparse.ArgumentParser(description="Gera trilha orquestral/espacial e legendas do Cosmos 3D.")
     parser.add_argument("--saida", default="build/video", help="Diretório de saída dos artefatos.")
     parser.add_argument("--duracao", type=float, default=270.0, help="Duração em segundos (5 a 600).")
     parser.add_argument("--roteiro", default=str(ROTEIRO_PADRAO), help="Caminho para roteiro_canone.json.")
     parser.add_argument("--json", action="store_true", help="Emite saída estruturada JSON em stdout.")
+    parser.add_argument(
+        "--com-narracao",
+        action="store_true",
+        help="Gera também a narração pt-BR experimental (desabilitada por padrão aguardando voz melhor).",
+    )
     parser.add_argument(
         "--permitir-refs-pendentes",
         action="store_true",
@@ -1239,6 +1255,7 @@ def main(argv: list[str] | None = None) -> int:
             duracao_segundos=args.duracao,
             caminho_roteiro=args.roteiro,
             strict_refs=not args.permitir_refs_pendentes,
+            com_narracao=args.com_narracao,
         )
     except ValueError as exc:
         if args.json:
@@ -1260,11 +1277,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[audio] AVISO: {aviso}", file=sys.stderr)
         print(f"[audio] Roteiro validado: 7 atos, {args.duracao:.1f}s")
         print(f"[audio] Trilha orquestral/espacial gerada: {resultado['arquivos']['trilha_orquestral_wav']} (48000 Hz, estéreo)")
-        print(f"[audio] Faixa com narração pt-BR gerada: {resultado['arquivos']['trilha_narrada_wav']} ({resultado['narracao_sintetizador']})")
-        print(
-            "[audio] Versões web compactadas (AAC/M4A): "
-            f"{resultado['arquivos']['trilha_orquestral_m4a']}, {resultado['arquivos']['trilha_narrada_m4a']}"
-        )
+        if args.com_narracao:
+            print(f"[audio] Faixa com narração pt-BR gerada: {resultado['arquivos']['trilha_narrada_wav']} ({resultado['narracao_sintetizador']})")
+            print(
+                "[audio] Versões web compactadas (AAC/M4A): "
+                f"{resultado['arquivos']['trilha_orquestral_m4a']}, {resultado['arquivos']['trilha_narrada_m4a']}"
+            )
+        else:
+            print("[audio] Narração pt-BR desabilitada por padrão (use --com-narracao para gerar experimentalmente).")
+            print(f"[audio] Versão web compactada (AAC/M4A): {resultado['arquivos']['trilha_orquestral_m4a']}")
         print(
             "[audio] Legendas geradas: "
             f"{resultado['arquivos']['legendas_poetica_srt']}, "

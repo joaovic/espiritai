@@ -245,7 +245,7 @@ class TestRoteiroCanoneEAudio(unittest.TestCase):
         self.assertTrue(payload["erro"])
 
     def test_it004_cli_geracao_completa_curta(self) -> None:
-        """IT-004: CLI gera WAV, M4A, cues JSON e 3 SRTs não-vazios em diretório temporário."""
+        """IT-004: CLI gera WAV orquestral, M4A e 3 SRTs (narração desligada por padrão)."""
         with tempfile.TemporaryDirectory() as tmp:
             proc = subprocess.run(
                 [
@@ -267,6 +267,10 @@ class TestRoteiroCanoneEAudio(unittest.TestCase):
             self.assertIs(payload.get("ok"), True)
             self.assertEqual(payload.get("sample_rate"), 48000)
             self.assertAlmostEqual(payload.get("duracao_segundos"), 10.0, delta=0.01)
+            self.assertIs(payload.get("narracao_habilitada"), False)
+            self.assertIn("trilha_orquestral_wav", payload["arquivos"])
+            for chave in ("trilha_narrada_wav", "trilha_narrada_m4a", "narracao_tempos_json"):
+                self.assertNotIn(chave, payload["arquivos"])
             for chave, caminho_str in payload["arquivos"].items():
                 caminho = Path(caminho_str)
                 self.assertTrue(caminho.is_file(), f"Ausente: {chave} -> {caminho}")

@@ -5,6 +5,10 @@
 
 export const COSMOS_PREFS_STORAGE_KEY = "espiritai_cosmos_prefs";
 
+// Narração temporariamente desabilitada (avaliação da qualidade da voz pt-BR).
+// Para reativar no futuro, basta tornar este flag `true` e reexpor o toggle/webVTT de narração.
+export const COSMOS_NARRATION_ENABLED = false;
+
 export const DEFAULT_COSMOS_PREFS = Object.freeze({
   rotulos_ativos: true,
   narracao_ativa: false,
@@ -43,7 +47,7 @@ export function normalizeCosmosPrefs(raw) {
   const modo = String(obj.modo_camera || "").trim();
   return {
     rotulos_ativos: typeof obj.rotulos_ativos === "boolean" ? obj.rotulos_ativos : DEFAULT_COSMOS_PREFS.rotulos_ativos,
-    narracao_ativa: typeof obj.narracao_ativa === "boolean" ? obj.narracao_ativa : DEFAULT_COSMOS_PREFS.narracao_ativa,
+    narracao_ativa: COSMOS_NARRATION_ENABLED && obj.narracao_ativa === true,
     filtro_referencias: VALID_REF_FILTERS.has(filtro) ? filtro : DEFAULT_COSMOS_PREFS.filtro_referencias,
     modo_camera: VALID_CAMERA_MODES.has(modo) ? modo : DEFAULT_COSMOS_PREFS.modo_camera,
   };
