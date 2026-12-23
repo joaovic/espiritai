@@ -25,8 +25,34 @@ WEB_DIR = Path(__file__).resolve().parent
 RAIZ = WEB_DIR.parent
 STATIC_DIR = WEB_DIR / "static"
 DB_PADRAO = RAIZ / "build" / "espiritai.db"
+ROTEIRO_PADRAO = RAIZ / "video" / "roteiro_canone.json"
+VIDEO_DIR_PADRAO = RAIZ / "build" / "video"
 VERSION_FILE = RAIZ / "version.txt"
 REPO_URL = "https://github.com/joaovic/espiritai"
+
+COSMOS_MEDIA_WHITELIST: dict[str, tuple[tuple[str, str], ...]] = {
+    "trilha_orquestral": (
+        ("trilha_orquestral.m4a", "audio/mp4"),
+        ("trilha_orquestral.wav", "audio/wav"),
+    ),
+    "trilha_narrada": (
+        ("trilha_narrada.m4a", "audio/mp4"),
+        ("trilha_narrada.wav", "audio/wav"),
+    ),
+    "video": (
+        ("sinfonia_das_moradas_1080p60.mp4", "video/mp4"),
+        ("sinfonia_das_moradas_preview_720p30.mp4", "video/mp4"),
+    ),
+}
+
+COSMOS_MEDIA_COMMANDS: dict[str, str] = {
+    "trilha_orquestral": "python3 video/gerar_audio.py",
+    "trilha_narrada": "python3 video/gerar_audio.py",
+    "video": "python3 video/renderizar.py --preset master",
+}
+
+COSMOS_COMANDO_GERAR_VIDEO = "python3 video/renderizar.py --preset master"
+STREAM_CHUNK_SIZE = 64 * 1024
 
 
 def ler_versao_app() -> str:
@@ -52,6 +78,90 @@ mimetypes.add_type("application/javascript; charset=utf-8", ".js")
 mimetypes.add_type("application/javascript; charset=utf-8", ".mjs")
 mimetypes.add_type("text/css; charset=utf-8", ".css")
 mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("video/mp4", ".mp4")
+mimetypes.add_type("audio/mp4", ".m4a")
+mimetypes.add_type("audio/wav", ".wav")
+
+
+def _sanitizar_nome_recurso(bruto: str) -> str:
+    decodificado = urllib.parse.unquote(bruto)
+    limpo = "".join(ch for ch in decodificado if ch.isprintable()).strip()
+    return limpo[:120]
+
+
+def _resolver_midia_cosmos(video_dir: Path, recurso: str) -> tuple[Path, str] | None:
+    candidatos = COSMOS_MEDIA_WHITELIST.get(recurso)
+    if not candidatos:
+        return None
+    base = video_dir.resolve()
+    for nome_arquivo, mime in candidatos:
+        alvo = (base / nome_arquivo).resolve()
+        if base in alvo.parents and alvo.is_file():
+            return alvo, mime
+    return None
+
+
+def _cosmos_status_payload(roteiro_path: Path, video_dir: Path) -> dict[str, Any]:
+    base = video_dir.resolve()
+    master = (base / "sinfonia_das_moradas_1080p60.mp4").resolve()
+    preview = (base / "sinfonia_das_moradas_preview_720p30.mp4").resolve()
+    master_ok = base in master.parents and master.is_file()
+    preview_ok = base in preview.parents and preview.is_file()
+    return {
+        "roteiro_disponivel": roteiro_path.is_file(),
+        "trilha_orquestral_disponivel": _resolver_midia_cosmos(video_dir, "trilha_orquestral") is not None,
+        "trilha_narrada_disponivel": _resolver_midia_cosmos(video_dir, "trilha_narrada") is not None,
+        "video_master_disponivel": master_ok,
+        "video_preview_disponivel": preview_ok,
+        "video_disponivel": master_ok or preview_ok,
+        "urls": {
+            "trilha_orquestral": "/api/cosmos/midia/trilha_orquestral",
+            "trilha_narrada": "/api/cosmos/midia/trilha_narrada",
+            "video_mp4": "/api/cosmos/midia/video",
+        },
+        "comando_gerar_video": COSMOS_COMANDO_GERAR_VIDEO,
+    }
+
+
+def _parse_range_header(header_val: str | None, total: int) -> tuple[int, int] | None | str:
+    """Interpreta cabeçalho HTTP Range simples (bytes=start-end).
+
+    Retorna:
+      - None: sem cabeçalho Range (enviar 200 completo)
+      - (start, end): intervalo válido inclusivo (enviar 206)
+      - "invalid": cabeçalho inválido ou fora dos limites (enviar 416)
+    """
+    if not header_val:
+        return None
+    spec = header_val.strip()
+    if not spec.lower().startswith("bytes="):
+        return "invalid"
+    faixas = spec[6:].strip().split(",")
+    if len(faixas) != 1:
+        return "invalid"
+    partes = faixas[0].strip().split("-", 1)
+    if len(partes) != 2:
+        return "invalid"
+    inicio_str, fim_str = partes[0].strip(), partes[1].strip()
+    if total <= 0:
+        return "invalid"
+    try:
+        if inicio_str == "":
+            if fim_str == "":
+                return "invalid"
+            sufixo = int(fim_str)
+            if sufixo <= 0:
+                return "invalid"
+            inicio = max(0, total - sufixo)
+            fim = total - 1
+        else:
+            inicio = int(inicio_str)
+            fim = total - 1 if fim_str == "" else int(fim_str)
+    except ValueError:
+        return "invalid"
+    if inicio < 0 or fim < inicio or inicio >= total:
+        return "invalid"
+    return (inicio, min(fim, total - 1))
 
 
 def _parse_int(qs: dict[str, list[str]], chave: str, padrao: int, minimo: int = 1, maximo: int = 200) -> int:
@@ -75,6 +185,8 @@ def _parse_bool(qs: dict[str, list[str]], chave: str, padrao: bool = False) -> b
 class EspiritAIHandler(BaseHTTPRequestHandler):
     db_path: Path = DB_PADRAO
     static_dir: Path = STATIC_DIR
+    roteiro_path: Path = ROTEIRO_PADRAO
+    video_dir: Path = VIDEO_DIR_PADRAO
     permitir_url_local: bool = True
 
     server_version = f"EspiritAI/{APP_VERSION}"
@@ -84,7 +196,7 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
             return
         super().log_message(format, *args)
 
-    def _send_json(self, payload: Any, status: int = 200) -> None:
+    def _send_json(self, payload: Any, status: int = 200, *, head_only: bool = False) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -92,12 +204,83 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        self.wfile.write(raw)
+        if not head_only:
+            self.wfile.write(raw)
 
-    def _send_error_json(self, status: int, mensagem: str) -> None:
-        self._send_json({"erro": mensagem, "status": status}, status=status)
+    def _send_error_json(self, status: int, mensagem: str, *, head_only: bool = False) -> None:
+        self._send_json({"erro": mensagem, "status": status}, status=status, head_only=head_only)
 
-    def _send_static(self, rel_path: str) -> None:
+    def _send_cosmos_midia(self, recurso_bruto: str, *, head_only: bool = False) -> None:
+        # Validação estrita contra whitelist fechada ANTES de tocar o filesystem.
+        if recurso_bruto not in COSMOS_MEDIA_WHITELIST:
+            nome = _sanitizar_nome_recurso(recurso_bruto) or "(vazio)"
+            self._send_error_json(
+                HTTPStatus.NOT_FOUND,
+                f"Recurso de mídia desconhecido: {nome}",
+                head_only=head_only,
+            )
+            return
+
+        achado = _resolver_midia_cosmos(self.video_dir, recurso_bruto)
+        if achado is None:
+            cmd = COSMOS_MEDIA_COMMANDS[recurso_bruto]
+            self._send_error_json(
+                HTTPStatus.NOT_FOUND,
+                f"Mídia ainda não gerada: {recurso_bruto}. Execute '{cmd}'.",
+                head_only=head_only,
+            )
+            return
+
+        alvo, mime = achado
+        total = alvo.stat().st_size
+        faixa = _parse_range_header(self.headers.get("Range"), total)
+
+        if faixa == "invalid":
+            self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+            self.send_header("Content-Range", f"bytes */{total}")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", "0")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            return
+
+        if faixa is None:
+            inicio = 0
+            fim = max(0, total - 1)
+            tamanho = total
+            self.send_response(HTTPStatus.OK)
+        else:
+            inicio, fim = faixa
+            tamanho = fim - inicio + 1
+            self.send_response(HTTPStatus.PARTIAL_CONTENT)
+            self.send_header("Content-Range", f"bytes {inicio}-{fim}/{total}")
+
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(tamanho))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        if recurso_bruto == "video":
+            self.send_header("Content-Disposition", f'inline; filename="{alvo.name}"')
+        self.end_headers()
+
+        if head_only or tamanho == 0:
+            return
+
+        restante = tamanho
+        try:
+            with alvo.open("rb") as fh:
+                fh.seek(inicio)
+                while restante > 0:
+                    bloco = fh.read(min(STREAM_CHUNK_SIZE, restante))
+                    if not bloco:
+                        break
+                    self.wfile.write(bloco)
+                    restante -= len(bloco)
+        except (BrokenPipeError, ConnectionResetError):
+            return
+
+    def _send_static(self, rel_path: str, *, head_only: bool = False) -> None:
         base = self.static_dir.resolve()
         limpo = urllib.parse.unquote(rel_path).lstrip("/")
         if not limpo:
@@ -125,7 +308,8 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        self.wfile.write(dados)
+        if not head_only:
+            self.wfile.write(dados)
 
     def _ler_json_body(self) -> dict[str, Any] | None:
         tamanho_str = self.headers.get("Content-Length") or "0"
@@ -154,21 +338,64 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         st["permite_url_local"] = bool(self.permitir_url_local)
         return st
 
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._handle_get_or_head(head_only=True)
+
     def do_GET(self) -> None:  # noqa: N802
+        self._handle_get_or_head(head_only=False)
+
+    def _handle_get_or_head(self, *, head_only: bool = False) -> None:
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         qs = urllib.parse.parse_qs(parsed.query)
 
         if not path.startswith("/api/"):
-            self._send_static(path)
+            self._send_static(path, head_only=head_only)
+            return
+
+        if path == "/api/cosmos/status":
+            self._send_json(_cosmos_status_payload(self.roteiro_path, self.video_dir), head_only=head_only)
+            return
+
+        if path == "/api/cosmos/roteiro":
+            if not self.roteiro_path.is_file():
+                self._send_error_json(
+                    HTTPStatus.NOT_FOUND,
+                    f"Roteiro canônico não encontrado em {self.roteiro_path.name}.",
+                    head_only=head_only,
+                )
+                return
+            try:
+                manifesto = json.loads(self.roteiro_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                self._send_error_json(
+                    HTTPStatus.INTERNAL_SERVER_ERROR,
+                    f"Erro ao ler roteiro canônico: {exc}",
+                    head_only=head_only,
+                )
+                return
+            if not isinstance(manifesto, dict):
+                self._send_error_json(
+                    HTTPStatus.INTERNAL_SERVER_ERROR,
+                    "Roteiro canônico inválido (esperado objeto JSON).",
+                    head_only=head_only,
+                )
+                return
+            manifesto["status"] = _cosmos_status_payload(self.roteiro_path, self.video_dir)
+            self._send_json(manifesto, head_only=head_only)
+            return
+
+        if path.startswith("/api/cosmos/midia/"):
+            recurso_bruto = path[len("/api/cosmos/midia/"):]
+            self._send_cosmos_midia(recurso_bruto, head_only=head_only)
             return
 
         if path == "/api/llm/provedores":
-            self._send_json(llm_mod.obter_catalogo_provedores(self.permitir_url_local))
+            self._send_json(llm_mod.obter_catalogo_provedores(self.permitir_url_local), head_only=head_only)
             return
 
         if path == "/api/llm/status":
-            self._send_json(self._status_llm_payload())
+            self._send_json(self._status_llm_payload(), head_only=head_only)
             return
 
         try:
@@ -376,6 +603,8 @@ def criar_servidor(
     db_path: Path = DB_PADRAO,
     silencioso: bool = False,
     permitir_url_local: bool | None = None,
+    roteiro_path: Path = ROTEIRO_PADRAO,
+    video_dir: Path = VIDEO_DIR_PADRAO,
 ) -> ThreadingHTTPServer:
     allow_local = _resolver_permitir_url_local(host, permitir_url_local)
     handler_cls = type(
@@ -384,6 +613,8 @@ def criar_servidor(
         {
             "db_path": Path(db_path),
             "static_dir": STATIC_DIR,
+            "roteiro_path": Path(roteiro_path),
+            "video_dir": Path(video_dir),
             "permitir_url_local": allow_local,
         },
     )

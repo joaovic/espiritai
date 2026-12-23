@@ -1,5 +1,23 @@
 /* EspiritAI MVP (Fase 5) — Interface Editorial em ES Modules sem dependências externas */
 
+import {
+  CosmosEngine,
+  COSMOS_DURATION_SECONDS,
+  COSMOS_SCALES,
+  DEFAULT_ACTS,
+  getActAtTime,
+  sampleGuidedCamera,
+} from "./cosmos_engine.js";
+import { CosmosAudioController } from "./cosmos_audio.js";
+import {
+  loadCosmosPrefs,
+  saveCosmosPrefs,
+  filterActReferences,
+  formatCosmosTime,
+  getCosmosRenderMode,
+  getCosmosRenderDimensions,
+} from "./cosmos_prefs.js";
+
 const STORAGE_KEY_LLM_CONFIG = "espiritai_llm_config";
 const STORAGE_KEY_LLM_BANNER_DISMISSED = "espiritai_llm_banner_dismissed";
 const STORAGE_KEY_THEME = "espiritai_theme";
@@ -29,6 +47,27 @@ const state = {
     data: null,
     selectedDetail: null,
     selectedImpact: null,
+  },
+  cosmos: {
+    initialized: false,
+    initializingPromise: null,
+    headless: false,
+    roteiro: null,
+    status: null,
+    engine: null,
+    audio: null,
+    prefs: loadCosmosPrefs(),
+    currentTime: 0,
+    duration: COSMOS_DURATION_SECONDS,
+    currentActId: null,
+    playing: false,
+    dragging: false,
+    lastPointerX: 0,
+    lastPointerY: 0,
+    resizeObserver: null,
+    fsIdleTimer: null,
+    eventsBound: false,
+    lastLabelsRenderTs: 0,
   },
 };
 
@@ -339,6 +378,11 @@ function updateLlmBannerVisibility() {
 
 /* ==================== NAVEGAÇÃO ==================== */
 function switchTab(tab, opts = {}) {
+  const prevTab = state.tab;
+  // Segurança de ciclo de vida (US-002.EC-2): pausa render e áudio sincronamente ao sair de #cosmos
+  if (prevTab === "cosmos" && tab !== "cosmos") {
+    pauseCosmos();
+  }
   state.tab = tab;
   document.querySelectorAll(".view").forEach((el) => {
     const active = el.id === `view-${tab}`;
@@ -356,6 +400,11 @@ function switchTab(tab, opts = {}) {
   }
   if (tab === "grafo" && !state.graph.data) {
     loadGraph(state.graph.foco, state.graph.profundidade);
+  }
+  if (tab === "cosmos") {
+    ensureCosmosInitialized().then(() => {
+      syncCosmosCanvasSize();
+    });
   }
   if (tab === "config") {
     renderConfigView();
@@ -570,7 +619,7 @@ function buildNodeInspectorHtml(no) {
          <div class="detail-list">
            ${no.blocos_literais.slice(0, 8).map((bl) => `
              <button type="button" class="detail-mini-card" data-inspect-ref="${esc(bl.id)}">
-               <span class="mono-inline">${esc(bl.id)} · ${esc(ROLE_LABELS[bl.tipo] || bl.tipo)}</span>
+               <span class="mono-inline">${esc(bl.id)}${bl.obra_titulo ? ` · ${esc(bl.obra_titulo)}` : ""} · ${esc(ROLE_LABELS[bl.tipo] || bl.tipo)}</span>
                ${bl.pergunta_questao && !["pergunta", "subpergunta"].includes(bl.tipo) ? `<p style="font-style:italic">Pergunta: «${esc(bl.pergunta_questao.slice(0, 120))}${bl.pergunta_questao.length > 120 ? "…" : ""}»</p>` : ""}
                <p>«${esc(bl.texto.slice(0, 190))}${bl.texto.length > 190 ? "…" : ""}»</p>
              </button>
@@ -1658,7 +1707,11 @@ function bindEvents() {
 
     const refEl = ev.target.closest("[data-inspect-ref]");
     if (refEl) {
-      inspectRef(refEl.dataset.inspectRef, { drawer: isMobile() || state.tab !== "crivo" });
+      const fromCosmos = Boolean(refEl.closest("#cosmos-refs"));
+      if (fromCosmos) {
+        pauseCosmos();
+      }
+      inspectRef(refEl.dataset.inspectRef, { drawer: fromCosmos || isMobile() || state.tab !== "crivo" });
       return;
     }
 
@@ -1934,11 +1987,667 @@ function bindEvents() {
   });
 }
 
+/* ==================== ABA COSMOS 3D ==================== */
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII"];
+
+function getCosmosActs() {
+  const atos = state.cosmos.roteiro?.atos;
+  return Array.isArray(atos) && atos.length > 0 ? atos : DEFAULT_ACTS;
+}
+
+function getCosmosScales() {
+  const escalas = state.cosmos.roteiro?.escalas;
+  return Array.isArray(escalas) && escalas.length > 0 ? escalas : COSMOS_SCALES;
+}
+
+function persistCosmosPrefs() {
+  saveCosmosPrefs(state.cosmos.prefs);
+}
+
+function showCosmosNotice(message, timeoutMs = 6000) {
+  const el = document.getElementById("cosmos-audio-notice");
+  if (!el) return;
+  if (!message || !state.cosmos.prefs.rotulos_ativos) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(showCosmosNotice._t);
+  if (timeoutMs > 0) {
+    showCosmosNotice._t = setTimeout(() => {
+      el.hidden = true;
+    }, timeoutMs);
+  }
+}
+
+function updateCosmosVideoAvailabilityUI(status) {
+  const dlBtn = document.getElementById("cosmos-download-mp4");
+  const badge = document.getElementById("cosmos-video-badge");
+  const hasMaster = Boolean(status?.video_master_disponivel);
+  const hasPreview = Boolean(status?.video_preview_disponivel);
+  const hasVideo = hasMaster || hasPreview || Boolean(status?.video_disponivel);
+
+  if (dlBtn) {
+    dlBtn.hidden = !hasVideo;
+    if (hasVideo) {
+      const label = hasMaster ? "Baixar MP4 (1080p60)" : "Baixar MP4 (Preview)";
+      const span = dlBtn.querySelector("span");
+      if (span) span.textContent = label;
+      dlBtn.setAttribute("href", status?.urls?.video_mp4 || "/api/cosmos/midia/video");
+    }
+  }
+  if (badge) {
+    badge.hidden = hasVideo;
+    const cmd = status?.comando_gerar_video || "python3 video/renderizar.py --preset master";
+    badge.innerHTML = `CLI: <span class="mono-inline">${esc(cmd)}</span>`;
+  }
+}
+
+function renderCosmosTimeline() {
+  const container = document.getElementById("cosmos-timeline");
+  if (!container) return;
+  const atos = getCosmosActs();
+  const total = state.cosmos.duration || COSMOS_DURATION_SECONDS;
+
+  container.innerHTML = atos.map((ato, idx) => {
+    const start = Number(ato.inicio_s) || 0;
+    const end = Number(ato.fim_s) || total;
+    const span = Math.max(1, end - start);
+    const roman = ROMAN_NUMERALS[idx] || String(idx + 1);
+    return `
+      <button
+        type="button"
+        class="cosmos-act-segment"
+        data-cosmos-act-idx="${idx}"
+        data-inicio-s="${start}"
+        style="flex-grow: ${span};"
+        title="Ato ${roman}: ${esc(ato.titulo || "")} (${formatCosmosTime(start)}–${formatCosmosTime(end)})"
+        aria-label="Ir para Ato ${roman}: ${esc(ato.titulo || "")}"
+      >
+        <span class="cosmos-act-segment-fill" aria-hidden="true"></span>
+        <span class="cosmos-act-segment-label">${roman}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function syncCosmosControlsUI() {
+  const p = state.cosmos.prefs;
+  const labelsBtn = document.getElementById("cosmos-toggle-labels");
+  const narrationBtn = document.getElementById("cosmos-toggle-narration");
+  const refsSelect = document.getElementById("cosmos-select-refs");
+  const freeCamBtn = document.getElementById("cosmos-toggle-free-cam");
+  const resumeBtn = document.getElementById("cosmos-resume-guided-btn");
+  const playBtn = document.getElementById("cosmos-play-btn");
+  const playIcon = document.getElementById("cosmos-play-icon");
+  const playLabel = document.getElementById("cosmos-play-label");
+
+  if (labelsBtn) {
+    labelsBtn.setAttribute("aria-pressed", String(p.rotulos_ativos));
+    labelsBtn.classList.toggle("active", p.rotulos_ativos);
+  }
+  if (narrationBtn) {
+    narrationBtn.setAttribute("aria-pressed", String(p.narracao_ativa));
+    narrationBtn.classList.toggle("active", p.narracao_ativa);
+  }
+  if (refsSelect && refsSelect.value !== p.filtro_referencias) {
+    refsSelect.value = p.filtro_referencias;
+  }
+  const isFree = p.modo_camera === "livre";
+  if (freeCamBtn) {
+    freeCamBtn.setAttribute("aria-pressed", String(isFree));
+    freeCamBtn.classList.toggle("active", isFree);
+  }
+  if (resumeBtn) {
+    resumeBtn.hidden = !isFree;
+  }
+  if (playBtn) {
+    playBtn.setAttribute("aria-pressed", String(state.cosmos.playing));
+    playBtn.setAttribute("aria-label", state.cosmos.playing ? "Pausar jornada cósmica" : "Reproduzir jornada cósmica");
+  }
+  if (playIcon) playIcon.textContent = state.cosmos.playing ? "❚❚" : "▶";
+  if (playLabel) playLabel.textContent = state.cosmos.playing ? "Pausar" : "Reproduzir";
+}
+
+function renderCosmosSpatialLabels(timeSeconds) {
+  const layer = document.getElementById("cosmos-labels-layer");
+  if (!layer) return;
+  if (!state.cosmos.prefs.rotulos_ativos || !state.cosmos.engine) {
+    layer.innerHTML = "";
+    return;
+  }
+  const anchors = state.cosmos.engine.getLabelAnchors(timeSeconds);
+  const html = anchors
+    .filter((a) => a && a.visible && a.text && a.ndcX > -0.92 && a.ndcX < 0.92 && a.ndcY > -0.78 && a.ndcY < 0.78)
+    .map((a) => {
+      const leftPct = Math.max(8, Math.min(92, (a.ndcX * 0.5 + 0.5) * 100));
+      const topPct = Math.max(14, Math.min(72, (-a.ndcY * 0.5 + 0.5) * 100));
+      return `<span class="cosmos-spatial-label" style="left:${leftPct.toFixed(1)}%;top:${topPct.toFixed(1)}%">${esc(a.text)}</span>`;
+    })
+    .join("");
+  layer.innerHTML = html;
+}
+
+function renderCosmosActOverlay(timeSeconds, { forceRefs = false } = {}) {
+  const actInfo = getActAtTime(timeSeconds, state.cosmos.roteiro);
+  const act = actInfo.act || actInfo;
+  const p = state.cosmos.prefs;
+  const overlay = document.getElementById("cosmos-overlay");
+  const refsWrap = document.getElementById("cosmos-refs");
+  const epistemicEl = document.getElementById("cosmos-epistemic-note");
+  const scaleIndicator = document.getElementById("cosmos-scale-indicator");
+  const noticeEl = document.getElementById("cosmos-audio-notice");
+
+  const sample = sampleGuidedCamera(timeSeconds, state.cosmos.roteiro);
+  const escalas = getCosmosScales();
+  const escalaObj = escalas[Math.min(escalas.length - 1, Math.max(0, sample.scaleIndex))] || escalas[0];
+  if (scaleIndicator) {
+    scaleIndicator.textContent = `Escala ${sample.scaleIndex + 1}/8 · ${escalaObj.rotulo}`;
+  }
+
+  if (overlay) {
+    overlay.hidden = !p.rotulos_ativos;
+  }
+  if (!p.rotulos_ativos && noticeEl) {
+    noticeEl.hidden = true;
+  }
+
+  const filtered = filterActReferences(act, p.filtro_referencias, p.rotulos_ativos);
+
+  const actPill = document.getElementById("cosmos-act-pill");
+  const actTitle = document.getElementById("cosmos-act-title");
+  const caption = document.getElementById("cosmos-caption");
+  const synthBadge = document.getElementById("cosmos-synthesis-badge");
+  const roman = ROMAN_NUMERALS[actInfo.index] || String((actInfo.index || 0) + 1);
+
+  if (actPill) {
+    actPill.textContent = `Ato ${roman} · ${formatCosmosTime(act.inicio_s)}–${formatCosmosTime(act.fim_s)}`;
+  }
+  if (actTitle) actTitle.textContent = act.titulo || "";
+  if (caption) caption.textContent = act.legenda_poetica || "";
+  if (synthBadge) {
+    synthBadge.hidden = !filtered.showSynthesisBadge;
+  }
+
+  if (refsWrap) {
+    refsWrap.hidden = !filtered.showChips;
+    if (forceRefs || state.cosmos.currentActId !== act.id) {
+      refsWrap.innerHTML = filtered.showChips
+        ? filtered.refs.map((r) => {
+            const cls = r.camada === "n2" ? "ref-chip cosmos-ref-n2" : "ref-chip";
+            const title = r.camada === "n2"
+              ? "Nível 2 (Emmanuel / Teorema condicional) — clique para inspecionar"
+              : "Nível 1 (Codificação Espírita) — clique para inspecionar";
+            return `<button type="button" class="${cls}" data-inspect-ref="${esc(r.id)}" data-camada="${esc(r.camada)}" title="${title}">${esc(r.id)}</button>`;
+          }).join("")
+        : "";
+    }
+  }
+
+  if (epistemicEl) {
+    const showNote = p.rotulos_ativos && p.filtro_referencias !== "oculto" && Boolean(act.nota_epistemologica);
+    epistemicEl.hidden = !showNote;
+    if (showNote) {
+      epistemicEl.textContent = act.nota_epistemologica;
+    }
+  }
+
+  state.cosmos.currentActId = act.id;
+  renderCosmosSpatialLabels(timeSeconds);
+}
+
+function updateCosmosTimeUI(timeSeconds) {
+  const duration = state.cosmos.duration || COSMOS_DURATION_SECONDS;
+  const t = Math.max(0, Math.min(duration, Number(timeSeconds) || 0));
+  state.cosmos.currentTime = t;
+
+  const readout = document.getElementById("cosmos-time-readout");
+  if (readout) {
+    readout.textContent = `${formatCosmosTime(t)} / ${formatCosmosTime(duration)}`;
+  }
+
+  const atos = getCosmosActs();
+  const segments = document.querySelectorAll("#cosmos-timeline .cosmos-act-segment");
+  segments.forEach((seg, idx) => {
+    const ato = atos[idx];
+    if (!ato) return;
+    const start = Number(ato.inicio_s) || 0;
+    const end = Number(ato.fim_s) || duration;
+    const isLast = idx === atos.length - 1;
+    const active = (t >= start && t < end) || (isLast && t <= end && t >= start);
+    seg.classList.toggle("active", active);
+    const fill = seg.querySelector(".cosmos-act-segment-fill");
+    if (fill) {
+      const pct = t >= end ? 100 : t <= start ? 0 : ((t - start) / Math.max(1e-6, end - start)) * 100;
+      fill.style.width = `${pct.toFixed(1)}%`;
+    }
+  });
+
+  if (t >= duration && state.cosmos.playing) {
+    pauseCosmos();
+  }
+}
+
+function syncCosmosCanvasSize() {
+  if (!state.cosmos.engine || state.cosmos.headless) return;
+  const stage = document.getElementById("cosmos-stage");
+  if (!stage) return;
+  const rect = stage.getBoundingClientRect();
+  if (rect.width >= 64 && rect.height >= 64) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    state.cosmos.engine.resize(rect.width, rect.height, dpr);
+  }
+}
+
+function playCosmos() {
+  if (!state.cosmos.engine || state.cosmos.headless) return;
+  if (state.cosmos.currentTime >= (state.cosmos.duration || COSMOS_DURATION_SECONDS)) {
+    seekCosmos(0);
+  }
+  state.cosmos.playing = true;
+  state.cosmos.engine.play();
+  if (state.cosmos.audio) {
+    state.cosmos.audio.seek(state.cosmos.currentTime);
+    state.cosmos.audio.play();
+  }
+  syncCosmosControlsUI();
+}
+
+function pauseCosmos() {
+  state.cosmos.playing = false;
+  if (state.cosmos.engine) {
+    state.cosmos.engine.pause();
+  }
+  if (state.cosmos.audio) {
+    state.cosmos.audio.pause();
+  }
+  syncCosmosControlsUI();
+}
+
+function seekCosmos(timeSeconds) {
+  const duration = state.cosmos.duration || COSMOS_DURATION_SECONDS;
+  const t = Math.max(0, Math.min(duration, Number(timeSeconds) || 0));
+  state.cosmos.currentTime = t;
+  if (state.cosmos.engine) {
+    state.cosmos.engine.seek(t);
+  }
+  if (state.cosmos.audio) {
+    state.cosmos.audio.seek(t);
+  }
+  updateCosmosTimeUI(t);
+  renderCosmosActOverlay(t, { forceRefs: true });
+}
+
+function setCosmosLabelsEnabled(enabled) {
+  state.cosmos.prefs.rotulos_ativos = Boolean(enabled);
+  persistCosmosPrefs();
+  syncCosmosControlsUI();
+  renderCosmosActOverlay(state.cosmos.currentTime, { forceRefs: true });
+}
+
+function setCosmosNarrationEnabled(enabled) {
+  state.cosmos.prefs.narracao_ativa = Boolean(enabled);
+  persistCosmosPrefs();
+  if (state.cosmos.audio) {
+    state.cosmos.audio.setNarrationEnabled(state.cosmos.prefs.narracao_ativa);
+  }
+  syncCosmosControlsUI();
+}
+
+function setCosmosRefFilter(mode) {
+  if (!["completo", "n1", "oculto"].includes(mode)) return;
+  state.cosmos.prefs.filtro_referencias = mode;
+  persistCosmosPrefs();
+  syncCosmosControlsUI();
+  renderCosmosActOverlay(state.cosmos.currentTime, { forceRefs: true });
+}
+
+function setCosmosCameraMode(mode, { smooth = true } = {}) {
+  const next = mode === "livre" ? "livre" : "guiada";
+  state.cosmos.prefs.modo_camera = next;
+  persistCosmosPrefs();
+  if (state.cosmos.engine) {
+    if (next === "livre") {
+      state.cosmos.engine.setMode("livre");
+    } else {
+      state.cosmos.engine.resetToGuided(smooth);
+    }
+  }
+  syncCosmosControlsUI();
+}
+
+function toggleCosmosFullscreen() {
+  const stage = document.getElementById("cosmos-stage");
+  if (!stage) return;
+  if (document.fullscreenElement === stage) {
+    document.exitFullscreen?.().catch?.(() => {});
+  } else {
+    stage.requestFullscreen?.().catch?.(() => {
+      showToast("Tela cheia indisponível neste navegador.");
+    });
+  }
+}
+
+function bindCosmosEvents() {
+  if (state.cosmos.eventsBound) return;
+  state.cosmos.eventsBound = true;
+
+  document.getElementById("cosmos-play-btn")?.addEventListener("click", () => {
+    if (state.cosmos.playing) pauseCosmos();
+    else playCosmos();
+  });
+
+  document.getElementById("cosmos-fullscreen-btn")?.addEventListener("click", toggleCosmosFullscreen);
+
+  document.getElementById("cosmos-toggle-labels")?.addEventListener("click", () => {
+    setCosmosLabelsEnabled(!state.cosmos.prefs.rotulos_ativos);
+  });
+
+  document.getElementById("cosmos-toggle-narration")?.addEventListener("click", () => {
+    setCosmosNarrationEnabled(!state.cosmos.prefs.narracao_ativa);
+  });
+
+  document.getElementById("cosmos-select-refs")?.addEventListener("change", (ev) => {
+    setCosmosRefFilter(ev.target.value);
+  });
+
+  document.getElementById("cosmos-toggle-free-cam")?.addEventListener("click", () => {
+    const next = state.cosmos.prefs.modo_camera === "livre" ? "guiada" : "livre";
+    setCosmosCameraMode(next, { smooth: true });
+  });
+
+  document.getElementById("cosmos-resume-guided-btn")?.addEventListener("click", () => {
+    setCosmosCameraMode("guiada", { smooth: true });
+  });
+
+  document.getElementById("cosmos-volume")?.addEventListener("input", (ev) => {
+    const vol = Number(ev.target.value);
+    if (state.cosmos.audio) state.cosmos.audio.setVolume(vol);
+  });
+
+  document.getElementById("cosmos-timeline")?.addEventListener("click", (ev) => {
+    const seg = ev.target.closest("[data-cosmos-act-idx]");
+    if (!seg) return;
+    const start = Number(seg.dataset.inicioS);
+    if (Number.isFinite(start)) {
+      seekCosmos(start);
+    }
+  });
+
+  // Órbita e zoom manual no canvas 3D (US-005)
+  const canvas = document.getElementById("cosmos-canvas");
+  if (canvas) {
+    canvas.addEventListener("pointerdown", (ev) => {
+      if (state.cosmos.headless) return;
+      if (state.cosmos.prefs.modo_camera !== "livre" && state.cosmos.playing) return;
+      state.cosmos.dragging = true;
+      state.cosmos.lastPointerX = ev.clientX;
+      state.cosmos.lastPointerY = ev.clientY;
+      try { canvas.setPointerCapture?.(ev.pointerId); } catch (_) {}
+    });
+
+    canvas.addEventListener("pointermove", (ev) => {
+      if (!state.cosmos.dragging || !state.cosmos.engine) return;
+      const dx = ev.clientX - state.cosmos.lastPointerX;
+      const dy = ev.clientY - state.cosmos.lastPointerY;
+      state.cosmos.lastPointerX = ev.clientX;
+      state.cosmos.lastPointerY = ev.clientY;
+      if (Math.abs(dx) + Math.abs(dy) < 0.5) return;
+      if (state.cosmos.prefs.modo_camera !== "livre") {
+        state.cosmos.prefs.modo_camera = "livre";
+        persistCosmosPrefs();
+        syncCosmosControlsUI();
+      }
+      state.cosmos.engine.applyOrbitDelta(dx, dy);
+      renderCosmosSpatialLabels(state.cosmos.currentTime);
+    });
+
+    const endDrag = () => { state.cosmos.dragging = false; };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    canvas.addEventListener("wheel", (ev) => {
+      if (state.cosmos.headless || !state.cosmos.engine) return;
+      if (state.cosmos.prefs.modo_camera !== "livre" && state.cosmos.playing) return;
+      ev.preventDefault();
+      if (state.cosmos.prefs.modo_camera !== "livre") {
+        state.cosmos.prefs.modo_camera = "livre";
+        persistCosmosPrefs();
+        syncCosmosControlsUI();
+      }
+      state.cosmos.engine.applyZoomDelta(ev.deltaY);
+      renderCosmosSpatialLabels(state.cosmos.currentTime);
+    }, { passive: false });
+  }
+
+  // Auto-oculta HUD em tela cheia após 3s sem movimento
+  const stage = document.getElementById("cosmos-stage");
+  if (stage) {
+    const resetFsIdle = () => {
+      stage.classList.remove("cosmos-fs-idle");
+      clearTimeout(state.cosmos.fsIdleTimer);
+      if (document.fullscreenElement === stage) {
+        state.cosmos.fsIdleTimer = setTimeout(() => {
+          if (document.fullscreenElement === stage) {
+            stage.classList.add("cosmos-fs-idle");
+          }
+        }, 3000);
+      }
+    };
+    stage.addEventListener("pointermove", resetFsIdle);
+    document.addEventListener("fullscreenchange", () => {
+      resetFsIdle();
+      syncCosmosCanvasSize();
+    });
+
+    if (typeof ResizeObserver === "function") {
+      state.cosmos.resizeObserver = new ResizeObserver(() => {
+        syncCosmosCanvasSize();
+      });
+      state.cosmos.resizeObserver.observe(stage);
+    }
+  }
+
+  // Atalhos de teclado quando em #cosmos (Espaço, L, N, F)
+  window.addEventListener("keydown", (ev) => {
+    if (state.cosmos.headless || state.tab !== "cosmos") return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.target && ev.target.closest?.("input, textarea, select, [contenteditable]")) return;
+
+    if (ev.key === " ") {
+      ev.preventDefault();
+      if (state.cosmos.playing) pauseCosmos();
+      else playCosmos();
+      return;
+    }
+    const lower = ev.key.toLowerCase();
+    if (lower === "l") {
+      ev.preventDefault();
+      setCosmosLabelsEnabled(!state.cosmos.prefs.rotulos_ativos);
+    } else if (lower === "n") {
+      ev.preventDefault();
+      setCosmosNarrationEnabled(!state.cosmos.prefs.narracao_ativa);
+    } else if (lower === "f") {
+      ev.preventDefault();
+      toggleCosmosFullscreen();
+    }
+  });
+}
+
+async function ensureCosmosInitialized() {
+  if (state.cosmos.initialized) return;
+  if (state.cosmos.initializingPromise) return state.cosmos.initializingPromise;
+
+  state.cosmos.initializingPromise = (async () => {
+    bindCosmosEvents();
+    const [roteiroRes, statusRes] = await Promise.allSettled([
+      apiGet("/api/cosmos/roteiro"),
+      apiGet("/api/cosmos/status"),
+    ]);
+
+    const roteiro = roteiroRes.status === "fulfilled" ? roteiroRes.value : null;
+    const status = statusRes.status === "fulfilled" ? statusRes.value : (roteiro?.status || null);
+
+    state.cosmos.roteiro = roteiro;
+    state.cosmos.status = status;
+    state.cosmos.duration = Number(roteiro?.duracao_segundos) || COSMOS_DURATION_SECONDS;
+
+    updateCosmosVideoAvailabilityUI(status);
+    renderCosmosTimeline();
+
+    const canvas = document.getElementById("cosmos-canvas");
+    if (!canvas) return;
+
+    const stage = document.getElementById("cosmos-stage");
+    const rect = stage ? stage.getBoundingClientRect() : { width: 1280, height: 720 };
+    const initW = rect.width >= 64 ? rect.width : 1280;
+    const initH = rect.height >= 64 ? rect.height : 720;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const engine = new CosmosEngine(canvas, {
+      roteiro,
+      width: initW,
+      height: initH,
+      dpr,
+      onTimeUpdate: (t) => {
+        updateCosmosTimeUI(t);
+        if (state.cosmos.audio) {
+          state.cosmos.audio.syncTime(t);
+        }
+        const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+        if (now - state.cosmos.lastLabelsRenderTs > 120) {
+          state.cosmos.lastLabelsRenderTs = now;
+          renderCosmosActOverlay(t);
+        }
+      },
+      onActChange: () => {
+        renderCosmosActOverlay(state.cosmos.currentTime, { forceRefs: true });
+      },
+    });
+    state.cosmos.engine = engine;
+
+    if (state.cosmos.prefs.modo_camera === "livre") {
+      engine.setMode("livre");
+    }
+
+    const webglWarning = document.getElementById("cosmos-webgl-warning");
+    if (webglWarning) {
+      webglWarning.hidden = !engine.webgl2Unavailable;
+    }
+
+    const audio = new CosmosAudioController({
+      roteiro,
+      trilhaOrquestralUrl: status?.trilha_orquestral_disponivel ? (status.urls?.trilha_orquestral || "/api/cosmos/midia/trilha_orquestral") : null,
+      trilhaNarradaUrl: status?.trilha_narrada_disponivel ? (status.urls?.trilha_narrada || "/api/cosmos/midia/trilha_narrada") : null,
+      onNotice: ({ message }) => showCosmosNotice(message),
+    });
+    audio.setNarrationEnabled(state.cosmos.prefs.narracao_ativa);
+    state.cosmos.audio = audio;
+
+    // Permite acesso de diagnóstico seguro pelo runner E2E
+    window.__cosmosEngineInfo = {
+      backend: engine.backend,
+      webgl2Unavailable: engine.webgl2Unavailable,
+      width: engine.width,
+      height: engine.height,
+      duration: engine.duration,
+    };
+
+    syncCosmosControlsUI();
+    updateCosmosTimeUI(0);
+    renderCosmosActOverlay(0, { forceRefs: true });
+    state.cosmos.initialized = true;
+  })();
+
+  try {
+    await state.cosmos.initializingPromise;
+  } finally {
+    state.cosmos.initializingPromise = null;
+  }
+}
+
+async function initCosmosHeadless() {
+  state.cosmos.headless = true;
+  state.tab = "cosmos";
+  window.__cosmosHeadless = true;
+  document.documentElement.classList.add("cosmos-render-mode");
+  document.body?.classList.add("cosmos-render-mode");
+
+  document.querySelectorAll(".view").forEach((el) => {
+    const active = el.id === "view-cosmos";
+    el.hidden = !active;
+    el.classList.toggle("active", active);
+  });
+
+  let roteiro = null;
+  try {
+    roteiro = await apiGet("/api/cosmos/roteiro");
+  } catch (_) {
+    roteiro = null;
+  }
+
+  const { width, height } = getCosmosRenderDimensions(
+    window.location.search,
+    window.innerWidth || 1280,
+    window.innerHeight || 720
+  );
+
+  const canvas = document.getElementById("cosmos-canvas");
+  if (!canvas) {
+    throw new Error("Canvas #cosmos-canvas não encontrado no DOM.");
+  }
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+
+  const engine = new CosmosEngine(canvas, {
+    deterministic: true,
+    roteiro,
+    width,
+    height,
+    dpr: 1,
+  });
+  engine.resize(width, height, 1);
+  engine.renderFrame(0);
+
+  state.cosmos.roteiro = roteiro;
+  state.cosmos.engine = engine;
+  state.cosmos.initialized = true;
+
+  window.__cosmosEngine = engine;
+  window.__cosmosEngineInfo = {
+    backend: engine.backend,
+    webgl2Unavailable: engine.webgl2Unavailable,
+    width: engine.width,
+    height: engine.height,
+    duration: engine.duration,
+  };
+  window.__cosmosRenderFrame = (tempoSegundos) => {
+    engine.renderFrame(Number(tempoSegundos) || 0);
+    return engine.currentTime;
+  };
+  return window.__cosmosEngineInfo;
+}
+
 /* ==================== BOOT ==================== */
 async function init() {
+  if (getCosmosRenderMode(window.location.search)) {
+    window.__cosmosHeadless = true;
+    window.__cosmosEngineReady = initCosmosHeadless();
+    await window.__cosmosEngineReady;
+    return;
+  }
+
   applyTheme(getCurrentTheme(), { persist: false });
   renderCrivoExamples();
   bindEvents();
+  window.addEventListener("hashchange", () => {
+    const h = window.location.hash.replace("#", "");
+    if (["crivo", "explorar", "grafo", "cosmos", "config"].includes(h) && h !== state.tab) {
+      switchTab(h, { skipHash: true });
+    }
+  });
   try {
     const [resumo, verifs, nos, catalogo] = await Promise.all([
       apiGet("/api/saude"),
@@ -1968,7 +2677,7 @@ async function init() {
   document.getElementById("onboarding-card").hidden = hideOnboarding;
 
   const hashTab = window.location.hash.replace("#", "");
-  if (["crivo", "explorar", "grafo", "config"].includes(hashTab)) {
+  if (["crivo", "explorar", "grafo", "cosmos", "config"].includes(hashTab)) {
     switchTab(hashTab, { skipHash: true });
   }
 }

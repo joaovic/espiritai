@@ -104,7 +104,7 @@ class TestEspiritAIAPI(unittest.TestCase):
         self.assertEqual(data["app"]["versao"], versao_esperada)
         self.assertEqual(data["app"]["repositorio"], "https://github.com/joaovic/espiritai")
         self.assertEqual(int(data["meta"]["total_blocos"]), 46133)
-        self.assertEqual(int(data["meta"]["total_nos"]), 436)
+        self.assertEqual(int(data["meta"]["total_nos"]), 442)
         self.assertEqual(int(data["meta"]["total_verificacoes"]), 20)
 
         st_o, obras_data = self._get_json("/api/obras")
@@ -115,13 +115,13 @@ class TestEspiritAIAPI(unittest.TestCase):
 
         st_n, nos_data = self._get_json("/api/nos?limite=500")
         self.assertEqual(st_n, 200)
-        self.assertEqual(nos_data["total"], 413)
-        self.assertEqual(len(nos_data["nos"]), 413)
+        self.assertEqual(nos_data["total"], 419)
+        self.assertEqual(len(nos_data["nos"]), 419)
 
         st_n_all, nos_all = self._get_json("/api/nos?limite=500&incluir_revogados=true")
         self.assertEqual(st_n_all, 200)
-        self.assertEqual(nos_all["total"], 436)
-        self.assertEqual(len(nos_all["nos"]), 436)
+        self.assertEqual(nos_all["total"], 442)
+        self.assertEqual(len(nos_all["nos"]), 442)
 
     def test_buscar_ux_segura_e_filtros(self):
         q = urllib.parse.quote("Deus deixará de existir")

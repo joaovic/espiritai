@@ -18,6 +18,11 @@
           document.documentElement.setAttribute("data-theme", t);
         }
       } catch (_) {}
+      try {
+        if (new URLSearchParams(window.location.search).get("cosmos_render") === "1") {
+          document.documentElement.classList.add("cosmos-render-mode");
+        }
+      } catch (_) {}
     })();
   </script>
   <link rel="stylesheet" href="/styles.css">
@@ -61,6 +66,14 @@
             <path d="M10.4 7l-4 8.5"/><path d="M13.6 7l4 8.5"/><path d="M7.5 18h9"/>
           </svg>
           <span>Grafo de Princípios</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="cosmos" id="tab-btn-cosmos">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/>
+            <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-24 12 12)"/>
+            <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(24 12 12)"/>
+          </svg>
+          <span>Cosmos 3D</span>
         </button>
       </nav>
 
@@ -308,6 +321,112 @@
         </aside>
       </div>
     </section>
+
+    <!-- ==================== ABA COSMOS 3D ==================== -->
+    <section id="view-cosmos" class="view" aria-labelledby="tab-btn-cosmos" hidden>
+      <div class="cosmos-shell">
+        <header class="cosmos-head">
+          <div class="cosmos-head-copy">
+            <h1 class="serif-title cosmos-title">A Sinfonia das Moradas</h1>
+            <p class="cosmos-scale-indicator" id="cosmos-scale-indicator">Escala 1/8 · Orbe (Esfera Planetária)</p>
+          </div>
+          <div class="cosmos-head-actions">
+            <span class="badge badge-soft cosmos-cli-badge" id="cosmos-video-badge" title="Gere o vídeo MP4 localmente via CLI">
+              CLI: <span class="mono-inline">python3 video/renderizar.py --preset master</span>
+            </span>
+            <a id="cosmos-download-mp4" class="btn btn-primary btn-sm" href="/api/cosmos/midia/video" download hidden>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Baixar MP4</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-sm" id="cosmos-fullscreen-btn" aria-label="Alternar tela cheia" title="Tela Cheia (F)">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+                <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+                <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+                <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+              </svg>
+              <span>Tela Cheia</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="cosmos-stage" id="cosmos-stage">
+          <canvas id="cosmos-canvas" aria-label="Palco 3D interativo A Sinfonia das Moradas"></canvas>
+
+          <div class="cosmos-webgl-warning" id="cosmos-webgl-warning" role="status" hidden>
+            <strong>WebGL2 indisponível neste dispositivo.</strong>
+            <span>Exibindo visualização editorial 2D com linha do tempo, trilha sonora e referências canônicas completas.</span>
+          </div>
+
+          <div class="cosmos-audio-notice" id="cosmos-audio-notice" role="status" aria-live="polite" hidden></div>
+
+          <div class="cosmos-overlay" id="cosmos-overlay">
+            <div class="cosmos-labels-layer" id="cosmos-labels-layer" aria-hidden="true"></div>
+            <div class="cosmos-hud-top">
+              <span class="cosmos-act-pill" id="cosmos-act-pill">Ato I · 0:00–0:40</span>
+              <span class="badge badge-soft cosmos-synthesis-badge" id="cosmos-synthesis-badge" hidden>
+                Síntese Cosmológica (<span class="mono-inline">M-CIENCIA</span>)
+              </span>
+            </div>
+            <div class="cosmos-hud-bottom">
+              <h2 class="cosmos-act-title" id="cosmos-act-title">O Universo Criança e a Criação Perpétua</h2>
+              <p class="cosmos-caption" id="cosmos-caption">Atrás de nós, como à nossa frente, está a eternidade: o Espaço é teatro de incessante criação.</p>
+            </div>
+          </div>
+
+          <div class="cosmos-refs" id="cosmos-refs" aria-label="Referências canônicas do ato atual"></div>
+        </div>
+
+        <div class="cosmos-controls-card">
+          <div class="cosmos-transport">
+            <button type="button" class="btn btn-primary btn-sm cosmos-play-btn" id="cosmos-play-btn" aria-pressed="false" aria-label="Reproduzir jornada cósmica">
+              <span class="cosmos-play-icon" id="cosmos-play-icon" aria-hidden="true">▶</span>
+              <span id="cosmos-play-label">Reproduzir</span>
+            </button>
+            <span class="cosmos-time-readout mono-inline" id="cosmos-time-readout">0:00 / 4:30</span>
+            <div class="cosmos-timeline" id="cosmos-timeline" role="group" aria-label="Linha do tempo dos 7 atos"></div>
+            <label class="cosmos-volume-wrap" aria-label="Volume">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <input type="range" id="cosmos-volume" class="cosmos-volume-slider" min="0" max="1" step="0.02" value="0.78" aria-label="Volume da trilha sonora">
+            </label>
+          </div>
+
+          <div class="cosmos-toggles" role="toolbar" aria-label="Controles da experiência Cosmos 3D">
+            <button type="button" id="cosmos-toggle-labels" class="chip cosmos-toggle active" aria-pressed="true" title="Alternar rótulos e legendas (L)">
+              Rótulos &amp; Legendas
+            </button>
+            <button type="button" id="cosmos-toggle-narration" class="chip cosmos-toggle" aria-pressed="false" title="Alternar narração em português (N)">
+              Narração
+            </button>
+            <label class="cosmos-select-wrap" for="cosmos-select-refs">
+              <span class="cosmos-select-label">Referências</span>
+              <select id="cosmos-select-refs" class="graph-select select-compact" aria-label="Filtro epistemológico de referências">
+                <option value="completo">Nível 1 + 2 + Cosmologia</option>
+                <option value="n1">Apenas Nível 1 (Kardec)</option>
+                <option value="oculto">Sem chips canônicos</option>
+              </select>
+            </label>
+            <button type="button" id="cosmos-toggle-free-cam" class="chip cosmos-toggle" aria-pressed="false" title="Alternar entre câmera guiada e órbita 3D livre">
+              Câmera Livre 3D
+            </button>
+            <button type="button" id="cosmos-resume-guided-btn" class="btn btn-ghost btn-sm" hidden>
+              Retomar Câmera Guiada
+            </button>
+          </div>
+
+          <p class="cosmos-epistemic-note muted-sm" id="cosmos-epistemic-note"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== ABA 4: CONFIGURAÇÕES DE LLM ==================== -->
     <section id="view-config" class="view" aria-label="Configurações de IA e API Key" hidden>
       <div class="config-shell">
@@ -405,6 +524,14 @@
         <path d="M10.4 7l-4 8.5"/><path d="M13.6 7l4 8.5"/><path d="M7.5 18h9"/>
       </svg>
       <span>Grafo</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="cosmos" id="mobile-cosmos-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.6"/>
+        <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-24 12 12)"/>
+        <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(24 12 12)"/>
+      </svg>
+      <span>Cosmos</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-tab="config" id="mobile-config-btn" aria-label="Configurações de IA" title="Configurações de IA">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
