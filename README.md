@@ -13,6 +13,7 @@ O projeto combina:
 
 Decisões de arquitetura, cânone, traduções FEB e direção do aplicativo web/mobile: [`docs/decisoes.md`](docs/decisoes.md).
 Especificação completa do esquema: [`conhecimento/regras.md`](conhecimento/regras.md).
+Histórico de versões e notas de release: [`CHANGELOG.md`](CHANGELOG.md) · [`Releases`](https://github.com/joaovic/espiritai/releases).
 
 ---
 
@@ -104,12 +105,17 @@ build/                        # artefatos compilados (ignorados pelo git)
 web/
   servidor.py                   # servidor HTTP + API REST local (zero dependências externas)
   crivo.py                      # motor de triagem multi-obra, consultas enriquecidas e subgrafo focado
-  llm.py                        # integração LLM opcional (OpenAI/Ollama/Anthropic/Gemini) + trava M-ANTI-ALUCINACAO
-  test_api.py                   # testes de integração da API REST e estáticos
-  test_llm.py                   # testes do motor LLM e da trava M-ANTI-ALUCINACAO
-  static/                       # interface editorial PWA (index.html, styles.css, app.js, manifest.json)
+  llm.py                        # integração LLM BYOK/.env (Gemini/OpenAI/Anthropic/OpenRouter/Groq/DeepSeek/Ollama) + anti-SSRF + M-ANTI-ALUCINACAO
+  test_api.py                   # testes de integração da API REST, BYOK e estáticos
+  test_llm.py                   # testes do motor LLM, precedência, anti-SSRF e trava M-ANTI-ALUCINACAO
+  static/                       # interface editorial PWA com tema claro/escuro e Configurações BYOK (index.html, styles.css, app.js, manifest.json)
 espiritai.sh                    # lançador em 1 comando (compila se faltar e abre o navegador)
-.env.example                    # modelo opcional para habilitar LLM aterrado em .env
+.env.example                    # modelo opcional para LLM de servidor e flag ESPIRITAI_ALLOW_LOCAL_LLM_URL
+version.txt                     # versão atual do aplicativo (fonte única lida pelo backend)
+CHANGELOG.md                    # histórico de releases gerado pelo Release Please
+release-please-config.json      # configuração do Release Please (release-type: simple)
+.release-please-manifest.json   # manifesto da versão atual para o Release Please
+.github/workflows/release-please.yml # automação de PRs e tags de release na branch main
 conhecimento/
   index.md                    # gerado: python3 ferramentas/verificar.py --estrito --index
   log.md                      # histórico cronológico das revisões
@@ -177,7 +183,7 @@ Regras de inferência aceitas e invariantes completos: `conhecimento/regras.md`.
 
 ---
 
-## 6. Estado atual (2026-12-22)
+## 6. Estado atual (2026-12-23 · v0.1.0)
 
 Saída do verificador estrito (`python3 ferramentas/verificar.py --estrito --index`):
 
@@ -207,7 +213,10 @@ Famílias de nós e destaques da expansão:
 - `R*`: 23 axiomas de revelação legados (**revogados** com `substituido_por`).
 - `T1, T2, T3, T4, T6, T7, T8`: teoremas provados; `T4B`: conjectura ("Deus não tem fim").
 - `V01–V20`: 20 casos de verificação em `verificacoes/piloto/` (`V01–V08` revisados com cruzamento multi-obra; `V09–V20` cobrindo obsessão/possessão, aborto, eutanásia, anjos/demônios, pena de morte, casamento/divórcio, fatalidade, superstições/talismãs, adivinhação/futuro, prece, passe/magnetismo e desigualdade social/propriedade).
-- **Motor LLM (`web/llm.py`):** diagnóstico claro e sanitizado de erros HTTP 401/403/404/429 (sem expor chaves/tokens), envio de credencial Gemini via header `x-goog-api-key` com normalização de prefixos `google/` e `models/`, hierarquia explícita entre Pentateuco (primário) e obras de apoio (`OP`, `QEE`, `RE-*`) no prompt, trava contextual `LE`/`QEE`/`OP` e bateria de testes offline + **validação live Gemini em `2026-12-22`**: chave `AQ.` vinculada a conta de serviço (novo padrão obrigatório do Google Cloud/AI Studio) autenticou com `HTTP 200` em `generativelanguage.googleapis.com` (`50` modelos disponíveis); `gemini-2.5-flash` retornou `HTTP 404` (*"no longer available to new users"*) recomendando **`gemini-3.5-flash-lite`**; bateria real em `passar_pelo_crivo(..., modo="llm")` contra `build/crivarium.db` validou 3 afirmações inéditas (perdão/vingança → `INCOMPATIVEL_DIRETO` `1,76s`, animais → `INCOMPATIVEL_DIRETO` `1,74s`, previsão de IA 2030 → `NAO_ABORDADO` `1,44s` sem alucinação) e `gemini-4-hydrogen` também validado em `8,01s`. *(Nota: nunca exponha ou versione `.env`.)*
+- **Motor LLM (`web/llm.py`):** diagnóstico claro e sanitizado de erros HTTP 401/403/404/429 (sem expor chaves/tokens), envio de credencial Gemini via header `x-goog-api-key` com normalização de prefixos `google/` e `models/`, hierarquia explícita entre Pentateuco (primário) e obras de apoio (`OP`, `QEE`, `RE-*`) no prompt, trava contextual `LE`/`QEE`/`OP` e bateria de testes offline + **validação live Gemini em `2026-12-22`**: chave `AQ.` vinculada a conta de serviço (novo padrão obrigatório do Google Cloud/AI Studio) autenticou com `HTTP 200` em `generativelanguage.googleapis.com` (`50` modelos disponíveis); `gemini-2.5-flash` retornou `HTTP 404` (*"no longer available to new users"*) recomendando **`gemini-3.5-flash-lite`**; bateria real em `passar_pelo_crivo(..., modo="llm")` contra `build/espiritai.db` validou 3 afirmações inéditas (perdão/vingança → `INCOMPATIVEL_DIRETO` `1,76s`, animais → `INCOMPATIVEL_DIRETO` `1,74s`, previsão de IA 2030 → `NAO_ABORDADO` `1,44s` sem alucinação) e `gemini-4-hydrogen` também validado em `8,01s`. *(Nota: nunca exponha ou versione `.env` ou `Dados.txt`.)*
+- **Configuração de LLM por usuário (BYOK no `localStorage`):** página de **Configurações** (`#config`) permitindo que cada visitante informe seu próprio provedor, API Key e modelo — persistidos apenas no navegador (`espiritai_llm_config`), com precedência estrita **`localStorage` > `.env` > modo local** (sem fallback silencioso para `.env` em caso de erro). Inclui catálogo com 7 opções (`Gemini`, `OpenAI`, `Anthropic`, `OpenRouter`, `Groq`, `DeepSeek` e `Personalizado / Ollama`), instruções por provedor, listagem dinâmica de modelos e teste de conexão usando exclusivamente a chave do usuário, além de alerta inicial dispensável (`espiritai_llm_banner_dismissed`, suprimido se `.env` estiver ativo) e proteção **anti-SSRF** (endpoints locais `localhost`/IPs privados bloqueados em servidores públicos).
+- **Tema claro/escuro e UX:** toggle de tema na toolbar com persistência em `localStorage` (`espiritai_theme`), aplicação antes da primeira pintura (anti-FOUC) e paleta adaptada para o grafo SVG; popover **“Sobre o EspiritAI”** exibindo a versão do app (`version.txt`) e link para as notas da release.
+- **Versionamento automatizado:** **Release Please** configurado em `release-please-config.json`, `.release-please-manifest.json`, `version.txt`, `CHANGELOG.md` e `.github/workflows/release-please.yml` (branch `main`).
 
 Teoremas provados, em resumo:
 
@@ -248,36 +257,26 @@ Fluxo para adicionar conhecimento:
 6. Atualizar `conhecimento/log.md` com a data e o que entrou/mudou/foi invalidado.
 7. Regenerar `index.md`.
 
+### Deploy público (VPS / `espiritai.com.br`)
+
+- **Não defina chaves de API no `.env` da VPS:** sem chaves no servidor, visitantes sem chave própria usam apenas o modo local (`V01–V20` + FTS5/grafo), evitando consumo dos créditos do proprietário.
+- **HTTPS obrigatório e sem log de body:** configure o proxy reverso (Nginx/Caddy) com TLS e desabilite o logging de corpo (`request body`) das requisições, pois `llm_config` trafega apenas em memória por requisição.
+- **Proteção anti-SSRF:** em bind público (`--host 0.0.0.0`) ou com `ESPIRITAI_ALLOW_LOCAL_LLM_URL=0`, URLs locais (`localhost`, `127.0.0.1`) e IPs privados/link-local são bloqueados automaticamente em endpoints personalizados.
+
+### Releases e versionamento
+
+- Use **Conventional Commits** na branch `main` (ex.: `feat: ...`, `fix: ...`, `perf: ...`).
+- O workflow `.github/workflows/release-please.yml` abre automaticamente um PR de release atualizando `version.txt`, `.release-please-manifest.json` e `CHANGELOG.md`, e cria a tag/release no GitHub ao fazer merge.
+
 Próximos passos sugeridos:
 
-- Configurar opcionalmente `.env` (ex.: Gemini com `gemini-3.5-flash-lite` ou `gemini-4-hydrogen`, Ollama local, OpenAI ou Anthropic) para análise livre via LLM aterrado.
+- Publicar e configurar HTTPS/reverse proxy para `espiritai.com.br` sem chaves de IA no `.env` do servidor.
 - Planejar migração controlada de `fontes/LE/` (Guillon Ribeiro, 338 p.) para a edição FEB 2026 (528 p.) validando todas as citações existentes.
 - Fase 5c: evoluir índice para PostgreSQL + `JSONB` + `pgvector` (busca semântica) e empacotar o app mobile offline.
 
 ---
 
-## 8. Prompt de retomada (para outro modelo)
-
-> Você está retomando o projeto de análise axiomática de *O Livro dos Espíritos*
-> (Primeira Parte) em `<raiz do projeto>`. Leia `README.md`, `conhecimento/regras.md`,
-> `conhecimento/index.md` e `conhecimento/log.md`. O bundle OKF em `conhecimento/`
-> é validado por `python3 ferramentas/verificar.py` (deve imprimir `OK`). Cada nó é
-> um markdown com frontmatter YAML; teoremas provados têm `depends_on` e um
-> `proof` com passos `afirma`/`regra`/`de`.
->
-> Regras: trate as afirmações de Kardec como axiomas de revelação (`R*`), separe
-> premissas empíricas (`O*`), derive teoremas (`T*`) e nunca adicione uma conclusão
-> como axioma para "consertar" uma prova. Revogue axiomas em vez de apagá-los. IDs
-> em maiúsculas. Após cada mudança, rode o verificador, atualize `log.md` e regenere
-> `index.md`.
->
-> Tarefa: refinar o nó `M2` em sub-nós (limite do conhecimento; origem de
-> espírito e matéria; eternidade da matéria) e depois prosseguir com a Parte
-> Segunda do livro, mantendo o mesmo padrão de granularidade e os invariantes acima.
-
----
-
-## 9. Limitações conhecidas
+## 8. Limitações conhecidas
 
 - O verificador confere a **estrutura** das provas (referências, fechamento,
   ciclos, aridade das regras), não a validade semântica de cada inferência.
