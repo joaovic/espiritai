@@ -402,6 +402,15 @@ def validar_roteiro(
             if not isinstance(ato.get(campo), str) or not ato[campo].strip():
                 raise ValueError(f"Campo obrigatório '{campo}' vazio em {ato_id}.")
 
+        complementares = ato.get("legendas_complementares")
+        if complementares is not None:
+            if not isinstance(complementares, list) or not all(
+                isinstance(linha, str) and linha.strip() for linha in complementares
+            ):
+                raise ValueError(
+                    f"Campo 'legendas_complementares' deve ser lista de textos não vazios em {ato_id}."
+                )
+
     if abs(t_esperado - float(duracao)) > 1e-6:
         raise ValueError(
             f"Os atos terminam em {t_esperado}s, mas duracao_segundos={duracao}s."
@@ -1071,16 +1080,21 @@ def exportar_legendas_srt(
         cab = f"{idx}\n{t_ini} --> {t_fim}"
         titulo = f"Ato {ato['ordem']} — {ato['titulo']}"
         poetica = ato["legenda_poetica"]
+        complementares = [
+            linha.strip()
+            for linha in (ato.get("legendas_complementares") or [])
+            if isinstance(linha, str) and linha.strip()
+        ]
 
         refs_n1 = [r for r in ato["referencias_n1"] if not _eh_id_n2_proibido_em_n1(r)]
         refs_n2 = list(ato.get("referencias_n2") or [])
 
-        blocos_poetica.append(f"{cab}\n{titulo}\n{poetica}\n")
+        blocos_poetica.append(f"{cab}\n" + "\n".join([titulo, poetica, *complementares]) + "\n")
 
         linha_n1 = f"Nível 1 (Kardec): {', '.join(refs_n1)}"
-        blocos_n1.append(f"{cab}\n{titulo}\n{poetica}\n{linha_n1}\n")
+        blocos_n1.append(f"{cab}\n" + "\n".join([titulo, poetica, *complementares, linha_n1]) + "\n")
 
-        linhas_comp = [titulo, poetica, f"N1: {', '.join(refs_n1)}"]
+        linhas_comp = [titulo, poetica, *complementares, f"N1: {', '.join(refs_n1)}"]
         if refs_n2:
             linhas_comp.append(f"N2: {', '.join(refs_n2)}")
         if ato.get("eh_sintese_cosmologica"):

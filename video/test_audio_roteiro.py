@@ -98,6 +98,17 @@ class TestRoteiroCanoneEAudio(unittest.TestCase):
         self.assertTrue(atos[5]["eh_sintese_cosmologica"])
         self.assertIn("Síntese Cosmológica", atos[5]["nota_epistemologica"])
 
+        # Ato VI deve trazer o complemento de Laniakea e a precedência das escalas nas legendas
+        complementares = "\n".join(atos[5].get("legendas_complementares") or [])
+        self.assertIn("Laniakea é o superaglomerado de galáxias que abriga a Via Láctea", complementares)
+        self.assertIn("100 mil galáxias", complementares)
+        self.assertIn("520 milhões de anos-luz", complementares)
+        self.assertIn(
+            "Terra → Sistema Solar → Braço de Órion → Via Láctea → Grupo Local → "
+            "Superaglomerado de Laniakea → Universo Observável",
+            complementares,
+        )
+
     def test_ut004_trava_anti_alucinacao_e_separacao_n1_n2(self) -> None:
         """UT-004: separa N1/N2 e rejeita IDs fictícios ou vazamentos de N2 em referencias_n1."""
         # Antes do merge de S1, apenas os 6 IDs de contrato S1 podem constar como pendentes.
@@ -203,6 +214,18 @@ class TestRoteiroCanoneEAudio(unittest.TestCase):
             self.assertIn("T9", completa)
             self.assertIn("Síntese Cosmológica", completa)
             self.assertNotIn("Síntese Cosmológica (M-CIENCIA): Síntese Cosmológica", completa)
+            # Ato VI: complemento de Laniakea e proporção das escalas nas três variantes
+            for srt in (poetica, n1, completa):
+                self.assertIn(
+                    "Laniakea é o superaglomerado de galáxias que abriga a Via Láctea",
+                    srt,
+                )
+                self.assertIn(
+                    "Terra → Sistema Solar → Braço de Órion → Via Láctea → Grupo Local → "
+                    "Superaglomerado de Laniakea → Universo Observável",
+                    srt,
+                )
+
             # Verifica ortografia corrigida do Ato V (REV-007)
             self.assertNotIn("Inperdível", completa)
             self.assertIn("Imperdível", completa)

@@ -321,6 +321,10 @@
       "escala_indice": 6,
       "escala_cosmologica": "Orbe → Via Láctea → Grupo Local → Virgem → Laniakea",
       "legenda_poetica": "De um orbe ao Sistema Solar, da Via Láctea a Laniakea, a harmonia cósmica desdobra-se em escala infinita.",
+      "legendas_complementares": [
+        "Laniakea é o superaglomerado de galáxias que abriga a Via Láctea, funcionando como o nosso \"endereço\" cósmico em grande escala. Essa estrutura colossal reúne cerca de 100 mil galáxias espalhadas por aproximadamente 520 milhões de anos-luz de extensão.",
+        "Escala de proporção: Terra → Sistema Solar → Braço de Órion → Via Láctea → Grupo Local → Superaglomerado de Laniakea → Universo Observável."
+      ],
       "narracao_ptbr": "Afastando o olhar em progressão exponencial, atravessamos o Sistema Solar, o aglomerado estelar, a Via Láctea, o Grupo Local, o Aglomerado de Virgem e a imensa bacia de Laniakea. Como síntese cosmológica contemplativa, imaginamos faróis de coordenação luminosa pulsando em sintonia por toda a arquitetura das galáxias.",
       "rotulos_cena": [
         {"texto": "Via Láctea", "posicao": [0.0, 2.0, 0.0]},
