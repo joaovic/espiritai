@@ -4,7 +4,7 @@ id: PR-CRIACAO-LEIS-NATURAIS
 title: "Criação por leis naturais e múltiplas origens humanas"
 enunciado: "O Universo é obra da vontade de Deus regida por leis naturais; os mundos se formam e renovam no Espaço e a espécie humana surgiu em múltiplos pontos e épocas, não de um único casal literal"
 nivel_autoridade: 1
-suporte: [P-LE-0037-A, P-LE-0039-A, P-LE-0044-A, P-LE-0050-A]
+suporte: [P-LE-0037-A, P-LE-0039-A, P-LE-0044-A, P-LE-0050-A, P-LE-0080-A, P-AG-C06-0015-A]
 conceitos: [C-CRIACAO, C-UNIVERSO, C-MATERIA, C-DEUS]
 ressalvas:
   - "Detalhes científicos contingentes ao conhecimento do século XIX (ex.: menção à geração espontânea em q. 46) subordinam-se à evidência científica conforme M-CIENCIA."
