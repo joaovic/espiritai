@@ -10,3 +10,4 @@ __pycache__/
 node_modules/
 .compozy/
 .env
+Dados.txt
