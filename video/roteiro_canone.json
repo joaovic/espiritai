@@ -1,0 +1,406 @@
+{
+  "titulo": "A Sinfonia das Moradas: Criação Perpétua e Evolução dos Espíritos",
+  "subtitulo": "Jornada audiovisual em 7 atos ancorada nas obras codificadas por Allan Kardec (Nível 1) e em A Caminho da Luz, de Emmanuel (Nível 2).",
+  "duracao_segundos": 270,
+  "padroes_ui": {
+    "rotulos_ativos": true,
+    "narracao_ativa": false,
+    "filtro_referencias": "completo",
+    "modo_camera": "guiada"
+  },
+  "escalas": [
+    {
+      "indice": 0,
+      "rotulo": "Orbe (Esfera Planetária)",
+      "log10_metros": 7.1,
+      "descricao": "Escala planetária (~12.742 km): atmosfera evolutiva, comunidade de encarnados e desencarnados sob a direção do Cristo Planetário."
+    },
+    {
+      "indice": 1,
+      "rotulo": "Sistema Solar",
+      "log10_metros": 13.0,
+      "descricao": "Escala estelar local (~100 UA): o Sol, planetas e órbitas harmoniosas onde se articulam missões interplanetárias."
+    },
+    {
+      "indice": 2,
+      "rotulo": "Aglomerado Estelar Local",
+      "log10_metros": 18.5,
+      "descricao": "Vizinhança estelar (~300 anos-luz): berçários nebulares e sistemas vizinhos como a estrela binária Capela (~42 anos-luz)."
+    },
+    {
+      "indice": 3,
+      "rotulo": "Galáxia Via Láctea",
+      "log10_metros": 21.0,
+      "descricao": "Espiral galáctica (~105.000 anos-luz): centenas de bilhões de sóis em contínua formação e renovação."
+    },
+    {
+      "indice": 4,
+      "rotulo": "Grupo Local",
+      "log10_metros": 22.5,
+      "descricao": "Grupo galáctico (~3 milhões de anos-luz): Via Láctea, Andrômeda (M31), Triângulo (M33) e galáxias satélites."
+    },
+    {
+      "indice": 5,
+      "rotulo": "Aglomerado de Virgem",
+      "log10_metros": 23.2,
+      "descricao": "Aglomerado rico (~15 milhões de anos-luz): mais de mil galáxias ligadas gravitacionalmente em torno do centro de Virgem."
+    },
+    {
+      "indice": 6,
+      "rotulo": "Superaglomerado Laniakea",
+      "log10_metros": 24.7,
+      "descricao": "Bacia de atração cósmica (~520 milhões de anos-luz): correntes de centenas de milhares de galáxias convergindo para o Grande Atrator."
+    },
+    {
+      "indice": 7,
+      "rotulo": "Teia Cósmica",
+      "log10_metros": 26.0,
+      "descricao": "Estrutura em grande escala (~10 bilhões de anos-luz): filamentos e vazios cósmicos em expansão contínua sob as leis divinas."
+    }
+  ],
+  "atos": [
+    {
+      "id": "ATO_1",
+      "ordem": 1,
+      "titulo": "O Universo Criança e a Criação Perpétua",
+      "inicio_s": 0,
+      "fim_s": 40,
+      "escala_indice": 2,
+      "escala_cosmologica": "Berçários Estelares Primordiais em Expansão",
+      "legenda_poetica": "Atrás de nós, como à nossa frente, está a eternidade: o Espaço é teatro de incessante criação.",
+      "narracao_ptbr": "Nos primórdios luminosos de um universo em contínua expansão, a criação divina jamais cessa. Nebulosas serenas condensam-se em novos sóis e berçários de mundos, sem reduzir o começo absoluto das coisas a um instante compreensível pela mente humana.",
+      "rotulos_cena": [
+        {"texto": "Berçários Estelares em Expansão", "posicao": [0.0, 0.28, 0.0]},
+        {"texto": "Nebulosa Primordial", "posicao": [-0.42, 0.08, -0.18]},
+        {"texto": "Sóis em Formação", "posicao": [0.36, -0.12, 0.14]}
+      ],
+      "referencias_n1": [
+        "P-AG-C06-0015-A",
+        "P-LE-0017-A",
+        "P-LE-0039-A",
+        "PR-CRIACAO-LEIS-NATURAIS",
+        "PR-LIMITES-CONHECIMENTO",
+        "AG-c06-i0015-1",
+        "AG-c06-i0016-2",
+        "LE-q0017-2",
+        "LE-q0039-2"
+      ],
+      "referencias_n2": [],
+      "eh_sintese_cosmologica": false,
+      "nota_epistemologica": "Nível 1 (Codificação): A Gênese, Cap. VI, itens 15–16 e O Livro dos Espíritos, q. 17 e q. 39. Afasta-se propositalmente a representação da singularidade t=0 / Big Bang (M-CIENCIA e PR-LIMITES-CONHECIMENTO).",
+      "camera_keyframes": [
+        {"t": 0.0, "pos": [0.0, 2.2, 18.0], "alvo": [0.0, 0.0, 0.0], "fov": 52},
+        {"t": 20.0, "pos": [4.5, 1.4, 14.0], "alvo": [0.0, 0.0, 0.0], "fov": 50},
+        {"t": 40.0, "pos": [-3.0, 0.9, 10.5], "alvo": [0.0, 0.0, 0.0], "fov": 48}
+      ],
+      "parametros_shader": {
+        "nebulosa": 1.0,
+        "atmosfera_progresso": 0.0,
+        "fluxo_exilio": 0.0,
+        "arcos_missionarios": 0.0,
+        "malha_pastoral": 0.0,
+        "zoom_hierarquico": 0.12,
+        "pulso_divino": 0.28
+      }
+    },
+    {
+      "id": "ATO_2",
+      "ordem": 2,
+      "titulo": "O Divino Escultor e os Novos Espíritos",
+      "inicio_s": 40,
+      "fim_s": 80,
+      "escala_indice": 0,
+      "escala_cosmologica": "Formação Planetária e Despertar das Centelhas",
+      "legenda_poetica": "A criação dos Espíritos é permanente: Deus jamais deixou de criar mundos e almas.",
+      "narracao_ptbr": "Sob leis naturais invariáveis, o disco protoplanetário esculpe um novo lar. Enquanto a atmosfera amadurece em paralelo ao progresso dos seres, incontáveis centelhas espirituais continuam a desabrochar na criação permanente do Pai.",
+      "rotulos_cena": [
+        {"texto": "Jovem Terra", "posicao": [0.0, 0.0, 0.0]},
+        {"texto": "Disco Protoplanetário", "posicao": [0.46, -0.1, 0.08]},
+        {"texto": "Novas Centelhas Espirituais", "posicao": [-0.35, 0.32, 0.2]}
+      ],
+      "referencias_n1": [
+        "P-LE-0080-A",
+        "P-ESE-C03-0019-A",
+        "P-ESE-C03-0004-A",
+        "PR-CRIACAO-LEIS-NATURAIS",
+        "LE-q0080-2",
+        "ESE-c03-i0004-1",
+        "ESE-c03-i0019-2"
+      ],
+      "referencias_n2": [
+        "C-GOVERNADOR-PLANETARIO",
+        "P-ACL-C01-S01-A",
+        "P-ACL-C01-S04-A",
+        "P-ACL-C01-S06-A",
+        "ACL-c01-s01-1",
+        "ACL-c01-s06-1"
+      ],
+      "eh_sintese_cosmologica": false,
+      "nota_epistemologica": "Nível 1 (Codificação): LE q. 80 e ESE Cap. III, itens 4 e 19. Nível 2 (Complementar): A Caminho da Luz, Cap. I (atuação espiritual da Comunidade de Espíritos Puros na organização da Terra).",
+      "camera_keyframes": [
+        {"t": 40.0, "pos": [-3.0, 0.9, 10.5], "alvo": [0.0, 0.0, 0.0], "fov": 48},
+        {"t": 60.0, "pos": [2.8, 1.8, 6.8], "alvo": [0.0, 0.0, 0.0], "fov": 46},
+        {"t": 80.0, "pos": [5.2, 1.2, 8.2], "alvo": [0.0, 0.0, 0.0], "fov": 48}
+      ],
+      "parametros_shader": {
+        "nebulosa": 0.45,
+        "atmosfera_progresso": 0.55,
+        "fluxo_exilio": 0.0,
+        "arcos_missionarios": 0.0,
+        "malha_pastoral": 0.12,
+        "zoom_hierarquico": 0.04,
+        "pulso_divino": 0.35
+      }
+    },
+    {
+      "id": "ATO_3",
+      "ordem": 3,
+      "titulo": "Transição em Capela e o Exílio Acolhido pelo Cristo",
+      "inicio_s": 80,
+      "fim_s": 130,
+      "escala_indice": 2,
+      "escala_cosmologica": "Sistema de Capela (~42 anos-luz) → Jovem Terra",
+      "legenda_poetica": "Nenhum exílio é retrocesso: sob o amparo do Cristo, a dor transforma-se em escola de redenção.",
+      "narracao_ptbr": "Quando um mundo ascende de categoria, operam-se migrações coletivas por afinidade moral. Na narrativa complementar de Capela, Espíritos rebeldes conservam o brilho intelectual adquirido e são acolhidos no halo de misericórdia do Cristo da Terra, para reeducar o coração e impulsionar o progresso.",
+      "rotulos_cena": [
+        {"texto": "Sistema de Capela (~42 anos-luz)", "posicao": [-0.55, 0.25, -0.15]},
+        {"texto": "Corrente Migratória (Âmbar)", "posicao": [-0.08, 0.1, 0.05]},
+        {"texto": "Halo de Acolhimento do Cristo", "posicao": [0.42, -0.05, 0.0]}
+      ],
+      "referencias_n1": [
+        "P-AG-C11-0043-A",
+        "P-LE-0118-A",
+        "P-LE-0172-A",
+        "P-LE-0176-A",
+        "P-ESE-C03-0005-A",
+        "PR-PLURALIDADE-MUNDOS",
+        "PR-ESPIRITO-NAO-RETROGRADA",
+        "AG-c11-i0037-1",
+        "AG-c11-i0043-2",
+        "LE-q0176-2"
+      ],
+      "referencias_n2": [
+        "C-EXILIO-PLANETARIO",
+        "C-GOVERNADOR-PLANETARIO",
+        "P-ACL-C03-S02-A",
+        "P-ACL-C03-S03-A",
+        "P-ACL-C03-S07-A",
+        "ACL-c03-s02-3",
+        "ACL-c03-s02-4",
+        "ACL-c03-s03-2",
+        "ACL-c03-s07-8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "eh_sintese_cosmologica": false,
+      "nota_epistemologica": "Nível 1 (Codificação): migrações coletivas, solidariedade entre mundos e não retrogradação (AG Cap. XI, LE q. 118, 172, 176 e ESE Cap. III). Nível 2 (Complementar): episódio específico de Capela em A Caminho da Luz, Cap. III, e teoremas condicionais T9–T11. Ressalva M-CIENCIA: não rotular povos ou indivíduos quanto à origem planetária (LE-q0176-6).",
+      "camera_keyframes": [
+        {"t": 80.0, "pos": [5.2, 1.2, 8.2], "alvo": [0.0, 0.0, 0.0], "fov": 48},
+        {"t": 100.0, "pos": [-6.5, 2.4, 11.0], "alvo": [-1.2, 0.3, 0.0], "fov": 52},
+        {"t": 115.0, "pos": [1.8, 0.8, 7.6], "alvo": [1.6, 0.0, 0.0], "fov": 46},
+        {"t": 130.0, "pos": [3.8, 2.0, 9.2], "alvo": [0.0, 0.0, 0.0], "fov": 48}
+      ],
+      "parametros_shader": {
+        "nebulosa": 0.35,
+        "atmosfera_progresso": 0.65,
+        "fluxo_exilio": 1.0,
+        "arcos_missionarios": 0.08,
+        "malha_pastoral": 0.25,
+        "zoom_hierarquico": 0.16,
+        "pulso_divino": 0.48
+      }
+    },
+    {
+      "id": "ATO_4",
+      "ordem": 4,
+      "titulo": "Auxílio Interplanetário Missionário",
+      "inicio_s": 130,
+      "fim_s": 170,
+      "escala_indice": 1,
+      "escala_cosmologica": "Pontes de Luz entre Mundos Solidários",
+      "legenda_poetica": "Espíritos purificados descem frequentemente aos mundos jovens, para que nenhum orbe fique sem guias.",
+      "narracao_ptbr": "Nenhum mundo caminha sozinho no Espaço. Caravanas de Espíritos superiores e purificados aceitam alegres a missão de descer a planetas menos adiantados, irradiando ondas de inteligência e de elevação moral para acelerar o progresso coletivo.",
+      "rotulos_cena": [
+        {"texto": "Pontes Missionárias (Intelecto & Moral)", "posicao": [0.0, 0.36, 0.0]},
+        {"texto": "Orbe Emissor Superior", "posicao": [-0.48, 0.2, -0.1]},
+        {"texto": "Mundo em Evolução", "posicao": [0.44, -0.18, 0.08]}
+      ],
+      "referencias_n1": [
+        "P-LE-0178-A",
+        "P-LE-0233-A",
+        "P-AG-C06-0054-A",
+        "P-AG-C06-0056-A",
+        "PR-PLURALIDADE-MUNDOS",
+        "PR-ESCALA-ESPIRITA",
+        "LE-q0178-2",
+        "LE-q0233-2",
+        "AG-c06-i0056-1"
+      ],
+      "referencias_n2": [
+        "C-GOVERNADOR-PLANETARIO",
+        "P-ACL-C09-S01-A",
+        "P-ACL-C03-S06-A"
+      ],
+      "eh_sintese_cosmologica": false,
+      "nota_epistemologica": "Nível 1 (Codificação): encarnação missionária e descida frequente de Espíritos purificados (LE q. 178 e q. 233; AG Cap. VI, itens 54 e 56). Nível 2 (Complementar): cooperação civilizatória relatada em A Caminho da Luz.",
+      "camera_keyframes": [
+        {"t": 130.0, "pos": [3.8, 2.0, 9.2], "alvo": [0.0, 0.0, 0.0], "fov": 48},
+        {"t": 150.0, "pos": [-2.2, 4.2, 11.8], "alvo": [0.0, 0.2, 0.0], "fov": 50},
+        {"t": 170.0, "pos": [0.6, 2.6, 7.2], "alvo": [0.0, 0.0, 0.0], "fov": 45}
+      ],
+      "parametros_shader": {
+        "nebulosa": 0.3,
+        "atmosfera_progresso": 0.8,
+        "fluxo_exilio": 0.15,
+        "arcos_missionarios": 1.0,
+        "malha_pastoral": 0.38,
+        "zoom_hierarquico": 0.22,
+        "pulso_divino": 0.56
+      }
+    },
+    {
+      "id": "ATO_5",
+      "ordem": 5,
+      "titulo": "O Cristo, os Arcanjos e o Rebanho Inperdível",
+      "inicio_s": 170,
+      "fim_s": 205,
+      "escala_indice": 0,
+      "escala_cosmologica": "Coroa Orbital dos Arcanjos e Malha Pastoral",
+      "legenda_poetica": "Nenhuma ovelha confiada pelo Pai se perderá: laços de luz unem cada consciência ao Pastor do orbe.",
+      "narracao_ptbr": "Ao redor do Cristo Planetário, uma coroa harmônica de Espíritos puros coopera desde a gênese do mundo. Delicados filamentos dourados recordam que cada consciência, ainda em luta, permanece amparada pela providência e pela lei de amor.",
+      "rotulos_cena": [
+        {"texto": "Cristo Planetário & Coroa de Arcanjos", "posicao": [0.0, 0.3, 0.0]},
+        {"texto": "Malha de Filamentos Dourados", "posicao": [0.38, -0.06, 0.15]},
+        {"texto": "Esfera de Regeneração", "posicao": [-0.36, -0.18, -0.1]}
+      ],
+      "referencias_n1": [
+        "P-ESE-C03-0002-A",
+        "P-ESE-C03-0009-A",
+        "PR-ANJOS-E-DEMONIOS",
+        "PR-ESCALA-ESPIRITA",
+        "PR-CARIDADE-E-SALVACAO-UNIVERSAL",
+        "ESE-c03-i0002-1"
+      ],
+      "referencias_n2": [
+        "C-GOVERNADOR-PLANETARIO",
+        "P-ACL-C01-S01-A",
+        "P-ACL-C24-S07-A",
+        "ACL-c01-s01-2",
+        "ACL-c03-s03-1",
+        "ACL-c24-s07-3"
+      ],
+      "eh_sintese_cosmologica": false,
+      "nota_epistemologica": "Nível 1 (Codificação): anjos como Espíritos puros em evolução (PR-ANJOS-E-DEMONIOS, PR-ESCALA-ESPIRITA) e muitas moradas da casa do Pai (ESE Cap. III). Nível 2 (Complementar): Comunidade das Potências Angélicas e direção crística do orbe em A Caminho da Luz (Cap. I, III e XXIV).",
+      "camera_keyframes": [
+        {"t": 170.0, "pos": [0.6, 2.6, 7.2], "alvo": [0.0, 0.0, 0.0], "fov": 45},
+        {"t": 188.0, "pos": [4.2, 3.0, 5.8], "alvo": [0.0, 0.0, 0.0], "fov": 44},
+        {"t": 205.0, "pos": [-2.8, 3.6, 8.6], "alvo": [0.0, 0.0, 0.0], "fov": 48}
+      ],
+      "parametros_shader": {
+        "nebulosa": 0.25,
+        "atmosfera_progresso": 0.92,
+        "fluxo_exilio": 0.0,
+        "arcos_missionarios": 0.35,
+        "malha_pastoral": 1.0,
+        "zoom_hierarquico": 0.1,
+        "pulso_divino": 0.72
+      }
+    },
+    {
+      "id": "ATO_6",
+      "ordem": 6,
+      "titulo": "Da Esfera Planetária a Laniakea",
+      "inicio_s": 205,
+      "fim_s": 245,
+      "escala_indice": 6,
+      "escala_cosmologica": "Orbe → Via Láctea → Grupo Local → Virgem → Laniakea",
+      "legenda_poetica": "De um orbe ao Sistema Solar, da Via Láctea a Laniakea, a harmonia cósmica desdobra-se em escala infinita.",
+      "narracao_ptbr": "Afastando o olhar em progressão exponencial, atravessamos o Sistema Solar, o aglomerado estelar, a Via Láctea, o Grupo Local, o Aglomerado de Virgem e a imensa bacia de Laniakea. Como síntese cosmológica contemplativa, imaginamos faróis de coordenação luminosa pulsando em sintonia por toda a arquitetura das galáxias.",
+      "rotulos_cena": [
+        {"texto": "Via Láctea", "posicao": [-0.46, -0.14, 0.0]},
+        {"texto": "Grupo Local (M31 · Via Láctea · M33)", "posicao": [-0.12, 0.18, 0.0]},
+        {"texto": "Aglomerado de Virgem", "posicao": [0.24, -0.1, 0.0]},
+        {"texto": "Superaglomerado Laniakea", "posicao": [0.52, 0.24, 0.0]}
+      ],
+      "referencias_n1": [
+        "P-AG-C06-0015-A",
+        "P-ESE-C03-0002-A",
+        "P-ESE-C03-0003-A",
+        "P-LE-0055-A",
+        "PR-PLURALIDADE-MUNDOS",
+        "PR-ESCALA-ESPIRITA",
+        "AG-c06-i0016-2",
+        "ESE-c03-i0002-1",
+        "LE-q0055-2"
+      ],
+      "referencias_n2": [
+        "C-GOVERNADOR-PLANETARIO",
+        "P-ACL-C01-S01-A",
+        "P-ACL-C24-S05-A",
+        "T11"
+      ],
+      "eh_sintese_cosmologica": true,
+      "nota_epistemologica": "Síntese Cosmológica & Astrofísica (M-CIENCIA): a analogia visual de uma hierarquia fractal de Faróis Crísticos em escalas de galáxias, Grupo Local, Aglomerado de Virgem e Superaglomerado Laniakea é uma extrapolação artística e contemplativa inspirada em N1 (AG Cap. VI, ESE Cap. III, LE q. 55) e N2 (C-GOVERNADOR-PLANETARIO), jamais uma citação literal de Kardec ou Emmanuel.",
+      "camera_keyframes": [
+        {"t": 205.0, "pos": [-2.8, 3.6, 8.6], "alvo": [0.0, 0.0, 0.0], "fov": 48},
+        {"t": 220.0, "pos": [0.0, 9.5, 22.0], "alvo": [0.0, 0.0, 0.0], "fov": 54},
+        {"t": 233.0, "pos": [8.0, 18.0, 38.0], "alvo": [0.0, 0.0, 0.0], "fov": 58},
+        {"t": 245.0, "pos": [-6.0, 26.0, 56.0], "alvo": [0.0, 0.0, 0.0], "fov": 60}
+      ],
+      "parametros_shader": {
+        "nebulosa": 0.6,
+        "atmosfera_progresso": 1.0,
+        "fluxo_exilio": 0.0,
+        "arcos_missionarios": 0.25,
+        "malha_pastoral": 0.65,
+        "zoom_hierarquico": 0.92,
+        "pulso_divino": 0.85
+      }
+    },
+    {
+      "id": "ATO_7",
+      "ordem": 7,
+      "titulo": "A Orquestração Suprema de Deus",
+      "inicio_s": 245,
+      "fim_s": 270,
+      "escala_indice": 7,
+      "escala_cosmologica": "A Teia Cósmica sob a Causa Primária",
+      "legenda_poetica": "O Universo não é Deus: é o poema vivo da Inteligência Suprema, causa primária de todas as coisas.",
+      "narracao_ptbr": "Na vastidão da Teia Cósmica, bilhões de mundos e humanidades pulsam em uníssono. Não como um ser finito no espaço, mas como Inteligência Suprema e causa primária de tudo o que existe, Deus sustenta a eterna sinfonia das moradas.",
+      "rotulos_cena": [
+        {"texto": "Teia Cósmica em Harmonia", "posicao": [0.0, 0.26, 0.0]},
+        {"texto": "Causa Primária (Não-Antropomórfica)", "posicao": [0.0, -0.26, 0.0]}
+      ],
+      "referencias_n1": [
+        "P-LE-0001-A",
+        "P-LE-0001-B",
+        "P-LE-0080-A",
+        "PR-DEUS-CAUSA-ATRIBUTOS",
+        "PR-CRIACAO-LEIS-NATURAIS",
+        "T1",
+        "LE-q0001-2",
+        "LE-q0080-2"
+      ],
+      "referencias_n2": [
+        "C-GOVERNADOR-PLANETARIO"
+      ],
+      "eh_sintese_cosmologica": false,
+      "nota_epistemologica": "Nível 1 (Codificação): LE q. 1 (Deus como inteligência suprema e causa primária), LE q. 80 e teorema T1 ('O Universo não é Deus' — representação estritamente não-antropomórfica e não-localizada).",
+      "camera_keyframes": [
+        {"t": 245.0, "pos": [-6.0, 26.0, 56.0], "alvo": [0.0, 0.0, 0.0], "fov": 60},
+        {"t": 258.0, "pos": [0.0, 32.0, 68.0], "alvo": [0.0, 0.0, 0.0], "fov": 62},
+        {"t": 270.0, "pos": [0.0, 36.0, 76.0], "alvo": [0.0, 0.0, 0.0], "fov": 64}
+      ],
+      "parametros_shader": {
+        "nebulosa": 0.85,
+        "atmosfera_progresso": 1.0,
+        "fluxo_exilio": 0.0,
+        "arcos_missionarios": 0.15,
+        "malha_pastoral": 0.5,
+        "zoom_hierarquico": 1.0,
+        "pulso_divino": 1.0
+      }
+    }
+  ]
+}
