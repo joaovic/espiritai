@@ -38,11 +38,11 @@ class TestCompiladorEBuscador(unittest.TestCase):
         try:
             self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
-            self.assertEqual(self.info["totais"]["blocos"], 45525)
-            self.assertEqual(self.info["totais"]["nos"], 418)
+            self.assertEqual(self.info["totais"]["blocos"], 46133)
+            self.assertEqual(self.info["totais"]["nos"], 436)
             self.assertEqual(self.info["totais"]["verificacoes"], 20)
             obras = {r[0] for r in con.execute("SELECT codigo FROM obras").fetchall()}
-            esperadas = {"LE", "LM", "ESE", "CI", "AG", "OP", "QEE", *(f"RE-{ano}" for ano in range(1858, 1870))}
+            esperadas = {"LE", "LM", "ESE", "CI", "AG", "OP", "QEE", "ACL", *(f"RE-{ano}" for ano in range(1858, 1870))}
             self.assertEqual(obras, esperadas)
         finally:
             con.close()

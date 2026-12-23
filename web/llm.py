@@ -598,6 +598,9 @@ def _montar_prompts(texto_usuario: str, contexto: dict[str, Any]) -> tuple[str, 
         "(O que é o Espiritismo) e RE-1858 a RE-1869 (Revista Espírita). Complementam, ilustram "
         "e contextualizam o Pentateuco, nunca o revogam silenciosamente; diante de eventual "
         "divergência ou evolução histórica, registre TENSAO e priorize o Pentateuco.\n"
+        "- Nível 2 complementar (obras mediúnicas pós-codificação): ACL (A Caminho da Luz, "
+        "Emmanuel / Chico Xavier). Detalha e contextualiza o Nível 1 sem revogá-lo; se houver "
+        "divergência com o Nível 1 ou com fatos científicos comprovados (M-CIENCIA), registre TENSAO.\n"
         "Regras obrigatórias (M-ANTI-ALUCINACAO):\n"
         "1. NUNCA invente IDs de bloco (bloco_id) ou IDs de nó (no_id). Use apenas os IDs exatos listados no contexto.\n"
         "2. Regra contextual estrita: em LE, QEE e OP, NUNCA interprete ou cite uma resposta isoladamente sem considerar e preservar sua pergunta/subpergunta original.\n"
@@ -661,7 +664,12 @@ def _montar_prompts(texto_usuario: str, contexto: dict[str, Any]) -> tuple[str, 
             if obra in OBRAS_PERGUNTA_OBRIGATORIA and tipo_bl == "resposta" and not perg:
                 continue
             vistos_bl.add(bid)
-            camada_h = "Pentateuco · primário" if obra in OBRAS_PENTATEUCO else "Apoio · complementar"
+            if obra in OBRAS_PENTATEUCO:
+                camada_h = "Pentateuco · primário"
+            elif obra == "ACL":
+                camada_h = "Nível 2 · complementar"
+            else:
+                camada_h = "Apoio · complementar"
             txt = (bl.get("texto") or "").strip()
             if len(txt) > 550:
                 txt = txt[:550] + "…"

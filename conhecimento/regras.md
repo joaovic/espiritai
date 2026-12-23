@@ -64,7 +64,7 @@ fonte:
   bloco_id: LE-q0013-3        # ID exato em fontes/<OBRA>/*.jsonl (ou lista 'blocos')
   questao: 13                 # opcional (conforme a obra)
   pagina_pdf: 43              # opcional
-voz: comentario_kardec        # espiritos | comentario_kardec | exposicao_kardec | introducao | prolegomenos | conclusao | nota_rodape | nota_editora
+voz: comentario_kardec        # espiritos | mensagem_mediunica | comentario_kardec | exposicao_kardec | introducao | prolegomenos | conclusao | nota_rodape | nota_editora
 assinatura: "São Luís"        # opcional (quando há comunicação assinada)
 modalidade: categorica        # categorica | provavel | condicional | incognoscivel | alegorica
 polaridade: afirma            # afirma | nega | indeterminado

@@ -47,6 +47,7 @@ ORDEM_OBRAS = {
     "OP": 6,
     "QEE": 7,
     **{f"RE-{ano}": 8 + idx for idx, ano in enumerate(range(1858, 1870))},
+    "ACL": 20,
 }
 
 
@@ -316,11 +317,13 @@ def _fronteira_padrao(
         obras = _obras_ordenadas(con)
     else:
         obras = list(ORDEM_OBRAS.keys())
+    obras_n2 = [o for o in obras if o == "ACL"]
+    obras_n1 = [o for o in obras if o not in obras_n2]
     return {
         "nivel_1": {
             "titulo": "Nível 1 · Allan Kardec (Codificação e Apoio)",
             "status": "Ativo",
-            "obras_consultadas": obras,
+            "obras_consultadas": obras_n1,
             "descricao": (
                 "Núcleo normativo primário no Pentateuco (LE, LM, ESE, CI e AG) e obras de "
                 "apoio histórico do Codificador (OP, QEE e Revista Espírita 1858–1869) "
@@ -328,12 +331,18 @@ def _fronteira_padrao(
             ),
         },
         "nivel_2": {
-            "titulo": "Nível 2 · Obras complementares (futuro)",
-            "status": "Fora do crivo",
-            "obras_consultadas": [],
+            "titulo": "Nível 2 · Obras complementares",
+            "status": "Ativo" if obras_n2 else "Fora do crivo",
+            "obras_consultadas": obras_n2,
             "descricao": (
-                "Obras complementares posteriores (ex.: Emmanuel e André Luiz / Chico Xavier) "
-                "ainda não foram incorporadas à base e não constituem critério normativo nesta versão."
+                "Inclui A Caminho da Luz (ACL, Emmanuel / Chico Xavier) como obra complementar "
+                "subordinada à hierarquia de fontes (M-HIERARQUIA): detalha hipóteses espirituais "
+                "e históricas sem revogar o núcleo normativo de Allan Kardec."
+                if obras_n2
+                else (
+                    "Obras complementares posteriores (ex.: Emmanuel e André Luiz / Chico Xavier) "
+                    "não foram consultadas nesta avaliação e não revogam o núcleo de Nível 1."
+                )
             ),
         },
     }

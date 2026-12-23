@@ -1,0 +1,16 @@
+{
+  "obra": "ACL",
+  "nivel": 2,
+  "titulo": "A Caminho da Luz",
+  "subtitulo": "História da Civilização à Luz do Espiritismo",
+  "autor": "Emmanuel (psicografia de Francisco Cândido Xavier)",
+  "lancamento_original": "1939",
+  "psicografia_periodo": "17 de agosto a 21 de setembro de 1938",
+  "edicao_feb": "22ª edição (8/1996)",
+  "isbn": "85-7328-069-7",
+  "traducao": null,
+  "editora": "FEB – Federação Espírita Brasileira",
+  "pdf": "acaminhodaluz.pdf",
+  "pdf_sha256": "a012d216be29f87638ce5c4f4472f18a62d4eed48bb8411a6c15dc302610dc61",
+  "observacao": "Obra complementar de Nível 2 (M-HIERARQUIA). Páginas citadas são do PDF da 22ª edição FEB. Prefira sempre o ID canônico (ACL-cXX-sYY-N) como chave estável."
+}

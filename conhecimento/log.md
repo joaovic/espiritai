@@ -158,3 +158,14 @@ Histórico cronológico das revisões. Cada entrada registra o que entrou, o que
 
 - Atualizada a identidade do projeto e do aplicativo web de **Crivarium** para **EspiritAI** em `web/static/`, `web/`, `ferramentas/`, `.env.example`, `README.md`, `docs/decisoes.md`, `conhecimento/` e `verificacoes/` (substituindo `crivarium.sh` por `espiritai.sh` e o banco compilado para `build/espiritai.db`, mantendo fallback legado para variáveis `CRIVARIUM_LLM_*`).
 - Alterado o subtítulo da home (`web/static/index.html` e `web/static/manifest.json`) para a máxima de Allan Kardec sobre estudo e aprendizado da fé raciocinada (`ESE`, cap. XIX, item 7): *"Para crer, não basta ver; é preciso, sobretudo, compreender."*
+
+## 2026-12-23 (Ingestão de Nível 2 — *A Caminho da Luz* / Emmanuel)
+
+- Extraída deterministicamente a obra complementar **`ACL` (*A Caminho da Luz*, Emmanuel / Francisco Cândido Xavier, FEB 22ª ed.)** via `ferramentas/extrair_acl.py` para `fontes/ACL/` (`nivel: 2`, **25 capítulos**, **167 seções**, **4 textos auxiliares**, **4 rodapés**, **608 blocos literais**, **0 anomalias**; PDF movido para `fontes/pdf/complementares/acaminhodaluz.pdf`, ignorado pelo git).
+- Adicionada a voz `mensagem_mediunica` em `ferramentas/verificar.py` e `conhecimento/regras.md` para distinguir comunicações mediúnicas de Nível 2 das respostas sancionadas pelo CUEE (`espiritos`).
+- Criados `2` conceitos (`C-EXILIO-PLANETARIO`, `C-GOVERNADOR-PLANETARIO`), `13` proposições literais de Nível 2 (`P-ACL-C01-S01-A`, `P-ACL-C01-S04-A`, `P-ACL-C01-S06-A`, `P-ACL-C02-S07-A`, `P-ACL-C03-S02-A`, `P-ACL-C03-S03-A`, `P-ACL-C03-S06-A`, `P-ACL-C03-S07-A`, `P-ACL-C09-S01-A`, `P-ACL-C09-S04-A`, `P-ACL-C23-S03-A`, `P-ACL-C24-S05-A`, `P-ACL-C24-S07-A`) com arestas `detalha`/`confirma`/`tensao` (`M-HIERARQUIA` e `M-CIENCIA`), e `3` teoremas condicionais formais:
+  - **`T9`** — compatibilidade entre exílio planetário e não retrogradação (`P-LE-0118-A`, `P-LE-0176-A` + `P-ACL-C03-S02-A`, `P-ACL-C03-S07-A`);
+  - **`T10`** — preservação e transferência de impulso intelectual/técnico em migrações para mundos primitivos;
+  - **`T11`** — simetria do critério de transição planetária por afinidade moral.
+- Integrada `ACL` (Nível 2) em `web/crivo.py` (`ORDEM_OBRAS`, fronteira Nível 2 ativa), `web/llm.py` (hierarquia explícita no prompt) e `web/static/` (chip `ACL (N2)`, badge `Nível 2 · Obra complementar` e pill dinâmica `N1 + N2 · 20 obras`).
+- Base validada com `python3 ferramentas/verificar.py --estrito --index` (**0 erros, 0 avisos**; `436` nós, `456` arestas de conhecimento, `46.133` blocos, `20` obras) e compilada em `build/espiritai.db` (`69.056,0 KB`) e `build/grafo.json` (`330,8 KB`).

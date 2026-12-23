@@ -65,6 +65,7 @@ ESCOPOS = {
 
 VOZES = {
     "espiritos",
+    "mensagem_mediunica",
     "comentario_kardec",
     "exposicao_kardec",
     "introducao",

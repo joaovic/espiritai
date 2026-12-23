@@ -103,25 +103,25 @@ class TestEspiritAIAPI(unittest.TestCase):
         versao_esperada = (RAIZ / "version.txt").read_text(encoding="utf-8").strip()
         self.assertEqual(data["app"]["versao"], versao_esperada)
         self.assertEqual(data["app"]["repositorio"], "https://github.com/joaovic/espiritai")
-        self.assertEqual(int(data["meta"]["total_blocos"]), 45525)
-        self.assertEqual(int(data["meta"]["total_nos"]), 418)
+        self.assertEqual(int(data["meta"]["total_blocos"]), 46133)
+        self.assertEqual(int(data["meta"]["total_nos"]), 436)
         self.assertEqual(int(data["meta"]["total_verificacoes"]), 20)
 
         st_o, obras_data = self._get_json("/api/obras")
         self.assertEqual(st_o, 200)
         codigos = [o["codigo"] for o in obras_data["obras"]]
-        esperadas = ["LE", "LM", "ESE", "CI", "AG", "OP", "QEE", *(f"RE-{ano}" for ano in range(1858, 1870))]
+        esperadas = ["LE", "LM", "ESE", "CI", "AG", "OP", "QEE", *(f"RE-{ano}" for ano in range(1858, 1870)), "ACL"]
         self.assertEqual(codigos, esperadas)
 
         st_n, nos_data = self._get_json("/api/nos?limite=500")
         self.assertEqual(st_n, 200)
-        self.assertEqual(nos_data["total"], 395)
-        self.assertEqual(len(nos_data["nos"]), 395)
+        self.assertEqual(nos_data["total"], 413)
+        self.assertEqual(len(nos_data["nos"]), 413)
 
         st_n_all, nos_all = self._get_json("/api/nos?limite=500&incluir_revogados=true")
         self.assertEqual(st_n_all, 200)
-        self.assertEqual(nos_all["total"], 418)
-        self.assertEqual(len(nos_all["nos"]), 418)
+        self.assertEqual(nos_all["total"], 436)
+        self.assertEqual(len(nos_all["nos"]), 436)
 
     def test_buscar_ux_segura_e_filtros(self):
         q = urllib.parse.quote("Deus deixará de existir")
@@ -144,6 +144,12 @@ class TestEspiritAIAPI(unittest.TestCase):
             self.assertEqual(st_ob, 200)
             self.assertGreater(len(dob["blocos_busca_direta"]), 0, f"Sem hits em {obra_cod}")
             self.assertTrue(all(bl["obra"] == obra_cod for bl in dob["blocos_busca_direta"]))
+
+        # Filtro por ACL (Nível 2 — obra complementar)
+        st_acl, dacl = self._get_json("/api/buscar?q=capela&obra=ACL")
+        self.assertEqual(st_acl, 200)
+        self.assertGreater(len(dacl["blocos_busca_direta"]), 0)
+        self.assertTrue(all(bl["obra"] == "ACL" and bl["nivel"] == 2 for bl in dacl["blocos_busca_direta"]))
 
         # Filtro agrupado RE (todas as Revistas Espíritas 1858-1869)
         st_re, dre = self._get_json("/api/buscar?q=espirito&obra=RE")
@@ -217,7 +223,7 @@ class TestEspiritAIAPI(unittest.TestCase):
         self.assertEqual(st_t, 200)
         self.assertEqual(tr["modo_analise"], "triagem_local")
         self.assertTrue(tr["afirmacoes_atomicas"])
-        self.assertEqual(len(tr["base_consultada"]), 19)
+        self.assertEqual(len(tr["base_consultada"]), 20)
 
         # Tema inexistente -> NAO_ABORDADO honesto
         st_n, na = self._post_json("/api/crivo", {"texto": "xkzqwerty zzzqplm"})

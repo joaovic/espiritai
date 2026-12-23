@@ -92,9 +92,11 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [C-ESCALA-ESPIRITA](conceitos/C-ESCALA-ESPIRITA.md) | Classificação dos Espíritos em três ordens (imperfeitos, bons e puros) e classes graduadas segundo o adiantamento moral e intelectual, chave para discernir comunicações | aceito |
 | [C-ESPIRITO](conceitos/C-ESPIRITO.md) | Princípio inteligente do Universo, elemento geral distinto da matéria (e, com inicial maiúscula, os seres inteligentes individualizados) | aceito |
 | [C-EUTANASIA](conceitos/C-EUTANASIA.md) | Ato de encurtar deliberadamente a vida de um doente terminal para poupar-lhe sofrimentos; rejeitado em nome da inviolabilidade da vida e da submissão aos desígnios de Deus | aceito |
+| [C-EXILIO-PLANETARIO](conceitos/C-EXILIO-PLANETARIO.md) | Migração coletiva de Espíritos refratários ao progresso moral de um orbe em transição para um mundo menos adiantado, como medida educativa e de saneamento coletivo — distinta de retrogradação espiritual | aceito |
 | [C-FAMILIA](conceitos/C-FAMILIA.md) | Instituição de lei natural necessária ao progresso moral; distingue os laços transitórios do sangue dos laços duradouros de simpatia e comunhão espiritual | aceito |
 | [C-FATALIDADE](conceitos/C-FATALIDADE.md) | Ausência de predestinação absoluta nos atos morais; só há fatalidade no gênero de provas escolhidas e no momento da morte, conservando o homem sempre o livre-arbítrio moral | aceito |
 | [C-FLUIDO](conceitos/C-FLUIDO.md) | Matéria elementar primitiva de que se originam os corpos, em estados de eterização e materialização; em sua forma espiritual, é a atmosfera dos Espíritos e o veículo do pensamento | aceito |
+| [C-GOVERNADOR-PLANETARIO](conceitos/C-GOVERNADOR-PLANETARIO.md) | Conceito de obras complementares (Nível 2) segundo o qual Espíritos Puros em colegiado dirigem a organização e a evolução coletiva dos orbes planetários, figurando Jesus como governador espiritual da Terra | aceito |
 | [C-GUERRA](conceitos/C-GUERRA.md) | Conflito armado originado pela predominância da natureza animal e das paixões; tenderá a desaparecer com o progresso moral, restando ao indivíduo o dever de poupar a vida sempre que possível | aceito |
 | [C-HUMILDADE](conceitos/C-HUMILDADE.md) | Simplicidade de coração, submissão voluntária às leis de Deus e reconhecimento da igualdade essencial entre todos os homens | aceito |
 | [C-IMORTALIDADE](conceitos/C-IMORTALIDADE.md) | Sobrevivência contínua e individual do Espírito após a destruição do corpo físico | aceito |
@@ -129,6 +131,19 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 
 | ID | Enunciado | Status |
 |----|-----------|--------|
+| [P-ACL-C01-S01-A](proposicoes/P-ACL-C01-S01-A.md) | Na direção dos fenômenos e coletividades planetárias do sistema atua uma Comunidade de Espíritos Puros, da qual Jesus é um dos membros | aceito |
+| [P-ACL-C01-S04-A](proposicoes/P-ACL-C01-S04-A.md) | A Lua atua como âncora do equilíbrio terrestre e fator magnético relacionado à organização da vida no orbe | aceito |
+| [P-ACL-C01-S06-A](proposicoes/P-ACL-C01-S06-A.md) | Sob direção do Cristo, trabalhadores espirituais teriam ordenado as condições físicas e atmosféricas necessárias à vida organizada na Terra | aceito |
+| [P-ACL-C02-S07-A](proposicoes/P-ACL-C02-S07-A.md) | Hostes espirituais teriam operado uma transição no corpo perispiritual dos homens primitivos nos intervalos entre reencarnações | aceito |
+| [P-ACL-C03-S02-A](proposicoes/P-ACL-C03-S02-A.md) | Comunidades espirituais diretoras deliberaram transferir milhões de Espíritos rebeldes de um orbe em transição da Capela para a Terra, a fim de educá-los na dor e no trabalho e impulsionar o progresso dos irmãos menos adiantados | aceito |
+| [P-ACL-C03-S03-A](proposicoes/P-ACL-C03-S03-A.md) | Jesus teria acolhido os Espíritos exilados de Capela com compaixão, encaminhando-os à reencarnação entre povos primitivos da Terra com promessa de amparo e redenção | aceito |
+| [P-ACL-C03-S06-A](proposicoes/P-ACL-C03-S06-A.md) | Os degredados de Capela teriam se agrupado em quatro grandes coletividades antigas (árias, Egito, Israel e Índia), introduzindo impulsos civilizatórios junto às populações já existentes | aceito |
+| [P-ACL-C03-S07-A](proposicoes/P-ACL-C03-S07-A.md) | A reencarnação dos exilados de Capela em meio primitivo não representa retrocesso do Espírito, mas providência administrativa justa voltada à redenção pelo trabalho e pelo sofrimento | aceito |
+| [P-ACL-C09-S01-A](proposicoes/P-ACL-C09-S01-A.md) | Com a cooperação dos exilados de Capela, os rudimentos das artes gráficas e da escrita teriam recebido os primeiros impulsos entre os povos antigos | aceito |
+| [P-ACL-C09-S04-A](proposicoes/P-ACL-C09-S04-A.md) | As antigas tradições religiosas guardam unidade substancial entre si e as revelações evoluem gradativamente no conhecimento espiritual | aceito |
+| [P-ACL-C23-S03-A](proposicoes/P-ACL-C23-S03-A.md) | O Espiritismo é apresentado como o Consolador prometido, surgido em consonância com o florescimento científico e intelectual do século XIX | aceito |
+| [P-ACL-C24-S05-A](proposicoes/P-ACL-C24-S05-A.md) | À semelhança do orbe de Capela, a Terra atravessa transição na qual permaneceriam os Espíritos que assimilam o amor e a fraternidade, sendo afastados os endurecidos no mal | aceito |
+| [P-ACL-C24-S07-A](proposicoes/P-ACL-C24-S07-A.md) | A comunidade das potências angélicas do sistema solar reunir-se-ia pela terceira vez na atmosfera terrestre para deliberar sobre os destinos do planeta | aceito |
 | [P-AG-C01-0014-A](proposicoes/P-AG-C01-0014-A.md) | O Espiritismo procede como ciência de observação: os fatos precedem a teoria, não sendo produto da imaginação | aceito |
 | [P-AG-C01-0039-A](proposicoes/P-AG-C01-0039-A.md) | O perispírito é invólucro fluídico inseparável da alma, veículo do pensamento e laço entre Espírito e matéria | aceito |
 | [P-AG-C03-0021-A](proposicoes/P-AG-C03-0021-A.md) | Tanto no animal quanto no homem, a verdadeira vida não está no invólucro corporal, mas no princípio inteligente que preexiste e sobrevive ao corpo | aceito |
@@ -401,6 +416,8 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | ID | Enunciado | Status |
 |----|-----------|--------|
 | [T1](teoremas/T1.md) | O Universo não é Deus | provado |
+| [T10](teoremas/T10.md) | Espíritos exilados de um mundo mais adiantado para um orbe inferior conservam o saber adquirido e podem impulsionar o avanço intelectual e técnico do mundo receptor | provado |
+| [T11](teoremas/T11.md) | Na transição de um mundo para categoria superior, a migração seletiva de Espíritos refratários preserva o progresso coletivo do orbe e mantém a oportunidade educativa em outro mundo compatível | provado |
 | [T2](teoremas/T2.md) | Não há muitos deuses | provado |
 | [T3](teoremas/T3.md) | O acaso não é causa primária | provado |
 | [T4](teoremas/T4.md) | Deus não tem começo | provado |
@@ -408,6 +425,7 @@ Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 | [T6](teoremas/T6.md) | O Universo não é composto apenas de matéria | provado |
 | [T7](teoremas/T7.md) | O homem não provém de um único casal | provado |
 | [T8](teoremas/T8.md) | A inteligência não é atributo do princípio vital | provado |
+| [T9](teoremas/T9.md) | A transferência coletiva de Espíritos rebeldes de um mundo adiantado para um mundo menos adiantado não implica retrogradação espiritual | provado |
 
 ## Axiomas
 

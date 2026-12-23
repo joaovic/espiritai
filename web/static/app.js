@@ -176,7 +176,7 @@ function renderSnippet(texto) {
 }
 
 function isBlockId(ref) {
-  return /^(?:LE|LM|ESE|CI|AG|OP|QEE|RE\d{4})-/.test(ref);
+  return /^(?:LE|LM|ESE|CI|AG|OP|QEE|ACL|RE\d{4})-/.test(ref);
 }
 
 function isMobile() {
@@ -371,7 +371,8 @@ function renderBasePopover() {
   const repoUrl = app.repositorio || "https://github.com/joaovic/espiritai";
   const m = state.resumo.meta;
   const pillText = document.getElementById("base-pill-text");
-  pillText.textContent = `Nível 1 · ${state.resumo.obras.length} obras`;
+  const temN2 = (state.resumo.obras || []).some((o) => Number(o.nivel) === 2);
+  pillText.textContent = `${temN2 ? "N1 + N2" : "Nível 1"} · ${state.resumo.obras.length} obras`;
 
   pop.innerHTML = `
     <div class="popover-head-row">
@@ -539,7 +540,7 @@ function buildBlockInspectorHtml(data) {
       <span class="ref-chip ref-chip-gold">${esc(u.id)}</span>
     </div>
     <p class="inspector-breadcrumb">${esc(formatLocation(u))}</p>
-    <div class="chips-row">${traducao}<span class="badge badge-soft">Nível ${esc(u.nivel || 1)} · Codificação</span></div>
+    <div class="chips-row">${traducao}<span class="badge ${Number(u.nivel) === 2 ? "badge-gold" : "badge-soft"}">Nível ${esc(u.nivel || 1)} · ${Number(u.nivel) === 2 ? "Obra complementar" : "Codificação"}</span></div>
     <div class="inspector-blocks">${blocosHtml}</div>
     ${nosCitam}
     ${verifsCitam}
