@@ -2,6 +2,7 @@
 
 const STORAGE_KEY_LLM_CONFIG = "espiritai_llm_config";
 const STORAGE_KEY_LLM_BANNER_DISMISSED = "espiritai_llm_banner_dismissed";
+const STORAGE_KEY_THEME = "espiritai_theme";
 const CUSTOM_MODEL_VALUE = "__custom__";
 
 const state = {
@@ -77,6 +78,86 @@ const TYPE_STYLE = {
   Premissa: { fill: "#F1F5F9", stroke: "#64748B", text: "#1E293B", sub: "#475569", badge: "badge-unaddressed" },
   Definicao: { fill: "#F4F2ED", stroke: "#9AA3B0", text: "#18222F", sub: "#5B6573", badge: "badge-soft" },
 };
+
+const TYPE_STYLE_DARK = {
+  Meta: { fill: "#1F2837", stroke: "#6E788A", text: "#EAECEF", sub: "#9EA8B8", badge: "badge-soft" },
+  Principio: { fill: "#2B4C82", stroke: "#5D8CE0", text: "#FFFFFF", sub: "#C7DBFA", badge: "badge-primary-soft" },
+  Teorema: { fill: "#1E261B", stroke: "#7D915E", text: "#C2D6A3", sub: "#9AB07B", badge: "badge-theorem" },
+  Conceito: { fill: "#2A2113", stroke: "#D49B46", text: "#F3CF8D", sub: "#D49B46", badge: "badge-gold" },
+  Proposicao: { fill: "#171E2A", stroke: "#5D8CE0", text: "#EAECEF", sub: "#9EA8B8", badge: "badge-primary-soft" },
+  Axioma: { fill: "#21242B", stroke: "#71717A", text: "#E4E4E7", sub: "#A1A1AA", badge: "badge-scope" },
+  Premissa: { fill: "#1E2736", stroke: "#64748B", text: "#CBD5E1", sub: "#94A3B8", badge: "badge-unaddressed" },
+  Definicao: { fill: "#1F2837", stroke: "#6E788A", text: "#EAECEF", sub: "#9EA8B8", badge: "badge-soft" },
+};
+
+function getCurrentTheme() {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function getGraphPalette() {
+  if (getCurrentTheme() === "dark") {
+    return {
+      nodes: TYPE_STYLE_DARK,
+      edgeBlue: "#6E8EC4",
+      edgeGold: "#D49B46",
+      edgeRed: "#EF4444",
+      edgeLabelBg: "#171E2A",
+      edgeLabelBorder: "#2B3547",
+      edgeTextBlue: "#9EA8B8",
+      edgeTextGold: "#F3CF8D",
+      selRing: "#D49B46",
+      selStrokeOther: "#8CB4F8",
+      satBg: "#2E1518",
+      satBorder: "#69272E",
+      satTitle: "#FCA5A5",
+      satText: "#FECACA",
+      layerText: "#8C97AA",
+    };
+  }
+  return {
+    nodes: TYPE_STYLE,
+    edgeBlue: "#4A6287",
+    edgeGold: "#B37D2C",
+    edgeRed: "#B91C1C",
+    edgeLabelBg: "#FFFFFF",
+    edgeLabelBorder: "#E5E2DC",
+    edgeTextBlue: "#5B6573",
+    edgeTextGold: "#8A6220",
+    selRing: "#B37D2C",
+    selStrokeOther: "#264673",
+    satBg: "#FEF2F2",
+    satBorder: "#FECACA",
+    satTitle: "#991B1B",
+    satText: "#7F1D1D",
+    layerText: "#7C8594",
+  };
+}
+
+function applyTheme(theme, { persist = true } = {}) {
+  const norm = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", norm);
+  if (persist) {
+    try { localStorage.setItem(STORAGE_KEY_THEME, norm); } catch (_) {}
+  }
+  const btn = document.getElementById("theme-toggle-btn");
+  if (btn) {
+    const isDark = norm === "dark";
+    btn.setAttribute("aria-pressed", String(isDark));
+    btn.setAttribute("title", isDark ? "Ativar tema claro" : "Ativar tema escuro");
+    btn.setAttribute("aria-label", isDark ? "Ativar tema claro" : "Ativar tema escuro");
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute("content", norm === "dark" ? "#0F141C" : "#264673");
+  }
+  if (state.graph?.data) {
+    renderGraphSvg();
+  }
+}
+
+function toggleTheme() {
+  applyTheme(getCurrentTheme() === "dark" ? "light" : "dark");
+}
 
 /* ==================== UTILIDADES ==================== */
 function esc(valor) {
@@ -1050,6 +1131,7 @@ function renderGraphSvg() {
 
   const { pos, satellites, layerLabelPos, canvasW, canvasH } = layoutGraph(data);
   const layerLabels = layerLabelPos;
+  const pal = getGraphPalette();
 
   const edgesSvg = data.arestas.map((a) => {
     const s = pos.get(a.origem);
@@ -1059,15 +1141,15 @@ function renderGraphSvg() {
     const my = (s.cy + t.cy) / 2;
     const isConcept = a.tipo === "usa_conceito";
     const isDashed = a.tipo === "pressupoe" || a.tipo === "relacionado" || a.tipo === "distinto_de";
-    const stroke = isConcept ? "#B37D2C" : "#4A6287";
+    const stroke = isConcept ? pal.edgeGold : pal.edgeBlue;
     const labelW = Math.max(54, a.tipo.length * 6.4 + 12);
     return `
       <g class="g-edge">
         <line x1="${s.cx}" y1="${s.cy}" x2="${t.cx}" y2="${t.cy}"
               stroke="${stroke}" stroke-width="1.4" stroke-opacity="0.72"
               ${isDashed ? 'stroke-dasharray="4 4"' : ""} marker-end="url(#arrow-${isConcept ? "gold" : "blue"})"/>
-        <rect x="${mx - labelW / 2}" y="${my - 9}" width="${labelW}" height="18" rx="4" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1"/>
-        <text x="${mx}" y="${my + 3.5}" text-anchor="middle" font-size="10.5" fill="${isConcept ? "#8A6220" : "#5B6573"}" font-family="Inter, sans-serif">${esc(a.tipo)}</text>
+        <rect x="${mx - labelW / 2}" y="${my - 9}" width="${labelW}" height="18" rx="4" fill="${pal.edgeLabelBg}" stroke="${pal.edgeLabelBorder}" stroke-width="1"/>
+        <text x="${mx}" y="${my + 3.5}" text-anchor="middle" font-size="10.5" fill="${isConcept ? pal.edgeTextGold : pal.edgeTextBlue}" font-family="Inter, sans-serif">${esc(a.tipo)}</text>
       </g>
     `;
   }).join("");
@@ -1080,10 +1162,10 @@ function renderGraphSvg() {
     const y2 = sat.y + sat.h / 2;
     return `
       <g>
-        <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
-        <rect x="${sat.x}" y="${sat.y}" width="${sat.w}" height="${sat.h}" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
-        <text x="${sat.x + 12}" y="${sat.y + 22}" font-size="11" font-weight="600" fill="#991B1B" font-family="Inter, sans-serif">Tese Incompatível</text>
-        <text x="${sat.x + 12}" y="${sat.y + 41}" font-size="11.5" fill="#7F1D1D" font-family="Inter, sans-serif">${esc(truncateLabel(sat.tese, 26))}</text>
+        <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${pal.edgeRed}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+        <rect x="${sat.x}" y="${sat.y}" width="${sat.w}" height="${sat.h}" rx="8" fill="${pal.satBg}" stroke="${pal.satBorder}" stroke-width="1.5"/>
+        <text x="${sat.x + 12}" y="${sat.y + 22}" font-size="11" font-weight="600" fill="${pal.satTitle}" font-family="Inter, sans-serif">Tese Incompatível</text>
+        <text x="${sat.x + 12}" y="${sat.y + 41}" font-size="11.5" fill="${pal.satText}" font-family="Inter, sans-serif">${esc(truncateLabel(sat.tese, 26))}</text>
       </g>
     `;
   }).join("");
@@ -1091,13 +1173,13 @@ function renderGraphSvg() {
   const nodesSvg = data.nos.map((n) => {
     const p = pos.get(n.id);
     if (!p) return "";
-    const st = TYPE_STYLE[n.tipo] || TYPE_STYLE.Proposicao;
+    const st = pal.nodes[n.tipo] || pal.nodes.Proposicao;
     const isSel = n.id === state.graph.selectedId;
     const strokeW = isSel ? 2.6 : 1.3;
-    const strokeCol = isSel && n.tipo === "Principio" ? "#B37D2C" : (isSel ? "#264673" : st.stroke);
+    const strokeCol = isSel && n.tipo === "Principio" ? pal.selRing : (isSel ? pal.selStrokeOther : st.stroke);
     return `
       <g class="g-node" data-graph-node="${esc(n.id)}" style="cursor:pointer">
-        ${isSel ? `<rect x="${p.x - 4}" y="${p.y - 4}" width="${p.w + 8}" height="${p.h + 8}" rx="11" fill="none" stroke="#B37D2C" stroke-width="1.8" stroke-opacity="0.55"/>` : ""}
+        ${isSel ? `<rect x="${p.x - 4}" y="${p.y - 4}" width="${p.w + 8}" height="${p.h + 8}" rx="11" fill="none" stroke="${pal.selRing}" stroke-width="1.8" stroke-opacity="0.65"/>` : ""}
         <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8" fill="${st.fill}" stroke="${strokeCol}" stroke-width="${strokeW}"/>
         <text x="${p.x + 12}" y="${p.y + 22}" font-size="11" font-weight="600" fill="${st.sub}" font-family="JetBrains Mono, monospace">${esc(truncateLabel(n.id, 24))}</text>
         <text x="${p.x + 12}" y="${p.y + 42}" font-size="12.5" font-weight="600" fill="${st.text}" font-family="Inter, sans-serif">${esc(truncateLabel(n.titulo, 25))}</text>
@@ -1106,20 +1188,20 @@ function renderGraphSvg() {
   }).join("");
 
   const labelsSvg = layerLabels.map((l) => `
-    <text x="16" y="${l.y}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#7C8594" font-family="Inter, sans-serif">${esc(l.text)}</text>
+    <text x="16" y="${l.y}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${pal.layerText}" font-family="Inter, sans-serif">${esc(l.text)}</text>
   `).join("");
 
   svg.setAttribute("viewBox", `0 0 ${canvasW} ${canvasH}`);
   svg.innerHTML = `
     <defs>
       <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A6287"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="${pal.edgeBlue}"/>
       </marker>
       <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B37D2C"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="${pal.edgeGold}"/>
       </marker>
       <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="${pal.edgeRed}"/>
       </marker>
     </defs>
     <g id="graph-viewport" transform="translate(${state.graph.panX}, ${state.graph.panY}) scale(${state.graph.zoom})">
@@ -1643,7 +1725,8 @@ function bindEvents() {
     }
   });
 
-  // Help guide, onboarding & LLM banner
+  // Tema claro/escuro, help guide, onboarding & LLM banner
+  document.getElementById("theme-toggle-btn")?.addEventListener("click", toggleTheme);
   document.getElementById("help-btn").addEventListener("click", openHelpGuide);
   document.getElementById("onboarding-dismiss-btn").addEventListener("click", () => {
     document.getElementById("onboarding-card").hidden = true;
@@ -1825,6 +1908,7 @@ function bindEvents() {
 
 /* ==================== BOOT ==================== */
 async function init() {
+  applyTheme(getCurrentTheme(), { persist: false });
   renderCrivoExamples();
   bindEvents();
   try {
