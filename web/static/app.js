@@ -366,13 +366,19 @@ function switchTab(tab, opts = {}) {
 function renderBasePopover() {
   const pop = document.getElementById("base-popover");
   if (!state.resumo) return;
+  const app = state.resumo.app || {};
+  const versao = app.versao || "0.1.0";
+  const repoUrl = app.repositorio || "https://github.com/joaovic/espiritai";
   const m = state.resumo.meta;
   const pillText = document.getElementById("base-pill-text");
   pillText.textContent = `Nível 1 · ${state.resumo.obras.length} obras`;
 
   pop.innerHTML = `
-    <h4>Base compilada (Somente leitura)</h4>
-    <p class="muted-sm">Commit <span class="mono-inline">${esc(m.git_commit || "—")}</span> · Esquema v${esc(m.versao_esquema || "2.0")}</p>
+    <div class="popover-head-row">
+      <h4>Sobre o EspiritAI</h4>
+      <span class="badge badge-primary-soft popover-version-badge">v${esc(versao)}</span>
+    </div>
+    <p class="muted-sm">Acervo de obras de Allan Kardec · <a href="${esc(repoUrl)}/releases" target="_blank" rel="noopener noreferrer">Notas da versão ↗</a></p>
     <div class="popover-stat-grid">
       <div class="popover-stat"><strong>${esc(m.total_blocos || 0)}</strong><span>Blocos</span></div>
       <div class="popover-stat"><strong>${esc(m.total_nos || 0)}</strong><span>Nós</span></div>

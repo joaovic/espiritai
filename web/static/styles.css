@@ -836,10 +836,25 @@ a {
   z-index: 60;
 }
 
+.popover-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
 .base-popover h4 {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: var(--font-serif);
   font-size: 17px;
+}
+
+.popover-version-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .popover-stat-grid {
@@ -889,6 +904,8 @@ a {
   color: var(--ink-secondary);
   font-family: var(--font-mono);
   font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ==================== LAYOUT ==================== */

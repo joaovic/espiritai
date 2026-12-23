@@ -25,6 +25,21 @@ WEB_DIR = Path(__file__).resolve().parent
 RAIZ = WEB_DIR.parent
 STATIC_DIR = WEB_DIR / "static"
 DB_PADRAO = RAIZ / "build" / "espiritai.db"
+VERSION_FILE = RAIZ / "version.txt"
+REPO_URL = "https://github.com/joaovic/espiritai"
+
+
+def ler_versao_app() -> str:
+    try:
+        txt = VERSION_FILE.read_text(encoding="utf-8").strip()
+        if txt:
+            return txt
+    except OSError:
+        pass
+    return "0.1.0"
+
+
+APP_VERSION = ler_versao_app()
 
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
@@ -62,7 +77,7 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
     static_dir: Path = STATIC_DIR
     permitir_url_local: bool = True
 
-    server_version = "EspiritAIMVP/0.5"
+    server_version = f"EspiritAI/{APP_VERSION}"
 
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
         if getattr(self.server, "silencioso", False):
@@ -165,6 +180,10 @@ class EspiritAIHandler(BaseHTTPRequestHandler):
         try:
             if path == "/api/saude":
                 resumo = c.obter_resumo_base(con)
+                resumo["app"] = {
+                    "versao": ler_versao_app(),
+                    "repositorio": REPO_URL,
+                }
                 resumo["llm"] = self._status_llm_payload()
                 self._send_json(resumo)
                 return
