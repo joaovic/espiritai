@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.2](https://github.com/joaovic/espiritai/compare/v0.1.1...v0.1.2) (2026-12-23)
+
+
+### Features
+
+* **conhecimento:** formaliza 6 proposicoes cosmologicas de nivel 1 ([46e8b09](https://github.com/joaovic/espiritai/commit/46e8b0963c3f5e381ba7e4199940ff907a53bbb1))
+* **cosmos:** adiciona complemento de Laniakea e escala de proporcao nas legendas ([90b0fe6](https://github.com/joaovic/espiritai/commit/90b0fe6e0ddfb4396c24ed55afdd0e7449499e4b))
+* **cosmos:** adiciona player de streaming local com legendas WebVTT ([de35a00](https://github.com/joaovic/espiritai/commit/de35a0024d78d113235410220b5c4df0672dd2ba))
+* **cosmos:** adiciona roteiro canonico de 7 atos e pipeline de audio/legendas ([f7d46cb](https://github.com/joaovic/espiritai/commit/f7d46cb354ad1b136eb5c5cae56cb5cb9a35bec2))
+* **cosmos:** implementa motor WebGL2 3D e controlador de audio ([94254e2](https://github.com/joaovic/espiritai/commit/94254e23da5e435660cdc53781f56caeb04b287a))
+* **cosmos:** implementa renderizador deterministico WebGL2 MP4 multi-faixa ([61e76f1](https://github.com/joaovic/espiritai/commit/61e76f1568b387ca079a4be49663448e2813be82))
+* **cosmos:** integra endpoints /api/cosmos/*, aba #cosmos e modo headless ([d69c189](https://github.com/joaovic/espiritai/commit/d69c189c2a519cc222251d6475c0258875f94111))
+
+
+### Bug Fixes
+
+* **cosmos:** aplica correcoes REV-001 a REV-008 da revisao r1 ([3325dd3](https://github.com/joaovic/espiritai/commit/3325dd3ec6483e06b343376ab109a0b50fd347f0))
+
 ## [0.1.1](https://github.com/joaovic/espiritai/compare/v0.1.0...v0.1.1) (2026-12-23)
 
 
