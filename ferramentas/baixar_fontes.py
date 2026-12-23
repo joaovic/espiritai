@@ -79,7 +79,7 @@ def baixar(urls: list[str], destino: Path) -> str:
     ultimo_erro = None
     for url in urls:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Crivarium)"})
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (EspiritAI)"})
             with urllib.request.urlopen(req, timeout=90) as resp:
                 dados = resp.read()
             if not dados.startswith(b"%PDF"):

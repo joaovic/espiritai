@@ -21,4 +21,4 @@ scope: metafisica
 
 # C-DEUS — Deus
 
-No Crivarium, `C-DEUS` designa a inteligência suprema e causa primária de todas as coisas (`LE-q0001-2`). Seus atributos são apreendidos pela razão de modo relacional e negativo, sem descrever-Lhe a natureza íntima (`LE-q0010-2`, `T5`).
+No EspiritAI, `C-DEUS` designa a inteligência suprema e causa primária de todas as coisas (`LE-q0001-2`). Seus atributos são apreendidos pela razão de modo relacional e negativo, sem descrever-Lhe a natureza íntima (`LE-q0010-2`, `T5`).

@@ -42,15 +42,19 @@ class TestLLMGuardrails(unittest.TestCase):
         self.assertFalse(st_off["disponivel"])
         self.assertEqual(st_off["modo_padrao"], "local")
 
-        st_on = llm_mod.obter_status_llm({"OPENAI_API_KEY": "sk-super-secret-value", "CRIVARIUM_LLM_MODEL": "gpt-4o-mini"})
+        st_on = llm_mod.obter_status_llm({"OPENAI_API_KEY": "sk-super-secret-value", "ESPIRITAI_LLM_MODEL": "gpt-4o-mini"})
         self.assertTrue(st_on["disponivel"])
         self.assertEqual(st_on["provedor"], "openai_compat")
         self.assertEqual(st_on["modelo"], "gpt-4o-mini")
         self.assertNotIn("sk-super-secret-value", json.dumps(st_on))
 
-        st_ollama = llm_mod.obter_status_llm({"CRIVARIUM_LLM_BASE_URL": "http://localhost:11434/v1"})
+        st_ollama = llm_mod.obter_status_llm({"ESPIRITAI_LLM_BASE_URL": "http://localhost:11434/v1"})
         self.assertTrue(st_ollama["disponivel"])
         self.assertEqual(st_ollama["provedor"], "openai_compat")
+
+        st_legado = llm_mod.obter_status_llm({"OPENAI_API_KEY": "sk-legacy", "CRIVARIUM_LLM_MODEL": "gpt-4o-mini"})
+        self.assertTrue(st_legado["disponivel"])
+        self.assertEqual(st_legado["modelo"], "gpt-4o-mini")
 
         st_gem = llm_mod.obter_status_llm({"GEMINI_API_KEY": "AIza-fake"})
         self.assertTrue(st_gem["disponivel"])
@@ -59,11 +63,11 @@ class TestLLMGuardrails(unittest.TestCase):
     def test_carregar_env_arquivo_nao_sobrescreve(self):
         with tempfile.TemporaryDirectory() as td:
             envp = Path(td) / ".env"
-            envp.write_text("# comentario\nCRIVARIUM_TEST_A=novo\nCRIVARIUM_TEST_B='aspas'\n", encoding="utf-8")
-            with mock.patch.dict("os.environ", {"CRIVARIUM_TEST_A": "existente"}, clear=False):
+            envp.write_text("# comentario\nESPIRITAI_TEST_A=novo\nESPIRITAI_TEST_B='aspas'\n", encoding="utf-8")
+            with mock.patch.dict("os.environ", {"ESPIRITAI_TEST_A": "existente"}, clear=False):
                 llm_mod.carregar_env_arquivo(envp)
-                self.assertEqual(llm_mod.os.environ["CRIVARIUM_TEST_A"], "existente")
-                self.assertEqual(llm_mod.os.environ["CRIVARIUM_TEST_B"], "aspas")
+                self.assertEqual(llm_mod.os.environ["ESPIRITAI_TEST_A"], "existente")
+                self.assertEqual(llm_mod.os.environ["ESPIRITAI_TEST_B"], "aspas")
 
     def test_trava_anti_alucinacao_remove_ids_falsos_e_rebaixa_veredito(self):
         con = b.abrir_db(self.db_path)

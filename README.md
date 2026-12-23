@@ -1,6 +1,6 @@
-# Crivarium — Base estruturada e crivo racional da Doutrina Espírita
+# EspiritAI — Base estruturada e fé raciocinada da Doutrina Espírita
 
-**Crivarium** é uma base de conhecimento auditável e legível por humanos e
+**EspiritAI** é uma base de conhecimento auditável e legível por humanos e
 modelos de linguagem sobre a Doutrina Espírita (iniciando pelo Pentateuco de
 Allan Kardec e evoluindo para obras complementares), projetada para permitir a
 **checagem lógica, racional e fundamentada em citações literais** de textos,
@@ -96,7 +96,7 @@ ferramentas/
   extrair_apoio.py            # extrator determinístico para OP e QEE
   extrair_re.py               # extrator determinístico para Revista Espírita (RE-1858–RE-1869)
   verificar.py                # verificador completo (Camadas 0 a 5, fidelidade literal)
-  compilar.py                 # compila o git em build/crivarium.db (SQLite FTS5) + build/grafo.json
+  compilar.py                 # compila o git em build/espiritai.db (SQLite FTS5) + build/grafo.json
   buscar.py                   # CLI de busca FTS5 + expansão por conceitos + impacto (CTE recursiva)
   test_verificar.py           # testes unitários do verificador
   test_compilar.py            # testes unitários do compilador e buscador
@@ -108,7 +108,7 @@ web/
   test_api.py                   # testes de integração da API REST e estáticos
   test_llm.py                   # testes do motor LLM e da trava M-ANTI-ALUCINACAO
   static/                       # interface editorial PWA (index.html, styles.css, app.js, manifest.json)
-crivarium.sh                    # lançador em 1 comando (compila se faltar e abre o navegador)
+espiritai.sh                    # lançador em 1 comando (compila se faltar e abre o navegador)
 .env.example                    # modelo opcional para habilitar LLM aterrado em .env
 conhecimento/
   index.md                    # gerado: python3 ferramentas/verificar.py --estrito --index
@@ -182,7 +182,7 @@ Regras de inferência aceitas e invariantes completos: `conhecimento/regras.md`.
 Saída do verificador estrito (`python3 ferramentas/verificar.py --estrito --index`):
 
 ```
-Crivarium — Relatório de verificação
+EspiritAI — Relatório de verificação
 Camada 0 (fontes): obras=['AG', 'CI', 'ESE', 'LE', 'LM', 'OP', 'QEE', 'RE-1858', 'RE-1859', 'RE-1860', 'RE-1861', 'RE-1862', 'RE-1863', 'RE-1864', 'RE-1865', 'RE-1866', 'RE-1867', 'RE-1868', 'RE-1869'] | blocos=45525
 Camadas 1–4 (conhecimento): 418 nós | arestas: 421 (depends_on=23, suporte=264, relacoes=134)
   Por tipo: {'Axioma': 29, 'Conceito': 56, 'Definicao': 4, 'Meta': 7, 'Premissa': 3, 'Principio': 45, 'Proposicao': 266, 'Teorema': 8}
@@ -193,7 +193,7 @@ OK
 
 Artefatos compilados (`python3 ferramentas/compilar.py`):
 
-- `build/crivarium.db`: `68.044,0 KB` (SQLite FTS5 + grafo, `PRAGMA integrity_check = ok`, `PRAGMA foreign_key_check = []`)
+- `build/espiritai.db`: `68.044,0 KB` (SQLite FTS5 + grafo, `PRAGMA integrity_check = ok`, `PRAGMA foreign_key_check = []`)
 - `build/grafo.json`: `311,7 KB` (`19` obras, `6.282` unidades, `45.525` blocos | `418` nós, `1.657` arestas | `20` verificações)
 - Suíte automatizada: **36/36 testes passando** (`21/21` em `ferramentas/`, `15/15` em `web/test_api.py` + `web/test_llm.py`) e `node --check web/static/app.js` **OK**.
 
@@ -228,10 +228,10 @@ Teoremas provados, em resumo:
 ```bash
 cd <raiz do projeto>
 python3 ferramentas/verificar.py --estrito --index # valida todas as camadas (0 erros, 0 avisos) e atualiza index.md
-python3 ferramentas/compilar.py                     # gera build/crivarium.db (SQLite FTS5) + build/grafo.json
+python3 ferramentas/compilar.py                     # gera build/espiritai.db (SQLite FTS5) + build/grafo.json
 python3 ferramentas/buscar.py "alienígena"          # busca com expansão pelo grafo de conceitos
 python3 ferramentas/buscar.py --impacto P-LE-0001-B # análise de impacto via CTE recursiva SQL
-./crivarium.sh                                      # inicia o app web (compila se faltar e abre http://127.0.0.1:8080)
+./espiritai.sh                                      # inicia o app web (compila se faltar e abre http://127.0.0.1:8080)
 python3 web/servidor.py --port 8080                 # alternativa direta (sem abrir navegador)
 python3 -m unittest discover ferramentas -v         # executa a suíte do verificador, compilador e buscador (21 testes)
 python3 -m unittest web/test_api.py web/test_llm.py -v # executa testes de API, LLM e trava anti-alucinação (15 testes)

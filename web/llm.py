@@ -4,12 +4,13 @@
 Zero dependências externas (apenas urllib da biblioteca padrão Python).
 Suporta:
   - OpenAI ou endpoints compatíveis (OpenRouter, Groq, DeepSeek, Ollama local)
-    via ``OPENAI_API_KEY`` ou ``CRIVARIUM_LLM_BASE_URL`` + ``CRIVARIUM_LLM_MODEL``;
+    via ``OPENAI_API_KEY`` ou ``ESPIRITAI_LLM_BASE_URL`` + ``ESPIRITAI_LLM_MODEL``
+    (também aceita prefixo legado ``CRIVARIUM_LLM_*``);
   - Anthropic Messages API via ``ANTHROPIC_API_KEY``;
   - Google Gemini API via ``GEMINI_API_KEY`` ou ``GOOGLE_API_KEY``.
 
 Invariantes de segurança epistêmica (M-ANTI-ALUCINACAO):
-  1. O modelo recebe apenas nós e blocos literais recuperados de ``build/crivarium.db``.
+  1. O modelo recebe apenas nós e blocos literais recuperados de ``build/espiritai.db``.
   2. Todo ``bloco_id`` e ``no_id`` devolvido pelo modelo é validado contra o SQLite;
      IDs inexistentes são descartados e registrados em ``alertas_auditoria``.
   3. Veredito categórico sem nenhum ``bloco_id`` válido é rebaixado automaticamente
@@ -102,20 +103,29 @@ class ConfigLLM:
     timeout_s: int = 45
 
 
+def _env_llm(env: dict[str, str], sufixo: str, padrao: str = "") -> str:
+    """Lê ESPIRITAI_LLM_<sufixo> com fallback para o prefixo legado CRIVARIUM_LLM_<sufixo>."""
+    return (
+        env.get(f"ESPIRITAI_LLM_{sufixo}")
+        or env.get(f"CRIVARIUM_LLM_{sufixo}")
+        or padrao
+    ).strip()
+
+
 def detectar_config_llm(env: dict[str, str] | None = None) -> ConfigLLM | None:
     e = env if env is not None else os.environ
-    forzado = (e.get("CRIVARIUM_LLM_PROVIDER") or "").strip().lower()
-    timeout_raw = (e.get("CRIVARIUM_LLM_TIMEOUT") or "45").strip()
+    forzado = _env_llm(e, "PROVIDER").lower()
+    timeout_raw = _env_llm(e, "TIMEOUT", "45")
     try:
         timeout_s = max(5, min(120, int(timeout_raw)))
     except ValueError:
         timeout_s = 45
 
-    openai_key = (e.get("CRIVARIUM_LLM_API_KEY") or e.get("OPENAI_API_KEY") or "").strip()
-    base_url = (e.get("CRIVARIUM_LLM_BASE_URL") or "").strip()
+    openai_key = (_env_llm(e, "API_KEY") or e.get("OPENAI_API_KEY") or "").strip()
+    base_url = _env_llm(e, "BASE_URL")
     anthropic_key = (e.get("ANTHROPIC_API_KEY") or "").strip()
     gemini_key = (e.get("GEMINI_API_KEY") or e.get("GOOGLE_API_KEY") or "").strip()
-    modelo_env = (e.get("CRIVARIUM_LLM_MODEL") or "").strip()
+    modelo_env = _env_llm(e, "MODEL")
 
     if (forzado == "openai" or forzado == "openai_compat" or forzado == "ollama") or (
         not forzado and (base_url or openai_key)
@@ -163,7 +173,7 @@ def obter_status_llm(env: dict[str, str] | None = None) -> dict[str, Any]:
             "modelo": None,
             "modo_padrao": "local",
             "mensagem": (
-                "Nenhum LLM configurado. O Crivarium funciona normalmente em modo local "
+                "Nenhum LLM configurado. O EspiritAI funciona normalmente em modo local "
                 "(casos auditados V01–V20 + triagem FTS5 e grafo). Para habilitar análise "
                 "profunda de textos livres, configure .env a partir de .env.example."
             ),
@@ -201,7 +211,7 @@ def _extrair_json(texto: str) -> dict[str, Any]:
 
 def _montar_prompts(texto_usuario: str, contexto: dict[str, Any]) -> tuple[str, str]:
     sistema = (
-        "Você é o motor racional do Crivarium. Avalie a coerência da entrada do usuário "
+        "Você é o motor racional do EspiritAI. Avalie a coerência da entrada do usuário "
         "EXCLUSIVAMENTE com base nas evidências fornecidas abaixo (Camada 0 e Camadas 1–4).\n"
         "Hierarquia de fontes (M-HIERARQUIA):\n"
         "- Nível 1 primário (núcleo normativo): Pentateuco Espírita (LE, LM, ESE, CI, AG). "
@@ -356,7 +366,7 @@ def _diagnosticar_erro_http(err: urllib.error.HTTPError, cfg: ConfigLLM) -> str:
     if code == 404:
         return (
             f"Modelo ou endpoint não encontrado no provedor {cfg.provedor} "
-            f"(HTTP 404 para `{cfg.modelo}`). Verifique `CRIVARIUM_LLM_MODEL` "
+            f"(HTTP 404 para `{cfg.modelo}`). Verifique `ESPIRITAI_LLM_MODEL` "
             "(ex.: `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gpt-4o-mini` ou `llama3.1` no Ollama) e a URL base."
         )
 
@@ -488,7 +498,7 @@ def _bloco_resposta_tem_pergunta(con: sqlite3.Connection, unidade_id: str, ordem
 
 
 def validar_resposta_llm(con: sqlite3.Connection, bruto: dict[str, Any]) -> dict[str, Any]:
-    """Aplica trava anti-alucinação estrita validando cada ID e contexto contra build/crivarium.db."""
+    """Aplica trava anti-alucinação estrita validando cada ID e contexto contra build/espiritai.db."""
     if not isinstance(bruto, dict):
         raise ValueError("Estrutura de resposta do LLM inválida (esperado objeto JSON).")
 

@@ -1,1 +1,1 @@
-"""Aplicativo Web MVP do Crivarium (Fase 5)."""
+"""Aplicativo Web MVP do EspiritAI (Fase 5)."""

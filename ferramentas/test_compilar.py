@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes unitários do compilador (compilar.py) e do buscador (buscar.py) do Crivarium.
+"""Testes unitários do compilador (compilar.py) e do buscador (buscar.py) do EspiritAI.
 
 Uso:
     python3 -m unittest ferramentas/test_compilar.py -v
@@ -142,7 +142,7 @@ class TestCompiladorEBuscador(unittest.TestCase):
             p.write_text(p.read_text(encoding="utf-8").replace("LE-q0013-3", "LE-q9999-1"), encoding="utf-8")
             with self.assertRaises(RuntimeError):
                 c.compilar(raiz, saida, estrito=True)
-            self.assertFalse((saida / "crivarium.db").exists())
+            self.assertFalse((saida / "espiritai.db").exists())
 
     def test_busca_entre_obras_pentateuco(self):
         con = b.abrir_db(self.db_path)

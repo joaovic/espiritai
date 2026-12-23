@@ -1,4 +1,4 @@
-/* Crivarium MVP (Fase 5) — Interface Editorial em ES Modules sem dependências externas */
+/* EspiritAI MVP (Fase 5) — Interface Editorial em ES Modules sem dependências externas */
 
 const state = {
   tab: "crivo",
@@ -208,7 +208,7 @@ function openHelpGuide() {
   const llm = state.llmStatus;
   const html = `
     <div class="help-guide">
-      <h4>O que é o Crivarium?</h4>
+      <h4>O que é o EspiritAI?</h4>
       <p>É um crivo racional sobre o Pentateuco Espírita (LE, LM, ESE, CI, AG) e obras de apoio de Allan Kardec (OP, QEE e Revista Espírita 1858–1869). Ele não dá respostas dogmáticas: toda afirmação avaliada aponta para o texto literal exato, com a pergunta original.</p>
 
       <h4>As 3 abas</h4>
@@ -230,11 +230,11 @@ function openHelpGuide() {
       <h4>Motor atual e LLM opcional (Fase 5b)</h4>
       <p>${esc(llm?.mensagem || "Modo local ativo.")}</p>
       <p>Para abrir o app sempre com um único comando no terminal:</p>
-      <code class="help-code">./crivarium.sh</code>
+      <code class="help-code">./espiritai.sh</code>
       <p>Para habilitar análise profunda de textos livres via OpenAI, Anthropic, Gemini ou Ollama local, copie <span class="mono-inline">.env.example</span> para <span class="mono-inline">.env</span> e preencha apenas um provedor. A trava anti-alucinação (<span class="mono-inline">M-ANTI-ALUCINACAO</span>) valida todo <span class="mono-inline">bloco_id</span> contra o SQLite.</p>
     </div>
   `;
-  openDrawer("Guia rápido do Crivarium", html);
+  openDrawer("Guia rápido do EspiritAI", html);
 }
 
 /* ==================== INSPEÇÃO LITERAL (PAINEL + DRAWER) ==================== */
@@ -403,7 +403,7 @@ function renderCrivoExamples() {
 
 function buildMarkdownReport(res) {
   const lines = [
-    `# Crivarium — Análise de coerência`,
+    `# EspiritAI — Análise de coerência`,
     ``,
     `- **Modo:** ${res.rotulo_modo}`,
     `- **Veredito:** \`${res.veredito_geral}\` (confiança: ${res.confianca})`,
@@ -1219,7 +1219,7 @@ function bindEvents() {
   document.getElementById("help-btn").addEventListener("click", openHelpGuide);
   document.getElementById("onboarding-dismiss-btn").addEventListener("click", () => {
     document.getElementById("onboarding-card").hidden = true;
-    try { localStorage.setItem("crivarium_onboarding_hidden", "1"); } catch (_) {}
+    try { localStorage.setItem("espiritai_onboarding_hidden", "1"); } catch (_) {}
   });
 
   // Base popover
@@ -1396,7 +1396,11 @@ async function init() {
   }
 
   let hideOnboarding = false;
-  try { hideOnboarding = localStorage.getItem("crivarium_onboarding_hidden") === "1"; } catch (_) {}
+  try {
+    hideOnboarding =
+      localStorage.getItem("espiritai_onboarding_hidden") === "1" ||
+      localStorage.getItem("crivarium_onboarding_hidden") === "1";
+  } catch (_) {}
   document.getElementById("onboarding-card").hidden = hideOnboarding;
 
   const hashTab = window.location.hash.replace("#", "");

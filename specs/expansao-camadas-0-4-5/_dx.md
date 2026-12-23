@@ -1,0 +1,32 @@
+# DX / Restrições técnicas
+
+- **Raiz do repositório:** `/home/joao/Projetos/AI/video-space` (branch base `main` em `7506284`).
+- **Worktree de integração:** `spec-expansao-camadas-0-4-5` na branch `feat/expansao-camadas-0-4-5`. O `spec_conductor` permanece desvinculado na raiz do workspace.
+- **Arquivos da spec:** vivem em `/home/joao/Projetos/AI/video-space/specs/expansao-camadas-0-4-5/` (não versionados no git, ausentes nos worktrees — todo slice recebe caminhos absolutos). Nunca commitar `_run.md`.
+- **Regras obrigatórias do projeto:**
+  - Ler `/home/joao/Projetos/AI/video-space/conhecimento/regras.md` e `/home/joao/Projetos/AI/video-space/docs/decisoes.md`.
+  - **Zero dependências externas** em `web/` e `ferramentas/` (biblioteca padrão Python + `pyyaml` já utilizado + `pdftotext`/`pdfinfo` do sistema).
+  - **Trava anti-alucinação (`M-ANTI-ALUCINACAO`):** toda citação em `conhecimento/proposicoes/*.md` e `verificacoes/piloto/*.md` deve ser substring literal de `bloco_id` existente em `fontes/*/*.jsonl`. Nunca citar obra ausente em `fontes/`.
+  - **Regra de contexto:** nunca exibir resposta sem sua pergunta/subpergunta original.
+  - **Segredos:** jamais ler/imprimir/commitar valores de `.env` (apenas nomes de variáveis/status se necessário). Não modificar `.env`.
+  - **Preservar `fontes/LE/`:** não reextrair nem editar `fontes/LE/` nesta execução.
+- **PDFs já presentes localmente** (compartilhados em `/home/joao/Projetos/AI/video-space/fontes/pdf/` — ignorados pelo git, podem não estar presentes dentro de worktrees! Usar caminho absoluto `/home/joao/Projetos/AI/video-space/fontes/pdf/...` ao extrair, sem copiar PDFs para dentro do repo/worktree):
+  - `/home/joao/Projetos/AI/video-space/fontes/pdf/kardec/OP_Obras_Postumas.pdf` (373 p.)
+  - `/home/joao/Projetos/AI/video-space/fontes/pdf/kardec/QEE_O_que_e_o_Espiritismo.pdf` (217 p.)
+  - `/home/joao/Projetos/AI/video-space/fontes/pdf/revista-espirita/RE_1858.pdf` … `RE_1869.pdf` (12 volumes, ~505–569 p. cada) e `RE_Indice_Geral.pdf` (584 p.)
+- **Concorrência / arquivos compartilhados:**
+  - `conhecimento/index.md` e `conhecimento/log.md` e `build/*` são artefatos agregados: somente o condutor/slice final regenera/consolida `index.md`, `build/crivarium.db`, `build/grafo.json`, `README.md` e `docs/decisoes.md` após integrar cada slice (evita conflitos de merge desnecessários).
+  - Slices independentes atuam em pastas disjuntas:
+    - S1: `conhecimento/conceitos/`, `conhecimento/proposicoes/`, `conhecimento/principios/` (novos arquivos Onda 4)
+    - S2: `ferramentas/extrair_apoio.py` (novo), `fontes/OP/`, `fontes/QEE/`
+    - S3: `ferramentas/extrair_re.py` (novo), `fontes/RE-1858/` … `fontes/RE-1869/`
+    - S4 (após S1): `verificacoes/piloto/V01..V20*.md`
+    - S5 (após S2, S3): `web/llm.py`, `web/crivo.py`, `web/static/index.html`, `web/static/app.js`, `web/test_llm.py`, `web/test_api.py`, `ferramentas/test_compilar.py`
+- **Runtime dos slices:** `provider: "opencode"`, `model: "google/gemini-4-hydrogen"` (solicitado pelo operador). Confirmar via `session_status` no primeiro prompt.
+- **Nota sobre `fontes/RE-*` e tamanho do git:** os 12 volumes da *Revista Espírita* somam ~6.300 páginas (~25–40 MB de Markdown/JSONL se gerar um `.md` por item). Avaliar no slice S3 gerar `<obra>.jsonl` + `textos.jsonl` + `fonte.json` + `estrutura.json` + `relatorio.txt` + `itens/*.md` apenas por fascículo/artigo (não por parágrafo), mantendo o repositório enxuto e rápido para `verificar.py` e `compilar.py`.
+- **Comandos de verificação:**
+  - `python3 ferramentas/verificar.py --estrito`
+  - `python3 ferramentas/compilar.py`
+  - `python3 -m unittest discover ferramentas -v`
+  - `python3 -m unittest web/test_api.py web/test_llm.py -v`
+  - `node --check web/static/app.js`

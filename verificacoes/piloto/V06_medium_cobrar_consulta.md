@@ -74,4 +74,4 @@ afirmacoes_atomicas:
 
 ## 3. Lição de esquema preservada por este caso
 
-Este caso consolidou `cobertura_completa: true | false` e `base_consultada: [...]` no Crivarium, separando **silêncio da doutrina** (`NAO_ABORDADO`) de **ausência da obra relevante** (`cobertura_completa: false`).
+Este caso consolidou `cobertura_completa: true | false` e `base_consultada: [...]` no EspiritAI, separando **silêncio da doutrina** (`NAO_ABORDADO`) de **ausência da obra relevante** (`cobertura_completa: false`).

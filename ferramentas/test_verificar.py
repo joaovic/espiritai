@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes unitários do verificador do Crivarium (ferramentas/verificar.py).
+"""Testes unitários do verificador do EspiritAI (ferramentas/verificar.py).
 
 Uso:
     python3 -m unittest ferramentas/test_verificar.py -v
@@ -148,7 +148,7 @@ Baseado em `LE-q0013-3`.
     )
 
 
-class TestVerificadorCrivarium(unittest.TestCase):
+class TestVerificadorEspiritAI(unittest.TestCase):
     def test_repositorio_real_sem_erros(self):
         res = v.verificar(v.RAIZ)
         self.assertEqual(res["erros"], [], f"Erros no repositório real: {res['erros']}")

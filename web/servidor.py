@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Servidor HTTP local do aplicativo Web MVP do Crivarium (Fase 5).
+"""Servidor HTTP local do aplicativo Web MVP do EspiritAI (Fase 5).
 
 Zero dependências externas (apenas biblioteca padrão Python + SQLite compilado).
 Serve a API REST em ``/api/*`` e a interface estática em ``web/static/``.
 
 Uso:
-    python3 web/servidor.py [--host 127.0.0.1] [--port 8080] [--db build/crivarium.db]
+    python3 web/servidor.py [--host 127.0.0.1] [--port 8080] [--db build/espiritai.db]
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from typing import Any
 WEB_DIR = Path(__file__).resolve().parent
 RAIZ = WEB_DIR.parent
 STATIC_DIR = WEB_DIR / "static"
-DB_PADRAO = RAIZ / "build" / "crivarium.db"
+DB_PADRAO = RAIZ / "build" / "espiritai.db"
 
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
@@ -56,11 +56,11 @@ def _parse_bool(qs: dict[str, list[str]], chave: str, padrao: bool = False) -> b
     return bruto.lower() in ("1", "true", "sim", "yes")
 
 
-class CrivariumHandler(BaseHTTPRequestHandler):
+class EspiritAIHandler(BaseHTTPRequestHandler):
     db_path: Path = DB_PADRAO
     static_dir: Path = STATIC_DIR
 
-    server_version = "CrivariumMVP/0.5"
+    server_version = "EspiritAIMVP/0.5"
 
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
         if getattr(self.server, "silencioso", False):
@@ -288,8 +288,8 @@ def criar_servidor(
     silencioso: bool = False,
 ) -> ThreadingHTTPServer:
     handler_cls = type(
-        "BoundCrivariumHandler",
-        (CrivariumHandler,),
+        "BoundEspiritAIHandler",
+        (EspiritAIHandler,),
         {"db_path": Path(db_path), "static_dir": STATIC_DIR},
     )
     srv = ThreadingHTTPServer((host, port), handler_cls)
@@ -301,7 +301,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1", help="interface de escuta (padrão: 127.0.0.1)")
     ap.add_argument("--port", type=int, default=8080, help="porta HTTP (padrão: 8080)")
-    ap.add_argument("--db", type=Path, default=DB_PADRAO, help="caminho de build/crivarium.db")
+    ap.add_argument("--db", type=Path, default=DB_PADRAO, help="caminho de build/espiritai.db")
     args = ap.parse_args()
 
     if not args.db.exists():
@@ -315,7 +315,7 @@ def main() -> int:
     llm_mod.carregar_env_arquivo(RAIZ / ".env")
     srv = criar_servidor(args.host, args.port, args.db)
     llm_st = llm_mod.obter_status_llm()
-    print(f"Crivarium MVP rodando em http://{args.host}:{args.port}")
+    print(f"EspiritAI MVP rodando em http://{args.host}:{args.port}")
     print(f"  Banco: {args.db}")
     print(f"  Motor: {'LLM aterrado (' + str(llm_st['provedor']) + ' · ' + str(llm_st['modelo']) + ')' if llm_st['disponivel'] else 'Local (V01–V20 + triagem FTS5/grafo)'}")
     print("  Pressione Ctrl+C para encerrar.")

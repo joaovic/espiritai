@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Compilador do Crivarium: Git (Markdown/YAML/JSONL) -> SQLite FTS5 + grafo JSON.
+"""Compilador do EspiritAI: Git (Markdown/YAML/JSONL) -> SQLite FTS5 + grafo JSON.
 
 Roda a validação estrita (`verificar.py`) antes de compilar, garantindo que apenas
 conhecimento íntegro e rastreável entre no artefato de consulta.
 
 Saídas padrão em ``build/`` (geradas deterministicamente; pasta ignorada pelo git):
-  * ``build/crivarium.db``  – banco relacional SQLite + colunas JSON + índices FTS5;
+  * ``build/espiritai.db``  – banco relacional SQLite + colunas JSON + índices FTS5;
   * ``build/grafo.json``    – grafo de conhecimento pronto para visualização web/mobile.
 
 Uso:
@@ -229,8 +229,8 @@ def compilar(raiz: Path = RAIZ, saida: Path = SAIDA_PADRAO, estrito: bool = True
         )
 
     saida.mkdir(parents=True, exist_ok=True)
-    db_path = saida / "crivarium.db"
-    tmp_db = saida / "crivarium.db.tmp"
+    db_path = saida / "espiritai.db"
+    tmp_db = saida / "espiritai.db.tmp"
     if tmp_db.exists():
         tmp_db.unlink()
 
@@ -603,7 +603,7 @@ def main():
         return 1
 
     t = info["totais"]
-    print("Crivarium compilado com sucesso.")
+    print("EspiritAI compilado com sucesso.")
     print(f"  Banco SQLite: {info['db']} ({info['bytes_db'] / 1024:.1f} KB)")
     print(f"  Grafo JSON:   {info['grafo']} ({info['bytes_grafo'] / 1024:.1f} KB)")
     print(

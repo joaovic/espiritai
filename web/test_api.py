@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes de integração da API REST e do servidor HTTP do Crivarium MVP (Fase 5).
+"""Testes de integração da API REST e do servidor HTTP do EspiritAI MVP (Fase 5).
 
 Uso:
     python3 -m unittest web/test_api.py -v
@@ -25,7 +25,7 @@ from ferramentas import compilar as comp_mod  # noqa: E402
 from web import servidor as srv_mod  # noqa: E402
 
 
-class TestCrivariumAPI(unittest.TestCase):
+class TestEspiritAIAPI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmpdir = tempfile.TemporaryDirectory()
@@ -80,7 +80,8 @@ class TestCrivariumAPI(unittest.TestCase):
         st, ctype, html = self._get("/")
         self.assertEqual(st, 200)
         self.assertIn("text/html", ctype)
-        self.assertIn("Crivarium", html)
+        self.assertIn("EspiritAI", html)
+        self.assertIn("Para crer, não basta ver", html)
 
         st_css, ctype_css, _ = self._get("/styles.css")
         self.assertEqual(st_css, 200)

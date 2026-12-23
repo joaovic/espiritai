@@ -1,4 +1,4 @@
-# Índice do Crivarium
+# Índice do EspiritAI
 
 Gerado automaticamente por `python3 ferramentas/verificar.py --index`.
 

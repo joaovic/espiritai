@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrai OP (Obras Póstumas) e QEE (O que é o Espiritismo) para a Camada 0 do Crivarium.
+"""Extrai OP (Obras Póstumas) e QEE (O que é o Espiritismo) para a Camada 0 do EspiritAI.
 
 Usa ``pdftotext -bbox-layout`` para separar cabeçalhos correntes, numeração de
 página, rodapés, títulos de parte/capítulo/seção, citações/observações em corpo

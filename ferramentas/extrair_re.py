@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrai a Revista Espírita (1858–1869, 12 volumes FEB) para a Camada 0 do Crivarium.
+"""Extrai a Revista Espírita (1858–1869, 12 volumes FEB) para a Camada 0 do EspiritAI.
 
 Usa ``pdftotext -bbox-layout`` para separar cabeçalhos correntes, numeração de
 página, rodapés, cabeçalhos mensais (fascículos), títulos de artigos,

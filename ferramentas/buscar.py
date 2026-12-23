@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consultas ao índice compilado do Crivarium (build/crivarium.db).
+"""Consultas ao índice compilado do EspiritAI (build/espiritai.db).
 
 IMPORTANTE: esta ferramenta faz busca lexical (FTS5 + BM25) e navegação no
 grafo de conhecimento; ela NÃO substitui a análise crítica completa de veredito.
@@ -28,7 +28,7 @@ import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-DB_PADRAO = RAIZ / "build" / "crivarium.db"
+DB_PADRAO = RAIZ / "build" / "espiritai.db"
 
 STOPWORDS_PT = {
     "a", "o", "as", "os", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das",
@@ -520,7 +520,7 @@ def imprimir_busca(res: dict, so_nos: bool = False, so_blocos: bool = False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("consulta", nargs="?", help="texto livre para buscar")
-    ap.add_argument("--db", type=Path, default=DB_PADRAO, help="caminho do crivarium.db")
+    ap.add_argument("--db", type=Path, default=DB_PADRAO, help="caminho do espiritai.db")
     ap.add_argument("--no", dest="no_id", help="inspecionar um nó completo pelo ID")
     ap.add_argument("--impacto", dest="impacto_id", help="analisar descendentes impactados por um nó (CTE recursiva)")
     ap.add_argument("--bloco", dest="bloco_id", help="inspecionar um bloco literal e seu contexto")

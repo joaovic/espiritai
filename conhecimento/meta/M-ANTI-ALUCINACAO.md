@@ -5,12 +5,12 @@ title: "Rastreabilidade estrita e trava anti-alucinação"
 enunciado: "Toda proposição e todo relatório de verificação só podem citar blocos literais existentes na Camada 0 e devem declarar explicitamente quando a cobertura da base for parcial"
 status: aceito
 scope: epistemologia
-source: "Crivarium — protocolo de verificação (verificacoes/piloto/README.md)"
+source: "EspiritAI — protocolo de verificação (verificacoes/piloto/README.md)"
 ---
 
 # M-ANTI-ALUCINACAO — Rastreabilidade estrita e trava anti-alucinação
 
-**Afirmação meta-teórica (operacional).** O Crivarium separa rigorosamente:
+**Afirmação meta-teórica (operacional).** O EspiritAI separa rigorosamente:
 
 1. **`NAO_ABORDADO`** — a própria doutrina é silenciosa ou declara o assunto
    incognoscível (ex.: eternidade da matéria em `LE-q0021-2`).

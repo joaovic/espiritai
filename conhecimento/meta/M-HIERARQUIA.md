@@ -5,7 +5,7 @@ title: "Hierarquia de fontes e níveis de autoridade"
 enunciado: "As cinco obras básicas de Allan Kardec formam o núcleo normativo (Nível 1); obras complementares (Nível 2) enriquecem o núcleo sem revogá-lo silenciosamente"
 status: aceito
 scope: epistemologia
-source: "Crivarium — política de cânone (docs/decisoes.md)"
+source: "EspiritAI — política de cânone (docs/decisoes.md)"
 relacoes:
   - tipo: pressupoe
     alvo: M-CUEE
@@ -14,7 +14,7 @@ relacoes:
 
 # M-HIERARQUIA — Hierarquia de fontes e níveis de autoridade
 
-**Afirmação meta-teórica.** No Crivarium, a coerência doutrinária é avaliada
+**Afirmação meta-teórica.** No EspiritAI, a coerência doutrinária é avaliada
 segundo uma hierarquia explícita de autoridade:
 
 1. **Nível 1 (núcleo normativo — Codificação):** *O Livro dos Espíritos* (LE),

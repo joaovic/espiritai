@@ -1,4 +1,4 @@
-# Regras do Crivarium (Esquema v2)
+# Regras do EspiritAI (Esquema v2)
 
 Convenções, tipos de nós, arestas, regras de inferência e invariantes validados
 por `python3 ferramentas/verificar.py`.

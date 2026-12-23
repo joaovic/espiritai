@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verificador do Crivarium (Camadas 0 a 5).
+"""Verificador do EspiritAI (Camadas 0 a 5).
 
 Valida:
   * Camada 0 (fontes/): índice de blocos literais extraídos (*.jsonl);
@@ -781,7 +781,7 @@ def imprimir_relatorio(res: dict, estrito: bool = False):
         arestas_sup += len(c.get("suporte") or [])
         arestas_rel += len(c.get("relacoes") or [])
 
-    print("Crivarium — Relatório de verificação")
+    print("EspiritAI — Relatório de verificação")
     print(f"Camada 0 (fontes): obras={res['obras']} | blocos={len(res['blocos'])}")
     print(
         f"Camadas 1–4 (conhecimento): {len(conceitos)} nós | "
@@ -808,7 +808,7 @@ def gerar_index(res: dict, raiz: Path = RAIZ):
     conceitos = res["conceitos"]
     verificacoes = res["verificacoes"]
     linhas = [
-        "# Índice do Crivarium",
+        "# Índice do EspiritAI",
         "",
         "Gerado automaticamente por `python3 ferramentas/verificar.py --index`.",
         "",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Serviços de consulta, grafo e triagem racional (Passar pelo Crivo) do Crivarium.
+"""Serviços de consulta, grafo e triagem racional (Passar pelo Crivo) do EspiritAI.
 
-Lê exclusivamente o artefato compilado `build/crivarium.db` em modo somente leitura
+Lê exclusivamente o artefato compilado `build/espiritai.db` em modo somente leitura
 e reaproveita diretamente as rotinas de `ferramentas/buscar.py`, preservando todas
 as garantias de transparência e integridade contextual:
   - nenhuma resposta é exibida sem a pergunta/subpergunta original;
@@ -324,7 +324,7 @@ def _fronteira_padrao(
             "descricao": (
                 "Núcleo normativo primário no Pentateuco (LE, LM, ESE, CI e AG) e obras de "
                 "apoio histórico do Codificador (OP, QEE e Revista Espírita 1858–1869) "
-                "compilados em build/crivarium.db com citações literais auditáveis."
+                "compilados em build/espiritai.db com citações literais auditáveis."
             ),
         },
         "nivel_2": {

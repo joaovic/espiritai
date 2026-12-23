@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrai LM, ESE, CI e AG (PDFs oficiais FEB) para a Camada 0 do Crivarium.
+"""Extrai LM, ESE, CI e AG (PDFs oficiais FEB) para a Camada 0 do EspiritAI.
 
 Usa ``pdftotext -bbox-layout`` para separar com precisão cabeçalhos, numeração
 de página, rodapés, títulos de parte/capítulo/seção, citações em corpo menor

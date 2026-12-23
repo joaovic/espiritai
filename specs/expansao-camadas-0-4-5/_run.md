@@ -1,0 +1,14 @@
+- Owner: sess-d46827b5ae187596
+- Integration: worktree spec-expansao-camadas-0-4-5, branch feat/expansao-camadas-0-4-5
+- Plan: accepted
+- S1 | sess-092942ac177fb48a | worktree expansao-s1 | source a604c82 | integrated 50a835c
+- S2 | sess-072888a7f6049deb | worktree expansao-s2 | source d377e0f | integrated 08dd385
+- S3 | sess-0eb58735658ab986 | worktree expansao-s3 | source a51164a | integrated 4935d9d
+- S4 | sess-5aa32c76693b7a89 | worktree expansao-s4 | source be061a6 | integrated 60d9454
+- S5 | sess-fc2dd89267a5bfd6 | worktree expansao-s5 | source 1275775 | integrated d7bd2de
+- S6 | sess-e7a892a162abfa36 | worktree expansao-s6 | source 8769a51 | integrated 15e48f3
+- Reviewer: sess-396be656e069cbc5 | findings review-r1.md | complete
+- Repair: review | S7 | 2026-12-22T22:36:00Z | Corrigir REV-001 a REV-010 e registrar bateria Gemini live aprovada
+- S7 | sess-e568256bec17924b | worktree expansao-s7 | source ae2eaf2 | integrated ac1574f
+- Reviewer: sess-56130bd5596cef50 | findings review-r2.md | complete
+- Delivery: local-ready | head ac1574f0ae75c1c19b8a81235ab1ba8bb528ede0
