@@ -4,7 +4,7 @@
   "duracao_segundos": 270,
   "padroes_ui": {
     "rotulos_ativos": true,
-    "narracao_ativa": false,
+    "narracao_ativa": true,
     "filtro_referencias": "completo",
     "modo_camera": "guiada"
   },

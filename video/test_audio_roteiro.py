@@ -65,11 +65,11 @@ class TestRoteiroCanoneEAudio(unittest.TestCase):
         self.roteiro = gerar_audio.carregar_roteiro(gerar_audio.ROTEIRO_PADRAO)
 
     def test_ut003_estrutura_roteiro_canone(self) -> None:
-        """UT-003: 270s, 7 atos contíguos, 8 escalas ordenadas e narração desligada por padrão."""
+        """UT-003: 270s, 7 atos contíguos, 8 escalas ordenadas e narração ativa por padrão."""
         self.assertEqual(self.roteiro["duracao_segundos"], 270)
         padroes = self.roteiro["padroes_ui"]
         self.assertTrue(padroes["rotulos_ativos"])
-        self.assertIs(padroes["narracao_ativa"], False)
+        self.assertIs(padroes["narracao_ativa"], True)
         self.assertEqual(padroes["filtro_referencias"], "completo")
         self.assertEqual(padroes["modo_camera"], "guiada")
 

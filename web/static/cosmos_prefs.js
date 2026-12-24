@@ -5,13 +5,12 @@
 
 export const COSMOS_PREFS_STORAGE_KEY = "espiritai_cosmos_prefs";
 
-// Narração temporariamente desabilitada (avaliação da qualidade da voz pt-BR).
-// Para reativar no futuro, basta tornar este flag `true` e reexpor o toggle/webVTT de narração.
-export const COSMOS_NARRATION_ENABLED = false;
+// Narração pt-BR habilitada por padrão (ElevenLabs V4 mixada em trilha_narrada.m4a).
+export const COSMOS_NARRATION_ENABLED = true;
 
 export const DEFAULT_COSMOS_PREFS = Object.freeze({
   rotulos_ativos: true,
-  narracao_ativa: false,
+  narracao_ativa: true,
   filtro_referencias: "completo",
   modo_camera: "guiada",
 });
@@ -39,7 +38,7 @@ export function isN2Reference(refId) {
 }
 
 /**
- * Normaliza preferências com padrões seguros (Narração sempre false por padrão).
+ * Normaliza preferências com padrões seguros (Narração ativa por padrão).
  */
 export function normalizeCosmosPrefs(raw) {
   const obj = raw && typeof raw === "object" ? raw : {};
@@ -47,7 +46,9 @@ export function normalizeCosmosPrefs(raw) {
   const modo = String(obj.modo_camera || "").trim();
   return {
     rotulos_ativos: typeof obj.rotulos_ativos === "boolean" ? obj.rotulos_ativos : DEFAULT_COSMOS_PREFS.rotulos_ativos,
-    narracao_ativa: COSMOS_NARRATION_ENABLED && obj.narracao_ativa === true,
+    narracao_ativa: COSMOS_NARRATION_ENABLED
+      ? (typeof obj.narracao_ativa === "boolean" ? obj.narracao_ativa : DEFAULT_COSMOS_PREFS.narracao_ativa)
+      : false,
     filtro_referencias: VALID_REF_FILTERS.has(filtro) ? filtro : DEFAULT_COSMOS_PREFS.filtro_referencias,
     modo_camera: VALID_CAMERA_MODES.has(modo) ? modo : DEFAULT_COSMOS_PREFS.modo_camera,
   };

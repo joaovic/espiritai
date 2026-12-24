@@ -186,8 +186,8 @@ class TestRenderizarIntegration(unittest.TestCase):
         if not (RAIZ / "build" / "espiritai.db").is_file():
             raise unittest.SkipTest("build/espiritai.db ausente; rode python3 ferramentas/compilar.py")
 
-    def test_it005_render_real_preview_4s_ffprobe_5_streams(self) -> None:
-        """IT-005: gera MP4 4s preview com WebGL2 real e valida os 5 streams no ffprobe (narração desabilitada)."""
+    def test_it005_render_real_preview_4s_ffprobe_6_streams(self) -> None:
+        """IT-005: gera MP4 4s preview com WebGL2 real e valida os 6 streams no ffprobe (narração como default)."""
         with tempfile.TemporaryDirectory() as tmp:
             saida_mp4 = Path(tmp) / "teste.mp4"
             proc = subprocess.run(
@@ -248,9 +248,11 @@ class TestRenderizarIntegration(unittest.TestCase):
             self.assertEqual(int(videos[0].get("nb_frames", 0)), 120)
             self.assertEqual(videos[0].get("pix_fmt"), "yuv420p")
 
-            self.assertEqual(len(audios), 1)
+            self.assertEqual(len(audios), 2)
             self.assertEqual(audios[0].get("codec_name"), "aac")
+            self.assertEqual(audios[1].get("codec_name"), "aac")
             self.assertEqual(int((audios[0].get("disposition") or {}).get("default", -1)), 1)
+            self.assertEqual(int((audios[1].get("disposition") or {}).get("default", -1)), 0)
 
             self.assertEqual(len(subs), 3)
             for s in subs:

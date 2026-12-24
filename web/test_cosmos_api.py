@@ -91,9 +91,9 @@ import {
 } from "./web/static/cosmos_prefs.js";
 
 assert.equal(COSMOS_PREFS_STORAGE_KEY, "espiritai_cosmos_prefs");
-assert.equal(COSMOS_NARRATION_ENABLED, false);
+assert.equal(COSMOS_NARRATION_ENABLED, true);
 assert.equal(DEFAULT_COSMOS_PREFS.rotulos_ativos, true);
-assert.equal(DEFAULT_COSMOS_PREFS.narracao_ativa, false);
+assert.equal(DEFAULT_COSMOS_PREFS.narracao_ativa, true);
 assert.equal(DEFAULT_COSMOS_PREFS.filtro_referencias, "completo");
 assert.equal(DEFAULT_COSMOS_PREFS.modo_camera, "guiada");
 
@@ -160,11 +160,12 @@ const mockStorage = {
   getItem: (k) => (mem.has(k) ? mem.get(k) : null),
   setItem: (k, v) => mem.set(k, String(v)),
 };
-assert.equal(saveCosmosPrefs({ rotulos_ativos: false, narracao_ativa: true, filtro_referencias: "n1", modo_camera: "livre" }, mockStorage), true);
+assert.equal(saveCosmosPrefs({ rotulos_ativos: false, narracao_ativa: false, filtro_referencias: "n1", modo_camera: "livre" }, mockStorage), true);
 const loaded = loadCosmosPrefs(mockStorage);
-// Narração está desabilitada: mesmo pref salva como true é forçada para false
 assert.deepEqual(loaded, { rotulos_ativos: false, narracao_ativa: false, filtro_referencias: "n1", modo_camera: "livre" });
 assert.equal(JSON.parse(mem.get(COSMOS_PREFS_STORAGE_KEY)).narracao_ativa, false);
+assert.equal(saveCosmosPrefs({ rotulos_ativos: false, narracao_ativa: true, filtro_referencias: "n1", modo_camera: "livre" }, mockStorage), true);
+assert.equal(loadCosmosPrefs(mockStorage).narracao_ativa, true);
 
 // JSON corrompido -> fallback seguro
 mem.set(COSMOS_PREFS_STORAGE_KEY, "{invalido");
@@ -654,14 +655,16 @@ try {
   })`);
   assert.equal(step1.viewVisible, true);
   assert.equal(step1.labelsPressed, "true");
-  assert.equal(step1.narrationPressed, "false");
-  assert.equal(step1.narrationHidden, true);
+  assert.equal(step1.narrationPressed, "true");
+  assert.equal(step1.narrationHidden, false);
   assert.ok(step1.refsCount > 0);
   assert.equal(step1.dlHidden, true);
 
-  // Atalho N não reativa a narração enquanto o recurso estiver desabilitado
+  // Atalho N alterna a narração (ON -> OFF -> ON)
   await cdp.eval(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "n", bubbles: true, cancelable: true }))`);
   assert.equal(await cdp.eval(`document.getElementById("cosmos-toggle-narration").getAttribute("aria-pressed")`), "false");
+  await cdp.eval(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "n", bubbles: true, cancelable: true }))`);
+  assert.equal(await cdp.eval(`document.getElementById("cosmos-toggle-narration").getAttribute("aria-pressed")`), "true");
 
   // Passo 2: desativar Rótulos & Legendas
   await cdp.eval(`document.getElementById("cosmos-toggle-labels").click()`);

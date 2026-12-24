@@ -339,8 +339,8 @@ def validar_roteiro(
     padroes = roteiro.get("padroes_ui")
     if not isinstance(padroes, dict):
         raise ValueError("Campo padroes_ui ausente no roteiro.")
-    if padroes.get("narracao_ativa") is not False:
-        raise ValueError("padroes_ui.narracao_ativa deve ser false por padrão.")
+    if not isinstance(padroes.get("narracao_ativa"), bool):
+        raise ValueError("padroes_ui.narracao_ativa deve ser booleano.")
 
     escalas = roteiro.get("escalas")
     if not isinstance(escalas, list) or len(escalas) != 8:

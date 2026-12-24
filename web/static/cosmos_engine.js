@@ -884,6 +884,8 @@ uniform vec3 uLightDir;
 uniform float uTime;
 uniform float uMaturity;     // 0=molten/primitivo, 0.4=expiação oceânica, 0.72=regeneração, 1.0=celeste
 uniform float uMode;         // 0=planeta evolutivo, 1=estrela binária dourada, 2=orbe missionário/puro
+uniform float uPlanetType;   // 0=Terra evolutiva, 1=desértico/ferruginoso, 2=glacial/cristalino, 3=gasoso bandado, 4=jade/aurora (Capela)
+uniform float uSeedOffset;   // deslocamento procedural para que cada mundo tenha relevo único
 uniform float uOpacity;
 uniform vec3 uTint;
 
@@ -944,11 +946,84 @@ void main() {
     return;
   }
 
-  // Globo planetário evolutivo (5 categorias de mundos)
-  float h = fbm(vLocalDir * 2.85 + vec3(1.2, 0.4, 2.7));
-  float clouds = fbm(vLocalDir * 4.2 + vec3(uTime * 0.035, 0.0, -uTime * 0.02));
+  // Semente única por mundo para evitar relevos idênticos entre planetas
+  vec3 seed = vec3(uSeedOffset * 17.3, uSeedOffset * 9.7, uSeedOffset * 23.1);
+  vec3 sp = vLocalDir * 2.85 + vec3(1.2, 0.4, 2.7) + seed;
+  float h = fbm(sp);
+  float detail = fbm(sp * 2.6 + vec3(4.1, -2.3, 1.7));
+  float clouds = fbm(vLocalDir * 4.2 + seed * 0.4 + vec3(uTime * 0.035, 0.0, -uTime * 0.02));
   float cloudMask = smoothstep(0.49, 0.82, clouds);
+  float diff = smoothstep(-0.28, 0.95, ndl);
+  vec3 H = normalize(L + V);
 
+  // Arquétipo 1: Mundo desértico / ocre-ferruginoso (cânions e dunas)
+  if (uPlanetType > 0.5 && uPlanetType < 1.5) {
+    float canyon = smoothstep(0.44, 0.56, detail);
+    vec3 rustDark = vec3(0.24, 0.09, 0.05);
+    vec3 ochreMid = vec3(0.58, 0.27, 0.13);
+    vec3 sandHi = vec3(0.76, 0.52, 0.31);
+    vec3 surf = mix(rustDark, ochreMid, smoothstep(0.22, 0.58, h));
+    surf = mix(surf, sandHi, smoothstep(0.56, 0.88, h) * canyon);
+    vec3 col = surf * (0.14 + 1.08 * diff) * mix(vec3(1.0), uTint, 0.30);
+    // Véu tênue de poeira âmbar
+    col = mix(col, vec3(0.84, 0.62, 0.40) * (0.20 + 0.82 * diff), smoothstep(0.60, 0.90, clouds) * 0.24);
+    col += vec3(0.86, 0.46, 0.22) * fresnel * (0.48 + 0.42 * max(0.0, ndl + 0.35));
+    fragColor = vec4(col * uOpacity, uOpacity);
+    return;
+  }
+
+  // Arquétipo 2: Mundo glacial / cristalino (planícies de gelo e fendas azul-índigo)
+  if (uPlanetType >= 1.5 && uPlanetType < 2.5) {
+    float crack = 1.0 - smoothstep(0.02, 0.11, abs(detail - 0.5));
+    vec3 deepIce = vec3(0.08, 0.22, 0.42);
+    vec3 paleIce = vec3(0.58, 0.78, 0.92);
+    vec3 frost = vec3(0.86, 0.94, 0.99);
+    vec3 surf = mix(paleIce, frost, smoothstep(0.35, 0.78, h));
+    surf = mix(surf, deepIce, crack * 0.78 + (1.0 - smoothstep(0.18, 0.44, h)) * 0.45);
+    float spec = pow(max(0.0, dot(N, H)), 46.0) * (0.45 + 0.45 * crack) * 0.65;
+    vec3 col = surf * (0.16 + 1.02 * diff) * mix(vec3(1.0), uTint, 0.22) + vec3(0.84, 0.95, 1.0) * spec;
+    col += vec3(0.46, 0.80, 1.0) * fresnel * (0.62 + 0.40 * max(0.0, ndl + 0.35));
+    fragColor = vec4(col * uOpacity, uOpacity);
+    return;
+  }
+
+  // Arquétipo 3: Gigante gasoso / bandas de âmbar, terracota e ardósia
+  if (uPlanetType >= 2.5 && uPlanetType < 3.5) {
+    float turb = fbm(vLocalDir * 3.4 + seed + vec3(uTime * 0.04, 0.0, 0.0));
+    float lat = vLocalDir.y * 10.5 + turb * 2.35;
+    float b1 = 0.5 + 0.5 * sin(lat);
+    float b2 = 0.5 + 0.5 * sin(lat * 2.1 + 1.4 + detail * 1.8);
+    vec3 cream = vec3(0.82, 0.72, 0.56);
+    vec3 ochre = vec3(0.64, 0.38, 0.20);
+    vec3 slate = vec3(0.30, 0.30, 0.44);
+    vec3 surf = mix(slate, ochre, smoothstep(0.20, 0.80, b1));
+    surf = mix(surf, cream, smoothstep(0.48, 0.92, b2) * 0.72);
+    // Oval tempestuoso suave
+    float stormDist = length((vLocalDir - normalize(vec3(0.42, -0.22, 0.88))) * vec2(1.0, 2.2).xyy);
+    float storm = exp(-stormDist * stormDist * 28.0);
+    surf = mix(surf, vec3(0.76, 0.34, 0.18), storm * 0.65);
+    vec3 col = surf * (0.16 + 1.05 * diff) * mix(vec3(1.0), uTint, 0.18);
+    col += vec3(0.86, 0.66, 0.44) * fresnel * (0.50 + 0.38 * max(0.0, ndl + 0.35));
+    fragColor = vec4(col * uOpacity, uOpacity);
+    return;
+  }
+
+  // Arquétipo 4: Orbe jade-aurora em regeneração (Capela)
+  if (uPlanetType >= 3.5) {
+    float arch = smoothstep(0.54, 0.66, h);
+    vec3 jadeSea = mix(vec3(0.04, 0.24, 0.30), vec3(0.10, 0.48, 0.46), smoothstep(0.20, 0.56, h));
+    vec3 crystalLand = mix(vec3(0.42, 0.78, 0.72), vec3(0.78, 0.92, 0.84), smoothstep(0.62, 0.90, detail));
+    vec3 surf = mix(jadeSea, crystalLand, arch);
+    float auroraBand = exp(-pow(abs(vLocalDir.y) - 0.68, 2.0) * 42.0) * (0.55 + 0.45 * sin(vLocalDir.x * 9.0 + uTime * 0.9));
+    float spec = pow(max(0.0, dot(N, H)), 42.0) * (1.0 - arch) * 0.52;
+    vec3 col = surf * (0.18 + 1.02 * diff) + vec3(0.76, 0.98, 0.94) * spec;
+    col = mix(col, vec3(0.86, 0.97, 0.96) * (0.22 + 0.86 * diff), cloudMask * 0.34);
+    col += vec3(0.42, 0.94, 0.80) * (auroraBand * 0.36 + fresnel * 0.72);
+    fragColor = vec4(col * uOpacity, uOpacity);
+    return;
+  }
+
+  // Arquétipo 0: Globo planetário evolutivo (Terra: primitivo → expiação → regeneração → celeste)
   // 1) Estágio primitivo incandescente
   float lavaCrack = smoothstep(0.46, 0.53, h) * (1.0 - smoothstep(0.53, 0.62, h));
   vec3 primBase = mix(vec3(0.08, 0.06, 0.07), vec3(0.24, 0.14, 0.11), h);
@@ -971,8 +1046,6 @@ void main() {
   surf = mix(surf, regCol, smoothstep(0.45, 0.74, uMaturity));
   surf = mix(surf, celCol, smoothstep(0.76, 1.0, uMaturity));
 
-  float diff = smoothstep(-0.28, 0.95, ndl);
-  vec3 H = normalize(L + V);
   float spec = pow(max(0.0, dot(N, H)), 38.0) * (1.0 - isLand) * smoothstep(0.15, 0.45, uMaturity) * 0.55;
 
   // Iluminação noturna suave (luz ambiente cósmica + fissuras vulcânicas jovens)
@@ -1048,6 +1121,17 @@ void main() {
     float alpha = (ring * 0.72 + inner * 0.36) * pulse * uOpacity;
     vec3 col = mix(uColorB, uColorA, ring);
     fragColor = vec4(col * alpha * 1.15, alpha);
+    return;
+  }
+
+  if (uStyle > 2.5) {
+    // Anéis planetários translúcidos de poeira e gelo (estilo Saturno)
+    float ringBand = smoothstep(0.52, 0.58, r) * (1.0 - smoothstep(0.90, 0.98, r));
+    float gap = 1.0 - smoothstep(0.015, 0.045, abs(r - 0.76)) * 0.62;
+    float striations = 0.55 + 0.45 * sin(r * 68.0);
+    float alpha = ringBand * gap * (0.28 + 0.38 * striations) * uOpacity;
+    vec3 col = mix(uColorA, uColorB, smoothstep(0.54, 0.92, r) * 0.7 + striations * 0.3);
+    fragColor = vec4(col * alpha * 0.92, alpha);
     return;
   }
 
@@ -1212,13 +1296,15 @@ void main() {
     vec3 ringPos = vec3(cos(swirlAng) * (1.42 + 0.45 * uWelcomeClimax), sin(swirlAng * 2.0) * 0.22, sin(swirlAng) * (1.42 + 0.45 * uWelcomeClimax));
     pos = mix(spine + offset, ringPos, hug);
 
-    // Cor âmbar-cobre externa, brilho intelectual interno branco-celeste (T9/T10)
-    vec3 exileCol = mix(vec3(0.82, 0.42, 0.16), vec3(0.95, 0.66, 0.28), aElevation);
-    vec3 embracedCol = mix(vec3(1.0, 0.84, 0.44), vec3(1.0, 0.96, 0.86), 0.55);
-    col = mix(exileCol, embracedCol, hug * (0.55 + 0.45 * uWelcomeClimax));
-    alpha = uAct3 * (0.42 + 0.55 * sin(u * 3.14159)) * (0.75 + 0.25 * twinkle);
-    size = mix(2.6, 6.2, aElevation) * (1.0 + 0.35 * hug * uWelcomeClimax);
-    vCoreBright = 1.0;
+    // Espíritos exilados de Capela: menos luminosos, tom marrom-avermelhado / terracota
+    // (contraste claro com a luz branca-dourada do Cristo que os acolhe em redenção)
+    vec3 exileCol = mix(vec3(0.32, 0.12, 0.06), vec3(0.56, 0.22, 0.10), aElevation);
+    vec3 embracedCol = mix(vec3(0.76, 0.46, 0.20), vec3(0.94, 0.74, 0.42), 0.42);
+    float embrace = hug * (0.45 + 0.55 * uWelcomeClimax);
+    col = mix(exileCol, embracedCol, embrace);
+    alpha = uAct3 * (0.34 + 0.38 * sin(u * 3.14159)) * (0.72 + 0.28 * twinkle);
+    size = mix(1.9, 4.1, aElevation) * (1.0 + 0.24 * hug * uWelcomeClimax);
+    vCoreBright = mix(0.10, 0.52, embrace);
   } else if (g < 3.5) {
     // Grupo 3: Caravanas missionárias parabólicas limpas (Ato IV)
     float bridge = floor(aParam * 3.0);
@@ -1307,8 +1393,11 @@ void main() {
 
   float halo = exp(-r2 * 4.2);
   float core = exp(-r2 * 22.0);
-  vec3 col = vColor * halo * 0.95 + mix(vColor, vec3(0.92, 0.97, 1.0), 0.72) * core * (0.9 + 0.8 * vCoreBright);
-  float a = clamp((halo * 0.78 + core * 0.95) * vAlpha, 0.0, 1.0);
+  // Núcleo branco-celeste escala com vCoreBright para preservar o tom marrom-avermelhado
+  // dos exilados (baixa luminosidade moral) sem estourar em pontos brancos
+  vec3 coreCol = mix(vColor * 1.18, vec3(0.92, 0.97, 1.0), 0.72 * clamp(vCoreBright, 0.0, 1.0));
+  vec3 col = vColor * halo * (0.68 + 0.32 * vCoreBright) + coreCol * core * (0.55 + 1.05 * vCoreBright);
+  float a = clamp((halo * 0.76 + core * 0.92) * vAlpha, 0.0, 1.0);
   fragColor = vec4(col * a, a);
 }
 `;
@@ -1350,10 +1439,10 @@ void main() {
     col = mix(vec3(0.32, 0.62, 0.96), vec3(0.95, 0.98, 1.0), pulse * 0.85);
     a = uMission * (0.18 + 0.68 * pulse) * sin(aT * 3.14159);
   } else if (kind < 2.5) {
-    // Fios âmbar da corrente de Capela (Ato III)
+    // Fios marrom-avermelhados tênues da corrente de exílio de Capela (Ato III)
     float pulse = pow(max(0.0, sin((aT * 5.0 - uTime * 1.25) + aSeed * 6.28)), 4.0);
-    col = mix(vec3(0.76, 0.42, 0.16), vec3(1.0, 0.78, 0.40), pulse);
-    a = uCapela * (0.12 + 0.42 * pulse) * sin(aT * 3.14159);
+    col = mix(vec3(0.30, 0.11, 0.05), vec3(0.56, 0.23, 0.10), pulse);
+    a = uCapela * (0.08 + 0.24 * pulse) * sin(aT * 3.14159);
   } else {
     // Filamentos convergentes de Laniakea e Teia Cósmica (Atos VI–VII)
     float pulse = 0.5 + 0.5 * sin((aT * 3.2 - uTime * 0.85) + aSeed * 9.0);
@@ -1975,7 +2064,7 @@ export class CosmosEngine {
         ]),
         planet: getUniforms(gl, planetProg, [
           "uViewProj", "uCenter", "uRadius", "uRotY", "uCamPos", "uLightDir",
-          "uTime", "uMaturity", "uMode", "uOpacity", "uTint",
+          "uTime", "uMaturity", "uMode", "uPlanetType", "uSeedOffset", "uOpacity", "uTint",
         ]),
         disk: getUniforms(gl, diskProg, [
           "uViewProj", "uCenter", "uRadius", "uTilt", "uTime", "uOpacity", "uStyle", "uColorA", "uColorB",
@@ -2292,7 +2381,7 @@ export class CosmosEngine {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  _drawPlanet(gl, center, radius, rotY, maturity, mode, opacity, tint) {
+  _drawPlanet(gl, center, radius, rotY, maturity, mode, opacity, tint, planetType = 0.0, seedOffset = 0.0) {
     if (opacity <= 0.01) return;
     const u = this.gpu.uniforms.planet;
     gl.uniform3fv(u.uCenter, center);
@@ -2300,6 +2389,8 @@ export class CosmosEngine {
     gl.uniform1f(u.uRotY, rotY);
     gl.uniform1f(u.uMaturity, maturity);
     gl.uniform1f(u.uMode, mode);
+    gl.uniform1f(u.uPlanetType, planetType);
+    gl.uniform1f(u.uSeedOffset, seedOffset);
     gl.uniform1f(u.uOpacity, opacity);
     gl.uniform3fv(u.uTint, tint);
     gl.drawElements(gl.TRIANGLES, this.gpu.sphereIndexCount, gl.UNSIGNED_SHORT, 0);
@@ -2378,28 +2469,28 @@ export class CosmosEngine {
 
     // Terra / Orbe Principal (emerge no Ato II, brilha nos Atos III–V)
     const earthVis = p.orbVisibility * clamp(smoothstep(34, 46, t), 0, 1);
-    this._drawPlanet(gl, [0, 0, 0], 1.12, t * 0.14, p.planetMaturity, 0.0, earthVis, [1, 1, 1]);
+    this._drawPlanet(gl, [0, 0, 0], 1.12, t * 0.14, p.planetMaturity, 0.0, earthVis, [1, 1, 1], 0.0, 0.0);
 
-    // Sistema Binário de Capela + Orbe em Ascensão (Ato III)
+    // Sistema Binário de Capela + Orbe Jade-Aurora em Ascensão (Ato III)
     if (p.act3 > 0.01) {
       const binAng = t * 0.28;
       const capA = [-9.2 + Math.cos(binAng) * 0.95, 3.2 + Math.sin(binAng) * 0.22, -12.8 + Math.sin(binAng) * 0.6];
       const capB = [-9.2 - Math.cos(binAng) * 0.95, 3.2 - Math.sin(binAng) * 0.22, -12.8 - Math.sin(binAng) * 0.6];
-      this._drawPlanet(gl, capA, 0.72, t * 0.2, 0.5, 1.0, p.act3, [1, 0.8, 0.35]);
-      this._drawPlanet(gl, capB, 0.56, -t * 0.25, 0.5, 1.0, p.act3, [1, 0.72, 0.30]);
-      // Mundo ascendendo à regeneração perto de Capela
-      this._drawPlanet(gl, [-7.4, 2.35, -10.8], 0.38, t * 0.18, 0.74, 0.0, p.act3, [0.5, 0.9, 0.9]);
+      this._drawPlanet(gl, capA, 0.72, t * 0.2, 0.5, 1.0, p.act3, [1, 0.8, 0.35], 0.0, 1.1);
+      this._drawPlanet(gl, capB, 0.56, -t * 0.25, 0.5, 1.0, p.act3, [1, 0.72, 0.30], 0.0, 2.3);
+      // Mundo ascendendo à regeneração perto de Capela (jade-esmeralda com aurora)
+      this._drawPlanet(gl, [-7.4, 2.35, -10.8], 0.44, t * 0.18, 0.74, 0.0, p.act3, [0.55, 0.95, 0.88], 4.0, 3.7);
     }
 
-    // Mundos Receptores das Missões (Ato IV)
+    // Mundos Receptores das Missões (Ato IV — 3 arquétipos distintos: desértico, glacial e gasoso anelado)
     if (p.act4 > 0.01) {
       const mWorlds = [
-        { pos: [-4.2, -1.35, 1.2], r: 0.46, tint: [0.68, 0.46, 0.30] },
-        { pos: [4.1, -1.15, -1.5], r: 0.42, tint: [0.42, 0.54, 0.74] },
-        { pos: [0.4, -1.75, 4.3], r: 0.44, tint: [0.58, 0.42, 0.28] },
+        { pos: [-4.2, -1.35, 1.2], r: 0.48, tint: [1.0, 0.82, 0.68], type: 1.0, seed: 5.4 },   // Desértico ocre-ferruginoso
+        { pos: [4.1, -1.15, -1.5], r: 0.45, tint: [0.85, 0.96, 1.0], type: 2.0, seed: 8.9 },   // Glacial cristalino
+        { pos: [0.4, -1.75, 4.3], r: 0.50, tint: [1.0, 0.90, 0.78], type: 3.0, seed: 12.6 },   // Gigante gasoso bandado
       ];
       for (const mw of mWorlds) {
-        this._drawPlanet(gl, mw.pos, mw.r, t * 0.16, 0.25, 0.0, p.act4, mw.tint);
+        this._drawPlanet(gl, mw.pos, mw.r, t * 0.16, 0.25, 0.0, p.act4, mw.tint, mw.type, mw.seed);
       }
     }
 
@@ -2417,8 +2508,15 @@ export class CosmosEngine {
     const haloOp = clamp(p.act3 * (0.45 + 0.55 * p.welcomeClimax) + p.act5 * 0.55, 0, 1) * p.orbVisibility;
     this._drawDisk(gl, [0, 0.18, 0], 2.95 + 0.75 * p.welcomeClimax, [0.16, 0.08], 1.0, haloOp * 0.75, [1.0, 0.86, 0.44], [0.85, 0.94, 1.0], t);
 
+    // Anéis planetários translúcidos para diversidade visual (Capela jade e gasoso no Ato IV)
+    if (p.act3 > 0.01) {
+      this._drawDisk(gl, [-7.4, 2.35, -10.8], 0.96, [0.34, -0.22], 3.0, p.act3 * 0.72, [0.56, 0.92, 0.88], [0.88, 0.98, 0.95], t);
+    }
+
     // Anéis duplos azul (intelecto) / dourado (moral) nos mundos receptores (Ato IV)
     if (p.act4 > 0.01) {
+      this._drawDisk(gl, [0.4, -1.75, 4.3], 1.18, [0.36, 0.18], 3.0, p.act4 * 0.82, [0.82, 0.68, 0.48], [0.62, 0.54, 0.46], t);
+      this._drawDisk(gl, [4.1, -1.15, -1.5], 0.88, [-0.28, 0.30], 3.0, p.act4 * 0.52, [0.62, 0.84, 1.0], [0.88, 0.96, 1.0], t);
       this._drawDisk(gl, [-4.2, -1.35, 1.2], 2.2, [0.15, -0.1], 2.0, p.act4 * 0.88, [0.48, 0.78, 1.0], [0.98, 0.76, 0.34], t);
       this._drawDisk(gl, [4.1, -1.15, -1.5], 2.0, [-0.12, 0.12], 2.0, p.act4 * 0.88, [0.48, 0.78, 1.0], [0.98, 0.76, 0.34], t + 0.7);
       this._drawDisk(gl, [0.4, -1.75, 4.3], 2.1, [0.1, 0.16], 2.0, p.act4 * 0.88, [0.48, 0.78, 1.0], [0.98, 0.76, 0.34], t + 1.4);
@@ -2631,7 +2729,7 @@ export class CosmosEngine {
       const ear = projectLabelToScreen([0, 0.2, 0], this.viewProjMat, w, h);
       if (cap.visible && ear.visible) {
         ctx.save();
-        ctx.strokeStyle = `rgba(229, 152, 75, ${0.55 * p.act3})`;
+        ctx.strokeStyle = `rgba(148, 68, 40, ${0.46 * p.act3})`;
         ctx.lineWidth = 2 * this.dpr;
         ctx.beginPath();
         ctx.moveTo(cap.x, cap.y);

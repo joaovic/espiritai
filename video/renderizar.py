@@ -6,9 +6,8 @@ Usa exclusivamente Python 3 stdlib + Node.js v24 (WebSocket nativo para CDP)
 
 Saída MP4 (escrita atômica `<saida>.part.mp4` → `os.replace`):
 - Vídeo: H.264 (`libx264`, `yuv420p`, `+faststart`), limpo sem texto queimado
-- Áudio 0 (`default`): Trilha Orquestral Espacial (Padrao) — AAC 192 kbps
-- (Narração pt-BR temporariamente desabilitada — a trilha narrada só é incluída se
-  `INCLUIR_TRILHA_NARRADA = True`, aguardando uma voz de melhor qualidade)
+- Áudio 0 (`default`): Trilha Orquestral + Narracao pt-BR (Padrao) — AAC 192 kbps
+- Áudio 1 (`default=0`): Trilha Orquestral Espacial — AAC 192 kbps
 - Legenda 0 (`mov_text`, `default=0`): Portugues - Contemplativo (Poetico)
 - Legenda 1 (`mov_text`, `default=0`): Portugues - Estudo Nivel 1 (Kardec)
 - Legenda 2 (`mov_text`, `default=0`): Portugues - Estudo Completo (Nivel 1 + 2 + Cosmologia)
@@ -72,17 +71,17 @@ PRESETS: dict[str, dict[str, Any]] = {
     },
 }
 
-FAIXAS_AUDIO_META = [
-    {"indice": 0, "titulo": "Trilha Orquestral Espacial (Padrao)", "padrao": True},
-]
-
-# Narração pt-BR desabilitada temporariamente (qualidade da voz sintética em avaliação).
-# Para reativar, alterar para True (o WAV narrado pode ser gerado por `gerar_audio.py --com-narracao`).
-INCLUIR_TRILHA_NARRADA = False
-if INCLUIR_TRILHA_NARRADA:
-    FAIXAS_AUDIO_META.append(
-        {"indice": 1, "titulo": "Trilha Orquestral + Narracao pt-BR", "padrao": False}
-    )
+INCLUIR_TRILHA_NARRADA = True
+FAIXAS_AUDIO_META = (
+    [
+        {"indice": 0, "titulo": "Trilha Orquestral + Narracao pt-BR (Padrao)", "padrao": True},
+        {"indice": 1, "titulo": "Trilha Orquestral Espacial", "padrao": False},
+    ]
+    if INCLUIR_TRILHA_NARRADA
+    else [
+        {"indice": 0, "titulo": "Trilha Orquestral Espacial (Padrao)", "padrao": True},
+    ]
+)
 
 FAIXAS_LEGENDA_META = [
     {"indice": 0, "titulo": "Portugues - Contemplativo (Poetico)"},
@@ -652,7 +651,7 @@ def montar_comando_ffmpeg(
     x264_preset: str,
     crf: int,
 ) -> list[str]:
-    """Constrói o comando FFmpeg de muxing em passada única (1 áudio + 3 legendas; narração opcional)."""
+    """Constrói o comando FFmpeg de muxing em passada única (2 áudios + 3 legendas; narração como default)."""
     cmd = [
         ffmpeg_bin,
         "-y",
@@ -667,9 +666,7 @@ def montar_comando_ffmpeg(
         "-i",
         "pipe:0",
     ]
-    chaves_wav = ["trilha_orquestral_wav"]
-    if INCLUIR_TRILHA_NARRADA:
-        chaves_wav.append("trilha_narrada_wav")
+    chaves_wav = ["trilha_narrada_wav", "trilha_orquestral_wav"] if INCLUIR_TRILHA_NARRADA else ["trilha_orquestral_wav"]
     for chave_wav in chaves_wav:
         if offset_audio_s > 0.0:
             cmd.extend(["-ss", f"{offset_audio_s:.6f}"])
@@ -710,15 +707,21 @@ def montar_comando_ffmpeg(
         "-disposition:s:0", "0",
         "-disposition:s:1", "0",
         "-disposition:s:2", "0",
-        "-metadata:s:a:0", "language=por",
-        "-metadata:s:a:0", "title=Trilha Orquestral Espacial (Padrao)",
-        "-metadata:s:a:0", "handler_name=Trilha Orquestral Espacial (Padrao)",
     ])
     if INCLUIR_TRILHA_NARRADA:
         cmd.extend([
+            "-metadata:s:a:0", "language=por",
+            "-metadata:s:a:0", "title=Trilha Orquestral + Narracao pt-BR (Padrao)",
+            "-metadata:s:a:0", "handler_name=Trilha Orquestral + Narracao pt-BR (Padrao)",
             "-metadata:s:a:1", "language=por",
-            "-metadata:s:a:1", "title=Trilha Orquestral + Narracao pt-BR",
-            "-metadata:s:a:1", "handler_name=Trilha Orquestral + Narracao pt-BR",
+            "-metadata:s:a:1", "title=Trilha Orquestral Espacial",
+            "-metadata:s:a:1", "handler_name=Trilha Orquestral Espacial",
+        ])
+    else:
+        cmd.extend([
+            "-metadata:s:a:0", "language=por",
+            "-metadata:s:a:0", "title=Trilha Orquestral Espacial (Padrao)",
+            "-metadata:s:a:0", "handler_name=Trilha Orquestral Espacial (Padrao)",
         ])
     cmd.extend([
         "-metadata:s:s:0", "language=por",
