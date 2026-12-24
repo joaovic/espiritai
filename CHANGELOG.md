@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/joaovic/espiritai/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Features
+
+* **cosmos:** diversifica planetas, ajusta fluxo de exilados e reativa narracao por padrao ([08f40a2](https://github.com/joaovic/espiritai/commit/08f40a2adcdc7d01d7615f0c4f822ab83f93a358))
+
 ## [0.1.2](https://github.com/joaovic/espiritai/compare/v0.1.1...v0.1.2) (2026-12-23)
 
 
